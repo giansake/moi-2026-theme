@@ -8,7 +8,7 @@ Le misure sono in **px** (come in Figma) e in **rem** (1rem = 16px, quindi rem =
 2. [Colori](#2-colori)
 3. [Tipografia](#3-tipografia)
 4. [Spazi, griglia e breakpoint](#4-spazi-griglia-e-breakpoint)
-5. [Ombre, raggi e movimento](#5-ombre-raggi-e-movimento)
+5. [Ombre, raggi e movimento](#5-ombre-raggi-e-movimento) (con light e dark mode)
 6. [Componenti: dove stanno e come sono fatti](#6-componenti-dove-stanno-e-come-sono-fatti)
 7. [WordPress: file, menu e campi](#7-wordpress-file-menu-e-campi)
 8. [Accessibilità: le regole del sito](#8-accessibilita-le-regole-del-sito)
@@ -24,6 +24,9 @@ Le misure sono in **px** (come in Figma) e in **rem** (1rem = 16px, quindi rem =
 | `css/custom.css` | Variabili in `:root` (sezione GENERALE), poi una sezione per coppia |
 | `js/custom.js` | JS semplice, una sezione per coppia |
 | Questo file | Le stesse informazioni in tabelle da copiare |
+| Figma Slides, deck *MOI 2026 · Design system e UI kit* | La versione da presentare a tutto il team, con indice: <https://www.figma.com/slides/qIc6COcsjekZsHjbYJIVKV> |
+
+**Regola di aggiornamento:** codice del tema, file Figma (pagina 02), deck in Figma Slides e questo documento si aggiornano **sempre insieme**, nello stesso giorno.
 
 Regola d'oro: **prima una classe Bootstrap 5.2** (`d-flex`, `gap-3`, `row-cols-md-2`, `mb-4`…), poi una classe nostra in `custom.css`.
 
@@ -76,7 +79,8 @@ Interlinee sempre **multipli di 4px**. Titoli con `text-wrap: balance`, paragraf
 | Corpo, campi, bottoni | `body`, `.campo-ricerca-testo` | 16/24px · 1/1.5rem | = | = | 400 / 700 |
 | Titolo card | `.card-racconto-titolo` | 16/24px · 1/1.5rem, max 2 righe | = | = | 700 |
 | Voce menu desktop, link, etichette | `.testata-voci a`, `.testata-etichetta` | 14/20px · 0.875/1.25rem | = | = | 700 |
-| Meta card, titoli footer | `.card-racconto-meta`, `.piede-titolo` | 12/16px · 0.75/1rem | = | = | 400 / 700 |
+| Docente sotto il titolo della card | `.card-racconto-docenti` | 14/20px · 0.875/1.25rem, una riga | = | = | 400 |
+| Titoli footer | `.piede-titolo` | 12/16px · 0.75/1rem | = | = | 700 |
 
 Formato "16/24px" = dimensione / interlinea. I campi di testo non scendono mai sotto 16px (iPhone ingrandisce la pagina).
 
@@ -134,6 +138,32 @@ Due sezioni bianche di fila: la seconda non ha spazio sopra (lo spazio non si so
 **Movimento**: curva `var(--moi-curva)` = `cubic-bezier(0.66, 0, 0.34, 1)`, durate 200–600 ms.
 Con `prefers-reduced-motion` o il bottone *Ferma movimento* JS mette `.movimento-fermo` su `<html>` e tutte le animazioni si spengono (l'unico `!important` del tema).
 
+### Light e dark mode
+
+Stessi ruoli, due modi (Figma: collezione **MOI26 Tokens**, modi *Light* e *Dark*). Oggi il sito usa solo Light.
+Il rosa (carta) non si usa mai come sfondo o testo: al suo posto la sabbia.
+
+| Ruolo | Light (oggi) | Dark | Contrasto |
+|---|---|---|---|
+| Sfondo pagina | bianco | bordeaux | — |
+| Testo, bordi, anello focus | bordeaux | sabbia | 14 : 1 · 10.7 : 1 |
+| Sezioni in evidenza | sabbia, testo inchiostro | inchiostro, testo sabbia | 10.5 : 1 |
+| Testo secondario | inchiostro 60 (solo su bianco) | `#c4b2ae` | 6.2 : 1 · 8 : 1 |
+| Linee | `#e8dcdf` | `#7a3a3f` | — |
+| Card, hover, premuto, colori dei temi | uguali nei due modi | | |
+
+Quando si attiverà il dark: `@media (prefers-color-scheme: dark)` che cambia solo i valori delle variabili `--moi-*`, mai le regole dei componenti.
+
+### Stati dei simboli dei temi
+
+| Stato | Aspetto | File e CSS |
+|---|---|---|
+| Riposo | colori del tema | `img/tema-NN.svg` · `.simbolo-riposo` |
+| Hover e tastiera | ruota di un quarto, 0.4s, `var(--moi-curva)` | `transform: rotate(90deg)` |
+| Premuto | fondo giallo; forma principale bordeaux, forme secondarie rosa `#F182B3`; il quadrato di fondo sparisce | `img/tema-NN-premuto.svg` · `.simbolo-premuto` (si vede con `:active`) |
+
+Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: il simbolo è decorativo (`alt=""`) e il nome del tema è sempre scritto accanto.
+
 ---
 
 ## 6. Componenti: dove stanno e come sono fatti
@@ -143,12 +173,13 @@ Con `prefers-reduced-motion` o il bottone *Ferma movimento* JS mette `.movimento
 | 3 Organismi/Header/Desktop · /Mobile | `header.php` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem) |
 | 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `header.php` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; attuale: linea 3px |
 | 3 Organismi/Navigazione/Menu mobile aperto | `header.php` + `js/custom.js` | `.menu-mobile` `.menu-mobile-velo` `.menu-mobile-chiudi` `.menu-mobile-voci` `.menu-mobile-lingue` | voce 56px (3.5rem), rientro 24px; attuale: barra 4px |
-| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | campo e bottone 56px (3.5rem), bordo 2px, raggio 8px |
+| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | campo e bottone 56px (3.5rem), bordo 2px, raggio 8px; in Home si apre **sotto la copertina** (`.testata-ricerca-home`, JS la sposta lì), nelle altre pagine sotto l'header |
 | 3 Organismi/Footer | `footer.php` | `.piede` `.piede-fascia` `.piede-colonne` `.piede-titolo` `.piede-elenco` `.piede-ferma` `.piede-legale` | fascia 72px (4.5rem); padding 40/16 → 48/32 → 48/64px |
 | 3 Organismi/Evidenza/Copertina | `page-templates/template-home.php` | `.home-copertina` `.home-copertina-titolo` `.home-copertina-workshop` | da 768px poster in scala: `--u: calc(100cqw / 834)` (tablet), `/ 1440` (desktop) |
 | 2 Molecole/Card/Giorno | `template-home.php` | `.card-giorno` `.card-giorno-pattern` `.card-giorno-nome` `.card-giorno-link` | alta 288px (18rem), padding 24px |
-| 2 Molecole/Card/Workshop | `template-home.php`, `snippets/card-workshop.php` | `.card-racconto` `.card-racconto-immagine` `.card-racconto-barra` `.card-racconto-titolo` `.card-racconto-meta` `.card-racconto-simbolo` | immagine 240px (15rem), barra 96px (6rem), bordo 1px |
-| 1 Atomi/Etichetta tema (tessera) | `template-home.php` | `.card-tema` `.card-tema-simbolo` `.card-tema-nome` | simbolo 32px (2rem); mobile nome accanto, tablet su 2 righe, desktop 18px |
+| 2 Molecole/Card/Workshop | `template-home.php`, `snippets/card-workshop.php` | `.card-racconto` `.card-racconto-immagine` `.card-racconto-barra` `.card-racconto-titolo` `.card-racconto-docenti` `.card-racconto-simbolo` | immagine 240px (15rem), barra 96px (6rem), bordo 1px; sotto il titolo **solo il docente** |
+| 1 Atomi/Etichetta tema (tessera) | `template-home.php` | `.card-tema` `.card-tema-simbolo` `.card-tema-nome` | simbolo 32px (2rem); mobile nome accanto, tablet su 2 righe, desktop 18px (1.125rem) con le maiuscole allineate al bordo alto del quadratino (`text-box: trim-both cap alphabetic`); premuto: fondo giallo |
+| 1 Atomi/Simbolo tema | `template-home.php` | `.simbolo-riposo` `.simbolo-premuto` | 96px (6rem) nella card, 32px (2rem) nella tessera; 3 stati |
 | 1 Atomi/Navigazione/Torna su | `template-home.php` + `js/custom.js` | `.torna-su` `.torna-su-visibile` `.torna-su-parte` | 48px (3rem), fisso a 32px dal fondo, 16px dal lato |
 | 1 Atomi/Puntatore | `css/custom.css` GENERALE | — | `img/cursore.svg` (12 12), `img/cursore-link.svg` (16 16), solo `pointer: fine` |
 

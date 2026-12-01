@@ -232,6 +232,7 @@ textarea {
 .testata-ricerca {
   padding: 16px;
   border-top: 1px solid var(--moi-grigio-chiaro);
+  color: var(--moi-bordeaux);
 }
 .testata-modulo {
   max-width: 720px;
@@ -286,6 +287,36 @@ textarea {
 }
 .campo-ricerca-testo::placeholder {
   color: var(--moi-inchiostro-60);
+}
+
+/* La "x" che svuota il campo (Safari e Chrome la disegnano blu): stessa x bordeaux del sito, 20px */
+.campo-ricerca-testo::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' stroke='%23561317' stroke-width='2'/%3E%3C/svg%3E") center / 20px no-repeat;
+  cursor: pointer;
+}
+
+/* In Home la barra si apre sotto la copertina "Matter of Identity" (JS la sposta lì).
+   Due classi insieme: così vince sui margini della barra nell'header, scritti più in basso.
+   stessi margini delle sezioni della Home (16px telefono, 32px tablet, 64px desktop),
+   niente linea sopra, spazio sotto prima di "Giorno per giorno" */
+.testata-ricerca.testata-ricerca-home {
+  padding: 24px 16px 8px;
+  border-top: 0;
+  scroll-margin-top: 24px;
+}
+@media (min-width: 768px) {
+  .testata-ricerca.testata-ricerca-home {
+    padding: 32px 32px 16px;
+  }
+}
+@media (min-width: 1200px) {
+  .testata-ricerca.testata-ricerca-home {
+    padding: 48px 64px 16px;
+  }
 }
 
 /* Il bottone "Cerca": bordeaux pieno, testo bianco, alto 56px */
@@ -1135,19 +1166,15 @@ p.piede-lingue,
   margin: 0 0 4px;
 }
 
-/* Tema, tipo, docenti e date: 12px, una riga sola poi i puntini */
-.card-racconto-meta {
+/* I docenti sotto il titolo: 14px normale (un gradino sotto il titolo grassetto da 16px),
+   una riga sola poi i puntini */
+.card-racconto-docenti {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 20px;
   margin: 0;
-}
-
-/* Tra un dato e l'altro compare " · " */
-.card-racconto-dato + .card-racconto-dato::before {
-  content: " · ";
 }
 
 /* Il simbolo del tema: quadrato di 96px che riempie tutta l'altezza della barra,
@@ -1283,12 +1310,35 @@ p.piede-lingue,
     gap: 16px;
     padding: 24px 16px;
   }
+  /* La parte alta delle maiuscole tocca il bordo alto del quadratino, anche con 2 righe:
+     text-box toglie lo spazio sopra le maiuscole (nei browser vecchi resta qualche px) */
   .card-tema-nome {
     font-size: 18px;
-    padding-top: 4px;
+    text-box: trim-both cap alphabetic;
   }
 }
 
+
+/* ---- STATI DEI SIMBOLI DEI TEMI (card dei racconti e riquadri dei temi) ----
+   Riposo: colori del tema. Hover e tastiera: il simbolo gira di un quarto (vedi sopra).
+   Premuto: fondo giallo, il simbolo diventa bordeaux e rosa (file tema-NN-premuto.svg):
+   il template mette due immagini, qui se ne vede una sola alla volta */
+.simbolo-premuto {
+  display: none;
+}
+.card-racconto:active .simbolo-riposo,
+.card-tema:active .simbolo-riposo {
+  display: none;
+}
+.card-racconto:active .simbolo-premuto,
+.card-tema:active .simbolo-premuto {
+  display: block;
+}
+
+/* Riquadro del tema premuto: fondo giallo come la barra della card */
+.card-tema:active {
+  background-color: var(--moi-giallo);
+}
 
 /* ---- TORNA SU ---- */
 

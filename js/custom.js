@@ -34,15 +34,26 @@ document.addEventListener('DOMContentLoaded', function () {
      ------------------------------------------------------------------------ */
 
   // BARRA DI RICERCA (header): la lente apre e chiude la barra sotto l'header.
+  // In Home la barra si sposta subito sotto la copertina "Matter of Identity":
+  // all'apertura la pagina scorre solo se la barra è fuori dallo schermo (senza animazione se il movimento è fermo).
   // All'apertura il cursore va nel campo; Esc chiude e riporta il focus sulla lente.
   var lente = document.querySelector('.testata-cerca');
   var barraRicerca = document.getElementById('testata-ricerca');
+  var copertina = document.querySelector('.home-copertina');
   if (lente && barraRicerca) {
+    if (copertina) {
+      copertina.after(barraRicerca);
+      barraRicerca.classList.add('testata-ricerca-home');
+    }
     var apriRicerca = function (apri) {
       barraRicerca.hidden = !apri;
       lente.setAttribute('aria-expanded', apri ? 'true' : 'false');
       if (apri) {
-        barraRicerca.querySelector('input[type="search"]').focus();
+        if (copertina) {
+          var fermo = document.documentElement.classList.contains('movimento-fermo');
+          barraRicerca.scrollIntoView({ behavior: fermo ? 'auto' : 'smooth', block: 'nearest' });
+        }
+        barraRicerca.querySelector('input[type="search"]').focus({ preventScroll: true });
       }
     };
     lente.addEventListener('click', function () {

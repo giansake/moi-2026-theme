@@ -48,9 +48,10 @@ $a_capo_tema = array(
 );
 
 // Il file del simbolo di un tema: 'oltre-limmagine' => .../img/tema-04.svg
-$simbolo_tema = function ( $slug ) use ( $temi, $cartella_img ) {
+// Con $stato = 'premuto' la versione bordeaux e rosa per il fondo giallo: .../img/tema-04-premuto.svg
+$simbolo_tema = function ( $slug, $stato = '' ) use ( $temi, $cartella_img ) {
 	$numero = array_search( $slug, array_keys( $temi ), true ) + 1;
-	return $cartella_img . '/tema-' . sprintf( '%02d', $numero ) . '.svg';
+	return $cartella_img . '/tema-' . sprintf( '%02d', $numero ) . ( $stato ? '-' . $stato : '' ) . '.svg';
 };
 ?>
 
@@ -171,7 +172,6 @@ $simbolo_tema = function ( $slug ) use ( $temi, $cartella_img ) {
 					<?php
 					$racconti->the_post();
 					$copertina   = get_field( 'copertina' );
-					$elenco_tipi = get_the_terms( get_the_ID(), 'tipo' );
 
 					// Il tema del workshop (uno dei 10): serve per il simbolo e per le informazioni
 					$elenco_temi = get_the_terms( get_the_ID(), 'tema' );
@@ -202,28 +202,19 @@ $simbolo_tema = function ( $slug ) use ( $temi, $cartella_img ) {
 							<div class="card-racconto-barra d-flex align-items-center">
 								<div class="card-racconto-testi flex-grow-1">
 									<h3 class="card-racconto-titolo"><?php the_title(); ?></h3>
-									<p class="card-racconto-meta">
-										<?php // Tema · tipo · docenti · date, separati dal punto in mezzo (solo quelli compilati) ?>
-										<?php if ( $ha_tema ) : ?>
-											<span class="card-racconto-dato"><?php echo esc_html( $temi[ $slug_tema ] ); ?></span>
-										<?php endif; ?>
-										<?php if ( $elenco_tipi && ! is_wp_error( $elenco_tipi ) ) : ?>
-											<span class="card-racconto-dato"><?php echo esc_html( $elenco_tipi[0]->name ); ?></span>
-										<?php endif; ?>
-										<?php if ( have_rows( 'docenti' ) ) : ?>
-											<?php // I nomi stanno attaccati: così prima della virgola non resta uno spazio ?>
-											<span class="card-racconto-dato"><?php while ( have_rows( 'docenti' ) ) : the_row(); ?><span class="card-docente-nome"><?php the_sub_field( 'nome' ); ?></span><?php endwhile; ?></span>
-										<?php endif; ?>
-										<?php if ( get_field( 'date' ) ) : ?>
-											<span class="card-racconto-dato"><?php the_field( 'date' ); ?></span>
-										<?php endif; ?>
-									</p>
+									<?php // Sotto il titolo solo i docenti (più di uno: separati dalla virgola, vedi custom.css) ?>
+									<?php if ( have_rows( 'docenti' ) ) : ?>
+										<p class="card-racconto-docenti"><?php while ( have_rows( 'docenti' ) ) : the_row(); ?><span class="card-docente-nome"><?php the_sub_field( 'nome' ); ?></span><?php endwhile; ?></p>
+									<?php endif; ?>
 								</div>
 								<?php if ( $ha_tema ) : ?>
-									<?php // Il simbolo del tema: solo decorazione ?>
-									<img class="card-racconto-simbolo flex-shrink-0"
+									<?php // Il simbolo del tema (solo decorazione): a riposo e premuto (si scambiano in custom.css) ?>
+									<img class="card-racconto-simbolo simbolo-riposo flex-shrink-0"
 										src="<?php echo esc_url( $simbolo_tema( $slug_tema ) ); ?>"
 										alt="" width="96" height="96" loading="lazy">
+									<img class="card-racconto-simbolo simbolo-premuto flex-shrink-0"
+										src="<?php echo esc_url( $simbolo_tema( $slug_tema, 'premuto' ) ); ?>"
+										alt="" width="96" height="96">
 								<?php endif; ?>
 							</div>
 
@@ -260,10 +251,13 @@ $simbolo_tema = function ( $slug ) use ( $temi, $cartella_img ) {
 				?>
 				<li class="col">
 					<a class="card-tema d-flex h-100" href="<?php echo esc_url( $link_tema ); ?>">
-						<?php // Il simbolo del tema: solo decorazione ?>
-						<img class="card-tema-simbolo flex-shrink-0"
+						<?php // Il simbolo del tema (solo decorazione): a riposo e premuto (si scambiano in custom.css) ?>
+						<img class="card-tema-simbolo simbolo-riposo flex-shrink-0"
 							src="<?php echo esc_url( $simbolo_tema( $slug ) ); ?>"
 							alt="" width="32" height="32" loading="lazy">
+						<img class="card-tema-simbolo simbolo-premuto flex-shrink-0"
+							src="<?php echo esc_url( $simbolo_tema( $slug, 'premuto' ) ); ?>"
+							alt="" width="32" height="32">
 						<?php
 						// Il nome in due righe (si vedono separate solo sul tablet, vedi $a_capo_tema)
 						$parole = explode( ' ', $tema );
