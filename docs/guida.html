@@ -239,15 +239,25 @@ footer{color:var(--soft);font-size:14px}
 
 <section class="band"><div class="wrap two">
   <div>
-    <h2>Partire</h2>
+    <h2>Partire: il sito lo crei tu</h2>
+    <p>Serve: Local 10 o successivo, GitHub Desktop con l'account invitato nel repository, un editor come Visual Studio Code.</p>
     <ol class="steps">
-      <li><strong>Importa il sito in Local.</strong> Trascina <code>moi-2026.zip</code> (link dal docente) dentro la finestra di Local, nome <code>moi-2026</code>, poi "Open site". Bacheca: "WP Admin", utente <code>admin</code>, password <code>admin</code>.</li>
-      <li><strong>Collega il tema a GitHub.</strong> In Local, "Site folder" apre la cartella del sito. In <code>app/public/wp-content/themes/</code> cancella <code>moi-child</code>, poi in GitHub Desktop: File &gt; Clone repository, indirizzo <code>https://github.com/giansake/moi-2026-theme.git</code>, destinazione <code>wp-content/themes/moi-child</code>.</li>
+      <li><strong>Nuovo sito in Local.</strong> "+" &gt; "Create a new site", nome <code>moi-2026</code>, ambiente <strong>"Custom" con PHP 8.2.36</strong> (o più recente), utente e password a scelta. "WP Admin" apre la bacheca.</li>
+      <li><strong>Lingua e permalink.</strong> Settings &gt; General &gt; Site Language: Italiano. Poi Impostazioni &gt; Permalink: <strong>Nome articolo</strong>, salva.</li>
+      <li><strong>Plugin ACF.</strong> Plugin &gt; Aggiungi nuovo plugin, cerca <strong>Advanced Custom Fields</strong>, Installa, Attiva.</li>
+      <li><strong>Tema padre.</strong> Aspetto &gt; Temi &gt; Aggiungi nuovo tema, cerca <strong>Understrap</strong>, Installa. <strong>Non attivarlo.</strong></li>
+      <li><strong>Tema figlio.</strong> GitHub Desktop: File &gt; Clone repository &gt; URL, <code>https://github.com/giansake/moi-2026-theme.git</code>, Local path: <code>app/public/wp-content/themes/moi-child</code> dentro la cartella del sito ("Site folder" in Local).</li>
+      <li><strong>Attiva il figlio.</strong> Aspetto &gt; Temi: attiva <strong>MOI 2026</strong>.</li>
+      <li><strong>Workshop di prova</strong> (consigliato). In Local, tasto destro sul sito &gt; "Open site shell":<br><code>wp eval-file wp-content/themes/moi-child/setup/contenuti-demo.php</code></li>
+      <li><strong>Menu</strong> (facoltativo). Aspetto &gt; Menu, posizione <strong>Primary Menu</strong>.</li>
+    </ol>
+    <div class="warn"><strong>Attenzione al nome della cartella.</strong> GitHub Desktop propone <code>moi-2026-theme</code>: va cambiato in <code>moi-child</code>, altrimenti WordPress non trova il tema.</div>
+    <h3 style="margin-top:22px">Poi, ogni giorno</h3>
+    <ol class="steps">
       <li><strong>Crea il ramo della tua coppia</strong>: <code>coppia-1</code> ... <code>coppia-5</code>.</li>
       <li><strong>Lavora</strong>: salva, ricarica il browser, guarda il risultato.</li>
       <li><strong>Commit piccoli e frequenti</strong>, push a fine mattina e a fine giornata. La sera il docente unisce i rami.</li>
     </ol>
-    <div class="warn"><strong>Attenzione al nome della cartella.</strong> GitHub Desktop propone <code>moi-2026-theme</code>: va cambiato in <code>moi-child</code>, altrimenti WordPress non trova il tema.</div>
   </div>
   <div>
     <h3>Chi lavora su cosa</h3>
@@ -261,7 +271,7 @@ footer{color:var(--soft);font-size:14px}
         <tr><td>5</td><td><code>single-workshop.php</code></td></tr>
       </tbody>
     </table></div>
-    <p style="margin-top:12px">Solo il docente tocca <code>functions.php</code>, <code>snippets/</code> (tranne la card), <code>acf-json/</code> e <code>wpml-config.xml</code>.</p>
+    <p style="margin-top:12px">Solo il docente tocca <code>functions.php</code>, <code>snippets/</code> (tranne la card), <code>acf-json/</code>, <code>setup/</code> e <code>wpml-config.xml</code>.</p>
   </div>
 </div></section>
 
@@ -269,6 +279,10 @@ footer{color:var(--soft);font-size:14px}
   <div>
     <h2>Se qualcosa non va</h2>
     <dl class="faq">
+      <dt>Il sito si apre ma la bacheca dà 404 o 502</dt><dd>È la versione di PHP: in Local, scheda del sito (Overview), <strong>PHP version</strong> 8.2.36 o più recente, poi riavvia il sito.</dd>
+      <dt>Il sito dice che serve Advanced Custom Fields</dt><dd>Il plugin ACF non è attivo: Plugin &gt; attiva Advanced Custom Fields.</dd>
+      <dt>"Manca il tema padre" in Aspetto &gt; Temi</dt><dd>Understrap non è installato: vedi il passo 4.</dd>
+      <dt>Il tema MOI 2026 non compare</dt><dd>La cartella clonata non si chiama <code>moi-child</code> o non è dentro <code>wp-content/themes/</code>.</dd>
       <dt>Pagina bianca o errore dopo una modifica</dt><dd>Quasi sempre è un errore di PHP nell'ultimo file salvato (un <code>;</code> o un <code>?&gt;</code> mancante). Il messaggio dice file e riga.</dd>
       <dt>Il CSS non cambia</dt><dd>Hai salvato <code>custom.css</code>? Ricarica con Cmd+Shift+R o Ctrl+F5. Se Bootstrap vince ancora, metti la classe del template davanti: <code>.template-copertina .mia-classe</code>.</dd>
       <dt>Il JS non parte</dt><dd>Tasto destro &gt; Ispeziona &gt; Console: deve comparire "MOI 2026: custom.js caricato". Gli errori sono in rosso.</dd>

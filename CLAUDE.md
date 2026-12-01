@@ -29,7 +29,7 @@ Tema figlio di Understrap (Bootstrap 5.2) per il sito Matter of Identity 2026 di
 - Coppia 3: page-templates/template-due-colonne.php
 - Coppia 4: archive-workshop.php, snippets/card-workshop.php
 - Coppia 5: single-workshop.php
-- Solo docente: functions.php, snippets/ (tranne card-workshop.php), acf-json/, wpml-config.xml
+- Solo docente: functions.php, snippets/ (tranne card-workshop.php), acf-json/, setup/, wpml-config.xml
 
 ## Lavoro con l'AI
 - Prima di generare codice, chiedere quale template e quale sezione di custom.css si sta modificando

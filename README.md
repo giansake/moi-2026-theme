@@ -146,13 +146,34 @@ Altre classi utili: `mt-3` (margine sopra), `py-5` (spazio sopra e sotto), `d-fl
 
 ## 6. Partire
 
-Serve: [Local](https://localwp.com/) 10 o successivo, [GitHub Desktop](https://desktop.github.com/), un editor come [Visual Studio Code](https://code.visualstudio.com/).
+Serve: [Local](https://localwp.com/) 10 o successivo, [GitHub Desktop](https://desktop.github.com/) con il tuo account GitHub (quello invitato nel repository), un editor come [Visual Studio Code](https://code.visualstudio.com/).
 
-1. **Importa il sito in Local.** Trascina `moi-2026.zip` (link dal docente) dentro la finestra di Local, nome `moi-2026`, poi "Open site". Bacheca: pulsante "WP Admin", utente `admin`, password `admin`.
-2. **Collega il tema a GitHub.** In Local, "Site folder" apre la cartella del sito. Dentro `app/public/wp-content/themes/` cancella la cartella `moi-child`, poi in GitHub Desktop: File > Clone repository, indirizzo `https://github.com/giansake/moi-2026-theme.git`, cartella di destinazione `wp-content/themes/moi-child`. **Attenzione al nome:** GitHub Desktop propone `moi-2026-theme`, va cambiato in `moi-child`, altrimenti WordPress non trova il tema. Ricarica il sito: deve essere identico a prima.
-3. **Crea il ramo della tua coppia**: `coppia-1` ... `coppia-5`.
-4. **Lavora**: salva, ricarica il browser, guarda il risultato.
-5. **Commit piccoli e frequenti**, con un messaggio che dice cosa è cambiato. Push a fine mattina e a fine giornata. La sera il docente unisce i rami.
+Il sito WordPress lo crea ognuno sul proprio computer. Poi si installano i due temi: il padre da WordPress, il figlio da GitHub.
+
+### Creare il sito
+
+1. **Nuovo sito in Local.** Pulsante "+" > "Create a new site", nome `moi-2026`, ambiente **"Custom" con PHP 8.2.36** (o più recente; web server e database lasciali come sono). Scegli utente e password della bacheca (per esempio `admin` e `admin`: è un sito solo tuo). Poi "WP Admin" apre la bacheca.
+2. **Lingua e permalink.** Settings > General > Site Language: **Italiano**, salva (da qui la bacheca è in italiano). Poi Impostazioni > Permalink: **Nome articolo**, salva. Senza questo, `/workshop/` non funziona.
+3. **Plugin ACF.** Plugin > Aggiungi nuovo plugin, cerca **Advanced Custom Fields** (di WP Engine), Installa, Attiva. Gestisce i campi dei workshop.
+4. **Tema padre.** Aspetto > Temi > Aggiungi nuovo tema, cerca **Understrap**, Installa. **Non attivarlo**: è il padre, lavora da sotto.
+5. **Tema figlio.** In Local, "Site folder" apre la cartella del sito: il figlio va in `app/public/wp-content/themes/moi-child`. In GitHub Desktop: File > Clone repository > URL, indirizzo `https://github.com/giansake/moi-2026-theme.git`, e come Local path la cartella `themes` del sito seguita da `moi-child`. **Attenzione al nome:** GitHub Desktop propone `moi-2026-theme`, va cambiato in `moi-child`.
+6. **Attiva il figlio.** Aspetto > Temi: attiva **MOI 2026**. Compare il menu Workshop nella bacheca.
+7. **Workshop di prova** (consigliato). In Local, tasto destro sul sito > "Open site shell", poi:
+
+   ```
+   wp eval-file wp-content/themes/moi-child/setup/contenuti-demo.php
+   ```
+
+   Crea 5 workshop dell'edizione 2025 con testi e immagini veri. Oppure aggiungine qualcuno a mano da Workshop > Aggiungi workshop.
+8. **Menu** (facoltativo). Aspetto > Menu: crea un menu con "Workshop" e le pagine che vuoi, posizione **Primary Menu**, salva.
+
+Apri `/workshop/`: devono comparire le card dei workshop.
+
+### Lavorare
+
+1. **Crea il ramo della tua coppia** in GitHub Desktop: `coppia-1` ... `coppia-5`.
+2. **Lavora**: salva, ricarica il browser, guarda il risultato.
+3. **Commit piccoli e frequenti**, con un messaggio che dice cosa è cambiato. Push a fine mattina e a fine giornata. La sera il docente unisce i rami.
 
 | Coppia | Lavora su |
 |---|---|
@@ -162,12 +183,16 @@ Serve: [Local](https://localwp.com/) 10 o successivo, [GitHub Desktop](https://d
 | 4 | `archive-workshop.php`, `snippets/card-workshop.php` |
 | 5 | `single-workshop.php` |
 
-Solo il docente tocca `functions.php`, `snippets/` (tranne la card), `acf-json/` e `wpml-config.xml`.
+Solo il docente tocca `functions.php`, `snippets/` (tranne la card), `acf-json/`, `setup/` e `wpml-config.xml`.
 
 ---
 
 ## 7. Se qualcosa non va
 
+- **Il sito si apre ma la bacheca dà 404 o 502.** È la versione di PHP: in Local, nella scheda del sito (Overview), cambia **PHP version** in 8.2.36 o più recente, poi riavvia il sito.
+- **Il sito dice che serve Advanced Custom Fields.** Il plugin ACF non è attivo: Plugin > attiva Advanced Custom Fields.
+- **"Manca il tema padre" in Aspetto > Temi.** Understrap non è installato: vedi il passo 4.
+- **Il tema MOI 2026 non compare.** La cartella clonata non si chiama `moi-child` o non è dentro `wp-content/themes/`.
 - **Pagina bianca o errore dopo una modifica.** Quasi sempre è un errore di PHP nell'ultimo file salvato (un `;` o un `?>` mancante). Il messaggio dice file e riga: correggi lì, oppure annulla l'ultima modifica.
 - **Il CSS non cambia.** Hai salvato `css/custom.css`? Ricarica con Cmd+Shift+R (Mac) o Ctrl+F5 (Windows). Se Bootstrap vince ancora, il tuo selettore è meno specifico: aggiungi la classe del template davanti (`.template-copertina .mia-classe`).
 - **Il JS non parte.** Tasto destro > Ispeziona > Console: deve comparire "MOI 2026: custom.js caricato", e gli errori sono in rosso.
