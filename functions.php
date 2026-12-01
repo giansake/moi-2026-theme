@@ -215,3 +215,17 @@ function moi_traduzioni() {
 	load_child_theme_textdomain( 'moi', get_stylesheet_directory() . '/languages' );
 }
 add_action( 'after_setup_theme', 'moi_traduzioni' );
+
+
+/* -------------------------------------------------------------------------
+ * 6. Esercizi
+ *
+ * Ogni file .php nella cartella esercizi/ viene caricato qui, come se fosse
+ * scritto in questo file. Serve per provare codice (per esempio un tipo di
+ * contenuto nuovo) senza toccare functions.php. I file .php di esercizi/
+ * non vanno su Git: restano solo sul tuo computer.
+ * ---------------------------------------------------------------------- */
+
+foreach ( glob( get_stylesheet_directory() . '/esercizi/*.php' ) as $moi_esercizio ) {
+	require_once $moi_esercizio;
+}

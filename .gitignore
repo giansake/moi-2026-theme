@@ -12,3 +12,6 @@ desktop.ini
 node_modules/
 *.zip
 *.log
+
+# Esercizi: i file .php di esercizi/ restano sul computer di chi li scrive
+esercizi/*.php

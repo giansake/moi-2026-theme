@@ -48,6 +48,7 @@ Nella documentazione di WordPress, in inglese, questa coppia si chiama "parent t
 | `languages/` | la traduzione inglese dei testi fissi dei template |
 | `wpml-config.xml` | le istruzioni per Polylang: cosa si traduce e cosa resta uguale nelle due lingue |
 | `setup/` | lo script che crea i workshop di prova |
+| `esercizi/` | i tuoi esercizi: i file `.php` qui dentro vengono caricati dal tema ma non vanno su Git |
 
 ### functions.php, la sala macchine
 
@@ -81,7 +82,58 @@ add_filter( 'theme_mod_understrap_bootstrap_version', 'moi_bootstrap_5', 20 );
 
 WordPress nasce con due tipi di contenuto: **articoli** e **pagine**. Un sito che racconta workshop ha bisogno di un tipo suo, con la sua voce in bacheca e i suoi indirizzi. Si chiama **custom post type** e il nostro è **Workshop**. Per raggrupparli serve una **tassonomia**, come le categorie degli articoli: la nostra è **Tipo**, con indirizzi come `/tipo/nome-del-tipo/`.
 
-Entrambi nascono in `functions.php`, nella parte 3:
+### Costruisci un tipo di contenuto, passo per passo
+
+Prima di guardare come è fatto Workshop, costruiscine uno tu: **Evento** (un talk, una mostra, un'apertura durante la settimana). Lo scrivi in un file tuo, `esercizi/evento.php`: il tema lo carica da solo, come se fosse scritto in `functions.php`, e Git lo ignora (vedi `esercizi/LEGGIMI.md`). Un passo alla volta: salva il file, ricarica la bacheca, guarda cosa cambia.
+
+**Passo 1: il minimo.** Crea il file `esercizi/evento.php` con questo:
+
+```php
+<?php
+function moi_esercizio_evento() {
+    register_post_type( 'evento', array(
+        'labels' => array(
+            'name'          => 'Eventi',            // il nome nel menu
+            'singular_name' => 'Evento',
+            'add_new_item'  => 'Aggiungi evento',
+        ),
+        'public' => true,                           // si vede sul sito
+    ) );
+}
+add_action( 'init', 'moi_esercizio_evento' );       // "quando WordPress si prepara, fai questo"
+```
+
+Ricarica la bacheca: nel menu a sinistra compare **Eventi**. `add_action( 'init', ... )` è un aggancio (sezione 2): dice a WordPress di eseguire la funzione nel momento in cui prepara i tipi di contenuto. Aggiungi un evento, scrivi due righe e pubblicalo.
+
+**Passo 2: l'indirizzo.** Apri l'evento sul sito: "Pagina non trovata". WordPress non sa ancora che esistono indirizzi come `/evento/nome-evento/`. Impostazioni > Permalink > **Salva le modifiche**, senza cambiare nulla, e ricarica: ora c'è. Da ricordare: **ogni volta che aggiungi o cambi un tipo di contenuto o una tassonomia, salva i permalink**.
+
+**Passo 3: l'elenco.** Aggiungi `'has_archive' => true,` sotto `'public'`. Salva i permalink: `/evento/` mostra tutti gli eventi. Il template è `archive.php` del tema base, perché il tema MOI non ha un `archive-evento.php` (sezione 6).
+
+**Passo 4: in bacheca.** Aggiungi `'menu_icon' => 'dashicons-calendar-alt',` e `'menu_position' => 6,`: Eventi sale in alto, con l'icona del calendario. Le icone disponibili sono su [developer.wordpress.org/resource/dashicons](https://developer.wordpress.org/resource/dashicons/).
+
+**Passo 5: l'editor.** Aggiungi `'supports' => array( 'title', 'editor', 'thumbnail' ),` e `'show_in_rest' => true,`. `supports` dice quali riquadri ci sono nella pagina di modifica (titolo, testo, immagine in evidenza); `show_in_rest` accende l'editor a blocchi (senza, c'è l'editor classico). Workshop invece ha solo `'title'`: tutto il resto sono campi (sezione 5).
+
+**Passo 6: una tassonomia.** Dentro la stessa funzione, sotto `register_post_type( ... );`:
+
+```php
+    register_taxonomy( 'sala', 'evento', array(
+        'labels'            => array( 'name' => 'Sale', 'singular_name' => 'Sala' ),
+        'public'            => true,
+        'hierarchical'      => false,               // come i tag (true: come le categorie)
+        'show_in_rest'      => true,                // si vede nell'editor a blocchi
+        'show_admin_column' => true,                // colonna "Sale" nell'elenco degli eventi
+    ) );
+```
+
+Salva i permalink. In Eventi compare **Sale**: dai una sala a un evento (per esempio "Aula magna") e apri `/sala/aula-magna/`.
+
+**Passo 7: confronta.** Apri `functions.php`, parte 3, e leggi `register_post_type( 'workshop', ... )` qui sotto: sono le stesse chiavi che hai scritto tu. Le differenze: Workshop ha `'supports' => array( 'title', 'revisions' )`, perché il resto sono campi, un indirizzo scelto con `'rewrite'`, e la sua tassonomia `tipo` è `'hierarchical' => true`.
+
+**Per finire.** Cancella `esercizi/evento.php` (o rinominalo `evento.txt`): Eventi sparisce dalla bacheca, ma gli eventi scritti restano nel database e tornano se rimetti il file. Con Polylang attivo, Eventi esiste in una sola lingua: per tradurlo, Lingue > Impostazioni.
+
+### Il nostro Workshop
+
+Workshop e Tipo nascono nello stesso modo, in `functions.php`, nella parte 3:
 
 ```php
 register_post_type( 'workshop', array(
@@ -99,7 +151,7 @@ register_taxonomy( 'tipo', 'workshop', array(
 ) );
 ```
 
-Appena attivi **MOI 2026** compare la voce **Workshop** nel menu a sinistra della bacheca, con "Aggiungi workshop". Se non la vedi, il tema attivo non è MOI 2026, oppure la tua copia del tema è vecchia (in GitHub Desktop: Fetch origin, poi Pull).
+Non serve crearlo: arriva con il tema. Appena attivi **MOI 2026**, o fai Pull e ricarichi la bacheca, compare la voce **Workshop** nel menu a sinistra, con "Aggiungi workshop". Se `/workshop/` dà "Pagina non trovata", vale la regola del passo 2: Impostazioni > Permalink > Salva le modifiche. Se la voce non c'è, il tema attivo non è MOI 2026, oppure la tua copia del tema è vecchia (in GitHub Desktop: Fetch origin, poi Pull).
 
 Sempre nella parte 3: gli elenchi mostrano tutti i workshop in ordine alfabetico (`pre_get_posts`) e le pagine di un tipo usano `archive-workshop.php` (`template_include`).
 

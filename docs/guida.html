@@ -238,13 +238,59 @@ footer{color:var(--soft);font-size:14px}
   </div>
 </div></section>
 
-<section class="band" id="dati"><div class="wrap two">
+<section class="band" id="dati"><div class="wrap">
+  <div class="kicker l-dati"><span class="dot"></span>3. I dati</div>
+  <h2>Costruisci un tipo di contenuto, passo per passo</h2>
+  <p>WordPress nasce con due tipi di contenuto: <strong>articoli</strong> e <strong>pagine</strong>. Un sito di workshop ha bisogno di un tipo suo, con la sua voce in bacheca e i suoi indirizzi: un <strong>custom post type</strong>. Prima di guardare com'è fatto Workshop, costruiscine uno tu: <strong>Evento</strong> (un talk, una mostra, un'apertura). Lo scrivi in <code>esercizi/evento.php</code>: il tema lo carica da solo, come se fosse in <code>functions.php</code>, e Git lo ignora. Un passo alla volta: salva, ricarica la bacheca, guarda cosa cambia.</p>
+  <div class="two" style="margin-top:20px">
+    <div>
+      <ol class="steps">
+        <li><strong>Il minimo.</strong> Crea <code>esercizi/evento.php</code> e copia il codice qui a destra, ma per ora tieni solo <code>'labels'</code>, <code>'public'</code> (segnato ← 1) e l'ultima riga: le righe segnate 3, 4, 5 e 6 le aggiungi nei passi dopo. Ricarica la bacheca: compare <strong>Eventi</strong>. <code>add_action( 'init', ... )</code> è un aggancio: "quando WordPress prepara i tipi di contenuto, esegui questa funzione". Aggiungi un evento e pubblicalo.</li>
+        <li><strong>L'indirizzo.</strong> Aprilo sul sito: "Pagina non trovata". WordPress non conosce ancora <code>/evento/nome/</code>. Impostazioni &gt; Permalink &gt; <strong>Salva le modifiche</strong> e ricarica. Regola da ricordare: <strong>tipo di contenuto o tassonomia nuovi = salva i permalink</strong>.</li>
+        <li><strong>L'elenco.</strong> Aggiungi <code>'has_archive' =&gt; true</code> e salva i permalink: <code>/evento/</code> mostra tutti gli eventi, con <code>archive.php</code> del tema base.</li>
+        <li><strong>In bacheca.</strong> <code>'menu_icon' =&gt; 'dashicons-calendar-alt'</code> e <code>'menu_position' =&gt; 6</code>: Eventi sale in alto, con l'icona del calendario (le icone: <a href="https://developer.wordpress.org/resource/dashicons/">dashicons</a>).</li>
+        <li><strong>L'editor.</strong> <code>'supports'</code> dice quali riquadri ha la pagina di modifica (titolo, testo, immagine in evidenza); <code>'show_in_rest' =&gt; true</code> accende l'editor a blocchi.</li>
+        <li><strong>Una tassonomia.</strong> Aggiungi <code>register_taxonomy( 'sala', ... )</code>, salva i permalink. In Eventi compare <strong>Sale</strong>: dai la sala "Aula magna" a un evento e apri <code>/sala/aula-magna/</code>.</li>
+        <li><strong>Confronta.</strong> Qui sotto c'è <code>register_post_type( 'workshop', ... )</code>: sono le stesse chiavi. Workshop ha solo <code>'title'</code> (il resto sono campi, sezione 5) e la sua tassonomia <code>tipo</code> è <code>'hierarchical' =&gt; true</code>, come le categorie.</li>
+      </ol>
+      <p class="aside" style="margin-top:14px">Per finire: cancella <code>esercizi/evento.php</code>. Eventi sparisce dalla bacheca, ma gli eventi restano nel database e tornano se rimetti il file.</p>
+    </div>
+    <div>
+<pre>&lt;?php
+<span class="k">function</span> moi_esercizio_evento() {
+    <span class="k">register_post_type</span>( 'evento', array(
+        'labels'        =&gt; array(
+            'name'          =&gt; 'Eventi',
+            'singular_name' =&gt; 'Evento',
+            'add_new_item'  =&gt; 'Aggiungi evento',
+        ),
+        'public'        =&gt; true,               <span class="c">← 1</span>
+        'has_archive'   =&gt; true,               <span class="c">← 3</span>
+        'menu_icon'     =&gt; 'dashicons-calendar-alt',
+        'menu_position' =&gt; 6,                  <span class="c">← 4</span>
+        'supports'      =&gt; array( 'title', 'editor', 'thumbnail' ),
+        'show_in_rest'  =&gt; true,               <span class="c">← 5</span>
+    ) );
+
+    <span class="k">register_taxonomy</span>( 'sala', 'evento', array(   <span class="c">← 6</span>
+        'labels'            =&gt; array( 'name' =&gt; 'Sale', 'singular_name' =&gt; 'Sala' ),
+        'public'            =&gt; true,
+        'hierarchical'      =&gt; false,          <span class="c">← come i tag</span>
+        'show_in_rest'      =&gt; true,
+        'show_admin_column' =&gt; true,
+    ) );
+}
+<span class="k">add_action</span>( 'init', 'moi_esercizio_evento' );</pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="dati-workshop"><div class="wrap two">
   <div>
     <div class="kicker l-dati"><span class="dot"></span>3. I dati</div>
-    <h2>L'architettura dei dati: tipi di contenuto e tassonomie</h2>
-    <p>WordPress nasce con due tipi di contenuto: <strong>articoli</strong> e <strong>pagine</strong>. Un sito che racconta workshop ha bisogno di un tipo suo, con la sua voce in bacheca e i suoi indirizzi. Si chiama <strong>custom post type</strong> e il nostro è <strong>Workshop</strong>.</p>
-    <p>Per raggrupparli serve una <strong>tassonomia</strong>, come le categorie degli articoli: la nostra è <strong>Tipo</strong>, con indirizzi come <code>/tipo/nome-del-tipo/</code>.</p>
-    <p>Entrambi nascono in <code>functions.php</code>, nella parte 3. Appena attivi il tema MOI compare la voce <strong>Workshop</strong> nel menu della bacheca. Se non la vedi, il tema attivo non è MOI 2026 oppure la tua copia è vecchia: in GitHub Desktop, Fetch origin e poi Pull.</p>
+    <h2>Il nostro Workshop: tipi di contenuto e tassonomie</h2>
+    <p>Il nostro custom post type è <strong>Workshop</strong>. Per raggrupparli serve una <strong>tassonomia</strong>, come le categorie degli articoli: la nostra è <strong>Tipo</strong>, con indirizzi come <code>/tipo/nome-del-tipo/</code>.</p>
+    <p>Entrambi nascono in <code>functions.php</code>, nella parte 3, come il tuo Evento. Non serve crearli: arrivano con il tema. Appena attivi il tema MOI, o fai Pull e ricarichi la bacheca, compare la voce <strong>Workshop</strong>; se non c'è, il tema attivo non è MOI 2026 oppure la tua copia è vecchia (in GitHub Desktop, Fetch origin e poi Pull). Se <code>/workshop/</code> dà "Pagina non trovata", vale la regola del passo 2: Impostazioni &gt; Permalink, Salva.</p>
     <h3 style="margin-top:20px">Perché nel codice e non con un plugin</h3>
     <p>Esistono plugin che creano tipi di contenuto dalla bacheca. Noi lo scriviamo nel tema perché così <strong>sta su Git</strong>: chi clona il repository ha subito la stessa struttura, ogni modifica è un commit che si può rileggere, e nessun sito resta diverso dagli altri.</p>
     <p class="aside">Da sapere: se cambi tema, la voce Workshop sparisce dalla bacheca. I workshop però restano nel database e tornano appena riattivi il tema MOI.</p>
