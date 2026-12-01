@@ -1,0 +1,127 @@
+<?php
+/**
+ * HEADER del sito MOI 2026 (prende il posto di quello di Understrap; il tema base non si tocca).
+ *
+ * COSA FA: logo, menu principale (desktop da 1200px), lingue, lente che apre la barra di ricerca,
+ * bottone "Menu" che apre il menu mobile (telefono e tablet).
+ * Dal prototipo Figma: 3 Organismi/Header/Desktop e /Mobile, 3 Organismi/Navigazione/Menu desktop
+ * e Menu mobile aperto, 2 Molecole/Campo di ricerca.
+ * Il menu si gestisce dalla bacheca, Aspetto > Menu, posizione "Primary Menu" (di Understrap);
+ * se è vuota si vedono le voci di moi_voci_principali() (functions.php).
+ * CSS: css/custom.css, sezione "COPPIA 1" (classi testata-..., menu-mobile-..., campo-ricerca).
+ * JS: js/custom.js, sezione "COPPIA 1" (apre e chiude ricerca e menu mobile).
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+// Il menu principale: quello della bacheca oppure le voci di riserva
+$menu_principale = function ( $classe ) {
+	if ( has_nav_menu( 'primary' ) ) {
+		wp_nav_menu(
+			array(
+				'theme_location' => 'primary',
+				'container'      => false,
+				'menu_class'     => $classe,
+				'depth'          => 1,
+			)
+		);
+	} else {
+		moi_elenco_link( moi_voci_principali(), $classe );
+	}
+};
+
+// Le lingue: con Polylang i link a tutte le lingue (quella attuale segnata), senza Polylang solo IT
+$lingue = function ( $classe ) {
+	echo '<ul class="' . esc_attr( $classe ) . '">';
+	if ( function_exists( 'pll_the_languages' ) ) {
+		foreach ( pll_the_languages( array( 'raw' => 1, 'hide_if_empty' => 0 ) ) as $lingua ) {
+			$corrente = $lingua['current_lang'] ? ' aria-current="true"' : '';
+			printf(
+				'<li><a href="%1$s" lang="%2$s" hreflang="%2$s"%3$s>%4$s</a></li>',
+				esc_url( $lingua['url'] ),
+				esc_attr( $lingua['locale'] ),
+				$corrente, // testo fisso, non viene dall'utente
+				esc_html( strtoupper( $lingua['slug'] ) )
+			);
+		}
+	} else {
+		echo '<li><span aria-current="true">IT</span></li>';
+	}
+	echo '</ul>';
+};
+?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<?php wp_head(); ?>
+</head>
+
+<body <?php body_class(); ?>>
+<?php do_action( 'wp_body_open' ); ?>
+<div class="site" id="page">
+
+	<header class="testata" id="wrapper-navbar">
+
+		<?php // Primo link della pagina: salta direttamente al contenuto (si vede solo con la tastiera) ?>
+		<a class="skip-link visually-hidden-focusable" href="#content"><?php esc_html_e( 'Vai al contenuto', 'moi' ); ?></a>
+
+		<div class="testata-barra">
+
+			<a class="testata-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">MOI 2026</a>
+
+			<?php // Menu principale: si vede da 1200px, sotto c'è il bottone "Menu" ?>
+			<nav class="testata-menu" aria-label="<?php esc_attr_e( 'Menu principale', 'moi' ); ?>">
+				<?php $menu_principale( 'testata-voci' ); ?>
+			</nav>
+
+			<div class="testata-azioni">
+				<?php $lingue( 'testata-lingue' ); ?>
+
+				<?php // La lente: apre e chiude la barra di ricerca qui sotto ?>
+				<button class="testata-bottone testata-cerca" type="button" aria-expanded="false" aria-controls="testata-ricerca">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+						<circle cx="10.5" cy="10.5" r="6.5"/>
+						<path d="M15.5 15.5L21 21"/>
+					</svg>
+					<span class="visually-hidden"><?php esc_html_e( 'Cerca', 'moi' ); ?></span>
+				</button>
+
+				<?php // Telefono e tablet: apre il menu mobile ?>
+				<button class="testata-bottone testata-apri-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">
+					<?php esc_html_e( 'Menu', 'moi' ); ?>
+				</button>
+			</div>
+
+		</div>
+
+		<?php // Barra di ricerca (cerca nei workshop): nascosta finché non si preme la lente ?>
+		<div class="testata-ricerca" id="testata-ricerca" hidden>
+			<form class="testata-modulo" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<label class="testata-etichetta" for="testata-campo"><?php esc_html_e( 'Cerca nei racconti', 'moi' ); ?></label>
+				<div class="testata-riga">
+					<div class="campo-ricerca">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+							<circle cx="10.5" cy="10.5" r="6.5"/>
+							<path d="M15.5 15.5L21 21"/>
+						</svg>
+						<input class="campo-ricerca-testo" type="search" id="testata-campo" name="s"
+							value="<?php echo esc_attr( get_search_query() ); ?>"
+							placeholder="<?php esc_attr_e( 'Docente, tema, workshop', 'moi' ); ?>">
+					</div>
+					<input type="hidden" name="post_type" value="workshop">
+					<button class="campo-ricerca-invia" type="submit"><?php esc_html_e( 'Cerca', 'moi' ); ?></button>
+				</div>
+			</form>
+		</div>
+
+		<?php // Menu mobile: pannello che si apre sopra la pagina (telefono e tablet) ?>
+		<div class="menu-mobile-velo" hidden></div>
+		<nav class="menu-mobile" id="menu-mobile" aria-label="<?php esc_attr_e( 'Menu principale', 'moi' ); ?>" hidden>
+			<button class="menu-mobile-chiudi" type="button"><?php esc_html_e( 'Chiudi', 'moi' ); ?> <span aria-hidden="true">×</span></button>
+			<?php $menu_principale( 'menu-mobile-voci' ); ?>
+			<?php $lingue( 'menu-mobile-lingue' ); ?>
+		</nav>
+
+	</header>

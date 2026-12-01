@@ -68,8 +68,68 @@ function moi_setup() {
 	// Dimensione "card": larga al massimo 900px, proporzioni originali.
 	// Si usa così: $copertina['sizes']['card']
 	add_image_size( 'card', 900, 900, false );
+
+	// I menu del footer (footer.php). Si riempiono dalla bacheca: Aspetto > Menu.
+	// Se un menu non è assegnato, footer.php mostra i link di base.
+	// Il menu principale ("primary", Understrap) si usa nell'header (header.php).
+	register_nav_menus(
+		array(
+			'footer-esplora'       => 'Footer · Esplora',
+			'footer-seguici'       => 'Footer · Seguici (social)',
+			'footer-accessibilita' => 'Footer · Accessibilità',
+			'footer-legale'        => 'Footer · Privacy, cookie, crediti',
+		)
+	);
 }
 add_action( 'after_setup_theme', 'moi_setup' );
+
+// Le voci principali del sito, quando nel menu della bacheca non c'è niente:
+// solo quelle che esistono davvero (le pagine si cercano per indirizzo, es. "redazione").
+// Le usano header.php (menu desktop e mobile) e footer.php (colonna Esplora).
+// Ogni voce: array( testo, indirizzo ).
+function moi_voci_principali() {
+	$voci = array(
+		array( __( 'Racconti', 'moi' ), get_post_type_archive_link( 'workshop' ) ),
+		array( __( 'Temi', 'moi' ), home_url( '/#temi' ) ),
+		array( __( 'Il progetto', 'moi' ), moi_pagina( 'il-progetto' ) ),
+		array( __( 'Redazione', 'moi' ), moi_pagina( 'redazione' ) ),
+		array( __( 'Archivio', 'moi' ), moi_pagina( 'archivio' ) ),
+	);
+	return moi_solo_esistenti( $voci );
+}
+
+// L'indirizzo di una pagina se esiste (es. moi_pagina( 'redazione' )), altrimenti vuoto.
+function moi_pagina( $indirizzo ) {
+	$trovata = get_page_by_path( $indirizzo );
+	return $trovata ? get_permalink( $trovata ) : '';
+}
+
+// Toglie da un elenco le voci senza indirizzo.
+function moi_solo_esistenti( $voci ) {
+	return array_values(
+		array_filter(
+			$voci,
+			function ( $voce ) {
+				return ! empty( $voce[1] );
+			}
+		)
+	);
+}
+
+// Stampa un elenco di link (array di array( testo, indirizzo )) con la classe data.
+// La voce della pagina in cui ci si trova ha aria-current="page".
+function moi_elenco_link( $voci, $classe ) {
+	if ( ! $voci ) {
+		return;
+	}
+	$qui = trailingslashit( home_url( add_query_arg( array() ) ) );
+	echo '<ul class="' . esc_attr( $classe ) . '">';
+	foreach ( $voci as $voce ) {
+		$corrente = trailingslashit( $voce[1] ) === $qui ? ' aria-current="page"' : '';
+		echo '<li><a href="' . esc_url( $voce[1] ) . '"' . $corrente . '>' . esc_html( $voce[0] ) . '</a></li>';
+	}
+	echo '</ul>';
+}
 
 
 /* -------------------------------------------------------------------------

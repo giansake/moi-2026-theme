@@ -1,0 +1,132 @@
+<?php
+/**
+ * FOOTER del sito MOI 2026 (prende il posto di quello di Understrap; il tema base non si tocca).
+ *
+ * COSA FA: fascia di moduli, colonne (MOI 2026, Esplora, Seguici, Accessibilità, Lingua)
+ * e riga legale (logo NABA, ©, privacy/cookie/crediti, Torna su).
+ * Dal prototipo Figma: 3 Organismi/Footer (sfondo Bordeaux, Desktop e Mobile).
+ * I link si gestiscono dalla bacheca, Aspetto > Menu (posizioni "Footer · ...", registrate in functions.php).
+ * Se un menu non è assegnato si vedono solo i link che esistono già nel sito.
+ * CSS: css/custom.css, sezione "COPPIA 1" (classi piede-...). JS: js/custom.js, "Ferma movimento".
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$cartella_img = get_stylesheet_directory_uri() . '/img';
+
+// Il menu della bacheca in quella posizione, oppure i link di riserva (solo quelli che esistono).
+// moi_elenco_link, moi_solo_esistenti e moi_pagina stanno in functions.php.
+$menu_o_riserva = function ( $posizione, $riserva ) {
+	if ( has_nav_menu( $posizione ) ) {
+		wp_nav_menu(
+			array(
+				'theme_location' => $posizione,
+				'container'      => false,
+				'menu_class'     => 'piede-elenco',
+				'depth'          => 1,
+			)
+		);
+	} else {
+		moi_elenco_link( moi_solo_esistenti( $riserva ), 'piede-elenco' );
+	}
+};
+?>
+
+<footer class="piede" id="colophon">
+
+	<?php // La fascia di moduli colorati: solo decorazione ?>
+	<div class="piede-fascia" aria-hidden="true"></div>
+
+	<div class="piede-colonne">
+
+		<?php // MOI 2026: nome del progetto e informazioni ?>
+		<div class="piede-moi">
+			<p class="piede-marchio">MOI 2026</p>
+			<p class="piede-nome">Matter of Identity</p>
+			<p class="piede-info"><?php esc_html_e( 'Intensive workshop · 30 nov – 4 dic 2026 · NABA Milano', 'moi' ); ?></p>
+		</div>
+
+		<?php // Esplora: le pagine principali del sito ?>
+		<nav class="piede-esplora" aria-labelledby="piede-titolo-esplora">
+			<h2 class="piede-titolo" id="piede-titolo-esplora"><?php esc_html_e( 'Esplora', 'moi' ); ?></h2>
+			<?php
+			$menu_o_riserva( 'footer-esplora', moi_voci_principali() );
+			?>
+		</nav>
+
+		<?php // Seguici: i social (gli indirizzi si mettono nel menu "Footer · Seguici") ?>
+		<?php if ( has_nav_menu( 'footer-seguici' ) ) : ?>
+			<nav class="piede-seguici" aria-labelledby="piede-titolo-seguici">
+				<h2 class="piede-titolo" id="piede-titolo-seguici"><?php esc_html_e( 'Seguici', 'moi' ); ?></h2>
+				<?php $menu_o_riserva( 'footer-seguici', array() ); ?>
+			</nav>
+		<?php endif; ?>
+
+		<?php // Accessibilità: dichiarazione e pulsante per fermare le animazioni del sito ?>
+		<div class="piede-accessibilita">
+			<h2 class="piede-titolo"><?php esc_html_e( 'Accessibilità', 'moi' ); ?></h2>
+			<?php
+			$menu_o_riserva(
+				'footer-accessibilita',
+				array(
+					array( __( 'Dichiarazione di accessibilità', 'moi' ), moi_pagina( 'accessibilita' ) ),
+				)
+			);
+			?>
+			<button class="piede-ferma" type="button" aria-pressed="false"
+				data-testo-ferma="<?php esc_attr_e( 'Ferma movimento', 'moi' ); ?>"
+				data-testo-riattiva="<?php esc_attr_e( 'Riattiva movimento', 'moi' ); ?>">
+				<?php esc_html_e( 'Ferma movimento', 'moi' ); ?>
+			</button>
+		</div>
+
+		<?php // Lingua: con Polylang i link alle altre lingue, senza Polylang solo la lingua attuale ?>
+		<div class="piede-lingua">
+			<h2 class="piede-titolo"><?php esc_html_e( 'Lingua', 'moi' ); ?></h2>
+			<?php if ( function_exists( 'pll_the_languages' ) ) : ?>
+				<ul class="piede-lingue">
+					<?php
+					pll_the_languages(
+						array(
+							'show_names'    => 1,
+							'display_names_as' => 'slug',
+							'hide_if_empty' => 0,
+						)
+					);
+					?>
+				</ul>
+			<?php else : ?>
+				<p class="piede-lingue">IT</p>
+			<?php endif; ?>
+		</div>
+
+	</div>
+
+	<?php // Riga legale: logo, diritti, link legali, torna su ?>
+	<div class="piede-legale">
+		<img class="piede-logo" src="<?php echo esc_url( $cartella_img . '/logo-naba-bianco.png' ); ?>"
+			alt="<?php esc_attr_e( 'NABA – Nuova Accademia di Belle Arti', 'moi' ); ?>" width="172" height="48" loading="lazy">
+		<p class="piede-diritti"><?php esc_html_e( '© 2026 NABA – Nuova Accademia di Belle Arti', 'moi' ); ?></p>
+		<?php
+		$menu_o_riserva(
+			'footer-legale',
+			array(
+				array( __( 'Privacy', 'moi' ), get_privacy_policy_url() ),
+				array( __( 'Cookie', 'moi' ), moi_pagina( 'cookie' ) ),
+				array( __( 'Crediti', 'moi' ), moi_pagina( 'crediti' ) ),
+			)
+		);
+		?>
+		<a class="piede-su" href="#page"><?php esc_html_e( 'Torna su', 'moi' ); ?> <span aria-hidden="true">↑</span></a>
+	</div>
+
+</footer>
+
+<?php // Chiude div#page aperto in header.php (Understrap) ?>
+</div><!-- #page -->
+
+<?php wp_footer(); ?>
+
+</body>
+
+</html>

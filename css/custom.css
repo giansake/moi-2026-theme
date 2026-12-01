@@ -16,6 +16,23 @@
    GENERALE · solo chi insegna
    -------------------------------------------------------------------------- */
 
+/* TOKEN del design system (stessi nomi delle variabili Figma "MOI26 Primitivi" e "MOI26 Tokens").
+   Si usano così: color: var(--moi-bordeaux). Tabella completa in docs/design-system.md */
+:root {
+  /* Colori base */
+  --moi-bordeaux: #561317;      /* base/bordeaux · testo, bordi, link */
+  --moi-inchiostro: #231f20;    /* base/inchiostro · titoli di sezione, testo su sabbia */
+  --moi-inchiostro-60: #6b5e62; /* color/ink-60 · testo secondario, solo su bianco */
+  --moi-bianco: #fff;           /* base/bianco */
+  --moi-grigio-chiaro: #eaeaea; /* color/neutro/100 · linee, segnaposto immagini */
+  /* Colori dell'identità */
+  --moi-sabbia: #dbcdc9;        /* identita/sabbia · sfondo delle sezioni in evidenza */
+  --moi-arancio: #f38023;       /* identita/arancio · stato hover */
+  --moi-giallo: #fab516;        /* identita/giallo · stato premuto */
+  /* Movimento: curva del team Motion */
+  --moi-curva: cubic-bezier(0.66, 0, 0.34, 1);
+}
+
 /* Il font del sito: Proxima Nova, in tre pesi (normale, grassetto, extra grassetto).
    I file stanno nella cartella fonts/ del tema (niente Google Fonts né Adobe Fonts online).
    local(): se il font è già installato sul computer, il browser usa quello.
@@ -62,15 +79,631 @@ textarea {
   font-family: inherit;
 }
 
+/* MOVIMENTO FERMO: quando il sistema chiede meno movimento o si preme "Ferma movimento"
+   nel footer, JS mette la classe "movimento-fermo" su <html> e qui si spengono tutte
+   le animazioni e le transizioni del sito. !important qui è voluto: deve vincere su
+   qualsiasi regola, anche quelle di Bootstrap (è una scelta di accessibilità dell'utente). */
+.movimento-fermo *,
+.movimento-fermo *::before,
+.movimento-fermo *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Il puntatore del mouse è una casella del poster MOI (solo con un mouse vero, non sul touch):
+   di base il modulo "Cornice" bordeaux (punto attivo al centro), sui link e sui bottoni
+   il modulo "Più con angoli" arancio. Il bordo bianco lo fa vedere su ogni sfondo.
+   Nei campi di testo resta il cursore di testo. Se l'immagine manca, il cursore normale. */
+@media (pointer: fine) {
+  body {
+    cursor: url("../img/cursore.svg") 12 12, auto;
+  }
+  a,
+  button,
+  [role="button"],
+  label,
+  summary,
+  select,
+  input[type="submit"],
+  input[type="button"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: url("../img/cursore-link.svg") 16 16, pointer;
+  }
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+}
+
 
 /* --------------------------------------------------------------------------
    COPPIA 1 · Header, menu, footer
    -------------------------------------------------------------------------- */
 
-/* Il footer di Understrap ("Proudly powered by WordPress | Tema...") non si vede:
-   il footer vero del sito MOI lo costruisce la Coppia 1 */
-#wrapper-footer {
+/* HEADER (header.php): bianco, linea grigia sotto, testi bordeaux (contrasto 12:1) */
+.testata {
+  position: relative;
+  background-color: var(--moi-bianco);
+  border-bottom: 1px solid var(--moi-grigio-chiaro);
+  color: var(--moi-bordeaux);
+}
+
+/* La barra: logo a sinistra, azioni a destra; alta 60px sul telefono, 16px ai lati */
+.testata-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 0 16px;
+}
+
+/* "MOI 2026": 18/24 grassetto, bordeaux, porta alla Home */
+.testata-logo,
+.testata-logo:hover {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--moi-bordeaux);
+  text-decoration: none;
+}
+
+/* Il menu orizzontale: nascosto sotto i 1200px (c'è il bottone "Menu") */
+.testata-menu {
   display: none;
+}
+
+/* Le azioni a destra (lingue, lente, Menu): in fila, 8px tra una e l'altra */
+.testata-azioni {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Lingue nell'header (telefono e tablet): "IT · EN · 中文" piccolo, link alti 44px */
+.testata-lingue {
+  display: flex;
+  list-style: none;
+  margin: 0 8px 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 24px;
+}
+.testata-lingue li + li::before {
+  content: "\00a0·\00a0";
+}
+.testata-lingue a,
+.testata-lingue span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--moi-bordeaux);
+}
+.testata-lingue [aria-current] {
+  font-weight: 700;
+}
+
+/* I bottoni (lente e "Menu"): alti 44px (facili da toccare), bordo bordeaux, angoli di 8px */
+.testata-bottone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--moi-bordeaux);
+  border-radius: 8px;
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.testata-apri-menu {
+  padding: 0 16px;
+}
+
+/* Bottoni: arancio col mouse (solo dove esiste il mouse), giallo quando premuti o aperti,
+   anello di 3px con la tastiera */
+@media (hover: hover) {
+  .testata-bottone:hover {
+    background-color: var(--moi-arancio);
+  }
+}
+.testata-bottone:active,
+.testata-bottone[aria-expanded="true"] {
+  background-color: var(--moi-giallo);
+}
+.testata-bottone:focus-visible,
+.testata-voci a:focus-visible,
+.testata-lingue a:focus-visible,
+.testata-logo:focus-visible,
+.menu-mobile a:focus-visible,
+.menu-mobile-chiudi:focus-visible,
+.campo-ricerca-invia:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+/* BARRA DI RICERCA: sotto l'header, 16px intorno, campo e bottone sulla stessa riga */
+.testata-ricerca {
+  padding: 16px;
+  border-top: 1px solid var(--moi-grigio-chiaro);
+}
+.testata-modulo {
+  max-width: 720px;
+}
+
+/* L'etichetta del campo (si legge sempre: il segnaposto non basta) */
+.testata-etichetta {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.testata-riga {
+  display: flex;
+  gap: 8px;
+}
+
+/* Il campo (componente Figma "Campo di ricerca"): alto 56px, bordo bordeaux di 2px,
+   arancio col mouse, anello di 3px quando si scrive */
+.campo-ricerca {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 2px solid var(--moi-bordeaux);
+  border-radius: 8px;
+  background-color: var(--moi-bianco);
+}
+.campo-ricerca:hover {
+  border-color: var(--moi-arancio);
+}
+.campo-ricerca:focus-within {
+  border-color: var(--moi-bordeaux);
+  box-shadow: 0 0 0 3px var(--moi-bordeaux);
+}
+
+/* Il testo del campo: 16px (sotto i 16px l'iPhone ingrandisce la pagina), senza bordo suo */
+.campo-ricerca-testo {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--moi-bordeaux);
+  font-size: 16px;
+  line-height: 24px;
+}
+.campo-ricerca-testo:focus {
+  outline: none;
+}
+.campo-ricerca-testo::placeholder {
+  color: var(--moi-inchiostro-60);
+}
+
+/* Il bottone "Cerca": bordeaux pieno, testo bianco, alto 56px */
+.campo-ricerca-invia {
+  min-height: 56px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* MENU MOBILE: pannello bianco che scende dall'alto sopra la pagina */
+.menu-mobile {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1050;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 8px 16px 32px;
+  background-color: var(--moi-bianco);
+  box-shadow: 0 16px 36px rgba(35, 31, 32, 0.16);
+}
+
+/* Da loggati WordPress mostra in cima la sua barra (46px sul telefono, 32px da 783px):
+   il pannello parte sotto, così "Chiudi" resta visibile */
+.admin-bar .menu-mobile {
+  top: 46px;
+}
+@media (min-width: 783px) {
+  .admin-bar .menu-mobile {
+    top: 32px;
+  }
+}
+
+/* Il velo scuro dietro al pannello: toccandolo il menu si chiude */
+.menu-mobile-velo {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  background-color: rgba(35, 31, 32, 0.4);
+}
+
+/* "Chiudi ×": in alto a destra, alto 44px */
+.menu-mobile-chiudi {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--moi-bordeaux);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+/* Le voci: grandi (24/32 grassetto), alte 56px, 24px dal bordo */
+.menu-mobile-voci {
+  list-style: none;
+  margin: 8px 0 24px;
+  padding: 0;
+}
+.menu-mobile-voci a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding-left: 24px;
+  color: var(--moi-bordeaux);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  text-decoration: none;
+}
+
+/* La pagina in cui ci si trova: barra verticale bordeaux di 4px a sinistra */
+.menu-mobile-voci [aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 4px;
+  background-color: var(--moi-bordeaux);
+}
+
+/* Al tocco la voce si accende di arancio (sul touch non c'è il passaggio del mouse) */
+.menu-mobile-voci a:active {
+  background-color: var(--moi-arancio);
+}
+
+/* Le lingue in fondo al menu: 14/20 grassetto, 24px dal bordo */
+.menu-mobile-lingue {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 24px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.menu-mobile-lingue li + li::before {
+  content: "\00a0·\00a0";
+}
+.menu-mobile-lingue a,
+.menu-mobile-lingue span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--moi-bordeaux);
+}
+
+/* TABLET (da 768px): 32px ai lati */
+@media (min-width: 768px) {
+  .testata-barra {
+    padding: 0 32px;
+  }
+  .testata-ricerca {
+    padding: 16px 32px;
+  }
+}
+
+/* DESKTOP (da 1200px): header alto 72px, 48px ai lati, logo 22/32,
+   menu orizzontale al centro, lingue come bottoni, niente bottone "Menu" */
+@media (min-width: 1200px) {
+  .testata-barra {
+    min-height: 72px;
+    padding: 0 48px;
+  }
+  .testata-logo,
+  .testata-logo:hover {
+    font-size: 22px;
+    line-height: 32px;
+  }
+  .testata-menu {
+    display: block;
+  }
+  .testata-apri-menu {
+    display: none;
+  }
+  .testata-ricerca {
+    padding: 16px 48px;
+  }
+
+  /* Voci del menu: 14px grassetto, riquadro alto 40px, 16px tra una e l'altra */
+  .testata-voci {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .testata-voci a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    color: var(--moi-bordeaux);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    text-decoration: none;
+  }
+
+  /* Mouse sopra: rettangolo arancio (solo dove c'è il mouse). Premuta: giallo */
+  .testata-voci a:hover {
+    background-color: var(--moi-arancio);
+  }
+  .testata-voci a:active {
+    background-color: var(--moi-giallo);
+  }
+
+  /* La pagina in cui ci si trova: linea bordeaux di 3px sotto, niente rettangolo */
+  .testata-voci [aria-current="page"],
+  .testata-voci [aria-current="page"]:hover {
+    border-bottom: 3px solid var(--moi-bordeaux);
+    border-radius: 0;
+    background: none;
+  }
+
+  /* Lingue come bottoni: alti 44px, bordo grigio, quella attuale con bordo bordeaux spesso */
+  .testata-lingue {
+    gap: 8px;
+    margin: 0 0 0 8px;
+    font-size: 15px;
+    line-height: 22px;
+    order: 1;
+  }
+  .testata-lingue li + li::before {
+    content: none;
+  }
+  .testata-lingue a,
+  .testata-lingue span {
+    padding: 0 16px;
+    border: 1px solid var(--moi-grigio-chiaro);
+    border-radius: 8px;
+  }
+  .testata-lingue [aria-current] {
+    border: 2px solid var(--moi-bordeaux);
+  }
+  .testata-lingue a:hover {
+    background-color: var(--moi-arancio);
+  }
+}
+
+/* FOOTER (footer.php): sfondo bordeaux, testo bianco (contrasto 13:1) */
+.piede {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+
+/* I link del footer: bianchi, sottolineati al passaggio del mouse */
+.piede a,
+.piede a:hover {
+  color: var(--moi-bianco);
+  text-decoration: none;
+}
+.piede a:hover,
+.piede a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Tastiera: contorno bianco di 3px, staccato di 2px (si vede sul bordeaux) */
+.piede a:focus-visible,
+.piede button:focus-visible {
+  outline: 3px solid var(--moi-bianco);
+  outline-offset: 2px;
+}
+
+/* La fascia di moduli: alta 72px, un motivo di 384px che si ripete in orizzontale */
+.piede-fascia {
+  height: 72px;
+  background: url("../img/footer-fascia.svg") repeat-x left top;
+}
+
+/* Le colonne (telefono): MOI 2026 su tutta la larghezza, poi Esplora | Seguici
+   e Accessibilità | Lingua; 40px tra i blocchi, 16px tra le due colonne */
+.piede-colonne {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "moi moi"
+    "esplora seguici"
+    "accessibilita lingua";
+  gap: 40px 16px;
+  padding: 40px 16px;
+}
+.piede-moi { grid-area: moi; }
+.piede-esplora { grid-area: esplora; }
+.piede-seguici { grid-area: seguici; }
+.piede-accessibilita { grid-area: accessibilita; }
+.piede-lingua { grid-area: lingua; }
+
+/* "MOI 2026": 32/40 grassetto; "Matter of Identity": 18/24 grassetto; informazioni 14/20 */
+.piede-marchio {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+}
+.piede-nome {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  margin: 0 0 8px;
+}
+.piede-info {
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+}
+
+/* Titoli delle colonne: piccoli, grassetto, maiuscolo, lettere spaziate, 8px sotto */
+.piede-titolo {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+/* Elenchi di link: senza puntini; sul telefono ogni link è alto 44px (facile da toccare) */
+.piede-elenco,
+.piede-lingue {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+.piede-elenco a,
+.piede-lingue a,
+p.piede-lingue,
+.piede-ferma {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* "Ferma movimento": un bottone che sembra un link del footer */
+.piede-ferma {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--moi-bianco);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: left;
+}
+.piede-ferma:hover,
+.piede-ferma[aria-pressed="true"] {
+  text-decoration: underline;
+}
+
+/* Lingue (Polylang): una accanto all'altra separate da " · " */
+.piede-lingue li {
+  display: inline;
+}
+.piede-lingue li + li::before {
+  content: " · ";
+}
+
+/* Riga legale (telefono): logo, diritti, link e "Torna su" uno sotto l'altro */
+.piede-legale {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 16px 40px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.piede-logo {
+  width: 172px;
+  height: 48px;
+}
+.piede-diritti {
+  margin: 0;
+}
+
+/* Link legali (Privacy · Cookie · Crediti) sulla stessa riga */
+.piede-legale .piede-elenco {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 20px;
+}
+.piede-legale .piede-elenco li + li::before {
+  content: "\00a0·\00a0";
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.piede-su {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* TABLET E DESKTOP (da 768px): quattro colonne (Accessibilità sopra Lingua),
+   link alti 24px con 8px tra uno e l'altro, riga legale su una riga sola */
+@media (min-width: 768px) {
+  .piede-colonne {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "moi esplora seguici accessibilita"
+      "moi esplora seguici lingua";
+    grid-template-rows: auto 1fr;
+    gap: 8px 32px;
+    padding: 48px 32px 32px;
+  }
+  .piede-elenco li + li {
+    margin-top: 8px;
+  }
+  .piede-elenco a,
+  .piede-lingue a,
+  p.piede-lingue,
+  .piede-ferma {
+    min-height: 24px;
+  }
+  .piede-ferma {
+    margin-top: 8px;
+  }
+  .piede-legale {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 32px 32px;
+  }
+  .piede-legale .piede-elenco li + li {
+    margin-top: 0;
+  }
+  .piede-legale .piede-elenco li + li::before {
+    min-height: 20px;
+  }
+  .piede-su {
+    min-height: 20px;
+  }
+}
+
+/* DESKTOP (da 1200px): 64px ai lati */
+@media (min-width: 1200px) {
+  .piede-colonne {
+    padding: 48px 64px 32px;
+  }
+  .piede-legale {
+    padding: 16px 64px 32px;
+  }
 }
 
 
@@ -136,24 +769,46 @@ textarea {
    -------------------------------------------------------------------------- */
 
 /* MOBILE FIRST: in ogni blocco prima le regole per il telefono,
-   poi TABLET in @media (min-width: 768px), poi DESKTOP in @media (min-width: 1200px). */
+   poi TABLET in @media (min-width: 768px), poi DESKTOP in @media (min-width: 1200px).
+   Eccezione: la copertina passa alla tavola desktop già da 1024px (è un poster in scala). */
 
 
-/* ---- Parti comuni a tutte le sezioni ---- */
+/* ---- REGOLE COMUNI: spazi, righe, a capo, movimento ---- */
 
-/* Spazio intorno alle sezioni: 32px sopra e sotto e 16px ai lati sul telefono,
-   32px su tablet, 64px su desktop */
+/* SPAZI · scala a multipli di 8 (8, 16, 24, 32, 48, 64).
+   Sezione: 32px sopra e sotto e 16px ai lati (telefono), 48px e 32px (tablet), 64px (desktop).
+   Dentro una sezione: titolo → testo 16px, titolo o testo → contenuto 24px,
+   tra le card grandi 16px (telefono) e 24px (da tablet), tra i riquadri piccoli 16px.
+   RIGHE · interlinea sempre in multipli di 4px: titoli di sezione 24/32, 28/36, 32/40;
+   testi 16/24; testi piccoli 14/20 e 12/16.
+   A CAPO · i titoli si dividono in righe bilanciate (text-wrap: balance),
+   i paragrafi evitano la parola sola in fondo (text-wrap: pretty).
+   MOVIMENTO · curva del team Motion (design system Figma), durate 200–400 ms,
+   niente movimento con "riduci movimento". */
+/* Spazio intorno alle sezioni (vedi SPAZI qui sopra) */
 .home-sezione {
   padding: 32px 16px;
 }
 
-/* Titolo di sezione ("Ultimi racconti", "Esplora per tema"): 24px, grassetto, lettere un po' strette */
+/* Due sezioni di fila con lo stesso sfondo: lo spazio tra loro è uno solo, non doppio */
+.home-sezione:not(.home-sezione-sabbia) + .home-sezione:not(.home-sezione-sabbia) {
+  padding-top: 0;
+}
+
+/* Sezione in evidenza su sfondo sabbia (token Figma color/sfondo/sezione) */
+.home-sezione-sabbia {
+  background-color: var(--moi-sabbia);
+}
+
+/* Titolo di sezione ("Ultimi racconti", "Esplora per tema"): 24/32, grassetto,
+   lettere un po' strette, righe bilanciate se va a capo */
 .home-sezione-titolo {
   font-size: 24px;
   font-weight: 700;
   line-height: 32px;
   letter-spacing: -0.5px;
-  color: #231f20;
+  color: var(--moi-inchiostro);
+  text-wrap: balance;
   margin: 0;
 }
 
@@ -165,16 +820,17 @@ textarea {
 .card-racconto:hover,
 .card-tema,
 .card-tema:hover {
-  color: #561317;
+  color: var(--moi-bordeaux);
   text-decoration: none;
 }
 
 @media (min-width: 768px) {
   .home-sezione {
-    padding: 32px;
+    padding: 48px 32px;
   }
   .home-sezione-titolo {
     font-size: 28px;
+    line-height: 36px;
     letter-spacing: -0.75px;
   }
 }
@@ -197,7 +853,7 @@ textarea {
 .home-copertina {
   min-height: 440px;
   padding: 16px 16px 17px;
-  background-color: #fff;
+  background-color: var(--moi-bianco);
 }
 
 /* Colonna dei testi: larga al massimo 300px come in Figma mobile */
@@ -212,21 +868,23 @@ textarea {
 
 /* "Intensive workshop" e date: rosso scuro MOI, extra grassetto, maiuscolo */
 .home-copertina-date {
-  color: #561317;
+  color: var(--moi-bordeaux);
   font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
 }
 
-/* "Intensive workshop": 28px, 13px di spazio sotto */
+/* "Intensive workshop": 28px, sempre una parola per riga (min-content), 13px di spazio sotto */
 .home-copertina-workshop {
+  width: min-content;
   font-size: 28px;
   letter-spacing: 0.01em;
   margin: 0 0 13px;
 }
 
-/* "30 nov – 4 dic": 17px, allineato a destra della colonna */
+/* "30 nov – 4 dic": 17px, allineato a destra della colonna, mai spezzato su due righe */
 .home-copertina-periodo {
+  white-space: nowrap;
   font-size: 17px;
   letter-spacing: 0.01em;
   text-align: right;
@@ -247,11 +905,18 @@ textarea {
   margin: auto -16px 0;
 }
 
-/* Tablet: alta 480px, moduli su tutto lo sfondo (attaccati a sinistra, come in Figma),
-   titolo in alto a sinistra a 48px dall'alto, date in basso a destra, 32px dai lati */
+/* TABLET E DESKTOP: la copertina è un poster in scala.
+   Tutta la composizione di Figma (campo, titolo, date) si ingrandisce o rimpicciolisce
+   insieme alla larghezza: le zone senza moduli restano sempre sotto titolo e date.
+   --u = 1px della tavola Figma (834px tablet, 1440px desktop) misurato sulla larghezza
+   della copertina (cqw: unità del contenitore). Ogni misura è "pixel Figma × --u". */
+
+/* Tablet (768–1023px): tavola Figma 834 × 480 */
 @media (min-width: 768px) {
   .home-copertina {
-    height: 480px;
+    container-type: inline-size;
+    min-height: 0;
+    aspect-ratio: 834 / 480;
     padding: 0;
   }
   .home-copertina-campo {
@@ -261,20 +926,20 @@ textarea {
     height: 100%;
     margin: 0;
     object-fit: cover;
-    object-position: left center;
   }
   .home-copertina-contenuto {
+    --u: calc(100cqw / 834);
     position: relative;
     z-index: 1;
     max-width: none;
     height: 100%;
-    padding: 48px 32px 58px;
+    padding: calc(48 * var(--u)) calc(32 * var(--u)) calc(58 * var(--u));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
   .home-copertina-titolo {
-    max-width: 440px;
+    width: calc(440 * var(--u));
     margin: 0;
   }
   .home-copertina-date {
@@ -282,19 +947,22 @@ textarea {
     text-align: right;
   }
   .home-copertina-workshop {
-    font-size: 40px;
-    max-width: 260px;
-    margin: 0 0 18px auto;
+    font-size: calc(40 * var(--u));
+    margin: 0 0 calc(18 * var(--u)) auto;
   }
   .home-copertina-periodo {
-    font-size: 24px;
+    font-size: calc(24 * var(--u));
   }
 }
 
-/* Desktop: margini più ampi, 64px sopra e sotto, 56px ai lati */
-@media (min-width: 1200px) {
+/* Desktop (da 1024px): tavola Figma 1440 × 480, 64px sopra e sotto e 56px ai lati */
+@media (min-width: 1024px) {
+  .home-copertina {
+    aspect-ratio: 1440 / 480;
+  }
   .home-copertina-contenuto {
-    padding: 64px 56px;
+    --u: calc(100cqw / 1440);
+    padding: calc(64 * var(--u)) calc(56 * var(--u));
   }
 }
 
@@ -328,27 +996,32 @@ textarea {
 .card-giorno {
   height: 288px;
   padding: 24px;
-  background-color: #fff;
+  background-color: var(--moi-bianco);
 }
 
-/* Il pattern riempie la card dietro ai testi */
+/* Il pattern riempie la card dietro ai testi; al passaggio del mouse sale di 6px */
 .card-giorno-pattern {
   width: 100%;
   height: 100%;
+  transition: transform 0.4s var(--moi-curva);
+}
+.card-giorno:hover .card-giorno-pattern,
+.card-giorno:focus-visible .card-giorno-pattern {
+  transform: translateY(-6px);
 }
 
 /* Il nome del giorno: 36px, grassetto */
 .card-giorno-nome {
   font-size: 36px;
   font-weight: 700;
-  line-height: 1.22;
+  line-height: 44px;
 }
 
 /* "Racconti del giorno →": 14px, grassetto, 8px di spazio sopra e sotto */
 .card-giorno-link {
   font-size: 14px;
   font-weight: 700;
-  line-height: 1.22;
+  line-height: 20px;
   padding: 8px 0;
   margin-top: 4px;
 }
@@ -401,14 +1074,14 @@ textarea {
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
-  color: #231f20;
+  color: var(--moi-inchiostro);
   text-decoration: underline;
 }
 
 /* La card del racconto: bianca, bordo sottile, ombra sfumata che la stacca dal fondo */
 .card-racconto {
-  border: 1px solid #561317;
-  background-color: #fff;
+  border: 1px solid var(--moi-bordeaux);
+  background-color: var(--moi-bianco);
   box-shadow: 0 2px 6px rgba(35, 31, 32, 0.08), 0 8px 24px rgba(35, 31, 32, 0.10);
   transition: box-shadow 0.2s, transform 0.2s;
 }
@@ -416,7 +1089,7 @@ textarea {
 /* La copertina: alta 240px, grigio chiaro finché l'immagine non arriva */
 .card-racconto-immagine {
   height: 240px;
-  background-color: #eaeaea;
+  background-color: var(--moi-grigio-chiaro);
 }
 
 /* L'immagine riempie lo spazio, ritagliata senza deformarsi */
@@ -424,30 +1097,38 @@ textarea {
   object-fit: cover;
 }
 
-/* La barra in basso: alta 96px, testi a 20px dal bordo sinistro */
+/* La barra in basso: alta sempre 96px (anche con titoli lunghissimi),
+   testi a 20px dal bordo sinistro */
 .card-racconto-barra {
-  min-height: 96px;
+  height: 96px;
+  overflow: hidden;
   gap: 16px;
   padding-left: 20px;
   transition: background-color 0.2s;
 }
 
-/* I testi della barra: possono restringersi (serve per i puntini);
+/* I testi della barra: possono restringersi (serve per i puntini) e non escono mai dalla barra;
    se la card non ha il simbolo del tema, 20px di spazio anche a destra */
 .card-racconto-testi {
   min-width: 0;
+  max-height: 100%;
+  overflow: hidden;
 }
 .card-racconto-testi:last-child {
   padding-right: 20px;
 }
 
 /* Il titolo del racconto: 16px grassetto, al massimo 2 righe poi i puntini
-   (i titoli ufficiali possono essere lunghissimi), 4px di spazio sotto */
+   (i titoli ufficiali possono essere lunghissimi), 4px di spazio sotto.
+   max-height: anche nei browser che non mettono i puntini il titolo resta di 2 righe */
 .card-racconto-titolo {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
+  max-height: 48px;
   overflow: hidden;
+  text-wrap: balance;
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
@@ -469,10 +1150,25 @@ textarea {
   content: " · ";
 }
 
-/* Il simbolo del tema: quadrato di 96px attaccato al bordo destro */
+/* Il simbolo del tema: quadrato di 96px che riempie tutta l'altezza della barra,
+   attaccato al bordo destro. Ingrandito del 3% (la barra lo ritaglia): così i moduli
+   con il bordo interno non lasciano un filo bianco */
 .card-racconto-simbolo {
   width: 96px;
   height: 96px;
+  align-self: stretch;
+  transform: scale(1.03);
+  transition: transform 0.4s var(--moi-curva);
+}
+
+/* Mouse sopra o tastiera: il modulo gira di un quarto, come una casella del poster.
+   Premuto: si stringe un attimo */
+.card-racconto:hover .card-racconto-simbolo,
+.card-racconto:focus-visible .card-racconto-simbolo {
+  transform: scale(1.03) rotate(90deg);
+}
+.card-racconto:active .card-racconto-simbolo {
+  transform: scale(0.94) rotate(90deg);
 }
 
 /* Mouse sopra: la card si alza un poco e l'ombra si allarga, il titolo si sottolinea */
@@ -488,7 +1184,7 @@ textarea {
 
 /* Card raggiunta con la tastiera: contorno rosso scuro di 3px, staccato di 2px */
 .card-racconto:focus-visible {
-  outline: 3px solid #561317;
+  outline: 3px solid var(--moi-bordeaux);
   outline-offset: 2px;
 }
 
@@ -498,57 +1194,68 @@ textarea {
   box-shadow: 0 1px 4px rgba(35, 31, 32, 0.12);
 }
 .card-racconto:active .card-racconto-barra {
-  background-color: #fab516;
+  background-color: var(--moi-giallo);
 }
 
-/* Chi ha chiesto meno movimento nel sistema: la card non si sposta */
-@media (prefers-reduced-motion: reduce) {
-  .card-racconto,
-  .card-racconto-barra {
-    transition: none;
-  }
-  .card-racconto:hover {
-    transform: none;
-  }
+/* Movimento fermo (vedi GENERALE): le card e i moduli restano al loro posto */
+.movimento-fermo .card-racconto:hover,
+.movimento-fermo .card-giorno:hover .card-giorno-pattern,
+.movimento-fermo .card-giorno:focus-visible .card-giorno-pattern,
+.movimento-fermo .card-tema:hover .card-tema-simbolo,
+.movimento-fermo .card-tema:focus-visible .card-tema-simbolo,
+.movimento-fermo .card-tema:active .card-tema-simbolo {
+  transform: none;
+}
+.movimento-fermo .card-racconto:hover .card-racconto-simbolo,
+.movimento-fermo .card-racconto:focus-visible .card-racconto-simbolo,
+.movimento-fermo .card-racconto:active .card-racconto-simbolo {
+  transform: scale(1.03);
 }
 
 
 /* ---- ESPLORA PER TEMA ---- */
 
-/* Sfondo rosa chiarissimo per tutta la sezione */
-.home-temi {
-  background-color: #f8f1f2;
-}
-
-/* La frase sotto il titolo: 16px, grigio caldo, 24px sopra e sotto */
+/* La frase sotto il titolo: 16/24, inchiostro (il grigio su sabbia non arriva a 4.5:1),
+   16px dal titolo e 24px dai riquadri, senza parola sola in fondo */
 .home-temi-intro {
   font-size: 16px;
   line-height: 24px;
-  color: #6b5e62;
-  margin: 24px 0;
+  color: var(--moi-inchiostro);
+  text-wrap: pretty;
+  margin: 16px 0 24px;
 }
 
-/* Il riquadro del tema: bianco, angoli di 8px, alto almeno 140px,
-   simbolo e nome uno sotto l'altro con 12px tra i due */
+/* Il riquadro del tema (telefono): bianco, angoli di 8px, simbolo a sinistra e nome accanto,
+   centrato in altezza sul simbolo, 12px tra i due */
 .card-tema {
-  min-height: 140px;
+  flex-direction: row;
+  align-items: center;
   gap: 12px;
-  padding: 24px 16px;
+  padding: 16px;
   border-radius: 8px;
-  background-color: #fff;
+  background-color: var(--moi-bianco);
 }
 
-/* Il simbolo del tema: quadrato di 32px */
+/* Il simbolo del tema: quadrato di 32px che gira di un quarto al passaggio del mouse */
 .card-tema-simbolo {
   width: 32px;
   height: 32px;
+  transition: transform 0.4s var(--moi-curva);
+}
+.card-tema:hover .card-tema-simbolo,
+.card-tema:focus-visible .card-tema-simbolo {
+  transform: rotate(90deg);
+}
+.card-tema:active .card-tema-simbolo {
+  transform: rotate(90deg) scale(0.88);
 }
 
-/* Il nome del tema: 16px grassetto */
+/* Il nome del tema: 16/24 grassetto, righe bilanciate */
 .card-tema-nome {
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
+  text-wrap: balance;
 }
 
 /* Mouse sopra o tastiera: il nome si sottolinea */
@@ -557,11 +1264,24 @@ textarea {
   text-decoration: underline;
 }
 
-/* Desktop: riquadri alti 120px con il simbolo accanto al nome */
+/* Tablet: simbolo sopra il nome, nome sempre su due righe (a capo fisso, vedi template) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .card-tema {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 16px;
+  }
+  .card-tema-riga {
+    display: block;
+  }
+}
+
+/* Desktop: simbolo accanto al nome, nome 18/24 allineato in alto con il simbolo */
 @media (min-width: 1200px) {
   .card-tema {
-    min-height: 120px;
+    align-items: flex-start;
     gap: 16px;
+    padding: 24px 16px;
   }
   .card-tema-nome {
     font-size: 18px;
@@ -572,7 +1292,8 @@ textarea {
 
 /* ---- TORNA SU ---- */
 
-/* Cerchio scuro di 48px fisso in basso a destra (32px dal fondo, 16px dal lato sul telefono).
+/* Casella scura di 48px (come un modulo del poster) fissa in basso a destra:
+   32px dal fondo, 16px dal lato sul telefono. La freccia è fatta di 8 quadratini.
    All'inizio è invisibile: compare con una dissolvenza di 200 ms quando JS aggiunge "torna-su-visibile" */
 .torna-su {
   position: fixed;
@@ -584,36 +1305,53 @@ textarea {
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 50%;
-  background-color: #231f20;
-  color: #fff;
+  background-color: var(--moi-inchiostro);
+  color: var(--moi-bianco);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s, visibility 0.2s, background-color 0.2s;
 }
 
-/* Dopo uno schermo di scorrimento il cerchio si vede */
+/* Dopo uno schermo di scorrimento la casella si vede */
 .torna-su-visibile {
   opacity: 1;
   visibility: visible;
 }
 
-/* Mouse sopra: arancione. Premuto: giallo. La freccia resta bianca */
+/* Mouse sopra: arancio. Premuto: giallo. Su questi fondi la freccia diventa bordeaux
+   (bianco su arancio non arriva al contrasto minimo 3:1), come negli stati Figma */
 .torna-su:hover {
-  background-color: #f38023;
-  color: #fff;
+  background-color: var(--moi-arancio);
+  color: var(--moi-bordeaux);
 }
 .torna-su:active {
-  background-color: #fab516;
-  color: #fff;
+  background-color: var(--moi-giallo);
+  color: var(--moi-bordeaux);
 }
 
 /* Tastiera: anello bianco di 3px con un contorno scuro intorno,
    così si vede sia sui fondi chiari sia sul bordeaux */
 .torna-su:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--moi-bianco);
   outline-offset: 0;
-  box-shadow: 0 0 0 5px #231f20;
+  box-shadow: 0 0 0 5px var(--moi-inchiostro);
+}
+
+/* I quadratini della freccia: al passaggio del mouse salgono di 3px uno dopo l'altro
+   (--i = ordine del quadratino, dalla punta allo stelo) */
+.torna-su rect {
+  transition: transform 0.3s var(--moi-curva), opacity 0.3s;
+  transition-delay: calc(var(--i) * 25ms);
+}
+.torna-su:hover rect,
+.torna-su:focus-visible rect {
+  transform: translateY(-3px);
+}
+
+/* Al clic (JS aggiunge "torna-su-parte") i quadratini volano in alto e spariscono */
+.torna-su-parte rect {
+  transform: translateY(-32px);
+  opacity: 0;
 }
 
 /* Tablet e desktop: 32px anche dal lato */
@@ -623,11 +1361,12 @@ textarea {
   }
 }
 
-/* Chi ha chiesto meno movimento nel sistema: niente dissolvenza */
-@media (prefers-reduced-motion: reduce) {
-  .torna-su {
-    transition: none;
-  }
+/* Movimento fermo (vedi GENERALE): i quadratini della freccia restano al loro posto */
+.movimento-fermo .torna-su:hover rect,
+.movimento-fermo .torna-su:focus-visible rect,
+.movimento-fermo .torna-su-parte rect {
+  transform: none;
+  opacity: 1;
 }
 
 
