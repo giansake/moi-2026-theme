@@ -225,6 +225,7 @@ Stati dei controlli (uguali ovunque):
 | Archivio workshop | `archive-workshop.php` + `snippets/card-workshop.php` |
 | Singolo workshop | `single-workshop.php` |
 | Tipi di contenuto, tassonomie *tipo* e *tema*, menu | `functions.php` (solo chi insegna) |
+| Ricerca nei racconti | `functions.php` → `moi_cerca_docenti_e_temi()`: cerca in titolo, testo, nomi dei docenti e nomi di temi e tipi (ogni parola deve comparire), anche nei numeri dei filtri; ordine di pertinenza |
 | Campi workshop (Secure Custom Fields) | `acf-json/`; nel template `get_field`, `the_field`, ripetitore docenti `have_rows` / `the_row` / `the_sub_field` |
 | Workshop della lista ufficiale | `setup/workshop-ufficiali.json` + `setup/workshop-ufficiali.php` (WP-CLI) |
 
