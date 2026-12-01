@@ -299,17 +299,26 @@ Stati dei controlli (uguali ovunque):
 |---|---|
 | Quando | solo Home, solo alla prima visita (`localStorage` `moi-apertura` = `vista`); di nuovo con `?apertura=1` (link “Rivedi l’apertura” nel footer); mai con risparmio dati o senza WebGL 2 |
 | Caricamento | `js/custom.js` (sezione APERTURA) legge `data-apertura` su `<main>` e fa un `import()` di `js/splash.js`, che a sua volta scarica three.js: dalla seconda visita zero byte in più |
-| Aspetto | fondo bordeaux, stanza dei 13 moduli, lockup `img/lockup-poster.svg` sulla parete (testo anche per i lettori di schermo), bottone “Entra nel sito” in basso a destra (44px, bianco/bordeaux, hover arancio, premuto giallo, anello bianco 3px) |
-| Accessibilità | `role="dialog"` + `aria-modal`, pagina dietro `inert`; focus sul bottone; Invio, Esc o clic entrano, Spazio ferma; uscita in 600 ms con `var(--moi-curva)`, poi focus su “Vai al contenuto” (tastiera) o `<main>` |
+| Aspetto | due modi secondo `prefers-color-scheme`: chiaro (fondo bianco, lockup bordeaux) e scuro (fondo bordeaux, lockup `#f9f1f2`); per provarli `?apertura=1&chiaro` o `&scuro`. Stanza dei 13 moduli, lockup `img/lockup-poster.svg` sulla parete (testo anche per i lettori di schermo). **Nessun bottone visibile** |
+| Accessibilità | `role="dialog"` + `aria-modal` + descrizione (“Scorri, premi Invio o fai clic per entrare. Spazio mette in pausa.”), il dialogo riceve il focus (`tabindex="-1"`), pagina dietro `inert`; con Tab compare “Entra nel sito” (`visually-hidden-focusable`, 44px, colori invertiti del modo, hover arancio, premuto giallo, anello 3px); scorrimento, Invio, Esc o clic entrano, Spazio mette in pausa (annunciato); uscita in 600 ms con `var(--moi-curva)`, poi focus su “Vai al contenuto” (tastiera) o `<main>` |
 | Movimento fermo | `prefers-reduced-motion` o `.movimento-fermo`: un’immagine ferma, nessuna animazione |
 
 ## 12. Sottopagine dei team
 
+Idea: **ogni team è un modulo del poster**. Stessa griglia per tutti, ogni team con il suo colore e la sua icona ridisegnata in grande (come una copertina di rivista: stessa testata, immagine diversa).
+
 | Cosa | Regola |
 |---|---|
 | Indirizzi | `/redazione/team-copy/`, `team-social`, `team-video`, `team-motion`, `team-web`, `team-supervisori` (figlie di Redazione) |
-| Template | `page-templates/template-team.php`: il team si riconosce dallo slug |
-| Struttura | intestazione bordeaux con icona e “← Tutta la redazione” → 3–4 composizioni grandi (media 60%, testo 40% da 1024px, lati alternati) → testo della pagina → galleria → racconti del team → gli altri team |
-| Cosa scrive il team | testo della pagina (con titoli H3 e blocco Galleria) e immagine in evidenza; finché manca, “Foto in arrivo” scritto (mai dentro un’immagine) |
-| Video | MP4 + WebM brevi (≤ 3 MB), senza audio, partono solo se il movimento è libero e sono sullo schermo; bottone visibile Pausa/Riproduci |
-| Moduli animati | solo transform e opacity, `var(--moi-curva)`, fermi con `.movimento-fermo` |
+| Template | `page-templates/template-team.php`: il team si riconosce dallo slug; colore, composizione e frasi fisse nell’elenco `$team` del template (testi fissi in `__()`) |
+| Struttura | 1 apertura (bordeaux + colore del team) → 2 Cosa facciamo (sabbia, 3 voci numerate) → 3 Il lavoro (bianco, mosaico 1 grande + 2 piccole) → 4 Come lavoriamo (bordeaux, 4 passi) → 5 Le persone (bianco) → 6 In parole nostre (sabbia, testo della pagina) → 7 Racconti del team (bianco) → 8 Gli altri team (sabbia) |
+| Apertura | testi a sinistra: “← Tutta la redazione”, occhiello “Redazione · Team N di 6”, H1 48/56 → 64/72 (tablet) → 56/64 (1024) → 64/72 (1200), missione 20/28 → 24/32, tre dati (`dl`: Persone, Strumenti, Cosa esce) separati da linee bianche al 32%. A destra (da 1024px, metà e metà; sotto su telefono e tablet, in 4:3) il campo nel colore del team con l’icona ridisegnata (SVG 96 × 96) e tre simboli dei temi; alto almeno 560px (1024) e 640px (1200). Team Motion: al posto del campo il video del ledwall a tutta larghezza (2:1 ritagliato sul titolo al telefono, 3:1 da 768px) |
+| Colori dei team | variabili locali nella sezione TEAM di `custom.css` (`--team-colore`, `--team-testo`, per Supervisori anche `--team-accento`): Copy giallo + bordeaux 7.8:1 · Social verde acqua `#1ebaab` + bordeaux 5.8:1 · Video lampone `#c63f5d` + bianco 4.9:1 · Motion salmone `#f15f65` + inchiostro 5.1:1 · Web arancio + bordeaux 5.3:1 · Supervisori bordeaux + bianco 14:1 (sulla fascia bordeaux: sabbia + bordeaux 9:1). Mai rosa come fondo |
+| Cosa facciamo | riquadri bianchi su sabbia, barra di 8px nel colore del team, numero 32/40 → 40/48 → 56/64 bordeaux (decorativo, l’`ol` dà l’ordine), titolo H3 20/28 |
+| Il lavoro | telefono: grande sopra, due piccole affiancate (4:3); da 1024px grande 2/3 alto quanto le due piccole. Didascalia sotto ogni riquadro: titolo 14/20 grassetto + credito grigio. Immagini in più: fila di 5 quadrati sotto |
+| Materiale in arrivo | mai riquadri grigi vuoti: campo nel colore del team con le forme dell’icona (dettaglio, motivo ripetuto, icona intera) ed etichetta scritta “Materiale in arrivo” bianca/bordeaux; sotto, cosa arriverà (“Le interviste in aula”) |
+| Come lavoriamo | fascia bordeaux, numero dentro un modulo di 56px nel colore del team; telefono: colonna con linea verticale; tablet due colonne; da 1200px quattro con linea orizzontale |
+| Cosa scrive il team | **testo della pagina** = “In parole nostre” (titoli H3); **prima Galleria del testo** = mosaico (la prima immagine è la grande; alt e didascalia con il credito), nel testo non si ripete; **elenco puntato con classe CSS `persone`** (Avanzate > Classi CSS aggiuntive), una riga “Nome Cognome · ruolo” = Le persone, nel testo non si ripete; **immagine in evidenza** = foto del team accanto all’elenco (se manca l’elenco prende tutta la larghezza). Niente campi nuovi: Secure Custom Fields nasconde i Campi personalizzati e functions.php non si tocca |
+| Segnaposto | persone: righe “Nome Cognome · ruolo” grigie con l’etichetta scritta “Segnaposto”; promemoria in sabbia solo per chi può modificare la pagina |
+| Video | MP4 + WebM brevi (≤ 3 MB), senza audio, partono solo se il movimento è libero e sono sullo schermo; barra sotto con didascalia e bottone Pausa/Riproduci bianco (44px, hover arancio, premuto giallo, anello bianco 3px) |
+| Movimento | le forme dell’apertura entrano una volta sola con il gesto dei simboli dei temi (`scale(0.5) rotate(90deg)` → ferme, 600 ms, una ogni 80 ms; Copy: le righe si scrivono da sinistra); solo transform e opacity, `var(--moi-curva)`, già ferme con `.movimento-fermo` |

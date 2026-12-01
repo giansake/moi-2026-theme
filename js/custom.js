@@ -407,9 +407,9 @@ document.addEventListener('DOMContentLoaded', function () {
      TEAM · Sottopagine dei team (template-team.php)
      ------------------------------------------------------------------------ */
 
-  // VIDEO DEI TEAM (il ledwall del team Motion): muti, in loop, decorativi.
+  // VIDEO DEI TEAM (il ledwall nell'apertura del team Motion): muti, in loop, decorativi.
   // Qui si tolgono i controlli del browser, il video si nasconde ai lettori di schermo
-  // (il testo accanto lo racconta) e compare il bottone Pausa/Riproduci (WCAG 2.2.2).
+  // (la didascalia sotto lo racconta) e compare il bottone Pausa/Riproduci (WCAG 2.2.2).
   // Il video parte da solo solo se il movimento è libero e se si vede sullo schermo.
   // Con "Ferma movimento" o "riduci movimento" si ferma e torna al poster.
   // Chi preme Pausa o Riproduci decide lui, finché non cambia l'impostazione del movimento.

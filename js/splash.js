@@ -1,10 +1,13 @@
 /* ==========================================================================
    MOI 2026 · splash.js · APERTURA della Home (solo alla prima visita)
 
-   Una stanza fatta di quadratini (i 13 moduli veri di MOI 2026) su fondo
-   bordeaux; sulla parete di fondo il lockup del poster: MATTER OF IDENTITY
-   2026 / INTENSIVE WORKSHOP / 30 NOV – 4 DEC. Dal prototipo del Team Web
-   (splash-poster.html, variante A "Stanza", 30 nov 2026).
+   Una stanza fatta di quadratini (i 13 moduli veri di MOI 2026); sulla
+   parete di fondo il lockup del poster: MATTER OF IDENTITY 2026 /
+   INTENSIVE WORKSHOP / 30 NOV – 4 DEC. Dal prototipo del Team Web
+   (splash-poster.html, variante A "Stanza", 30 nov 2026), in due modi:
+   - chiaro: fondo bianco, lockup bordeaux (sistema in modalità chiara)
+   - scuro: fondo bordeaux, lockup #f9f1f2 (sistema in modalità scura)
+   Per provarli: ?apertura=1&chiaro oppure ?apertura=1&scuro.
 
    Chi la apre: js/custom.js, sezione APERTURA, con un import dinamico.
    Così questo file e three.js (js/vendor/) si scaricano SOLO quando
@@ -12,9 +15,10 @@
    CSS: css/custom.css, sezione "APERTURA (splash)" (classi apertura-...).
 
    Come si usa (per chi visita):
-   - "Entra nel sito", Invio, Esc o un clic ovunque: si entra nella Home
+   - nessun bottone visibile: Invio, Esc o un clic ovunque entrano nella Home
    - scorrere verso il basso: la camera entra nella stanza e poi nella Home
-   - bottone "Pausa" / "Riprendi" o Spazio: ferma e riprende il movimento
+   - Spazio: ferma e riprende il movimento (annunciato ai lettori di schermo)
+   - Tab: compare "Entra nel sito", un bottone vero visibile solo con la tastiera
    - "riduci movimento" del sistema o "Ferma movimento" del footer:
      un'immagine ferma, niente animazioni
    - ?loop=0 nell'indirizzo: il titolo resta fermo dopo l'ingresso
@@ -51,12 +55,10 @@ const indirizzoAtomo = (interno, lato) => 'data:image/svg+xml;charset=utf-8,' + 
 const TESTI = {
   etichetta: 'Apertura di MOI 2026',
   entra: 'Entra nel sito',
-  descrizione: 'Matter of Identity 2026. Intensive workshop, 30 nov – 4 dic 2026, NABA Milano. Invio, Esc o un clic per entrare nel sito; Spazio ferma il movimento.',
+  descrizione: 'Matter of Identity 2026. Intensive workshop, 30 nov – 4 dic 2026, NABA Milano. Scorri, premi Invio o fai clic per entrare. Spazio mette in pausa.',
   caricamento: 'Caricamento',
-  pausa: 'Movimento fermo',
+  pausa: 'Movimento in pausa',
   ripresa: 'Movimento ripreso',
-  bottonePausa: 'Pausa',
-  bottoneRiprendi: 'Riprendi',
 };
 
 let aperta = false;   // una sola apertura alla volta
@@ -74,12 +76,16 @@ export function apriApertura(testiDalTemplate) {
   // Fermo: classe del sito (sistema o "Ferma movimento"), oppure il sistema se chi visita non ha scelto "Riattiva"
   const fermo = radice.classList.contains('movimento-fermo') ||
     (matchMedia('(prefers-reduced-motion: reduce)').matches && sceltaSalvata !== 'libero');
-  const ripeti = new URLSearchParams(location.search).get('loop') !== '0';
+  const parametri = new URLSearchParams(location.search);
+  const ripeti = parametri.get('loop') !== '0';
+  // Modo: scuro se il sistema è in modalità scura, altrimenti chiaro; &scuro o &chiaro lo forzano (prove)
+  const scuro = parametri.has('scuro') ? true : parametri.has('chiaro') ? false : matchMedia('(prefers-color-scheme: dark)').matches;
 
-  // Il livello: dialogo modale con tela 3D, sfumatura dei bordi, caricamento e i due bottoni in basso a destra:
-  // "Entra nel sito" (primo nell'HTML, quindi primo con Tab) e "Pausa" / "Riprendi" (aria-pressed)
+  // Il livello: dialogo modale che riceve lui il focus (tabindex -1), con tela 3D, sfumatura dei bordi,
+  // caricamento e un solo bottone, "Entra nel sito", nascosto finché non lo raggiunge il tasto Tab
   const livello = document.createElement('div');
-  livello.className = 'apertura';
+  livello.className = 'apertura ' + (scuro ? 'apertura-scura' : 'apertura-chiara');
+  livello.tabIndex = -1;
   livello.setAttribute('role', 'dialog');
   livello.setAttribute('aria-modal', 'true');
   livello.setAttribute('aria-label', testi.etichetta);
@@ -94,10 +100,7 @@ export function apriApertura(testiDalTemplate) {
     </div>
     <p class="visually-hidden" id="apertura-descrizione"></p>
     <p class="visually-hidden apertura-annuncio" aria-live="polite"></p>
-    <div class="apertura-comandi">
-      <button class="apertura-entra" type="button"></button>
-      <button class="apertura-pausa" type="button" aria-pressed="false"></button>
-    </div>`;
+    <button class="apertura-entra visually-hidden-focusable" type="button"></button>`;
   const $ = classe => livello.querySelector('.apertura-' + classe);
   $('caricamento').setAttribute('aria-label', testi.caricamento);
   livello.querySelector('#apertura-descrizione').textContent = testi.descrizione;
@@ -109,39 +112,30 @@ export function apriApertura(testiDalTemplate) {
   resiInerti.forEach(el => { el.inert = true; });
   radice.classList.add('apertura-aperta');
   document.body.append(livello);
-  radice.classList.remove('apertura-in-arrivo');   // il fondo bordeaux d'attesa (custom.js) non serve più
+  radice.classList.remove('apertura-in-arrivo');   // il fondo d'attesa (header.php, custom.js) non serve più
   const bottone = $('entra');
-  const bottonePausa = $('pausa');
-  bottonePausa.textContent = testi.bottonePausa;
-  bottonePausa.hidden = fermo;                     // immagine ferma: non c'è niente da mettere in pausa
-  bottone.focus();
+  livello.focus({ preventScroll: true });          // il lettore di schermo legge nome e descrizione del dialogo
 
   const stato = { stanza: null, chiusa: false, inPausa: false };
 
-  /* ---- PAUSA · bottone "Pausa" / "Riprendi" e Spazio fanno la stessa cosa (WCAG 2.2.2) ---- */
-  function cambiaPausa(conSpazio) {
-    if (fermo || stato.chiusa) return;
+  /* ---- PAUSA · Spazio ferma e riprende (WCAG 2.2.2), annunciato nella riga aria-live ---- */
+  function cambiaPausa() {
+    if (fermo || stato.chiusa) return;             // immagine ferma: non c'è niente da mettere in pausa
     stato.inPausa = !stato.inPausa;
     if (stato.stanza) stato.stanza.pausa(stato.inPausa);   // se la stanza non c'è ancora, parte già ferma
-    bottonePausa.setAttribute('aria-pressed', stato.inPausa ? 'true' : 'false');
-    bottonePausa.textContent = stato.inPausa ? testi.bottoneRiprendi : testi.bottonePausa;
-    // Con Spazio il focus può essere altrove: il lettore di schermo lo sente dalla riga aria-live
-    if (conSpazio) $('annuncio').textContent = stato.inPausa ? testi.pausa : testi.ripresa;
+    $('annuncio').textContent = stato.inPausa ? testi.pausa : testi.ripresa;
   }
-  bottonePausa.addEventListener('click', e => {
-    e.stopPropagation();                           // il clic sul bottone non deve entrare nel sito
-    cambiaPausa(false);
-  });
 
   /* ---- ENTRA · dissolvenza (600 ms, curva del sito), poi la pagina torna com'era ---- */
   function entra(perTastiera) {
     if (stato.chiusa) return;
     stato.chiusa = true;
     try { localStorage.setItem('moi-apertura', 'vista'); } catch (errore) { /* navigazione privata */ }
-    // ?apertura=1 si toglie dall'indirizzo: ricaricando la pagina l'apertura non torna
+    // ?apertura=1 (e &chiaro / &scuro) si tolgono dall'indirizzo: ricaricando la pagina l'apertura non torna
     const indirizzo = new URL(location.href);
-    if (indirizzo.searchParams.has('apertura')) {
-      indirizzo.searchParams.delete('apertura');
+    const daTogliere = ['apertura', 'chiaro', 'scuro'].filter(nome => indirizzo.searchParams.has(nome));
+    if (daTogliere.length) {
+      daTogliere.forEach(nome => indirizzo.searchParams.delete(nome));
       history.replaceState(history.state, '', indirizzo);
     }
     if (stato.stanza) stato.stanza.entra();   // la camera avanza nella stanza mentre tutto sfuma
@@ -170,20 +164,13 @@ export function apriApertura(testiDalTemplate) {
     if (destinazione) destinazione.focus({ preventScroll: true });
   }
 
-  /* ---- TASTIERA · Invio ed Esc entrano (Invio su "Pausa" la preme), Spazio ferma o riprende,
-     Tab e Maiusc+Tab girano tra i due bottoni dentro il dialogo ---- */
+  /* ---- TASTIERA · Invio ed Esc entrano, Spazio ferma o riprende,
+     Tab (e Maiusc+Tab) porta sempre al bottone "Entra nel sito", che allora si vede ---- */
   function tasto(e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'Enter' && e.target === bottonePausa) return;   // il clic nativo del bottone fa la pausa
     if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); entra(true); }
-    else if (e.key === ' ') { e.preventDefault(); cambiaPausa(true); }
-    else if (e.key === 'Tab') {
-      e.preventDefault();
-      const giro = [bottone, bottonePausa].filter(b => !b.hidden);
-      const qui = giro.indexOf(document.activeElement);
-      const prossimo = qui < 0 ? 0 : (qui + (e.shiftKey ? -1 : 1) + giro.length) % giro.length;
-      giro[prossimo].focus();
-    }
+    else if (e.key === ' ') { e.preventDefault(); cambiaPausa(); }
+    else if (e.key === 'Tab') { e.preventDefault(); bottone.focus(); }
   }
   // Spazio sul bottone non deve "cliccarlo" (il clic arriva al rilascio del tasto)
   function tastoSu(e) { if (e.key === ' ') e.preventDefault(); }
@@ -215,7 +202,7 @@ export function apriApertura(testiDalTemplate) {
   livello.addEventListener('touchend', () => { ditoY = null; }, { passive: true });
 
   // Se qualcosa non funziona (file, WebGL): niente apertura, la pagina torna subito com'era
-  carica(livello, $, testi, fermo, ripeti, stato, () => entra(false)).catch(errore => {
+  carica(livello, $, testi, fermo, ripeti, scuro, stato, () => entra(false)).catch(errore => {
     console.warn('MOI 2026: apertura non disponibile', errore);
     stato.chiusa = true;
     chiudi(false);
@@ -227,7 +214,7 @@ export function apriApertura(testiDalTemplate) {
    CARICA · moduli, lockup e three.js, con il caricamento sullo schermo.
    three.js arriva qui con un import dinamico: il livello è già visibile prima.
    -------------------------------------------------------------------------- */
-async function carica(livello, $, testi, fermo, ripeti, stato, entraDaScorrimento) {
+async function carica(livello, $, testi, fermo, ripeti, scuro, stato, entraDaScorrimento) {
   const caricamento = precaricatore($, testi, fermo);
   // Avanzamento reale: moduli 30 %, lockup 10 %, three.js 60 %
   const passi = { atomi: 0, lockup: 0, three: 0 };
@@ -244,7 +231,7 @@ async function carica(livello, $, testi, fermo, ripeti, stato, entraDaScorriment
   const [THREE, lockup] = await Promise.all([promessaThree, promessaLockup]);
   if (stato.chiusa) { caricamento.togli(); return; }   // chi visita è già entrato durante il caricamento
 
-  const stanza = creaStanza(THREE, livello, { fermo, ripeti, immaginiAtomi, lockup, quandoDentro: entraDaScorrimento });
+  const stanza = creaStanza(THREE, livello, { fermo, ripeti, scuro, immaginiAtomi, lockup, quandoDentro: entraDaScorrimento });
   stato.stanza = stanza;
   await caricamento.finisci();
   if (!stato.chiusa) { stanza.pausa(stato.inPausa); stanza.parti(); }
@@ -329,7 +316,7 @@ function precaricatore($, testi, fermo) {
    LA STANZA (three.js) · il motore del prototipo, variante A "Stanza".
    Nomi interni come nel prototipo (inglese), commenti in italiano.
    ========================================================================== */
-function creaStanza(THREE, livello, { fermo, ripeti, immaginiAtomi, lockup, quandoDentro }) {
+function creaStanza(THREE, livello, { fermo, ripeti, scuro, immaginiAtomi, lockup, quandoDentro }) {
 
   /* ---- PARAMETRI · i valori approvati del prototipo ---- */
   // grid: caselle per lato di una faccia · scale e flow: rumore che decide le misure · empty: quota di vuoto
@@ -339,8 +326,11 @@ function creaStanza(THREE, livello, { fermo, ripeti, immaginiAtomi, lockup, quan
   const isPhone = () => Math.min(innerWidth, innerHeight) < 640;
   if (isPhone()) P.grid = PHONE_GRID;
   const PALETTE = ['#f18221', '#f2b61a', '#1ebaab', '#c63f5d', '#dbcdc9', '#eca3c8', '#ea3b5d', '#e42d27', '#f15f65'];
-  const SFONDO = getComputedStyle(document.documentElement).getPropertyValue('--moi-bordeaux').trim() || '#561317';
-  const TESTO = '#f9f1f2';                          // colore del lockup sul bordeaux, come nel poster
+  // Colori dai token del sito: chiaro = fondo bianco e lockup bordeaux; scuro = fondo bordeaux e lockup #f9f1f2 (poster)
+  const token = (nome, riserva) => getComputedStyle(document.documentElement).getPropertyValue(nome).trim() || riserva;
+  const BORDEAUX = token('--moi-bordeaux', '#561317'), BIANCO = token('--moi-bianco', '#fff');
+  const SFONDO = '#' + new THREE.Color(scuro ? BORDEAUX : BIANCO).getHexString();   // sempre #rrggbb (serve per #rrggbb00)
+  const TESTO = scuro ? '#f9f1f2' : BORDEAUX;
   const seed = 2026;
   const loopOn = ripeti && !fermo;                  // il titolo esce e rientra; mai con movimento fermo
   const NATOMI = immaginiAtomi.length;
@@ -456,14 +446,9 @@ function creaStanza(THREE, livello, { fermo, ripeti, immaginiAtomi, lockup, quan
     // In verticale la parete è più alta dello schermo: il testo va nella parte che si vede
     const H = portrait() ? Math.min(HY, HALF / Math.max(0.5, 1 - 2 * TEXT_MARGIN / innerWidth) * innerHeight / innerWidth) : HY;
     const k = (S - 2 * m) / (main.x1 - main.x0), topY = H - 0.16 * 2 * H;
-    // In verticale le date salgono sopra il bottone "Entra nel sito" (altrimenti lo toccano):
-    // spazio dal bordo basso alla cima del bottone + 16px, da px a unità della parete
-    const bottone = livello.querySelector('.apertura-entra');
-    const usable = Math.max(0.5, 1 - 2 * TEXT_MARGIN / innerWidth);
-    const sopraBottone = portrait() && bottone ? (innerHeight - bottone.getBoundingClientRect().top + 16) * S / usable / innerWidth : 0;
     const map = {
       main: (x, y) => [-HALF + m + (x - main.x0) * k, topY - (y - main.y0) * k],
-      dates: (x, y) => [HALF - m - (dates.x1 - x) * k, -H + Math.max(2 * m, sopraBottone) + (dates.y1 - y) * k],
+      dates: (x, y) => [HALF - m - (dates.x1 - x) * k, -H + 2 * m + (dates.y1 - y) * k],
     };
     for (const l of LINES) {
       const b = lbox(l.idx), [x0, y1] = map[l.block](b.x0, b.y0), [x1, y0] = map[l.block](b.x1, b.y1);

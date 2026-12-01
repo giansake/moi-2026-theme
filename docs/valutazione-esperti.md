@@ -7,6 +7,23 @@ Cinque gruppi di esperti hanno lavorato in parallelo, in sola lettura, ognuno da
 
 Il sito ha una buona base: struttura chiara, accessibilità sopra la media, identità coerente e codice pulito. Però **promette racconti che ancora non ci sono**. Gli 80 workshop hanno solo titolo e tema, i giorni non portano a niente, mancano le pagine legali e la parte inglese. E la settimana è già cominciata.
 
+
+## Gli esperti della lista, in breve
+
+La lista indicata copre circa 60 ruoli. Qui sono raggruppati in 9 famiglie, con cosa guardano e quanto contano per MOI 2026: **alta** (decisiva), **media** (utile), **bassa** (marginale) o **no** (non pertinente).
+
+| Famiglia | Ruoli | Cosa guardano | Per MOI |
+|---|---|---|---|
+| Strategia e contenuti | Content Strategist, Web Editor / Copywriter, UX Writer / Microcopy, SEO, Digital Publishing | cosa si dice, a chi, con che tono; titoli, link, etichette, ricerca organica | alta |
+| Esperienza e ricerca | UX Designer, UX Researcher, Cognitive Psychologist / Behavioral Designer, Eye-tracking & Usability | flussi, carico cognitivo, leggi di Hick e Fitts, pattern di lettura F e Z, test con utenti veri | alta |
+| Architettura dell’informazione | Information Architect, Taxonomy / Knowledge Graph, Card sorting e Tree testing | organizzazione, etichette, navigazione, ricerca e filtri (Rosenfeld & Morville) | alta |
+| Interfaccia, visual e motion | UI Designer, Visual / Graphic Designer, Motion Designer, Interaction Designer, Digital Typographer, Information Designer / Data Viz, Creative Technologist | colore, tipografia, componenti, micro-interazioni, animazioni, sperimentazione (WebGL) | alta |
+| Sistema e inclusione | Design Systems Architect, Accessibility Specialist, Inclusive & Ethical Designer, Sustainable Web Designer | coerenza tra codice, Figma e documenti; WCAG 2.2; niente dark pattern; peso delle pagine | alta |
+| Sviluppo e infrastruttura | Front-End, Back-End, CMS / WordPress, Web Performance / Core Web Vitals, DevOps, Cybersecurity, QA & Device Tester | codice, velocità, sicurezza, test su browser e dispositivi | alta |
+| Servizio e comunità | Service Designer, Community Manager, Newsletter & Audience Development, Multimedia / Transmedia, Podcast / Sound | percorso prima, durante e dopo; canali social; audio e video | media (niente obiettivi dopo la settimana) |
+| Governance e dati | DPO / Privacy, Digital Rights & Copyright, AI & Ethics, Metadata / Schema.org, Archivista digitale, Fact-checker | diritti delle immagini, uso dell’AI, metadati, verifica delle fonti | media (niente raccolta di dati, quindi niente privacy e cookie) |
+| Business e distribuzione | Product / Project Manager, Web Analyst, CRO, AdTech, Monetization, E-commerce, Distribution, Gamification, Spatial / AR, Conversation Design, Recommendation | ricavi, conversioni, pubblicità, store, app, chatbot | bassa o no: sito didattico aperto, di una settimana |
+
 ## Voti per area
 
 | Area | Voto medio | Punto forte | Punto debole |

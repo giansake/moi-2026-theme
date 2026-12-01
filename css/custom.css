@@ -493,12 +493,21 @@ textarea {
     display: none;
   }
 
-  /* Desktop: la ricerca aperta arriva a 400px (25rem); il menu resta visibile */
+  /* Desktop: la ricerca aperta arriva a 400px (25rem); il menu resta visibile.
+     Il menu sta SEMPRE dove starebbe con la ricerca aperta: tiene a destra 408px di margine,
+     che si chiude mentre la ricerca si apre (stessa durata e curva), quindi non si muove mai */
   .testata-ricerca form {
     width: 400px;
   }
   .testata-ricerca-aperta {
     width: 408px;
+  }
+  .testata-menu {
+    margin-right: 416px; /* 408px della ricerca + 8px dello spazio tra le azioni */
+    transition: margin-right 0.3s var(--moi-curva);
+  }
+  .testata-barra:has(.testata-ricerca-aperta) .testata-menu {
+    margin-right: 0;
   }
 
 
@@ -2899,9 +2908,15 @@ a.filtro-chip:focus-visible {
    Il link "Rivedi l'apertura" del footer è qui in fondo (piede-rivedi).
    -------------------------------------------------------------------------- */
 
-/* Mentre arriva splash.js (pochi istanti): fondo bordeaux e pagina nascosta, così la Home non lampeggia */
+/* Mentre arriva splash.js (pochi istanti): pagina nascosta, così la Home non lampeggia;
+   fondo bianco (modo chiaro) o bordeaux (sistema in modalità scura), come l'apertura che sta arrivando */
 .apertura-in-arrivo body {
-  background-color: var(--moi-bordeaux);
+  background-color: var(--moi-bianco);
+}
+@media (prefers-color-scheme: dark) {
+  .apertura-in-arrivo body {
+    background-color: var(--moi-bordeaux);
+  }
 }
 .apertura-in-arrivo #page {
   visibility: hidden;
@@ -2913,8 +2928,21 @@ a.filtro-chip:focus-visible {
   overflow: hidden;
 }
 
+/* I due modi (JS mette apertura-chiara o apertura-scura): --apertura-fondo è lo sfondo, --apertura-testo
+   il colore di testo e barra, --apertura-traccia il binario della barra (testo al 22%) */
+.apertura-chiara {
+  --apertura-fondo: var(--moi-bianco);
+  --apertura-testo: var(--moi-bordeaux);
+  --apertura-traccia: rgba(86, 19, 23, 0.22);
+}
+.apertura-scura {
+  --apertura-fondo: var(--moi-bordeaux);
+  --apertura-testo: var(--moi-bianco);
+  --apertura-traccia: rgba(255, 255, 255, 0.22);
+}
+
 /* Il livello: copre tutta la finestra, sopra l'header (1050) e la barra di WordPress (99999);
-   fondo bordeaux, testo bianco; scompare con una dissolvenza di 600 ms con la curva del sito */
+   colori del modo; scompare con una dissolvenza di 600 ms con la curva del sito */
 .apertura {
   position: fixed;
   inset: 0;
@@ -2924,9 +2952,14 @@ a.filtro-chip:focus-visible {
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
-  background-color: var(--moi-bordeaux);
-  color: var(--moi-bianco);
+  background-color: var(--apertura-fondo);
+  color: var(--apertura-testo);
   transition: opacity 600ms var(--moi-curva);
+}
+/* Il dialogo riceve il focus solo per farsi leggere: nessun contorno su tutta la finestra.
+   Il controllo vero, "Entra nel sito", ha il suo anello quando arriva con Tab */
+.apertura:focus {
+  outline: none;
 }
 /* Uscita: diventa trasparente e lascia passare il mouse */
 .apertura-esce {
@@ -2955,8 +2988,8 @@ a.filtro-chip:focus-visible {
   pointer-events: none;
 }
 
-/* Caricamento: un fondo bordeaux pulito sopra la tela, contenuto al centro, 24px tra gli elementi;
-   esce in 120 ms quando la stanza è pronta */
+/* Caricamento: un fondo pulito del modo (bianco o bordeaux) sopra la tela, contenuto al centro,
+   24px tra gli elementi; esce in 120 ms quando la stanza è pronta */
 .apertura-caricamento {
   position: absolute;
   inset: 0;
@@ -2964,7 +2997,7 @@ a.filtro-chip:focus-visible {
   place-content: center;
   justify-items: center;
   gap: 24px;
-  background-color: var(--moi-bordeaux);
+  background-color: var(--apertura-fondo);
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -3016,18 +3049,18 @@ a.filtro-chip:focus-visible {
   100% { transform: scale(1); }
 }
 
-/* Barra di avanzamento (solo con movimento fermo): 200 × 4px, bianca su bianco al 22% */
+/* Barra di avanzamento (solo con movimento fermo): 200 × 4px, colore del testo sul suo binario al 22% */
 .apertura-barra {
   display: none;
   width: 200px;
   height: 4px;
-  background-color: rgba(255, 255, 255, 0.22);
+  background-color: var(--apertura-traccia);
 }
 .apertura-barra span {
   display: block;
   width: 0;
   height: 100%;
-  background-color: var(--moi-bianco);
+  background-color: var(--apertura-testo);
 }
 /* Percentuale: le cifre hanno tutte la stessa larghezza, il testo non balla */
 .apertura-percentuale {
@@ -3047,71 +3080,40 @@ a.filtro-chip:focus-visible {
   transition: none;
 }
 
-/* I due bottoni in basso a destra (16px dal bordo, più l'area sicura dell'iPhone), sopra la tela, 8px tra loro.
-   row-reverse: "Entra nel sito" (primo nell'HTML e con Tab) sta nell'angolo, "Pausa" alla sua sinistra */
-.apertura-comandi {
+/* "Entra nel sito": nascosto (visually-hidden-focusable di Bootstrap) finché non arriva il focus con Tab,
+   poi in basso a destra (16px dal bordo, più l'area sicura dell'iPhone), sopra la tela.
+   Bottone del design system alto 44px, angoli di 8px, colori invertiti rispetto al modo:
+   chiaro = fondo bordeaux e testo bianco, scuro = fondo bianco e testo bordeaux (14 : 1) */
+.apertura-entra {
   position: absolute;
   right: calc(16px + env(safe-area-inset-right, 0px));
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   z-index: 1;
-  display: flex;
-  flex-direction: row-reverse;
-  gap: 8px;
-}
-
-/* "Entra nel sito": bottone del design system alto 44px, angoli di 8px, fondo bianco e testo bordeaux (14 : 1) */
-.apertura-entra {
   min-height: 44px;
   padding: 10px 24px;
   border: 0;
   border-radius: 8px;
-  background-color: var(--moi-bianco);
-  color: var(--moi-bordeaux);
+  background-color: var(--apertura-testo);
+  color: var(--apertura-fondo);
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
-  transition: background-color 200ms var(--moi-curva);
+  transition: background-color 200ms var(--moi-curva), color 200ms var(--moi-curva);
 }
-/* Mouse sopra: arancio (solo dove c'è il mouse); premuto: giallo; testo sempre bordeaux (5.3 e 7.8 : 1) */
+/* Mouse sopra: arancio; premuto: giallo; in tutti e due i modi testo bordeaux (5.3 e 7.8 : 1) */
 @media (hover: hover) {
   .apertura-entra:hover {
-    background-color: var(--moi-arancio);
-  }
-}
-.apertura-entra:active {
-  background-color: var(--moi-giallo);
-}
-/* "Pausa" / "Riprendi": bottone secondario, stessa misura (44px: 2px di bordo + 8px + 24px + 8px + 2px);
-   trasparente con bordo e testo bianchi (14 : 1 sul bordeaux) */
-.apertura-pausa {
-  min-height: 44px;
-  padding: 8px 22px;
-  border: 2px solid var(--moi-bianco);
-  border-radius: 8px;
-  background-color: transparent;
-  color: var(--moi-bianco);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
-  transition: background-color 200ms var(--moi-curva), border-color 200ms var(--moi-curva), color 200ms var(--moi-curva);
-}
-/* Mouse sopra: fondo e bordo arancio, testo bordeaux; premuto: giallo, testo bordeaux */
-@media (hover: hover) {
-  .apertura-pausa:hover {
-    border-color: var(--moi-arancio);
     background-color: var(--moi-arancio);
     color: var(--moi-bordeaux);
   }
 }
-.apertura-pausa:active {
-  border-color: var(--moi-giallo);
+.apertura-entra:active {
   background-color: var(--moi-giallo);
   color: var(--moi-bordeaux);
 }
-/* Tastiera (tutti e due i bottoni): anello bianco di 3px staccato di 2px, si vede sul bordeaux */
-.apertura-entra:focus-visible,
-.apertura-pausa:focus-visible {
-  outline: 3px solid var(--moi-bianco);
+/* Tastiera: anello di 3px staccato di 2px nel colore del testo, si vede sul fondo del modo */
+.apertura-entra:focus-visible {
+  outline: 3px solid var(--apertura-testo);
   outline-offset: 2px;
 }
 
@@ -3125,9 +3127,9 @@ a.filtro-chip:focus-visible {
   line-height: 24px;
 }
 
-/* TABLET (da 768px): bottoni a 32px dai bordi; link del footer alto 24px, 8px sopra come "Ferma movimento" */
+/* TABLET (da 768px): bottone a 32px dai bordi; link del footer alto 24px, 8px sopra come "Ferma movimento" */
 @media (min-width: 768px) {
-  .apertura-comandi {
+  .apertura-entra {
     right: calc(32px + env(safe-area-inset-right, 0px));
     bottom: calc(32px + env(safe-area-inset-bottom, 0px));
   }
@@ -3137,9 +3139,9 @@ a.filtro-chip:focus-visible {
   }
 }
 
-/* DESKTOP (da 1200px): bottoni a 48px dai bordi, come i margini dell'header */
+/* DESKTOP (da 1200px): bottone a 48px dai bordi, come i margini dell'header */
 @media (min-width: 1200px) {
-  .apertura-comandi {
+  .apertura-entra {
     right: 48px;
     bottom: 48px;
   }
@@ -3151,29 +3153,102 @@ a.filtro-chip:focus-visible {
    -------------------------------------------------------------------------- */
 
 /* MOBILE FIRST: prima il telefono, poi TABLET (min-width: 768px), poi da 1024px
-   le composizioni affiancate (media 7 colonne, testo 5), poi DESKTOP (min-width: 1200px).
-   Riusa: pagina-intestazione-..., pagina-intro, pagina-contenuto, pagina-team-link (PAGINE),
-   home-sezione, home-sezione-titolo, home-racconti-testa, card-racconto, torna-su (HOME).
-   Qui solo: icona nel titolo, link per tornare, composizioni, moduli animati, video,
-   trittico, segnaposto "Foto in arrivo", galleria e il testo scritto dal team.
-   Movimento: solo transform e opacity, curva var(--moi-curva), ogni passo tra 300 e 600 ms;
-   con "Ferma movimento" (classe movimento-fermo, GENERALE) tutto resta fermo nella posa finale. */
+   apertura e mosaico affiancati, poi DESKTOP (min-width: 1200px).
+   L'IDEA: ogni team è un modulo del poster, con il suo colore e la sua icona in grande.
+   Fasce: apertura bordeaux + colore del team → sabbia → bianco → bordeaux → bianco → sabbia.
+   Riusa: home-sezione, home-sezione-sabbia, home-sezione-titolo, home-racconti-testa,
+   home-racconti-tutti, card-racconto, torna-su (HOME), pagina-intro, pagina-contenuto (PAGINE).
+   Movimento: solo transform e opacity, curva var(--moi-curva), ogni passo 600 ms, una volta sola;
+   con "Ferma movimento" (classe movimento-fermo, GENERALE) tutto è già al suo posto. */
 
 
-/* ---- INTESTAZIONE ---- */
+/* ---- COLORI DEI TEAM ---- */
 
-/* Il titolo con l'icona del team: 16px tra l'icona e il nome */
-.team-titolo {
-  gap: 16px;
+/* Tre colori dell'identità che non sono token del sito: servono solo ai team, quindi stanno qui */
+.template-team {
+  --team-lampone: #c63f5d;
+  --team-verde-acqua: #1ebaab;
+  --team-salmone: #f15f65;
 }
 
-/* L'icona del team nel titolo: 40px sul telefono, come l'altezza della riga (decorativa) */
-.team-titolo-icona {
-  width: 40px;
-  height: 40px;
+/* Il colore di ogni team (sulla pagina del team e sul suo riquadro in "Gli altri team"):
+   --team-colore = campo della composizione, riquadri "Materiale in arrivo", linee;
+   --team-testo = testo e forme sopra il colore, scelto per avere almeno 4.5:1;
+   --team-accento e --team-accento-testo = il modulo dei passi sulla fascia bordeaux (se diverso).
+   Copy giallo + bordeaux 7.8:1 · Social verde acqua + bordeaux 5.8:1 · Video lampone + bianco 4.9:1
+   Motion salmone + inchiostro 5.1:1 · Web arancio + bordeaux 5.3:1
+   Supervisori bordeaux + bianco 14:1, sulla fascia bordeaux sabbia + bordeaux 9:1 */
+.team-tinta-copy {
+  --team-colore: var(--moi-giallo);
+  --team-testo: var(--moi-bordeaux);
+}
+.team-tinta-social {
+  --team-colore: var(--team-verde-acqua);
+  --team-testo: var(--moi-bordeaux);
+}
+.team-tinta-video {
+  --team-colore: var(--team-lampone);
+  --team-testo: var(--moi-bianco);
+}
+.team-tinta-motion {
+  --team-colore: var(--team-salmone);
+  --team-testo: var(--moi-inchiostro);
+}
+.team-tinta-web {
+  --team-colore: var(--moi-arancio);
+  --team-testo: var(--moi-bordeaux);
+}
+.team-tinta-supervisori {
+  --team-colore: var(--moi-bordeaux);
+  --team-testo: var(--moi-bianco);
+  --team-accento: var(--moi-sabbia);
+  --team-accento-testo: var(--moi-bordeaux);
 }
 
-/* "← Tutta la redazione": bianco sul bordeaux (14:1), 14/20 grassetto, sottolineato, bersaglio alto 44px,
+/* I colori delle forme disegnate (composizione e riquadri): classi team-forma-... */
+.team-forma-bordeaux {
+  fill: var(--moi-bordeaux);
+}
+.team-forma-sabbia {
+  fill: var(--moi-sabbia);
+}
+.team-forma-arancio {
+  fill: var(--moi-arancio);
+}
+.team-forma-giallo {
+  fill: var(--moi-giallo);
+}
+.team-forma-lampone {
+  fill: var(--team-lampone);
+}
+.team-forma-testo {
+  fill: var(--team-testo);
+}
+
+/* Il piccolo <svg> con le forme da riusare: c'è ma non occupa spazio */
+.team-definizioni {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+
+/* ---- APERTURA ---- */
+
+/* Fondo bordeaux, testi bianchi (14:1) */
+.team-apertura {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+
+/* La colonna dei testi: 16px sopra, 16px ai lati, 40px sotto; 24px tra il link e i testi */
+.team-apertura-testo {
+  gap: 24px;
+  padding: 16px 16px 40px;
+}
+
+/* "← Tutta la redazione": bianco, 14/20 grassetto, sottolineato, bersaglio alto 44px,
    8px tra la freccia e le parole */
 .team-torna,
 .team-torna:hover {
@@ -3194,91 +3269,187 @@ a.filtro-chip:focus-visible {
   text-decoration-thickness: 2px;
 }
 
-/* Tastiera: contorno di 3px staccato di 2px, bianco perché il bordeaux sul fondo bordeaux
-   non si vedrebbe (come nel footer) */
+/* Tastiera: contorno bianco di 3px staccato di 2px (il bordeaux sul bordeaux non si vedrebbe) */
 .team-torna:focus-visible {
   outline: 3px solid var(--moi-bianco);
   outline-offset: 2px;
 }
 
-
-/* ---- COMPOSIZIONI (media + testo) ---- */
-
-/* Ogni composizione: fondo bianco, testo inchiostro */
-.team-composizione {
-  color: var(--moi-inchiostro);
+/* Titolo e dati uno sotto l'altro, 32px tra loro; dentro il titolo 16px tra le righe */
+.team-apertura-colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.team-apertura-capo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* Il riquadro del media: da bordo a bordo, quello che esce (i nastri) si taglia */
-.team-composizione-media {
-  overflow: hidden;
+/* Occhiello "Redazione · Team 1 di 6": 12/16 grassetto, maiuscolo, lettere un po' larghe */
+.team-occhiello {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
 }
 
-/* Il testo: 24px sopra, 16px ai lati, 48px sotto (prima della composizione successiva) */
-.team-composizione-testo {
-  padding: 24px 16px 48px;
-}
-
-/* Il numero "01": 32/40 extra grassetto bordeaux, 8px sopra il titolo (solo decorazione) */
-.team-composizione-numero {
-  font-size: 32px;
+/* Il nome del team (l'unico H1): 48/56 extra grassetto, lettere strette, righe bilanciate */
+.team-titolo {
+  font-size: 48px;
   font-weight: 800;
-  line-height: 40px;
-  color: var(--moi-bordeaux);
-  margin: 0 0 8px;
+  line-height: 56px;
+  letter-spacing: -1px;
+  text-wrap: balance;
+  margin: 0;
 }
 
-/* La frase: 18/28, 16px sotto il titolo, senza parola sola in fondo, larga al massimo 600px */
-.team-composizione-frase {
-  max-width: 600px;
-  font-size: 18px;
+/* La missione: 20/28 grassetto, senza parola sola in fondo, larga al massimo 560px */
+.team-missione {
+  max-width: 560px;
+  font-size: 20px;
+  font-weight: 700;
   line-height: 28px;
   text-wrap: pretty;
-  margin: 16px 0 0;
+  margin: 0;
 }
 
-/* La nota tecnica: 14/20 grigio inchiostro (6.2:1 sul bianco), 16px sopra */
-.team-composizione-nota {
-  max-width: 600px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--moi-inchiostro-60);
-  margin: 16px 0 0;
+/* I tre dati: righe separate da una linea bianca sottile (32% di bianco sul bordeaux) */
+.team-dati {
+  border-bottom: 1px solid color-mix(in srgb, var(--moi-bianco) 32%, transparent);
 }
 
-/* Le didascalie (trittico, foto, galleria): 14/20, 8px sotto l'immagine */
-.team-didascalia {
-  font-size: 14px;
-  line-height: 20px;
-  margin-top: 8px;
+/* Ogni dato: etichetta in una colonna di 104px e valore accanto, allineati sulla stessa riga di base */
+.team-dato {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid color-mix(in srgb, var(--moi-bianco) 32%, transparent);
+}
+
+/* L'etichetta ("Persone"): 12/16 grassetto, maiuscola */
+.team-dato dt {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Il valore: 16/24 grassetto */
+.team-dato dd {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+/* Il campo della composizione: colore del team, 4:3; il disegno sta dentro a 24px dai bordi
+   (le forme che escono, come la pellicola del team Video, si vedono fino al bordo del campo) */
+.team-campo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--team-colore);
+  overflow: hidden;
+}
+.team-arte {
+  position: absolute;
+  inset: 24px;
+  width: calc(100% - 48px);
+  height: calc(100% - 48px);
+  overflow: visible;
+}
+
+/* L'ENTRATA: ogni forma si apre dal centro con il gesto dei simboli dei temi
+   (da metà grandezza e girata di un quarto a ferma), una dopo l'altra ogni 80 ms, 600 ms ciascuna.
+   Prima di partire è invisibile (fill-mode both); con il movimento fermo è già al suo posto. */
+.team-arte .team-forma {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: team-entra 0.6s var(--moi-curva) both;
+  animation-delay: calc(0.2s + var(--i) * 0.08s);
+}
+@keyframes team-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(90deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Team Copy: le righe si scrivono da sinistra, come una frase */
+.team-gesto-scrive rect.team-forma {
+  transform-origin: left center;
+  animation-name: team-scrive;
+}
+@keyframes team-scrive {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Senza JavaScript la classe movimento-fermo non arriva: se il sistema chiede meno movimento,
+   le forme sono ferme lo stesso */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.js) .team-forma {
+    animation: none;
+  }
 }
 
 
-/* ---- VIDEO DEL LEDWALL ---- */
+/* ---- VIDEO DEL LEDWALL (apertura del team Motion) ---- */
 
-/* Il video in 3:1 come il ledwall, bordeaux finché non arriva il poster */
+/* Telefono: il video in 2:1, ritagliato sul titolo (a sinistra); bordeaux finché non arriva il poster */
 .team-video-file {
   height: auto;
-  aspect-ratio: 1280 / 426;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: 15% center;
   background-color: var(--moi-bordeaux);
 }
 
-/* Il bottone Pausa/Riproduci: sotto il video, a destra, sul bianco (così il focus si vede sempre);
-   alto 44px, bordo bordeaux, angoli di 8px, 14/20 grassetto */
+/* La barra sotto il video: didascalia a sinistra e bottone a destra, 16px tra loro e intorno */
+.team-video-barra {
+  gap: 16px;
+  padding: 16px;
+}
+
+/* La didascalia del video: 14/20 bianca */
+.team-video-didascalia {
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+/* Pausa/Riproduci: bianco con testo bordeaux (14:1), come "Entra nel sito" dell'apertura;
+   alto 44px, angoli di 8px, 14/20 grassetto */
 .team-video-bottone {
   display: block;
   min-width: 44px;
   min-height: 44px;
-  margin: 8px 16px 0 auto;
   padding: 8px 16px;
-  border: 1px solid var(--moi-bordeaux);
+  border: 1px solid var(--moi-bianco);
   border-radius: 8px;
   background-color: var(--moi-bianco);
   color: var(--moi-bordeaux);
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva);
 }
 
 /* "hidden" deve vincere su display: block (senza JavaScript il bottone non c'è) */
@@ -3286,324 +3457,318 @@ a.filtro-chip:focus-visible {
   display: none;
 }
 
-/* Mouse sopra: fondo arancio (bordeaux 5.3:1); premuto: fondo giallo */
+/* Mouse sopra: fondo arancio (bordeaux 5.3:1); premuto: fondo giallo (7.8:1) */
 @media (hover: hover) {
   .team-video-bottone:hover {
     background-color: var(--moi-arancio);
+    border-color: var(--moi-arancio);
   }
 }
 .team-video-bottone:active {
   background-color: var(--moi-giallo);
+  border-color: var(--moi-giallo);
 }
 
-/* Tastiera: contorno bordeaux di 3px staccato di 2px */
+/* Tastiera: contorno bianco di 3px staccato di 2px, sul bordeaux */
 .team-video-bottone:focus-visible {
-  outline: 3px solid var(--moi-bordeaux);
+  outline: 3px solid var(--moi-bianco);
   outline-offset: 2px;
 }
 
 
-/* ---- TRITTICO ---- */
+/* ---- REGOLE COMUNI DELLE SEZIONI ---- */
 
-/* Il trittico su un muro sabbia: 32px sopra e sotto, 16px ai lati */
+/* Testo delle sezioni in inchiostro (su sabbia 10.5:1, su bianco 16:1) */
+.team-sezione {
+  color: var(--moi-inchiostro);
+}
+
+/* Le didascalie: titolo 14/20 grassetto e credito 14/20 grigio (6.2:1 sul bianco), 8px sotto l'immagine */
+.team-didascalia {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 8px 0 0;
+}
+.team-didascalia-titolo {
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.team-didascalia-credito {
+  color: var(--moi-inchiostro-60);
+}
+
+/* Promemoria per chi modifica la pagina: riquadro sabbia, 14/20, 24px sopra */
+.team-promemoria {
+  max-width: 720px;
+  padding: 16px;
+  background-color: var(--moi-sabbia);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 24px 0 0;
+}
+
+
+/* ---- COSA FACCIAMO (sabbia) ---- */
+
+/* Ogni voce: riquadro bianco, 24px dentro, una barra di 8px nel colore del team in alto */
+.team-fare {
+  padding: 24px;
+  border-top: 8px solid var(--team-colore);
+  background-color: var(--moi-bianco);
+}
+
+/* Il numero "01": 32/40 extra grassetto bordeaux, 8px sotto (si vede ma non si legge) */
+.team-fare-numero {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 40px;
+  letter-spacing: -1px;
+  color: var(--moi-bordeaux);
+  margin: 0 0 8px;
+}
+
+/* Titolo della voce: 20/28 grassetto, 8px sotto */
+.team-fare-titolo {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  text-wrap: balance;
+  margin: 0 0 8px;
+}
+
+/* La frase della voce: 16/24 */
+.team-fare-testo {
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+
+/* ---- IL LAVORO: MOSAICO (bianco) ---- */
+
+/* Telefono e tablet: il riquadro grande su tutta la riga, i due piccoli affiancati;
+   16px tra le colonne, 24px tra le righe (lo spazio per le didascalie) */
+.team-mosaico {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+.team-mosaico-grande {
+  grid-column: 1 / -1;
+}
+
+/* Immagini, trittico e riquadri "in arrivo" in 4:3; le foto si ritagliano senza deformarsi */
+.team-mosaico-immagine,
+.team-trittico,
+.team-tessera {
+  aspect-ratio: 4 / 3;
+}
+.team-mosaico-immagine {
+  height: auto;
+  object-fit: cover;
+  background-color: var(--moi-grigio-chiaro);
+}
+
+/* "contieni": l'immagine panoramica si vede tutta, sul suo fondo bordeaux */
+.team-mosaico-contieni {
+  object-fit: contain;
+  background-color: var(--moi-bordeaux);
+}
+
+/* IL TRITTICO: tre poster su un muro sabbia, 16px tra loro, 24px dai bordi */
 .team-trittico {
-  padding: 32px 16px;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
   background-color: var(--moi-sabbia);
 }
 
-/* Le tre tavole affiancate, 8px tra loro, allineate in alto */
-.team-trittico-tavole {
-  gap: 8px;
-  align-items: flex-start;
-}
-
 /* Ogni tavola si stringe in parti uguali, con l'ombra delle card a riposo */
-.team-trittico-tavole img {
+.team-trittico img {
   flex: 1 1 0;
   min-width: 0;
   height: auto;
   box-shadow: 0 2px 6px rgba(35, 31, 32, 0.08), 0 8px 24px rgba(35, 31, 32, 0.10);
 }
 
-/* Le tavole scendono a gradini di 16px, come poster appesi uno dopo l'altro */
-.team-trittico-tavole img:nth-child(2) {
-  margin-top: 16px;
+/* Le tavole scendono a gradini di 8px, come poster appesi uno dopo l'altro */
+.team-trittico img:nth-child(2) {
+  transform: translateY(8px);
 }
-.team-trittico-tavole img:nth-child(3) {
+.team-trittico img:nth-child(3) {
+  transform: translateY(16px);
+}
+
+/* MATERIALE IN ARRIVO: campo nel colore del team con le forme dell'icona (decorative)
+   e un'etichetta bianca scritta in basso a sinistra */
+.team-tessera {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--team-colore);
+}
+.team-tessera-campo,
+.team-tessera-arte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* L'etichetta "Materiale in arrivo": fondo bianco, testo bordeaux (14:1) su qualunque colore,
+   12/16 grassetto maiuscolo, 16px dai bordi */
+.team-tessera-etichetta {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 8px;
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Nei riquadri piccoli del telefono l'etichetta sta a 8px dai bordi */
+.team-mosaico-voce:not(.team-mosaico-grande) .team-tessera-etichetta {
+  left: 8px;
+  bottom: 8px;
+}
+
+/* LA FILA SOTTO IL MOSAICO: cinque immagini quadrate, 8px tra loro, 32px sopra */
+.team-serie {
   margin-top: 32px;
 }
+.team-serie-voci {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
 
 
-/* ---- FOTO DEL TEAM E SEGNAPOSTO ---- */
+/* ---- COME LAVORIAMO (fascia bordeaux) ---- */
 
-/* La foto in 4:3, ritagliata senza deformarsi, grigio chiaro finché non arriva */
-.team-foto-immagine {
+/* La fascia: bordeaux, testi bianchi (14:1), stessi spazi delle sezioni (32/16, 48/32, 64) */
+.team-banda {
+  padding: 32px 16px;
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+.team-banda .home-sezione-titolo {
+  color: var(--moi-bianco);
+}
+
+/* Ogni passo (telefono): il numero a sinistra, titolo e frase a 80px dal bordo */
+.team-passo {
+  position: relative;
+  padding-left: calc(var(--bs-gutter-x) * 0.5 + 80px);
+}
+
+/* Il numero dentro un modulo quadrato di 56px nel colore del team (testo scelto per il contrasto) */
+.team-passo-numero {
+  position: absolute;
+  top: 0;
+  left: calc(var(--bs-gutter-x) * 0.5);
+  width: 56px;
+  height: 56px;
+  background-color: var(--team-accento, var(--team-colore));
+  color: var(--team-accento-testo, var(--team-testo));
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 32px;
+}
+
+/* Telefono: una linea verticale (32% di bianco) lega i numeri, da un modulo al successivo */
+.team-passo:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 64px;
+  bottom: calc(8px - var(--bs-gutter-y));
+  left: calc(var(--bs-gutter-x) * 0.5 + 27px);
+  width: 2px;
+  background-color: color-mix(in srgb, var(--moi-bianco) 32%, transparent);
+}
+
+/* Titolo del passo: 20/28 grassetto, 16px sopra (al centro del modulo), 8px sotto */
+.team-passo-titolo {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  text-wrap: balance;
+  padding-top: 16px;
+  margin: 0 0 8px;
+}
+
+/* La frase del passo: 16/24 */
+.team-passo-testo {
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+
+/* ---- LE PERSONE (bianco) ---- */
+
+/* L'etichetta "Segnaposto" sopra l'elenco finché mancano i nomi: sabbia, 12/16 grassetto maiuscolo */
+.team-segnaposto-etichetta {
+  display: inline-block;
+  padding: 4px 8px;
+  background-color: var(--moi-sabbia);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+/* L'elenco: una colonna, una linea sottile sopra; 24px tra le colonne quando ce ne sono di più */
+.team-persone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  border-top: 1px solid var(--moi-grigio-chiaro);
+}
+
+/* Ogni persona: 16px sopra e sotto, una linea sottile sotto */
+.team-persona {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--moi-grigio-chiaro);
+}
+
+/* Nome 18/24 grassetto, ruolo 14/20 grigio (6.2:1 sul bianco) */
+.team-persona-nome {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.team-persona-ruolo {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--moi-inchiostro-60);
+}
+
+/* Segnaposto: il nome finto è grigio come il ruolo, così non sembra un nome vero */
+.team-persona-segnaposto .team-persona-nome {
+  color: var(--moi-inchiostro-60);
+}
+
+/* La foto del team in 4:3, ritagliata senza deformarsi, grigio chiaro finché non arriva */
+.team-foto {
   aspect-ratio: 4 / 3;
   height: auto;
   object-fit: cover;
   background-color: var(--moi-grigio-chiaro);
 }
 
-/* La didascalia della foto: 16px dal bordo sinistro (la foto va da bordo a bordo) */
-.team-foto .team-didascalia {
-  padding: 0 16px;
-}
 
-/* "Foto in arrivo": riquadro grigio chiaro (il colore dei segnaposto delle immagini) in 4:3,
-   bordo tratteggiato bordeaux, la frase al centro */
-.team-segnaposto {
-  aspect-ratio: 4 / 3;
-  gap: 8px;
-  padding: 24px;
-  border: 2px dashed var(--moi-bordeaux);
-  background-color: var(--moi-grigio-chiaro);
-  color: var(--moi-inchiostro);
-}
-
-/* "Foto in arrivo": 24/32 extra grassetto bordeaux (12:1 sul grigio chiaro) */
-.team-segnaposto-titolo {
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 32px;
-  color: var(--moi-bordeaux);
-  margin: 0;
-}
-
-/* Il promemoria per chi modifica la pagina: 14/20, largo al massimo 320px */
-.team-segnaposto-nota {
-  max-width: 320px;
-  font-size: 14px;
-  line-height: 20px;
-  margin: 0;
-}
-
-/* Nella galleria il segnaposto è verticale, in 4:5 come le foto delle gallerie */
-.team-segnaposto-galleria {
-  aspect-ratio: 4 / 5;
-}
-
-
-/* ---- MODULI ANIMATI (riquadri decorativi) ---- */
-
-/* Il riquadro: 4:3, moduli al centro, quello che esce si taglia */
-.team-moduli {
-  display: grid;
-  place-content: center;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-}
-
-/* Il colore di fondo, dai token del design system (sabbia, mai rosa) */
-.team-fondo-sabbia {
-  background-color: var(--moi-sabbia);
-}
-.team-fondo-giallo {
-  background-color: var(--moi-giallo);
-}
-.team-fondo-arancio {
-  background-color: var(--moi-arancio);
-}
-.team-fondo-bordeaux {
-  background-color: var(--moi-bordeaux);
-}
-
-/* Ogni modulo è un quadrato SVG che riempie la sua casella */
-.team-modulo {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* GRIGLIA: 3 × 3 moduli di 72px, 8px tra loro */
-.team-moduli-griglia {
-  grid-template-columns: repeat(3, 72px);
-  gap: 8px;
-}
-
-/* I moduli si rimpiccioliscono e girano di un quarto, uno dopo l'altro, poi tornano grandi:
-   lo stesso gesto dei simboli dei temi al passaggio del mouse (ogni passo 480 ms) */
-.team-moduli-griglia .team-modulo {
-  animation: team-gira 4.8s var(--moi-curva) infinite;
-  animation-delay: calc(var(--i) * 0.24s);
-}
-@keyframes team-gira {
-  0%, 50% {
-    transform: none;
-  }
-  60% {
-    transform: scale(0.5) rotate(90deg);
-  }
-  70%, 100% {
-    transform: none;
-  }
-}
-
-/* NASTRO: una fila di moduli (verticale come un feed, orizzontale come una pellicola);
-   parte dal bordo, così riempie il riquadro per tutto il giro */
-.team-moduli-nastro-verticale {
-  place-content: start center;
-}
-.team-moduli-nastro-orizzontale {
-  place-content: center start;
-}
-
-/* Nastro verticale: moduli di 112px in colonna, 16px sotto ognuno (margine, non gap:
-   così un terzo del nastro è esattamente un giro) */
-.team-moduli-nastro-verticale .team-nastro {
-  flex-direction: column;
-  width: 112px;
-  animation: team-sale 6.4s var(--moi-curva) infinite;
-}
-.team-moduli-nastro-verticale .team-modulo {
-  margin-bottom: 16px;
-}
-
-/* Nastro orizzontale: moduli di 96px in fila, 16px a destra di ognuno;
-   il nastro è largo quanto tutti i suoi moduli (le percentuali del movimento contano su questa larghezza) */
-.team-moduli-nastro-orizzontale .team-nastro {
-  width: max-content;
-  animation: team-scorre 6.4s var(--moi-curva) infinite;
-}
-.team-moduli-nastro-orizzontale .team-modulo {
-  flex: 0 0 96px;
-  margin-right: 16px;
-}
-
-/* La pellicola: due file di fori sabbia sopra e sotto (16px ogni 40px), ferme */
-.team-moduli-nastro-orizzontale {
-  background-image:
-    repeating-linear-gradient(90deg, var(--moi-sabbia) 0 16px, transparent 16px 40px),
-    repeating-linear-gradient(90deg, var(--moi-sabbia) 0 16px, transparent 16px 40px);
-  background-size: 100% 16px;
-  background-repeat: no-repeat;
-  background-position: 0 16px, 0 calc(100% - 16px);
-}
-
-/* Il nastro avanza di un modulo alla volta, si ferma, riparte (4 passi da 576 ms);
-   un giro = un terzo del nastro, quindi alla fine ricomincia senza salti */
-@keyframes team-sale {
-  0%, 16% {
-    transform: translateY(0);
-  }
-  25%, 41% {
-    transform: translateY(-8.3333%);
-  }
-  50%, 66% {
-    transform: translateY(-16.6667%);
-  }
-  75%, 91% {
-    transform: translateY(-25%);
-  }
-  100% {
-    transform: translateY(-33.3333%);
-  }
-}
-@keyframes team-scorre {
-  0%, 16% {
-    transform: translateX(0);
-  }
-  25%, 41% {
-    transform: translateX(-8.3333%);
-  }
-  50%, 66% {
-    transform: translateX(-16.6667%);
-  }
-  75%, 91% {
-    transform: translateX(-25%);
-  }
-  100% {
-    transform: translateX(-33.3333%);
-  }
-}
-
-/* RIGHE: sei righe di testo astratte alte 16px, 16px tra loro, 32px dal bordo */
-.team-moduli-righe {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  padding: 32px;
-}
-
-/* Ogni riga: lunga quanto dice --lunghezza, bordeaux (sabbia sul fondo bordeaux);
-   si scrive da sinistra, resta, si cancella, una dopo l'altra (ogni passo 600 ms).
-   Prima di partire la riga è vuota (fill-mode both); ferma, è scritta tutta */
-.team-riga {
-  display: block;
-  width: var(--lunghezza);
-  height: 16px;
-  background-color: var(--moi-bordeaux);
-  transform-origin: left center;
-  animation: team-scrive 6s var(--moi-curva) infinite both;
-  animation-delay: calc(var(--i) * 0.3s);
-}
-.team-fondo-bordeaux .team-riga {
-  background-color: var(--moi-sabbia);
-}
-@keyframes team-scrive {
-  0% {
-    transform: scaleX(0);
-  }
-  10%, 80% {
-    transform: scaleX(1);
-  }
-  90%, 100% {
-    transform: scaleX(0);
-  }
-}
-
-/* SPUNTA: cinque quadrati di 48px su una griglia 5 × 4, disposti a "V" come l'icona dei Supervisori */
-.team-moduli-spunta {
-  grid-template-columns: repeat(5, 48px);
-  grid-template-rows: repeat(4, 48px);
-}
-
-/* Ogni quadrato bordeaux fa un saltello di 16px, uno dopo l'altro (ogni passo 320 ms) */
-.team-quadrato {
-  background-color: var(--moi-bordeaux);
-  animation: team-salta 3.2s var(--moi-curva) infinite;
-  animation-delay: calc(var(--i) * 0.16s);
-}
-@keyframes team-salta {
-  0%, 60% {
-    transform: none;
-  }
-  70% {
-    transform: translateY(-16px);
-  }
-  80%, 100% {
-    transform: none;
-  }
-}
-
-/* Il posto di ogni quadrato nella griglia (riga / colonna); l'ultimo, in alto, è arancio */
-.team-quadrato:nth-child(1) {
-  grid-area: 3 / 1;
-}
-.team-quadrato:nth-child(2) {
-  grid-area: 4 / 2;
-}
-.team-quadrato:nth-child(3) {
-  grid-area: 3 / 3;
-}
-.team-quadrato:nth-child(4) {
-  grid-area: 2 / 4;
-}
-.team-quadrato:nth-child(5) {
-  grid-area: 1 / 5;
-  background-color: var(--moi-arancio);
-}
-
-/* Senza JavaScript la classe movimento-fermo non arriva: se il sistema chiede meno movimento,
-   i moduli restano fermi lo stesso */
-@media (prefers-reduced-motion: reduce) {
-  html:not(.js) .team-moduli * {
-    animation: none;
-  }
-}
-
-
-/* ---- IL NOSTRO LAVORO (testo della pagina scritto dal team) ---- */
+/* ---- IN PAROLE NOSTRE (testo della pagina scritto dal team) ---- */
 
 /* I titoli dentro il testo (H3): 20/28 grassetto, 32px sopra e 8px sotto */
 .team-contenuto h3 {
@@ -3623,14 +3788,14 @@ a.filtro-chip:focus-visible {
   margin: 24px 0;
 }
 
-/* Didascalie nel testo (anche quelle della galleria): 14/20, 8px sotto l'immagine */
+/* Didascalie nel testo: 14/20, 8px sotto l'immagine */
 .team-contenuto figcaption {
   font-size: 14px;
   line-height: 20px;
   margin-top: 8px;
 }
 
-/* Il blocco Galleria (il CSS dei blocchi di WordPress è spento): due colonne, 16px tra le foto */
+/* Una seconda galleria nel testo (la prima è nel mosaico): due colonne, 16px tra le foto, quadrate */
 .team-contenuto .wp-block-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3639,8 +3804,6 @@ a.filtro-chip:focus-visible {
 .team-contenuto .wp-block-gallery figure {
   margin: 0;
 }
-
-/* Le foto della galleria: quadrate (1:1), ritagliate senza deformarsi */
 .team-contenuto .wp-block-gallery img {
   display: block;
   width: 100%;
@@ -3649,80 +3812,139 @@ a.filtro-chip:focus-visible {
 }
 
 
-/* ---- GALLERIA ---- */
+/* ---- GLI ALTRI TEAM (sabbia) ---- */
 
-/* La griglia: due colonne sul telefono, 16px tra le immagini */
-.team-galleria {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+/* Il riquadro: bianco, 24px dentro, barra di 8px nel colore di quel team, tutto un solo link;
+   testo bordeaux, mai sottolineato */
+.team-altro,
+.team-altro:hover {
+  gap: 8px;
+  padding: 24px;
+  border-top: 8px solid var(--team-colore);
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+  text-decoration: none;
+  transition: background-color 0.2s var(--moi-curva);
 }
 
-/* Le immagini panoramiche (più larghe che alte) occupano tutta la riga */
-.team-galleria-larga {
-  grid-column: 1 / -1;
+/* Mouse sopra: fondo arancio (bordeaux 5.3:1, inchiostro 6.2:1); premuto: fondo giallo */
+@media (hover: hover) {
+  .team-altro:hover {
+    background-color: var(--moi-arancio);
+  }
+}
+.team-altro:active {
+  background-color: var(--moi-giallo);
 }
 
-/* Ogni immagine: grigio chiaro finché non arriva */
-.team-galleria-immagine {
-  height: auto;
-  background-color: var(--moi-grigio-chiaro);
+/* Tastiera: contorno bordeaux di 3px staccato di 2px */
+.team-altro:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+/* L'icona del team: 40px, 8px in più sotto (decorativa, il nome è scritto) */
+.team-altro-icona {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+}
+
+/* Il nome: 18/24 grassetto; la missione: 14/20 inchiostro */
+.team-altro-nome {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.team-altro-missione {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--moi-inchiostro);
+  text-wrap: pretty;
 }
 
 
 /* ---- TABLET (da 768px) ---- */
 
 @media (min-width: 768px) {
-  /* Titolo 48/56: icona di 48px */
-  .team-titolo-icona {
-    width: 48px;
-    height: 48px;
+  /* Apertura: 24px sopra, 32px ai lati, 48px sotto; titolo 64/72 */
+  .team-apertura-testo {
+    padding: 24px 32px 48px;
+  }
+  .team-titolo {
+    font-size: 64px;
+    line-height: 72px;
+    letter-spacing: -1.5px;
+  }
+  .team-missione {
+    font-size: 24px;
+    line-height: 32px;
   }
 
-  /* Testo delle composizioni: 32px sopra, 32px ai lati, 64px sotto */
-  .team-composizione-testo {
-    padding: 32px 32px 64px;
-  }
-  .team-foto .team-didascalia {
-    padding: 0 32px;
+  /* Composizione: disegno a 48px dai bordi */
+  .team-arte {
+    inset: 48px;
+    width: calc(100% - 96px);
+    height: calc(100% - 96px);
   }
 
-  /* Trittico: 48px sopra e sotto, 32px ai lati, 16px tra le tavole e gradini di 24px */
+  /* Video: tutto il ledwall (3:1); barra a 32px dai lati */
+  .team-video-file {
+    aspect-ratio: 1280 / 426;
+    object-position: center;
+  }
+  .team-video-barra {
+    padding: 16px 32px;
+  }
+
+  /* Cosa facciamo: 32px dentro i riquadri, numero 40/48 con 16px sotto */
+  .team-fare {
+    padding: 32px;
+  }
+  .team-fare-numero {
+    font-size: 40px;
+    line-height: 48px;
+    margin-bottom: 16px;
+  }
+
+  /* Mosaico: 24px tra i riquadri; trittico con 48px dai bordi, 16px tra le tavole e gradini di 16px */
+  .team-mosaico {
+    gap: 24px;
+  }
   .team-trittico {
-    padding: 48px 32px;
-  }
-  .team-trittico-tavole {
     gap: 16px;
-  }
-  .team-trittico-tavole img:nth-child(2) {
-    margin-top: 24px;
-  }
-  .team-trittico-tavole img:nth-child(3) {
-    margin-top: 48px;
-  }
-
-  /* Moduli più grandi: griglia di 112px con 16px tra loro, nastri di 144 e 128px,
-   righe a 48px dal bordo, quadrati della spunta di 72px */
-  .team-moduli-griglia {
-    grid-template-columns: repeat(3, 112px);
-    gap: 16px;
-  }
-  .team-moduli-nastro-verticale .team-nastro {
-    width: 144px;
-  }
-  .team-moduli-nastro-orizzontale .team-modulo {
-    flex-basis: 128px;
-  }
-  .team-moduli-righe {
     padding: 48px;
   }
-  .team-moduli-spunta {
-    grid-template-columns: repeat(5, 72px);
-    grid-template-rows: repeat(4, 72px);
+  .team-trittico img:nth-child(2) {
+    transform: translateY(16px);
+  }
+  .team-trittico img:nth-child(3) {
+    transform: translateY(32px);
+  }
+  .team-mosaico-voce:not(.team-mosaico-grande) .team-tessera-etichetta {
+    left: 16px;
+    bottom: 16px;
+  }
+  .team-serie-voci {
+    gap: 16px;
   }
 
-  /* Galleria e galleria del testo: tre colonne, 24px tra le immagini */
-  .team-galleria,
+  /* Fascia bordeaux: 48px sopra e sotto, 32px ai lati */
+  .team-banda {
+    padding: 48px 32px;
+  }
+
+  /* Passi in due colonne: niente linea verticale (le righe non sono più una colonna sola) */
+  .team-passo:not(:last-child)::before {
+    content: none;
+  }
+
+  /* Persone: due colonne */
+  .team-persone {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Seconda galleria del testo: tre colonne, 24px tra le foto */
   .team-contenuto .wp-block-gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
@@ -3730,33 +3952,72 @@ a.filtro-chip:focus-visible {
 }
 
 
-/* ---- DA 1024px: composizioni affiancate ---- */
+/* ---- DA 1024px: apertura e mosaico affiancati ---- */
 
 @media (min-width: 1024px) {
-  /* Il testo accanto al media: 48px tutto intorno */
-  .team-composizione-testo {
-    padding: 48px;
+  /* Apertura: testi a sinistra (metà), il nome in basso; composizione a destra, alta almeno 560px */
+  .team-apertura-testo {
+    justify-content: space-between;
+    gap: 48px;
+    padding: 24px 48px 64px;
+  }
+  .team-titolo {
+    font-size: 56px;
+    line-height: 64px;
+  }
+  .team-campo {
+    aspect-ratio: auto;
+    min-height: 560px;
   }
 
-  /* Composizione larga: il testo sotto il media in due colonne (titolo 5, frase 7), 48px tra loro */
-  .team-composizione-larga .team-composizione-testo {
+  /* Team Motion: titolo a sinistra (7 parti) e dati a destra (5 parti), allineati in basso */
+  .team-apertura-video .team-apertura-colonne {
     display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 0 48px;
+    grid-template-columns: 7fr 5fr;
+    gap: 64px;
     align-items: end;
   }
-  .team-composizione-larga .team-composizione-frase {
-    margin-top: 0;
+  .team-video-barra {
+    padding: 16px 48px;
   }
 
-  /* Il bottone del video: 48px dal bordo destro, come il testo */
-  .team-video-bottone {
-    margin-right: 48px;
+  /* Mosaico: grande a sinistra (2 parti, alto quanto i due piccoli), piccoli a destra (1 parte) */
+  .team-mosaico {
+    grid-template-columns: 2fr 1fr;
+  }
+  .team-mosaico-grande {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .team-mosaico-grande > figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .team-mosaico-grande .team-mosaico-immagine,
+  .team-mosaico-grande .team-trittico,
+  .team-mosaico-grande .team-tessera {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+  .team-mosaico-grande .team-tessera-etichetta {
+    left: 24px;
+    bottom: 24px;
   }
 
-  /* Trittico: 64px sopra e sotto, 48px ai lati */
-  .team-trittico {
-    padding: 64px 48px;
+  /* Il trittico grande: le tavole larghe al massimo 240px, 24px tra loro, gradini di 24px */
+  .team-mosaico-grande .team-trittico {
+    gap: 24px;
+  }
+  .team-mosaico-grande .team-trittico img {
+    max-width: 240px;
+  }
+  .team-mosaico-grande .team-trittico img:nth-child(2) {
+    transform: translateY(24px);
+  }
+  .team-mosaico-grande .team-trittico img:nth-child(3) {
+    transform: translateY(48px);
   }
 }
 
@@ -3764,33 +4025,55 @@ a.filtro-chip:focus-visible {
 /* ---- DESKTOP (da 1200px) ---- */
 
 @media (min-width: 1200px) {
-  /* Titolo 56/64: icona di 56px */
-  .team-titolo-icona {
-    width: 56px;
-    height: 56px;
+  /* Apertura: 64px ai lati, titolo 64/72, composizione alta almeno 640px */
+  .team-apertura-testo {
+    padding: 24px 64px 64px;
+  }
+  .team-titolo {
+    font-size: 64px;
+    line-height: 72px;
+  }
+  .team-campo {
+    min-height: 640px;
+  }
+  .team-video-barra {
+    padding: 16px 64px;
   }
 
-  /* Il testo accanto al media: 64px tutto intorno, frase 20/32 */
-  .team-composizione-testo {
-    padding: 64px;
-  }
-  .team-composizione-frase {
-    font-size: 20px;
-    line-height: 32px;
-  }
-  .team-video-bottone {
-    margin-right: 64px;
+  /* Cosa facciamo: numero 56/64 */
+  .team-fare-numero {
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: -1.5px;
   }
 
-  /* Moduli ancora più grandi: griglia di 144px, nastro verticale di 176px, righe a 64px dal bordo */
-  .team-moduli-griglia {
-    grid-template-columns: repeat(3, 144px);
+  /* Serie e fascia bordeaux: spazi del desktop */
+  .team-serie-voci {
+    gap: 24px;
   }
-  .team-moduli-nastro-verticale .team-nastro {
-    width: 176px;
-  }
-  .team-moduli-righe {
+  .team-banda {
     padding: 64px;
+  }
+
+  /* Passi in quattro colonne: numero sopra, titolo 80px sotto il bordo;
+     una linea orizzontale (32% di bianco) lega ogni modulo al successivo */
+  .team-passo {
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+    padding-top: 64px;
+  }
+  .team-passo:not(:last-child)::before {
+    content: "";
+    top: 27px;
+    bottom: auto;
+    left: calc(var(--bs-gutter-x) * 0.5 + 64px);
+    right: calc(8px - var(--bs-gutter-x) * 0.5);
+    width: auto;
+    height: 2px;
+  }
+
+  /* Persone senza foto: tre colonne */
+  .team-persone-larga {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

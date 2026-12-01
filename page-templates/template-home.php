@@ -63,12 +63,10 @@ $simbolo_tema = function ( $slug, $stato = '' ) use ( $temi, $cartella_img ) {
 $testi_apertura = array(
 	'etichetta'   => __( 'Apertura di MOI 2026', 'moi' ),
 	'entra'       => __( 'Entra nel sito', 'moi' ),
-	'descrizione' => __( 'Matter of Identity 2026. Intensive workshop, 30 nov – 4 dic 2026, NABA Milano. Invio, Esc o un clic per entrare nel sito; Spazio ferma il movimento.', 'moi' ),
+	'descrizione' => __( 'Matter of Identity 2026. Intensive workshop, 30 nov – 4 dic 2026, NABA Milano. Scorri, premi Invio o fai clic per entrare. Spazio mette in pausa.', 'moi' ),
 	'caricamento' => __( 'Caricamento', 'moi' ),
-	'pausa'       => __( 'Movimento fermo', 'moi' ),
+	'pausa'       => __( 'Movimento in pausa', 'moi' ),
 	'ripresa'     => __( 'Movimento ripreso', 'moi' ),
-	'bottonePausa'    => __( 'Pausa', 'moi' ),
-	'bottoneRiprendi' => __( 'Riprendi', 'moi' ),
 );
 ?>
 <main class="wrapper template-home p-0" id="content" tabindex="-1"
