@@ -134,6 +134,7 @@ textarea {
 /* La barra: logo a sinistra, azioni a destra; alta 60px sul telefono, 16px ai lati */
 .testata-barra {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -228,23 +229,15 @@ textarea {
   outline-offset: 2px;
 }
 
-/* BARRA DI RICERCA: sotto l'header, 16px intorno, campo e bottone sulla stessa riga */
+/* BARRA DI RICERCA, dentro l'header e lunga.
+   Telefono e tablet: una riga intera sotto logo e bottoni (order 3 + flex-basis 100%).
+   Desktop: nella barra al posto del menu, tra il logo e i bottoni (vedi DESKTOP).
+   L'etichetta c'è ma si legge solo con il lettore di schermo (visually-hidden nel template):
+   lente e segnaposto dicono già cosa fare */
 .testata-ricerca {
-  padding: 16px;
-  border-top: 1px solid var(--moi-grigio-chiaro);
-  color: var(--moi-bordeaux);
-}
-.testata-modulo {
-  max-width: 720px;
-}
-
-/* L'etichetta del campo (si legge sempre: il segnaposto non basta) */
-.testata-etichetta {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 20px;
+  order: 3;
+  flex-basis: 100%;
+  padding-bottom: 16px;
 }
 .testata-riga {
   display: flex;
@@ -297,26 +290,6 @@ textarea {
   height: 20px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' stroke='%23561317' stroke-width='2'/%3E%3C/svg%3E") center / 20px no-repeat;
   cursor: pointer;
-}
-
-/* In Home la barra si apre sotto la copertina "Matter of Identity" (JS la sposta lì).
-   Due classi insieme: così vince sui margini della barra nell'header, scritti più in basso.
-   stessi margini delle sezioni della Home (16px telefono, 32px tablet, 64px desktop),
-   niente linea sopra, spazio sotto prima di "Giorno per giorno" */
-.testata-ricerca.testata-ricerca-home {
-  padding: 24px 16px 8px;
-  border-top: 0;
-  scroll-margin-top: 24px;
-}
-@media (min-width: 768px) {
-  .testata-ricerca.testata-ricerca-home {
-    padding: 32px 32px 16px;
-  }
-}
-@media (min-width: 1200px) {
-  .testata-ricerca.testata-ricerca-home {
-    padding: 48px 64px 16px;
-  }
 }
 
 /* Il bottone "Cerca": bordeaux pieno, testo bianco, alto 56px */
@@ -440,9 +413,6 @@ textarea {
   .testata-barra {
     padding: 0 32px;
   }
-  .testata-ricerca {
-    padding: 16px 32px;
-  }
 }
 
 /* DESKTOP (da 1200px): header alto 72px, 48px ai lati, logo 22/32,
@@ -463,8 +433,21 @@ textarea {
   .testata-apri-menu {
     display: none;
   }
+
+  /* Ricerca aperta: prende il posto del menu e si allunga tra logo e bottoni,
+     campo e bottone alti 48px (il menu torna quando si chiude) */
+  .testata-cerca-aperta .testata-menu {
+    display: none;
+  }
   .testata-ricerca {
-    padding: 16px 48px;
+    order: 0;
+    flex: 1;
+    flex-basis: auto;
+    padding-bottom: 0;
+  }
+  .testata-ricerca .campo-ricerca,
+  .testata-ricerca .campo-ricerca-invia {
+    min-height: 48px;
   }
 
   /* Voci del menu: 14px grassetto, riquadro alto 40px, 16px tra una e l'altra */
