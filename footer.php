@@ -78,6 +78,8 @@ $menu_o_riserva = function ( $posizione, $riserva ) {
 				data-testo-riattiva="<?php esc_attr_e( 'Riattiva movimento', 'moi' ); ?>">
 				<?php esc_html_e( 'Ferma movimento', 'moi' ); ?>
 			</button>
+			<?php // Rivedi l'apertura: la Home con ?apertura=1 mostra di nuovo la splash (js/custom.js, sezione APERTURA) ?>
+			<a class="piede-rivedi" href="<?php echo esc_url( add_query_arg( 'apertura', '1', function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Rivedi l’apertura', 'moi' ); ?></a>
 		</div>
 
 		<?php // Lingua: con Polylang i link alle altre lingue, senza Polylang solo la lingua attuale ?>

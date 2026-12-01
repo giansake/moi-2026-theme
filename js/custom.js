@@ -33,20 +33,40 @@ document.addEventListener('DOMContentLoaded', function () {
      COPPIA 1 · Header, menu, footer
      ------------------------------------------------------------------------ */
 
-  // BARRA DI RICERCA (header): la lente apre e chiude la barra lunga dentro l'header
-  // (su desktop prende il posto del menu: classe "testata-cerca-aperta" sull'header).
+  // BARRA DI RICERCA (header): la lente apre e chiude la barra accanto a sé.
+  // Apertura: si toglie hidden, poi (al disegno successivo) la classe "testata-ricerca-aperta"
+  // fa allungare la barra dalla lente. Chiusura: si toglie la classe e, finita l'animazione,
+  // torna hidden. Con il movimento fermo tutto succede subito.
   // All'apertura il cursore va nel campo; Esc chiude e riporta il focus sulla lente.
   var lente = document.querySelector('.testata-cerca');
   var barraRicerca = document.getElementById('testata-ricerca');
-  var testata = document.querySelector('.testata');
   if (lente && barraRicerca) {
+    var campoRicerca = barraRicerca.querySelector('input[type="search"]');
+    var movimentoFermo = function () {
+      return document.documentElement.classList.contains('movimento-fermo');
+    };
     var apriRicerca = function (apri) {
-      barraRicerca.hidden = !apri;
       lente.setAttribute('aria-expanded', apri ? 'true' : 'false');
-      testata.classList.toggle('testata-cerca-aperta', apri);
       if (apri) {
-        barraRicerca.querySelector('input[type="search"]').focus();
+        barraRicerca.hidden = false;
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            barraRicerca.classList.add('testata-ricerca-aperta');
+          });
+        });
+        campoRicerca.focus({ preventScroll: true });
+        return;
       }
+      barraRicerca.classList.remove('testata-ricerca-aperta');
+      if (movimentoFermo()) {
+        barraRicerca.hidden = true;
+        return;
+      }
+      window.setTimeout(function () {
+        if (!barraRicerca.classList.contains('testata-ricerca-aperta')) {
+          barraRicerca.hidden = true;
+        }
+      }, 320);
     };
     lente.addEventListener('click', function () {
       apriRicerca(barraRicerca.hidden);
@@ -380,6 +400,169 @@ document.addEventListener('DOMContentLoaded', function () {
         vaiAlContenuto.focus({ preventScroll: true });
       }
     });
+  }
+
+
+  /* ------------------------------------------------------------------------
+     TEAM · Sottopagine dei team (template-team.php)
+     ------------------------------------------------------------------------ */
+
+  // VIDEO DEI TEAM (il ledwall del team Motion): muti, in loop, decorativi.
+  // Qui si tolgono i controlli del browser, il video si nasconde ai lettori di schermo
+  // (il testo accanto lo racconta) e compare il bottone Pausa/Riproduci (WCAG 2.2.2).
+  // Il video parte da solo solo se il movimento è libero e se si vede sullo schermo.
+  // Con "Ferma movimento" o "riduci movimento" si ferma e torna al poster.
+  // Chi preme Pausa o Riproduci decide lui, finché non cambia l'impostazione del movimento.
+  var videoTeam = Array.prototype.slice.call(document.querySelectorAll('.team-video'));
+  videoTeam.forEach(function (contenitore) {
+    var video = contenitore.querySelector('video');
+    var bottoneVideo = contenitore.querySelector('.team-video-bottone');
+    if (!video || !bottoneVideo) {
+      return;
+    }
+    var inVista = !('IntersectionObserver' in window);
+    var sceltaVideo = ''; // '' = decide la pagina, 'pausa' o 'riproduci' = ha deciso chi guarda
+
+    video.removeAttribute('controls');
+    video.removeAttribute('aria-label');
+    video.setAttribute('aria-hidden', 'true');
+    bottoneVideo.hidden = false;
+
+    // Scritta ed etichetta del bottone: dicono cosa succede se lo premi
+    var aggiornaBottoneVideo = function () {
+      var fermo = video.paused;
+      bottoneVideo.textContent = fermo ? bottoneVideo.dataset.testoRiproduci : bottoneVideo.dataset.testoPausa;
+      bottoneVideo.setAttribute('aria-label', fermo ? bottoneVideo.dataset.etichettaRiproduci : bottoneVideo.dataset.etichettaPausa);
+    };
+
+    // Fa partire o ferma il video: conta prima la scelta di chi guarda, poi il movimento
+    var decidiVideo = function () {
+      var movimentoFermo = document.documentElement.classList.contains('movimento-fermo');
+      var parte = inVista && (sceltaVideo ? sceltaVideo === 'riproduci' : !movimentoFermo);
+      if (parte && video.paused) {
+        var promessa = video.play();
+        if (promessa) {
+          promessa.catch(function () {
+            // Il browser non lo lascia partire: resta il poster e il bottone dice "Riproduci"
+            aggiornaBottoneVideo();
+          });
+        }
+      } else if (!parte && !video.paused) {
+        video.pause();
+      }
+    };
+
+    video.addEventListener('play', aggiornaBottoneVideo);
+    video.addEventListener('pause', aggiornaBottoneVideo);
+
+    bottoneVideo.addEventListener('click', function () {
+      sceltaVideo = video.paused ? 'riproduci' : 'pausa';
+      decidiVideo();
+    });
+
+    // Fuori dallo schermo il video si ferma (meno batteria), quando torna in vista riparte
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (voci) {
+        inVista = voci[0].isIntersecting;
+        decidiVideo();
+      }).observe(video);
+    }
+
+    // "Ferma movimento" premuto nel footer: la classe su <html> cambia. Se il movimento si ferma,
+    // il video si ferma e torna al poster (load); la scelta di chi guarda si azzera
+    var eraFermo = document.documentElement.classList.contains('movimento-fermo');
+    new MutationObserver(function () {
+      var oraFermo = document.documentElement.classList.contains('movimento-fermo');
+      if (oraFermo === eraFermo) {
+        return;
+      }
+      eraFermo = oraFermo;
+      sceltaVideo = '';
+      if (oraFermo) {
+        video.pause();
+        video.load();
+      }
+      decidiVideo();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    aggiornaBottoneVideo();
+    decidiVideo();
+  });
+
+
+  /* ------------------------------------------------------------------------
+     APERTURA (splash) · js/splash.js
+     ------------------------------------------------------------------------ */
+
+  // APERTURA (solo Home): alla prima visita, sopra la pagina, la stanza di moduli MOI 2026.
+  // Il template Home scrive in data-apertura l'indirizzo di js/splash.js: il modulo e three.js
+  // si scaricano SOLO qui (import dinamico), quindi dalla seconda visita non pesano niente.
+  // Si rivede con ?apertura=1 (link "Rivedi l'apertura" nel footer).
+  // Niente apertura se: già vista ("moi-apertura" = "vista"), risparmio dati, niente WebGL 2.
+  // Se splash.js non arriva in 5 secondi o non si carica, la pagina resta com'è.
+  // La classe "apertura-in-arrivo" (fondo bordeaux, pagina nascosta) può essere già su <html>,
+  // messa da header.php prima che la pagina si disegni: se l'apertura non parte, qui si toglie.
+  var radiceApertura = document.documentElement;
+  var lasciaPerdere = function () {
+    radiceApertura.classList.remove('apertura-in-arrivo');
+  };
+  var aperturaPartita = false;
+  var contenutoHome = document.querySelector('[data-apertura]');
+  if (contenutoHome) {
+    var rivediApertura = new URLSearchParams(window.location.search).get('apertura') === '1';
+    var aperturaVista = false;
+    try {
+      aperturaVista = window.localStorage.getItem('moi-apertura') === 'vista';
+    } catch (errore) {
+      // Navigazione privata: niente memoria, l'apertura si vede
+    }
+    var risparmioDati = (navigator.connection && navigator.connection.saveData) ||
+      window.matchMedia('(prefers-reduced-data: reduce)').matches;
+
+    // WebGL 2 (serve a three.js): si prova su una tela di prova, poi la si libera
+    var provaWebgl = function () {
+      try {
+        var contesto = document.createElement('canvas').getContext('webgl2');
+        if (!contesto) {
+          return false;
+        }
+        var libera = contesto.getExtension('WEBGL_lose_context');
+        if (libera) {
+          libera.loseContext();
+        }
+        return true;
+      } catch (errore) {
+        return false;
+      }
+    };
+
+    if ((rivediApertura || (!aperturaVista && !risparmioDati)) && provaWebgl()) {
+      // Mentre arriva splash.js: fondo bordeaux e pagina nascosta (css/custom.css, APERTURA)
+      aperturaPartita = true;
+      radiceApertura.classList.add('apertura-in-arrivo');
+      var attesaApertura = window.setTimeout(lasciaPerdere, 5000);
+      var testiApertura = {};
+      try {
+        testiApertura = JSON.parse(contenutoHome.dataset.aperturaTesti || '{}');
+      } catch (errore) {
+        // Testi illeggibili: splash.js usa i suoi testi italiani
+      }
+      import(contenutoHome.dataset.apertura).then(function (modulo) {
+        window.clearTimeout(attesaApertura);
+        // Arrivato troppo tardi: la pagina è già tornata visibile, niente apertura
+        if (radiceApertura.classList.contains('apertura-in-arrivo')) {
+          modulo.apriApertura(testiApertura);
+        }
+      }).catch(function (errore) {
+        window.clearTimeout(attesaApertura);
+        lasciaPerdere();
+        console.warn('MOI 2026: apertura non disponibile', errore);
+      });
+    }
+  }
+  // Niente apertura (già vista, risparmio dati, niente WebGL, pagina senza data-apertura): pagina visibile
+  if (!aperturaPartita) {
+    lasciaPerdere();
   }
 
 });

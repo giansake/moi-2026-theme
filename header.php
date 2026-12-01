@@ -71,6 +71,13 @@ $lingue = function ( $classe ) {
 			try { scelta = window.localStorage.getItem('moi-movimento'); } catch (errore) {}
 			var fermo = scelta ? scelta === 'fermo' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			if (fermo) { radice.classList.add('movimento-fermo'); }
+			<?php if ( is_front_page() ) : ?>
+			// Home, prima visita (o ?apertura=1): fondo bordeaux subito, così la Home non lampeggia
+			// prima dell'apertura. Se l'apertura non parte (niente WebGL, risparmio dati) custom.js toglie la classe.
+			var vista = null;
+			try { vista = window.localStorage.getItem('moi-apertura'); } catch (errore) {}
+			if (/[?&]apertura=1(&|$)/.test(window.location.search) || vista !== 'vista') { radice.classList.add('apertura-in-arrivo'); }
+			<?php endif; ?>
 		}(document.documentElement));
 	</script>
 	<?php wp_head(); ?>
@@ -94,30 +101,30 @@ $lingue = function ( $classe ) {
 				<?php $menu_principale( 'testata-voci' ); ?>
 			</nav>
 
-			<?php // Barra di ricerca lunga (cerca nei workshop): nascosta finché non si preme la lente ?>
-			<div class="testata-ricerca" id="testata-ricerca" hidden>
-				<form role="search" aria-label="<?php esc_attr_e( 'Cerca nei racconti', 'moi' ); ?>" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<label class="visually-hidden" for="testata-campo"><?php esc_html_e( 'Cerca nei racconti', 'moi' ); ?></label>
-					<div class="testata-riga">
-						<div class="campo-ricerca">
-							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-								<circle cx="10.5" cy="10.5" r="6.5"/>
-								<path d="M15.5 15.5L21 21"/>
-							</svg>
-							<input class="campo-ricerca-testo" type="search" id="testata-campo" name="s"
-								value="<?php echo esc_attr( get_search_query() ); ?>"
-								placeholder="<?php esc_attr_e( 'Docente, tema, workshop', 'moi' ); ?>">
-						</div>
-						<input type="hidden" name="post_type" value="workshop">
-						<button class="campo-ricerca-invia" type="submit"><?php esc_html_e( 'Cerca', 'moi' ); ?></button>
-					</div>
-				</form>
-			</div>
-
 			<div class="testata-azioni">
 				<?php $lingue( 'testata-lingue' ); ?>
 
-				<?php // La lente: apre e chiude la barra di ricerca qui accanto (sul telefono sotto) ?>
+				<?php // Barra di ricerca (cerca nei racconti): nascosta; premendo la lente si allunga verso sinistra dalla lente ?>
+				<div class="testata-ricerca" id="testata-ricerca" hidden>
+					<form role="search" aria-label="<?php esc_attr_e( 'Cerca nei racconti', 'moi' ); ?>" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+						<label class="visually-hidden" for="testata-campo"><?php esc_html_e( 'Cerca nei racconti', 'moi' ); ?></label>
+						<div class="testata-riga">
+							<div class="campo-ricerca">
+								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+									<circle cx="10.5" cy="10.5" r="6.5"/>
+									<path d="M15.5 15.5L21 21"/>
+								</svg>
+								<input class="campo-ricerca-testo" type="search" id="testata-campo" name="s"
+									value="<?php echo esc_attr( get_search_query() ); ?>"
+									placeholder="<?php esc_attr_e( 'Docente, tema, workshop', 'moi' ); ?>">
+							</div>
+							<input type="hidden" name="post_type" value="workshop">
+							<button class="campo-ricerca-invia" type="submit"><?php esc_html_e( 'Cerca', 'moi' ); ?></button>
+						</div>
+					</form>
+				</div>
+
+				<?php // La lente: apre e chiude la barra di ricerca qui accanto (sul telefono si apre sotto l'header) ?>
 				<button class="testata-bottone testata-cerca" type="button" aria-expanded="false" aria-controls="testata-ricerca">
 					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
 						<circle cx="10.5" cy="10.5" r="6.5"/>

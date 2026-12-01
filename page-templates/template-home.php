@@ -58,8 +58,22 @@ $simbolo_tema = function ( $slug, $stato = '' ) use ( $temi, $cartella_img ) {
 <?php
 // id="content": qui arriva il link "Vai al contenuto" di Understrap (tabindex -1 per ricevere il focus).
 // <main>: il contenuto principale della pagina, per chi si muove tra le zone con il lettore di schermo
+// APERTURA (splash): data-apertura = indirizzo di js/splash.js, data-apertura-testi = i suoi testi tradotti.
+// Li legge js/custom.js (sezione APERTURA), che scarica splash.js solo alla prima visita.
+$testi_apertura = array(
+	'etichetta'   => __( 'Apertura di MOI 2026', 'moi' ),
+	'entra'       => __( 'Entra nel sito', 'moi' ),
+	'descrizione' => __( 'Matter of Identity 2026. Intensive workshop, 30 nov – 4 dic 2026, NABA Milano. Invio, Esc o un clic per entrare nel sito; Spazio ferma il movimento.', 'moi' ),
+	'caricamento' => __( 'Caricamento', 'moi' ),
+	'pausa'       => __( 'Movimento fermo', 'moi' ),
+	'ripresa'     => __( 'Movimento ripreso', 'moi' ),
+	'bottonePausa'    => __( 'Pausa', 'moi' ),
+	'bottoneRiprendi' => __( 'Riprendi', 'moi' ),
+);
 ?>
-<main class="wrapper template-home p-0" id="content" tabindex="-1">
+<main class="wrapper template-home p-0" id="content" tabindex="-1"
+	data-apertura="<?php echo esc_url( get_stylesheet_directory_uri() . '/js/splash.js?ver=' . moi_versione( '/js/splash.js' ) ); ?>"
+	data-apertura-testi="<?php echo esc_attr( wp_json_encode( $testi_apertura ) ); ?>">
 
 	<?php
 	/*

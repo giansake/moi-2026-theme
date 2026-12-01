@@ -63,7 +63,7 @@ $giorni = array(
 );
 
 // I team che raccontano i workshop: la chiave dà l'icona (img/team-copy.svg) e l'ancora
-// nella pagina Redazione (#team-copy). Se la pagina Redazione non c'è, la sezione non si vede.
+// nella sua sottopagina della Redazione (redazione/team-copy/). Se la pagina Redazione non c'è, la sezione non si vede.
 $team = array(
 	'copy'   => __( 'Team Copy', 'moi' ),
 	'social' => __( 'Team Social', 'moi' ),
@@ -208,7 +208,7 @@ $pagina_redazione = moi_pagina( 'redazione' );
 	<?php
 	/*
 	 * CHI RACCONTA: un link per ogni team, con la sua icona (decorativa) e il nome;
-	 * porta al team nella pagina Redazione. Sotto, il link a tutta la redazione.
+	 * porta alla sottopagina del team (redazione/team-…). Sotto, il link a tutta la redazione.
 	 */
 	?>
 	<?php if ( $pagina_redazione ) : ?>
@@ -218,7 +218,7 @@ $pagina_redazione = moi_pagina( 'redazione' );
 			<ul class="row row-cols-1 row-cols-md-3 row-cols-xl-5 g-3 list-unstyled mb-0">
 				<?php foreach ( $team as $chiave => $nome ) : ?>
 					<li class="col">
-						<a class="pagina-team-link d-flex align-items-center h-100" href="<?php echo esc_url( $pagina_redazione . '#team-' . $chiave ); ?>">
+						<a class="pagina-team-link d-flex align-items-center h-100" href="<?php echo esc_url( trailingslashit( $pagina_redazione ) . 'team-' . $chiave . '/' ); ?>">
 							<?php // L'icona del team: solo decorazione, il nome è scritto accanto ?>
 							<img class="pagina-team-icona flex-shrink-0"
 								src="<?php echo esc_url( $cartella_img . '/team-' . $chiave . '.svg' ); ?>"

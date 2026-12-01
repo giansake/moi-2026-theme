@@ -173,7 +173,7 @@ Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: 
 | 3 Organismi/Header/Desktop · /Mobile | `header.php` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem) |
 | 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `header.php` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; attuale: linea 3px |
 | 3 Organismi/Navigazione/Menu mobile aperto | `header.php` + `js/custom.js` | `.menu-mobile` `.menu-mobile-velo` `.menu-mobile-chiudi` `.menu-mobile-voci` `.menu-mobile-lingue` | voce 56px (3.5rem), rientro 24px; attuale: barra 4px |
-| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **dentro l'header**: da 768px nella barra, accanto ai bottoni, larga al massimo 560px (35rem) e si stringe se manca spazio; sul telefono una riga intera sotto logo e bottoni; campo e bottone 48px (3rem); focus con anello 3px staccato di 2px; etichetta `visually-hidden` |
+| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **allungandosi dalla lente** verso sinistra (0,3 s, curva del brand): il menu resta visibile e al massimo si sposta un po'. Larga 360px (22,5rem) sul tablet e 400px (25rem) su desktop; sul telefono scende sotto l'header a tutta larghezza; campo e bottone 44px (2,75rem); focus 3px staccato di 2px; etichetta `visually-hidden` |
 | 3 Organismi/Footer | `footer.php` | `.piede` `.piede-fascia` `.piede-colonne` `.piede-titolo` `.piede-elenco` `.piede-ferma` `.piede-legale` | fascia 72px (4.5rem); padding 40/16 → 48/32 → 48/64px |
 | 3 Organismi/Evidenza/Copertina | `page-templates/template-home.php` | `.home-copertina` `.home-copertina-titolo` `.home-copertina-workshop` | da 768px poster in scala: `--u: calc(100cqw / 834)` (tablet), `/ 1440` (desktop) |
 | 2 Molecole/Card/Giorno | `template-home.php` | `.card-giorno` `.card-giorno-pattern` `.card-giorno-nome` `.card-giorno-link` | alta 288px (18rem), padding 24px |
@@ -290,3 +290,26 @@ Stati dei controlli (uguali ovunque):
 | Sicurezza di base | niente generator, elenco utenti nascosto (API e sitemap), `.htaccess` che blocca .md/.json e le cartelle setup, docs, esercizi (solo Apache) |
 | Movimento e filtri | `movimento-fermo` e classe `js` messe da uno script nell’head; stato dei filtri scritto subito nel template: niente animazioni o salti all’apertura |
 | Card | nome del tema scritto per i lettori di schermo (`Tema: …`) |
+
+## 11. Apertura della Home (splash) · eccezione three.js
+
+**Eccezione approvata dal committente** alla regola “niente librerie esterne”: l’apertura della Home usa **three.js** (licenza MIT), solo come file locale nel tema (`js/vendor/three.module.min.js` + `js/vendor/three.core.min.js`, che il primo importa), **mai da CDN**. Vale solo per `js/splash.js`; il resto del sito resta JavaScript semplice.
+
+| Cosa | Regola |
+|---|---|
+| Quando | solo Home, solo alla prima visita (`localStorage` `moi-apertura` = `vista`); di nuovo con `?apertura=1` (link “Rivedi l’apertura” nel footer); mai con risparmio dati o senza WebGL 2 |
+| Caricamento | `js/custom.js` (sezione APERTURA) legge `data-apertura` su `<main>` e fa un `import()` di `js/splash.js`, che a sua volta scarica three.js: dalla seconda visita zero byte in più |
+| Aspetto | fondo bordeaux, stanza dei 13 moduli, lockup `img/lockup-poster.svg` sulla parete (testo anche per i lettori di schermo), bottone “Entra nel sito” in basso a destra (44px, bianco/bordeaux, hover arancio, premuto giallo, anello bianco 3px) |
+| Accessibilità | `role="dialog"` + `aria-modal`, pagina dietro `inert`; focus sul bottone; Invio, Esc o clic entrano, Spazio ferma; uscita in 600 ms con `var(--moi-curva)`, poi focus su “Vai al contenuto” (tastiera) o `<main>` |
+| Movimento fermo | `prefers-reduced-motion` o `.movimento-fermo`: un’immagine ferma, nessuna animazione |
+
+## 12. Sottopagine dei team
+
+| Cosa | Regola |
+|---|---|
+| Indirizzi | `/redazione/team-copy/`, `team-social`, `team-video`, `team-motion`, `team-web`, `team-supervisori` (figlie di Redazione) |
+| Template | `page-templates/template-team.php`: il team si riconosce dallo slug |
+| Struttura | intestazione bordeaux con icona e “← Tutta la redazione” → 3–4 composizioni grandi (media 60%, testo 40% da 1024px, lati alternati) → testo della pagina → galleria → racconti del team → gli altri team |
+| Cosa scrive il team | testo della pagina (con titoli H3 e blocco Galleria) e immagine in evidenza; finché manca, “Foto in arrivo” scritto (mai dentro un’immagine) |
+| Video | MP4 + WebM brevi (≤ 3 MB), senza audio, partono solo se il movimento è libero e sono sullo schermo; bottone visibile Pausa/Riproduci |
+| Moduli animati | solo transform e opacity, `var(--moi-curva)`, fermi con `.movimento-fermo` |

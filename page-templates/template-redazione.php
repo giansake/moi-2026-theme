@@ -20,38 +20,33 @@ get_header();
 $cartella_img = get_stylesheet_directory_uri() . '/img';
 
 // I sei team della redazione, nell'ordine del prototipo.
-// La chiave dà l'icona (img/team-copy.svg ...) e l'ancora (#team-copy);
-// "workshop" è l'indirizzo del racconto del team (workshop ITA-31 ... ITA-35), se c'è.
+// La chiave dà l'icona (img/team-copy.svg ...), l'ancora (#team-copy) e la pagina del team,
+// figlia di questa (redazione/team-copy, template page-templates/template-team.php).
+// Il racconto del team (un workshop) ora si trova nella pagina del team, sezione "Racconti del team".
 $team = array(
 	'copy'        => array(
 		'nome'        => __( 'Team Copy', 'moi' ),
 		'descrizione' => __( 'Scrive interviste, racconti e testi del sito in italiano e in inglese.', 'moi' ),
-		'workshop'    => 'matter-of-identity-team-copy',
 	),
 	'social'      => array(
 		'nome'        => __( 'Team Social', 'moi' ),
 		'descrizione' => __( 'Porta i racconti su Instagram e TikTok e riporta le persone sul sito.', 'moi' ),
-		'workshop'    => 'matter-of-identity-team-social',
 	),
 	'video'       => array(
 		'nome'        => __( 'Team Video', 'moi' ),
 		'descrizione' => __( 'Riprende, monta e sottotitola i video dei workshop.', 'moi' ),
-		'workshop'    => 'matter-of-identity-team-video',
 	),
 	'motion'      => array(
 		'nome'        => __( 'Team Motion', 'moi' ),
 		'descrizione' => __( 'Anima il titolo, i moduli e le aperture dei video.', 'moi' ),
-		'workshop'    => 'matter-of-identity-team-motion',
 	),
 	'web'         => array(
 		'nome'        => __( 'Team Web', 'moi' ),
 		'descrizione' => __( 'Progetta e sviluppa il sito in WordPress, accessibile e mobile first.', 'moi' ),
-		'workshop'    => 'matter-of-identity-team-web',
 	),
 	'supervisori' => array(
 		'nome'        => __( 'Team Supervisori', 'moi' ),
 		'descrizione' => __( 'Docenti che seguono la redazione e approvano le pubblicazioni.', 'moi' ),
-		'workshop'    => '',
 	),
 );
 ?>
@@ -95,7 +90,7 @@ $team = array(
 
 	<?php
 	/*
-	 * I TEAM: sei riquadri, ognuno con icona (decorativa), nome, cosa fa e link al racconto del team.
+	 * I TEAM: sei riquadri, ognuno con icona (decorativa), nome, cosa fa e link alla pagina del team.
 	 * Telefono: una colonna, icona accanto al testo. Tablet: due colonne.
 	 * Desktop: tre colonne, icona sopra il nome.
 	 */
@@ -107,8 +102,8 @@ $team = array(
 		<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-md-4 list-unstyled mb-0">
 			<?php foreach ( $team as $chiave => $gruppo ) : ?>
 				<?php
-				// Il racconto del team (un workshop): se non c'è, il riquadro resta senza link
-				$racconto_team = $gruppo['workshop'] ? get_page_by_path( $gruppo['workshop'], OBJECT, 'workshop' ) : null;
+				// La pagina del team (figlia di Redazione): se non c'è ancora, il riquadro resta senza link
+				$pagina_team = get_page_by_path( 'redazione/team-' . $chiave );
 				?>
 				<li class="col" id="team-<?php echo esc_attr( $chiave ); ?>">
 					<article class="card-team d-flex h-100">
@@ -119,9 +114,9 @@ $team = array(
 						<div class="card-team-testi">
 							<h3 class="card-team-nome"><?php echo esc_html( $gruppo['nome'] ); ?></h3>
 							<p class="card-team-descrizione"><?php echo esc_html( $gruppo['descrizione'] ); ?></p>
-							<?php if ( $racconto_team ) : ?>
-								<a class="card-team-link" href="<?php echo esc_url( get_permalink( $racconto_team ) ); ?>">
-									<?php esc_html_e( 'Il racconto del team', 'moi' ); ?><span class="visually-hidden">: <?php echo esc_html( $gruppo['nome'] ); ?></span>
+							<?php if ( $pagina_team ) : ?>
+								<a class="card-team-link" href="<?php echo esc_url( get_permalink( $pagina_team ) ); ?>">
+									<?php esc_html_e( 'Il lavoro del team', 'moi' ); ?><span class="visually-hidden">: <?php echo esc_html( $gruppo['nome'] ); ?></span>
 									<span aria-hidden="true">→</span>
 								</a>
 							<?php endif; ?>
