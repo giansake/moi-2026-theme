@@ -203,8 +203,10 @@ textarea {
   font-weight: 700;
   line-height: 24px;
 }
+/* "Menu": icona a 3 file di quadratini (come i moduli) + parola, 8px tra le due */
 .testata-apri-menu {
-  padding: 0 16px;
+  gap: 8px;
+  padding: 0 14px;
 }
 
 /* Bottoni: arancio col mouse (solo dove esiste il mouse), giallo quando premuti o aperti,
@@ -237,7 +239,18 @@ textarea {
 .testata-ricerca {
   order: 3;
   flex-basis: 100%;
-  padding-bottom: 16px;
+  padding-bottom: 12px;
+}
+
+/* Campo e bottone nell'header: alti 48px (3rem), bottone stretto, lente più vicina al testo */
+.testata-ricerca .campo-ricerca {
+  min-height: 48px;
+  gap: 12px;
+  padding: 0 12px;
+}
+.testata-ricerca .campo-ricerca-invia {
+  min-height: 48px;
+  padding: 0 16px;
 }
 .testata-riga {
   display: flex;
@@ -439,15 +452,11 @@ textarea {
   .testata-cerca-aperta .testata-menu {
     display: none;
   }
+  /* Larga al massimo 560px (35rem): proporzionata all'header, centrata tra logo e bottoni */
   .testata-ricerca {
     order: 0;
-    flex: 1;
-    flex-basis: auto;
+    flex: 0 1 560px;
     padding-bottom: 0;
-  }
-  .testata-ricerca .campo-ricerca,
-  .testata-ricerca .campo-ricerca-invia {
-    min-height: 48px;
   }
 
   /* Voci del menu: 14px grassetto, riquadro alto 40px, 16px tra una e l'altra */
@@ -1171,14 +1180,15 @@ p.piede-lingue,
   transition: transform 0.4s var(--moi-curva);
 }
 
-/* Mouse sopra o tastiera: il modulo gira di un quarto, come una casella del poster.
-   Premuto: si stringe un attimo */
+/* Mouse sopra o tastiera: il modulo si rimpicciolisce a metà mentre gira di un quarto
+   (molti moduli sono simmetrici: la sola rotazione non si vedeva); togliendo il mouse
+   torna grande con la stessa curva. Premuto: torna intero per mostrare i colori premuti */
 .card-racconto:hover .card-racconto-simbolo,
 .card-racconto:focus-visible .card-racconto-simbolo {
-  transform: scale(1.03) rotate(90deg);
+  transform: scale(0.5) rotate(90deg);
 }
 .card-racconto:active .card-racconto-simbolo {
-  transform: scale(0.94) rotate(90deg);
+  transform: scale(1.03);
 }
 
 /* Mouse sopra: la card si alza un poco e l'ombra si allarga, il titolo si sottolinea */
@@ -1254,10 +1264,10 @@ p.piede-lingue,
 }
 .card-tema:hover .card-tema-simbolo,
 .card-tema:focus-visible .card-tema-simbolo {
-  transform: rotate(90deg);
+  transform: scale(0.5) rotate(90deg);
 }
 .card-tema:active .card-tema-simbolo {
-  transform: rotate(90deg) scale(0.88);
+  transform: none;
 }
 
 /* Il nome del tema: 16/24 grassetto, righe bilanciate */

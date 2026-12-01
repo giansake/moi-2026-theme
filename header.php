@@ -55,6 +55,10 @@ $lingue = function ( $classe ) {
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<?php // Favicon: modulo "Più con angoli" su bordeaux (SVG per i browser, PNG 180px per iPhone) ?>
+	<link rel="icon" href="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/favicon.svg' ); ?>" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/favicon-180.png' ); ?>">
+	<meta name="theme-color" content="#561317">
 	<?php wp_head(); ?>
 </head>
 
@@ -110,6 +114,11 @@ $lingue = function ( $classe ) {
 
 				<?php // Telefono e tablet: apre il menu mobile ?>
 				<button class="testata-bottone testata-apri-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">
+					<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false">
+						<rect x="0" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="14" y="1" width="4" height="4"/>
+						<rect x="0" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/><rect x="14" y="7" width="4" height="4"/>
+						<rect x="0" y="13" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><rect x="14" y="13" width="4" height="4"/>
+					</svg>
 					<?php esc_html_e( 'Menu', 'moi' ); ?>
 				</button>
 			</div>
