@@ -10,7 +10,7 @@
  * Indice
  * 1. CSS e JS: Understrap (Bootstrap) + i nostri custom.css e custom.js
  * 2. Impostazioni di base del tema
- * 3. Contenuti: workshop, tipo
+ * 3. Contenuti: workshop, tipo, tema
  * 4. Protezione se il plugin dei campi manca
  */
 
@@ -73,10 +73,13 @@ add_action( 'after_setup_theme', 'moi_setup' );
 
 
 /* -------------------------------------------------------------------------
- * 3. Contenuti: workshop, tipo
+ * 3. Contenuti: workshop, tipo, tema
  *
  * Dal 2026 il sito racconta solo i workshop di Milano (Roma ha un sito suo),
  * quindi non c'è più la tassonomia "città".
+ * Il "tema" è una delle 10 macrocategorie ufficiali di MOI 2026
+ * (Mondi possibili, Identità in movimento...): i termini li crea
+ * setup/workshop-ufficiali.php.
  * ---------------------------------------------------------------------- */
 
 function moi_contenuti() {
@@ -124,6 +127,26 @@ function moi_contenuti() {
 			'rewrite'           => array( 'slug' => 'tipo' ),
 		)
 	);
+
+	// Tema: le 10 macrocategorie ufficiali. Indirizzo: /tema/mondi-possibili/
+	register_taxonomy(
+		'tema',
+		'workshop',
+		array(
+			'labels'            => array(
+				'name'          => 'Temi',
+				'singular_name' => 'Tema',
+				'all_items'     => 'Tutti i temi',
+				'edit_item'     => 'Modifica tema',
+				'add_new_item'  => 'Aggiungi tema',
+			),
+			'public'            => true,
+			'hierarchical'      => true,
+			'show_in_rest'      => true,
+			'show_admin_column' => true,
+			'rewrite'           => array( 'slug' => 'tema' ),
+		)
+	);
 }
 add_action( 'init', 'moi_contenuti' );
 
@@ -134,12 +157,12 @@ function moi_attivazione() {
 }
 add_action( 'after_switch_theme', 'moi_attivazione' );
 
-// Elenchi di workshop (archivio, tipo): tutti in una pagina, in ordine alfabetico.
+// Elenchi di workshop (archivio, tipo, tema): tutti in una pagina, in ordine alfabetico.
 function moi_tutti_i_workshop( $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {
 		return;
 	}
-	if ( $query->is_post_type_archive( 'workshop' ) || $query->is_tax( 'tipo' ) ) {
+	if ( $query->is_post_type_archive( 'workshop' ) || $query->is_tax( array( 'tipo', 'tema' ) ) ) {
 		$query->set( 'posts_per_page', -1 );
 		$query->set( 'orderby', 'title' );
 		$query->set( 'order', 'ASC' );
@@ -147,9 +170,9 @@ function moi_tutti_i_workshop( $query ) {
 }
 add_action( 'pre_get_posts', 'moi_tutti_i_workshop' );
 
-// Le pagine di un tipo usano lo stesso template dell'archivio workshop.
+// Le pagine di un tipo o di un tema usano lo stesso template dell'archivio workshop.
 function moi_template_tipo( $template ) {
-	if ( is_tax( 'tipo' ) ) {
+	if ( is_tax( array( 'tipo', 'tema' ) ) ) {
 		return get_stylesheet_directory() . '/archive-workshop.php';
 	}
 	return $template;

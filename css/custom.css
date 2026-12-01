@@ -67,6 +67,11 @@ textarea {
    COPPIA 1 · Header, menu, footer
    -------------------------------------------------------------------------- */
 
+/* Il footer di Understrap ("Proudly powered by WordPress | Tema...") non si vede:
+   il footer vero del sito MOI lo costruisce la Coppia 1 */
+#wrapper-footer {
+  display: none;
+}
 
 
 /* --------------------------------------------------------------------------
@@ -130,10 +135,65 @@ textarea {
    HOME · Template Home (page-templates/template-home.php)
    -------------------------------------------------------------------------- */
 
-/* MOBILE FIRST: le regole qui sotto valgono per il telefono.
-   Il desktop arriva più in basso, dentro @media (min-width: 768px). */
+/* MOBILE FIRST: in ogni blocco prima le regole per il telefono,
+   poi TABLET in @media (min-width: 768px), poi DESKTOP in @media (min-width: 1200px). */
 
-/* Copertina (telefono): blocco bianco alto almeno 440px, testi in alto e moduli in fondo */
+
+/* ---- Parti comuni a tutte le sezioni ---- */
+
+/* Spazio intorno alle sezioni: 32px sopra e sotto e 16px ai lati sul telefono,
+   32px su tablet, 64px su desktop */
+.home-sezione {
+  padding: 32px 16px;
+}
+
+/* Titolo di sezione ("Ultimi racconti", "Esplora per tema"): 24px, grassetto, lettere un po' strette */
+.home-sezione-titolo {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  color: #231f20;
+  margin: 0;
+}
+
+/* Le card della Home sono link interi: testo sempre rosso scuro e mai sottolineato tutto
+   (senza questa regola Bootstrap colorerebbe di blu i testi al passaggio del mouse) */
+.card-giorno,
+.card-giorno:hover,
+.card-racconto,
+.card-racconto:hover,
+.card-tema,
+.card-tema:hover {
+  color: #561317;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .home-sezione {
+    padding: 32px;
+  }
+  .home-sezione-titolo {
+    font-size: 28px;
+    letter-spacing: -0.75px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-sezione {
+    padding: 64px;
+  }
+  .home-sezione-titolo {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -1px;
+  }
+}
+
+
+/* ---- COPERTINA ---- */
+
+/* Telefono: blocco bianco alto almeno 440px, testi in alto e fascia di moduli in fondo */
 .home-copertina {
   min-height: 440px;
   padding: 16px 16px 17px;
@@ -150,7 +210,7 @@ textarea {
   margin: 0 0 16px;
 }
 
-/* "Intensive workshop" e date: rosso scuro MOI, grassetto pieno, maiuscolo */
+/* "Intensive workshop" e date: rosso scuro MOI, extra grassetto, maiuscolo */
 .home-copertina-date {
   color: #561317;
   font-weight: 800;
@@ -158,15 +218,15 @@ textarea {
   text-transform: uppercase;
 }
 
-/* "Intensive workshop": 28px, allineato a sinistra, 13px di spazio sotto */
+/* "Intensive workshop": 28px, 13px di spazio sotto */
 .home-copertina-workshop {
   font-size: 28px;
   letter-spacing: 0.01em;
   margin: 0 0 13px;
 }
 
-/* Le date: 17px, allineate a destra della colonna */
-.home-copertina-giorni {
+/* "30 nov – 4 dic": 17px, allineato a destra della colonna */
+.home-copertina-periodo {
   font-size: 17px;
   letter-spacing: 0.01em;
   text-align: right;
@@ -187,8 +247,8 @@ textarea {
   margin: auto -16px 0;
 }
 
-/* DESKTOP (da 768px): copertina alta 480px, moduli su tutto lo sfondo,
-   titolo in alto a sinistra e date in basso a destra */
+/* Tablet: alta 480px, moduli su tutto lo sfondo (attaccati a sinistra, come in Figma),
+   titolo in alto a sinistra a 48px dall'alto, date in basso a destra, 32px dai lati */
 @media (min-width: 768px) {
   .home-copertina {
     height: 480px;
@@ -201,13 +261,14 @@ textarea {
     height: 100%;
     margin: 0;
     object-fit: cover;
+    object-position: left center;
   }
   .home-copertina-contenuto {
     position: relative;
     z-index: 1;
     max-width: none;
     height: 100%;
-    padding: 64px 56px;
+    padding: 48px 32px 58px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -223,22 +284,25 @@ textarea {
   .home-copertina-workshop {
     font-size: 40px;
     max-width: 260px;
-    margin-left: auto;
-    margin-bottom: 18px;
+    margin: 0 0 18px auto;
   }
-  .home-copertina-giorni {
+  .home-copertina-periodo {
     font-size: 24px;
   }
 }
 
-
-/* GIORNO PER GIORNO (telefono): sezione con 32px sopra e sotto, 16px ai lati */
-.home-giorni {
-  padding: 32px 16px;
+/* Desktop: margini più ampi, 64px sopra e sotto, 56px ai lati */
+@media (min-width: 1200px) {
+  .home-copertina-contenuto {
+    padding: 64px 56px;
+  }
 }
 
+
+/* ---- GIORNO PER GIORNO ---- */
+
 /* La fila di card: scorre in orizzontale, 16px tra una card e l'altra,
-   e si ferma sempre all'inizio di una card (scroll-snap) */
+   si ferma sempre all'inizio di una card (scroll-snap), arriva fino ai bordi dello schermo */
 .home-giorni-lista {
   gap: 16px;
   overflow-x: auto;
@@ -249,7 +313,7 @@ textarea {
   scrollbar-width: none;
 }
 
-/* Su telefono la barra di scorrimento non si vede (si scorre col dito) */
+/* La barra di scorrimento non si vede (si scorre col dito) */
 .home-giorni-lista::-webkit-scrollbar {
   display: none;
 }
@@ -265,7 +329,6 @@ textarea {
   height: 288px;
   padding: 24px;
   background-color: #fff;
-  color: #561317;
 }
 
 /* Il pattern riempie la card dietro ai testi */
@@ -274,14 +337,14 @@ textarea {
   height: 100%;
 }
 
-/* Il nome del giorno: grande, 36px, grassetto */
+/* Il nome del giorno: 36px, grassetto */
 .card-giorno-nome {
   font-size: 36px;
   font-weight: 700;
   line-height: 1.22;
 }
 
-/* "Racconti del giorno →": piccolo, grassetto, 8px di spazio sopra e sotto */
+/* "Racconti del giorno →": 14px, grassetto, 8px di spazio sopra e sotto */
 .card-giorno-link {
   font-size: 14px;
   font-weight: 700;
@@ -290,17 +353,23 @@ textarea {
   margin-top: 4px;
 }
 
-/* Al passaggio del mouse (o con la tastiera) il testo del link si sottolinea */
+/* Mouse sopra o tastiera: "Racconti del giorno" si sottolinea */
 .card-giorno:hover .card-giorno-link,
 .card-giorno:focus-visible .card-giorno-link {
   text-decoration: underline;
 }
 
-/* DESKTOP (da 1200px): spazio di 64px e le cinque card affiancate, larghe uguali */
-@media (min-width: 1200px) {
-  .home-giorni {
-    padding: 64px;
+/* Tablet: la fila arriva ai bordi con 32px di spazio */
+@media (min-width: 768px) {
+  .home-giorni-lista {
+    margin: 0 -32px;
+    padding: 0 32px;
+    scroll-padding-left: 32px;
   }
+}
+
+/* Desktop: le cinque card stanno affiancate, larghe uguali, niente scorrimento */
+@media (min-width: 1200px) {
   .home-giorni-lista {
     overflow-x: visible;
     margin: 0;
@@ -317,29 +386,18 @@ textarea {
 }
 
 
-/* ULTIMI RACCONTI (telefono): 32px sopra e sotto, 16px ai lati */
-.home-racconti {
-  padding: 32px 16px;
-}
+/* ---- ULTIMI RACCONTI ---- */
 
-/* Titolo e link "Tutti i racconti": uno sotto l'altro, 16px tra i due, 24px sotto */
+/* Titolo e link "Tutti i racconti": uno sotto l'altro sul telefono, sulla stessa riga
+   da tablet in su (link a destra); 16px tra i due, 24px sotto */
 .home-racconti-testa {
   gap: 16px;
   margin-bottom: 24px;
 }
 
-/* "Ultimi racconti": 24px, grassetto, lettere un po' strette */
-.home-racconti-titolo {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 32px;
-  letter-spacing: -0.5px;
-  color: #231f20;
-  margin: 0;
-}
-
-/* "Tutti i racconti →": piccolo, grassetto, sottolineato */
-.home-racconti-tutti {
+/* "Tutti i racconti →": 14px, grassetto, sempre sottolineato e scuro */
+.home-racconti-tutti,
+.home-racconti-tutti:hover {
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -347,11 +405,12 @@ textarea {
   text-decoration: underline;
 }
 
-/* La card del racconto: bordo sottile rosso scuro, testo rosso scuro */
+/* La card del racconto: bianca, bordo sottile, ombra sfumata che la stacca dal fondo */
 .card-racconto {
   border: 1px solid #561317;
   background-color: #fff;
-  color: #561317;
+  box-shadow: 0 2px 6px rgba(35, 31, 32, 0.08), 0 8px 24px rgba(35, 31, 32, 0.10);
+  transition: box-shadow 0.2s, transform 0.2s;
 }
 
 /* La copertina: alta 240px, grigio chiaro finché l'immagine non arriva */
@@ -365,24 +424,41 @@ textarea {
   object-fit: cover;
 }
 
-/* La barra in basso: alta 96px, 20px a sinistra, linea spessa 4px sotto */
+/* La barra in basso: alta 96px, testi a 20px dal bordo sinistro */
 .card-racconto-barra {
   min-height: 96px;
   gap: 16px;
   padding-left: 20px;
-  border-bottom: 4px solid #561317;
+  transition: background-color 0.2s;
 }
 
-/* Il titolo del racconto: 16px grassetto, 4px di spazio sotto */
+/* I testi della barra: possono restringersi (serve per i puntini);
+   se la card non ha il simbolo del tema, 20px di spazio anche a destra */
+.card-racconto-testi {
+  min-width: 0;
+}
+.card-racconto-testi:last-child {
+  padding-right: 20px;
+}
+
+/* Il titolo del racconto: 16px grassetto, al massimo 2 righe poi i puntini
+   (i titoli ufficiali possono essere lunghissimi), 4px di spazio sotto */
 .card-racconto-titolo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
   margin: 0 0 4px;
 }
 
-/* Tipo, docenti e date: 12px */
+/* Tema, tipo, docenti e date: 12px, una riga sola poi i puntini */
 .card-racconto-meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: 12px;
   line-height: 16px;
   margin: 0;
@@ -393,59 +469,66 @@ textarea {
   content: " · ";
 }
 
-/* Il simbolo del tema: largo 96px, alto 92px per fermarsi sopra la linea spessa
-   (il modulo è ritagliato di 2px sopra e sotto, come in Figma) */
+/* Il simbolo del tema: quadrato di 96px attaccato al bordo destro */
 .card-racconto-simbolo {
   width: 96px;
-  height: 92px;
-  object-fit: cover;
-  align-self: flex-start;
+  height: 96px;
 }
 
-/* Al passaggio del mouse (o con la tastiera) il titolo si sottolinea */
+/* Mouse sopra: la card si alza un poco e l'ombra si allarga, il titolo si sottolinea */
+.card-racconto:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(35, 31, 32, 0.10), 0 16px 36px rgba(35, 31, 32, 0.16);
+}
 .card-racconto:hover .card-racconto-titolo,
-.card-racconto:focus-visible .card-racconto-titolo {
+.card-racconto:focus-visible .card-racconto-titolo,
+.card-racconto:active .card-racconto-titolo {
   text-decoration: underline;
 }
 
-/* DESKTOP (da 1200px): 64px di spazio, titolo più grande */
-@media (min-width: 1200px) {
-  .home-racconti {
-    padding: 64px;
+/* Card raggiunta con la tastiera: contorno rosso scuro di 3px, staccato di 2px */
+.card-racconto:focus-visible {
+  outline: 3px solid #561317;
+  outline-offset: 2px;
+}
+
+/* Card premuta: torna giù, l'ombra si stringe e la barra diventa gialla */
+.card-racconto:active {
+  transform: none;
+  box-shadow: 0 1px 4px rgba(35, 31, 32, 0.12);
+}
+.card-racconto:active .card-racconto-barra {
+  background-color: #fab516;
+}
+
+/* Chi ha chiesto meno movimento nel sistema: la card non si sposta */
+@media (prefers-reduced-motion: reduce) {
+  .card-racconto,
+  .card-racconto-barra {
+    transition: none;
   }
-  .home-racconti-titolo {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1px;
+  .card-racconto:hover {
+    transform: none;
   }
 }
 
 
-/* ESPLORA PER TEMA (telefono): sfondo rosa chiarissimo, 32px sopra e sotto, 16px ai lati */
+/* ---- ESPLORA PER TEMA ---- */
+
+/* Sfondo rosa chiarissimo per tutta la sezione */
 .home-temi {
-  padding: 32px 16px;
   background-color: #f8f1f2;
 }
 
-/* "Esplora per tema": stesso stile del titolo "Ultimi racconti", 24px di spazio sotto */
-.home-temi-titolo {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 32px;
-  letter-spacing: -0.5px;
-  color: #231f20;
-  margin: 0 0 24px;
-}
-
-/* La frase sotto il titolo: 16px, grigio caldo, 24px di spazio sotto */
+/* La frase sotto il titolo: 16px, grigio caldo, 24px sopra e sotto */
 .home-temi-intro {
   font-size: 16px;
   line-height: 24px;
   color: #6b5e62;
-  margin: 0 0 24px;
+  margin: 24px 0;
 }
 
-/* Il riquadro del tema: bianco, angoli arrotondati di 8px, alto almeno 140px,
+/* Il riquadro del tema: bianco, angoli di 8px, alto almeno 140px,
    simbolo e nome uno sotto l'altro con 12px tra i due */
 .card-tema {
   min-height: 140px;
@@ -453,7 +536,6 @@ textarea {
   padding: 24px 16px;
   border-radius: 8px;
   background-color: #fff;
-  color: #561317;
 }
 
 /* Il simbolo del tema: quadrato di 32px */
@@ -469,23 +551,14 @@ textarea {
   line-height: 24px;
 }
 
-/* Al passaggio del mouse (o con la tastiera) il nome si sottolinea */
+/* Mouse sopra o tastiera: il nome si sottolinea */
 .card-tema:hover .card-tema-nome,
 .card-tema:focus-visible .card-tema-nome {
   text-decoration: underline;
 }
 
-/* DESKTOP (da 1200px): 64px di spazio, titolo più grande,
-   riquadri alti 120px con il simbolo accanto al nome */
+/* Desktop: riquadri alti 120px con il simbolo accanto al nome */
 @media (min-width: 1200px) {
-  .home-temi {
-    padding: 64px;
-  }
-  .home-temi-titolo {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1px;
-  }
   .card-tema {
     min-height: 120px;
     gap: 16px;
@@ -493,6 +566,67 @@ textarea {
   .card-tema-nome {
     font-size: 18px;
     padding-top: 4px;
+  }
+}
+
+
+/* ---- TORNA SU ---- */
+
+/* Cerchio scuro di 48px fisso in basso a destra (32px dal fondo, 16px dal lato sul telefono).
+   All'inizio è invisibile: compare con una dissolvenza di 200 ms quando JS aggiunge "torna-su-visibile" */
+.torna-su {
+  position: fixed;
+  right: 16px;
+  bottom: 32px;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #231f20;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s, background-color 0.2s;
+}
+
+/* Dopo uno schermo di scorrimento il cerchio si vede */
+.torna-su-visibile {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mouse sopra: arancione. Premuto: giallo. La freccia resta bianca */
+.torna-su:hover {
+  background-color: #f38023;
+  color: #fff;
+}
+.torna-su:active {
+  background-color: #fab516;
+  color: #fff;
+}
+
+/* Tastiera: anello bianco di 3px con un contorno scuro intorno,
+   così si vede sia sui fondi chiari sia sul bordeaux */
+.torna-su:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px #231f20;
+}
+
+/* Tablet e desktop: 32px anche dal lato */
+@media (min-width: 768px) {
+  .torna-su {
+    right: 32px;
+  }
+}
+
+/* Chi ha chiesto meno movimento nel sistema: niente dissolvenza */
+@media (prefers-reduced-motion: reduce) {
+  .torna-su {
+    transition: none;
   }
 }
 

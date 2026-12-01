@@ -53,4 +53,31 @@ document.addEventListener('DOMContentLoaded', function () {
      COPPIA 5 · Singolo workshop
      ------------------------------------------------------------------------ */
 
+
+  /* ------------------------------------------------------------------------
+     HOME · Template Home: pulsante "torna su"
+     ------------------------------------------------------------------------ */
+
+  // Il cerchio "torna su": compare dopo uno schermo di scorrimento.
+  // Al clic la pagina risale e il focus va sul link "Vai al contenuto",
+  // così chi usa la tastiera riparte dall'inizio.
+  var tornaSu = document.querySelector('.torna-su');
+  if (tornaSu) {
+    var aggiornaTornaSu = function () {
+      tornaSu.classList.toggle('torna-su-visibile', window.scrollY > window.innerHeight);
+    };
+    window.addEventListener('scroll', aggiornaTornaSu, { passive: true });
+    aggiornaTornaSu();
+
+    tornaSu.addEventListener('click', function (evento) {
+      evento.preventDefault();
+      var menoMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: menoMovimento ? 'auto' : 'smooth' });
+      var vaiAlContenuto = document.querySelector('.skip-link');
+      if (vaiAlContenuto) {
+        vaiAlContenuto.focus({ preventScroll: true });
+      }
+    });
+  }
+
 });

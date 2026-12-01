@@ -4,6 +4,8 @@
   ma Polylang lo legge allo stesso modo.
 
   custom-types / taxonomies: workshop e tipo hanno una versione per lingua.
+  Il tema no (translate="0"): i 10 temi ufficiali sono gli stessi in tutte le lingue
+  e il workshop inglese resta nello stesso tema dell'italiano.
 
   custom-fields: cosa succede ai campi quando si crea la versione inglese.
     copy       copiato e poi tenuto uguale: si cambia una foto in italiano,
@@ -17,6 +19,7 @@
     </custom-types>
     <taxonomies>
         <taxonomy translate="1">tipo</taxonomy>
+        <taxonomy translate="0">tema</taxonomy>
     </taxonomies>
     <custom-fields>
         <custom-field action="copy">copertina</custom-field>
