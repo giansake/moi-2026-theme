@@ -160,7 +160,7 @@ Quando si attiverà il dark: `@media (prefers-color-scheme: dark)` che cambia so
 |---|---|---|
 | Riposo | colori del tema | `img/tema-NN.svg` · `.simbolo-riposo` |
 | Hover e tastiera | ruota di un quarto, 0.4s, `var(--moi-curva)` | `transform: rotate(90deg)` |
-| Premuto | fondo giallo; forma principale bordeaux, forme secondarie rosa `#F182B3`; il quadrato di fondo sparisce | `img/tema-NN-premuto.svg` · `.simbolo-premuto` (si vede con `:active`) |
+| Premuto | fondo giallo; forma principale bordeaux, forme secondarie rosa `#F182B3`; il quadrato di fondo sparisce (09: il quadratino centrale prende il colore del fondo) | `img/tema-NN-premuto.svg` · `.simbolo-premuto` (si vede con `:active`) |
 
 Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: il simbolo è decorativo (`alt=""`) e il nome del tema è sempre scritto accanto.
 
@@ -173,11 +173,11 @@ Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: 
 | 3 Organismi/Header/Desktop · /Mobile | `header.php` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem) |
 | 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `header.php` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; attuale: linea 3px |
 | 3 Organismi/Navigazione/Menu mobile aperto | `header.php` + `js/custom.js` | `.menu-mobile` `.menu-mobile-velo` `.menu-mobile-chiudi` `.menu-mobile-voci` `.menu-mobile-lingue` | voce 56px (3.5rem), rientro 24px; attuale: barra 4px |
-| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | campo e bottone 56px (3.5rem), bordo 2px, raggio 8px; in Home si apre **sotto la copertina** (`.testata-ricerca-home`, JS la sposta lì), nelle altre pagine sotto l'header |
+| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **dentro l'header, lunga**: su desktop al posto del menu (campo e bottone 48px · 3rem), su telefono e tablet una riga intera sotto logo e bottoni (56px · 3.5rem); etichetta `visually-hidden` |
 | 3 Organismi/Footer | `footer.php` | `.piede` `.piede-fascia` `.piede-colonne` `.piede-titolo` `.piede-elenco` `.piede-ferma` `.piede-legale` | fascia 72px (4.5rem); padding 40/16 → 48/32 → 48/64px |
 | 3 Organismi/Evidenza/Copertina | `page-templates/template-home.php` | `.home-copertina` `.home-copertina-titolo` `.home-copertina-workshop` | da 768px poster in scala: `--u: calc(100cqw / 834)` (tablet), `/ 1440` (desktop) |
 | 2 Molecole/Card/Giorno | `template-home.php` | `.card-giorno` `.card-giorno-pattern` `.card-giorno-nome` `.card-giorno-link` | alta 288px (18rem), padding 24px |
-| 2 Molecole/Card/Workshop | `template-home.php`, `snippets/card-workshop.php` | `.card-racconto` `.card-racconto-immagine` `.card-racconto-barra` `.card-racconto-titolo` `.card-racconto-docenti` `.card-racconto-simbolo` | immagine 240px (15rem), barra 96px (6rem), bordo 1px; sotto il titolo **solo il docente** |
+| 2 Molecole/Card/Workshop | `template-home.php`, `snippets/card-workshop.php` | `.card-racconto` `.card-racconto-immagine` `.card-racconto-barra` `.card-racconto-titolo` `.card-racconto-docenti` `.card-racconto-simbolo` | immagine 240px (15rem), barra 96px (6rem), bordo 1px; sotto il titolo **solo i docenti** (2 o più: separati da virgola, una riga con i puntini) |
 | 1 Atomi/Etichetta tema (tessera) | `template-home.php` | `.card-tema` `.card-tema-simbolo` `.card-tema-nome` | simbolo 32px (2rem); mobile nome accanto, tablet su 2 righe, desktop 18px (1.125rem) con le maiuscole allineate al bordo alto del quadratino (`text-box: trim-both cap alphabetic`); premuto: fondo giallo |
 | 1 Atomi/Simbolo tema | `template-home.php` | `.simbolo-riposo` `.simbolo-premuto` | 96px (6rem) nella card, 32px (2rem) nella tessera; 3 stati |
 | 1 Atomi/Navigazione/Torna su | `template-home.php` + `js/custom.js` | `.torna-su` `.torna-su-visibile` `.torna-su-parte` | 48px (3rem), fisso a 32px dal fondo, 16px dal lato |
@@ -192,6 +192,26 @@ Stati dei controlli (uguali ovunque):
 | Premuto / aperto | fondo giallo | `:active`, `[aria-expanded="true"]` |
 | Tastiera | contorno 3px bordeaux, staccato 2px | `:focus-visible { outline: 3px solid var(--moi-bordeaux); outline-offset: 2px; }` |
 | Pagina attuale | linea 3px (desktop) o barra 4px (mobile) | `[aria-current="page"]` |
+
+### Pagine
+
+| Pagina | File | Regole |
+|---|---|---|
+| Articolo | `single-workshop.php` | occhiello → H1 → sottotitolo → firma → “Come vuoi leggerlo?” (`role="tablist"`) → corpo in colonna 680px (42.5rem), 20/32px (1.25/2rem) → racconti vicini |
+| Archivio e risultati | `archive-workshop.php`, `snippets/card-workshop.php` (ricerca: `search.php` da progettare) | filtri a chip alti 44px con `aria-pressed`; conteggio con `aria-live`; con zero risultati frase chiara + “Togli i filtri” |
+| Pagina del tema | stesso template dell’archivio (tassonomia `tema`) | header animato del tema, H1 = nome del tema, stessa griglia |
+| Chi siamo · Redazione | pagina WordPress (da creare) | indice con ancore, 6 team (icona + nome), foto con alt, sezione sull’uso dell’AI |
+
+### Contenuti
+
+| Cosa | Regola |
+|---|---|
+| Titoli | maiuscola solo all’inizio, niente punto finale |
+| Date | `30 nov – 4 dic 2026` (mesi abbreviati minuscoli, trattino lungo) |
+| Docenti | Nome Cognome; più docenti separati da virgola |
+| Link e bottoni | il link dice dove porta (“Tutti i racconti →”), il bottone è un verbo breve |
+| Immagini | card 4:3, apertura 16:9, colonna 3:2, gallerie 4:5 e 1:1; WebP o JPG max 1920px; alt obbligatorio; didascalia e credito; niente testo dentro |
+| Video e audio | MP4 dalla libreria media, sottotitoli IT/EN, trascrizione, mai autoplay con audio; niente YouTube o Vimeo |
 
 ---
 
