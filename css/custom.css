@@ -13,7 +13,7 @@
 
 
 /* --------------------------------------------------------------------------
-   GENERALE · solo docente
+   GENERALE · solo chi insegna
    -------------------------------------------------------------------------- */
 
 /* Il testo del sito: colore e interlinea un po' più ariosa di Bootstrap */
@@ -87,7 +87,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   CINESE · solo docente
+   CINESE · solo chi insegna
    Quando la pagina è in cinese (<html lang="zh-...">) usiamo i font
    di sistema cinesi: un font cinese da scaricare peserebbe troppo.
    -------------------------------------------------------------------------- */

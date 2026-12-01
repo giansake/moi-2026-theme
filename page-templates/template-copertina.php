@@ -12,7 +12,7 @@
  * CSS: css/custom.css, sezione "Template Copertina"
  */
 
-// Parte alta del sito: <head>, logo, menu. Arriva da Understrap (header.php del tema padre).
+// Parte alta del sito: <head>, logo, menu. Arriva da Understrap (header.php del tema base).
 get_header();
 ?>
 
@@ -60,5 +60,5 @@ get_header();
 </div>
 
 <?php
-// Parte bassa del sito: footer e script. Arriva da Understrap (footer.php del tema padre).
+// Parte bassa del sito: footer e script. Arriva da Understrap (footer.php del tema base).
 get_footer();

@@ -1,11 +1,11 @@
 <?php
 /**
- * MOI 2026: funzioni del tema figlio.
+ * MOI 2026: funzioni del tema MOI (costruito sul tema base Understrap).
  *
- * QUESTO FILE LO GESTISCE SOLO IL DOCENTE.
+ * QUESTO FILE LO GESTISCE SOLO CHI INSEGNA.
  * Qui si decide quali file CSS e JS vengono caricati
  * e quali contenuti esistono (workshop, tipo).
- * Se serve una modifica, chiedila al docente.
+ * Se serve una modifica, chiedila a chi insegna.
  *
  * Indice
  * 1. CSS e JS: Understrap (Bootstrap) + i nostri custom.css e custom.js
@@ -27,14 +27,14 @@ defined( 'ABSPATH' ) || exit;
  *   js/custom.js              il NOSTRO JS
  * ---------------------------------------------------------------------- */
 
-// Understrap carica i suoi file del tema padre: li togliamo, usiamo quelli del figlio.
-function moi_togli_file_padre() {
+// Understrap carica i file del tema base: li togliamo, usiamo quelli del tema MOI.
+function moi_togli_file_base() {
 	wp_dequeue_style( 'understrap-styles' );
 	wp_deregister_style( 'understrap-styles' );
 	wp_dequeue_script( 'understrap-scripts' );
 	wp_deregister_script( 'understrap-scripts' );
 }
-add_action( 'wp_enqueue_scripts', 'moi_togli_file_padre', 20 );
+add_action( 'wp_enqueue_scripts', 'moi_togli_file_base', 20 );
 
 // Versione di un file = data dell'ultima modifica,
 // così il browser prende sempre l'ultima versione salvata.

@@ -8,12 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a study guide for design students in a workshop week
-   IDEA a lab bench: you choose an address and watch WordPress pick the file and build the page
-   PICTURE the live lookup: address -> child folder, then parent folder -> page wireframe
-   COLOUR plum-black ground, white ink, rose for "found / ours", dusk for the parent theme
+   IDEA a lab bench: open the theme folder, then follow WordPress from data to style to the finished page
+   PICTURE the theme anatomy: every file of the tema MOI, coloured by layer, with what it does and who edits it
+   COLOUR plum-black ground, white ink, rose for "ours / found", dusk for the tema base, one colour per layer
    TYPE Inter Tight 300 display + Inter text, JetBrains Mono for code
-   LAYOUT laptop: title across the top, the 3-step lookup beneath full width; phone: title, picker, folders, page stacked */
-:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3b2a45;--ink:#fff;--soft:#cbbfd4;--rose:#ff8fa3;--dusk:#8f7aa8;--code:#130b17}
+   LAYOUT laptop: title across the top, folder tree beside the file card; phone: title, tree, card stacked */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3b2a45;--ink:#fff;--soft:#cbbfd4;--rose:#ff8fa3;--dusk:#8f7aa8;--code:#130b17;--str:#f2c46d;--dati:#7fd6c8;--stile:#ff9e7a;--tpl:#b8a6ff;--tools:#a596b3}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -22,20 +22,54 @@ h1{font:300 clamp(36px,5vw,52px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.
 h2{font:600 clamp(24px,3vw,32px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0 0 14px}
 h3{font:600 18px/1.3 Inter,sans-serif;margin:0 0 6px}
 p{margin:0 0 12px;max-width:68ch;color:var(--soft)}
-p strong,li strong{color:var(--ink)}
+p strong,li strong,td strong{color:var(--ink)}
 a{color:var(--rose)}
 code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
 code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0;overflow-x:auto;line-height:1.7}
 .c{color:var(--dusk)}.k{color:var(--rose)}
-.lead{font-size:18px;max-width:60ch}
+.lead{font-size:18px;max-width:64ch}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:24px}
 .repo{font-size:14px;color:var(--soft);text-align:right}
 .repo code{display:inline-block;margin-top:4px}
-/* the lab bench */
-.bench{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+/* layer colours */
+.l-str{--lc:var(--str)}.l-dati{--lc:var(--dati)}.l-stile{--lc:var(--stile)}.l-tpl{--lc:var(--tpl)}.l-tools{--lc:var(--tools)}.l-base{--lc:var(--dusk)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lc);flex:none}
+.kicker{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--lc);margin-bottom:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.toc a{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;min-height:40px}
+.toc a:hover{border-color:var(--lc)}
+/* anatomy */
+.anat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .step>.n{font-size:13px;color:var(--soft);margin-bottom:10px}
+.tree{list-style:none;margin:0;padding:0;font:14px/1.35 "JetBrains Mono",monospace}
+.tree li{margin:0}
+.tree .dir{color:var(--soft);padding:8px 8px 4px;font-size:13px}
+.tree button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:7px 8px;border-radius:8px;overflow-wrap:anywhere;min-height:32px}
+.tree button:hover{background:#2f2038}
+.tree button:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
+.tree button[aria-pressed=true]{background:var(--lc);color:#1a0f1f;font-weight:600}
+.tree button[aria-pressed=true] .dot{background:#1a0f1f}
+.tree .in{padding-left:22px}
+.trees{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.tbox{border:1px solid var(--line);border-radius:10px;padding:10px}
+.tbox.moi{border-color:var(--rose)}
+.tbox h3{font-size:14px;margin:2px 8px 6px}
+.tbox.moi h3{color:var(--rose)}.tbox.base h3{color:var(--dusk)}
+.tbox.base button{color:var(--soft)}
+.tbox.base button[aria-pressed=true]{color:#fff}
+.card{display:flex;flex-direction:column;gap:14px}
+.card .fname{font:600 clamp(20px,2.4vw,26px)/1.2 "JetBrains Mono",monospace;overflow-wrap:anywhere;color:var(--lc)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;border:1px solid var(--lc);border-radius:999px;padding:3px 12px;align-self:flex-start}
+.card dl{margin:0;display:grid;gap:12px}
+.card dt{font-size:13px;color:var(--soft)}
+.card dd{margin:0;font-size:16px}
+.card>a{align-self:flex-start}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.legend span{display:flex;align-items:center;gap:6px}
+/* template bench */
+.bench{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:20px}
 .urls{display:grid;gap:8px}
 .urls button{all:unset;cursor:pointer;display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font:14px/1.35 "JetBrains Mono",monospace;overflow-wrap:anywhere;min-height:44px}
 .urls button span{display:block;font:13px Inter,sans-serif;color:var(--soft);margin-top:2px}
@@ -45,13 +79,13 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:10px;paddi
 .urls button[aria-pressed=true] span{color:#3a1f2a}
 .folders{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .folder{border-radius:10px;padding:12px;border:1px solid var(--line)}
-.folder.child{border-color:var(--rose)}
+.folder.moi{border-color:var(--rose)}
 .folder h3{font-size:14px;margin-bottom:8px}
-.folder.child h3{color:var(--rose)}.folder.parent h3{color:var(--dusk)}
+.folder.moi h3{color:var(--rose)}.folder.base h3{color:var(--dusk)}
 .folder ul{list-style:none;margin:0;padding:0;font:13px/1.4 "JetBrains Mono",monospace}
 .folder li{padding:5px 8px;border-radius:6px;color:var(--soft);overflow-wrap:anywhere;transition:background .25s}
 .folder li.hit{background:var(--rose);color:#1a0f1f;font-weight:600}
-.folder.parent li.hit{background:var(--dusk);color:#fff}
+.folder.base li.hit{background:var(--dusk);color:#fff}
 .chain{list-style:none;margin:14px 0 0;padding:0;font-size:14px}
 .chain li{display:flex;gap:10px;padding:4px 0;border-top:1px solid var(--line)}
 .chain b{white-space:nowrap;width:2.4em;flex:none}
@@ -62,24 +96,29 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:10px;paddi
 .page .lbl{color:var(--rose);font-family:"JetBrains Mono",monospace;margin-bottom:8px}
 .blk{background:#46324f;border-radius:5px;height:12px;margin-bottom:6px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.card{background:#46324f;border-radius:5px;height:58px}
+.wcard{background:#46324f;border-radius:5px;height:58px}
 .hero{background:#5a4166;border-radius:5px;height:64px;margin-bottom:8px}
 .cols{display:grid;grid-template-columns:2fr 1fr;gap:8px}
 .note{margin-top:10px;color:var(--soft);font-size:14px}
 /* sections */
 section{border-top:1px solid var(--line)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:0 0 16px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.box.child{border-color:var(--rose)}
+.box.moi{border-color:var(--rose)}
+.box p:last-child{margin-bottom:0}
 .rule{border-left:3px solid var(--rose);padding:4px 0 4px 14px;color:var(--ink);font-size:18px;max-width:60ch}
+.aside{font-size:15px;border-left:3px solid var(--line);padding-left:14px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--soft);font-weight:600;font-size:14px}
+td{color:var(--soft)}
+td:first-child{color:var(--ink)}
 .lines{list-style:none;margin:0;padding:0}
 .lines li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
 .lines li code{justify-self:start}
+.lines .t{color:var(--ink)}
 .cols12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:12px 0 4px}
 .cols12 div{height:44px;border-radius:5px;display:grid;place-items:center;font:600 14px "JetBrains Mono",monospace;color:#1a0f1f}
 ol.steps{margin:0;padding-left:1.3em}
@@ -93,116 +132,205 @@ footer{color:var(--soft);font-size:14px}
 .fbox.hot{border-color:var(--rose);color:var(--ink)}
 .fn{display:block;color:var(--rose);font-weight:600;font-size:14px;margin-bottom:6px}
 .farrow{align-self:center;color:var(--dusk);font-size:22px}
+/* free text vs fields */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.free{font-size:15px;color:var(--ink);font-style:italic}
+.slots{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.slots li{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:10px;font-size:14px;padding:6px 8px;border-radius:6px;background:#2f2038}
+.slots b{color:var(--dati);font:600 13px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.slots span{color:var(--ink)}
 @media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.farrow{justify-self:center;transform:rotate(90deg)}}
-@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bench .s3{grid-column:1/-1}}
-@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.repo{text-align:left}}
-@media(max-width:600px){.bench,.folders,.pair{grid-template-columns:minmax(0,1fr)}.lines li{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}th,td{padding:6px 4px}.urls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bench .s3{grid-column:1/-1}.anat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.two,.vs{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.repo{text-align:left}}
+@media(max-width:600px){.bench,.folders,.pair,.trees{grid-template-columns:minmax(0,1fr)}.lines li,.slots li{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}th,td{padding:6px 4px}.urls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.folder li{transition:none}}
 </style>
 
 </head>
 <body>
+
 <div class="band"><div class="wrap">
   <div class="head">
     <div>
       <h1>Guida al tema MOI 2026</h1>
-      <p class="lead">Come WordPress trasforma un indirizzo in una pagina, e dove mettiamo le mani noi. Scegli un indirizzo qui sotto e guarda quale file viene usato.</p>
+      <p class="lead">Un tema è una cartella di file. Qui la apriamo: tocca un file per sapere cosa fa e chi lo modifica, poi segui la guida dalla struttura ai dati, allo stile, ai campi, fino ai template che disegnano le pagine.</p>
     </div>
     <div class="repo">Repository del tema<br><code>github.com/giansake/moi-2026-theme</code></div>
   </div>
 
-  <div class="bench">
+  <ul class="toc">
+    <li><a class="l-str" href="#struttura"><span class="dot"></span>1. Struttura</a></li>
+    <li><a class="l-str" href="#file"><span class="dot"></span>2. I file che contano</a></li>
+    <li><a class="l-dati" href="#dati"><span class="dot"></span>3. I dati</a></li>
+    <li><a class="l-stile" href="#stile"><span class="dot"></span>4. Lo stile</a></li>
+    <li><a class="l-dati" href="#campi"><span class="dot"></span>5. I campi</a></li>
+    <li><a class="l-tpl" href="#template"><span class="dot"></span>6. I template</a></li>
+    <li><a class="l-tools" href="#lavoro"><span class="dot"></span>7. Al lavoro</a></li>
+  </ul>
+
+  <div class="anat">
     <div class="step">
-      <div class="n">1. Apri un indirizzo</div>
-      <div class="urls" id="urls"></div>
-    </div>
-    <div class="step">
-      <div class="n">2. WordPress cerca il file, prima nel figlio, poi nel padre</div>
-      <div class="folders">
-        <div class="folder child"><h3>moi-child (il nostro)</h3><ul id="childList"></ul></div>
-        <div class="folder parent"><h3>understrap (il padre)</h3><ul id="parentList"></ul></div>
+      <div class="n">Anatomia del tema: tocca un file</div>
+      <div class="trees">
+        <div class="tbox moi"><h3>moi-child (tema MOI)</h3><ul class="tree" id="treeMoi"></ul></div>
+        <div class="tbox base"><h3>understrap (tema base)</h3><ul class="tree" id="treeBase"></ul></div>
       </div>
-      <ul class="chain" id="chain"></ul>
     </div>
-    <div class="step s3">
-      <div class="n">3. La pagina che esce</div>
-      <div class="page">
-        <div class="bar"><span>get_header()</span><span>header.php · padre</span></div>
-        <div class="body" id="pageBody"></div>
-        <div class="bar"><span>get_footer()</span><span>footer.php · padre</span></div>
-      </div>
-      <div class="note" id="pageNote"></div>
-    </div>
+    <div class="step card" id="fileCard" aria-live="polite"></div>
   </div>
 </div></div>
 
-<section class="band"><div class="wrap two">
+<section class="band" id="struttura"><div class="wrap two">
   <div>
-    <h2>Il figlio vince sul padre</h2>
+    <div class="kicker l-str"><span class="dot"></span>1. Struttura</div>
+    <h2>Due temi insieme: tema base e tema MOI</h2>
     <p>Un tema è una cartella di file PHP, CSS e JS dentro <code>wp-content/themes/</code>. WordPress prende i <strong>contenuti</strong> dal database (titoli, testi, immagini scritti in bacheca) e il tema decide <strong>come mostrarli</strong>.</p>
-    <p class="rule">Se nel figlio c'è un file con lo stesso nome di uno del padre, vince quello del figlio. Tutto quello che il figlio non ha, WordPress lo prende dal padre.</p>
-  </div>
-  <div class="pair">
-    <div class="box"><h3>Tema padre: understrap</h3><p>Header, menu, footer, Bootstrap 5 e tutti i template di base. <strong>Non si modifica mai</strong>: si aggiorna da solo.</p></div>
-    <div class="box child"><h3>Tema figlio: moi-child</h3><p>Le nostre modifiche: i template personalizzati, i workshop, <code>custom.css</code> e <code>custom.js</code>. <strong>È il repository</strong> su cui lavoriamo.</p></div>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Quale file disegna quale pagina</h2>
-  <p>È la <strong>gerarchia dei template</strong>: WordPress prova i file in ordine e usa il primo che esiste. Ogni template ha la stessa forma: <code>get_header()</code> in cima, il contenuto in mezzo, <code>get_footer()</code> in fondo.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Indirizzo</th><th>Cosa mostra</th><th>File, nell'ordine in cui li cerca</th></tr></thead>
-    <tbody>
-      <tr><td><code>/workshop/talking-objects/</code></td><td>un workshop</td><td><code>single-workshop.php</code> → <code>single.php</code> → <code>index.php</code></td></tr>
-      <tr><td><code>/workshop/</code></td><td>tutti i workshop</td><td><code>archive-workshop.php</code> → <code>archive.php</code> → <code>index.php</code></td></tr>
-      <tr><td><code>/tipo/nome-del-tipo/</code></td><td>i workshop di un tipo</td><td><code>archive-workshop.php</code> (lo decide <code>functions.php</code>)</td></tr>
-      <tr><td><code>/chi-siamo/</code></td><td>una pagina</td><td>il template scelto nell'editor → <code>page.php</code> → <code>index.php</code></td></tr>
-      <tr><td>un articolo</td><td>un post</td><td>il template scelto nell'editor → <code>single.php</code> → <code>index.php</code></td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section class="band"><div class="wrap two">
-  <div>
-    <h2>Il Loop</h2>
-    <p>Il <strong>Loop</strong> è il pezzo di codice che stampa i contenuti. Lo trovi in ogni template. Su una pagina o un articolo il giro si fa una volta sola; su un archivio come <code>/workshop/</code> si fa una volta per ogni workshop, e a ogni giro esce una card.</p>
-<pre><span class="k">&lt;?php while ( have_posts() ) : ?&gt;</span>
-    <span class="k">&lt;?php the_post(); ?&gt;</span>
-
-    &lt;h1&gt;&lt;?php the_title(); ?&gt;&lt;/h1&gt;
-    &lt;?php the_post_thumbnail(); ?&gt;
-    &lt;?php the_content(); ?&gt;
-    &lt;a href="&lt;?php the_permalink(); ?&gt;"&gt;Apri&lt;/a&gt;
-
-<span class="k">&lt;?php endwhile; ?&gt;</span></pre>
+    <p>Noi usiamo due temi insieme. <strong>Understrap</strong> è il tema base: porta header, menu, footer, Bootstrap 5 e tutti i template di partenza. Il <strong>tema MOI</strong> è il nostro: contiene solo quello che cambiamo.</p>
+    <p class="rule">Se nel tema MOI c'è un file con lo stesso nome di uno del tema base, vince quello del tema MOI. Tutto quello che il tema MOI non ha, WordPress lo prende dal tema base.</p>
   </div>
   <div>
-    <ul class="lines">
-      <li><code>have_posts()</code><span>C'è un contenuto da mostrare? Se sì, si fa un giro.</span></li>
-      <li><code>the_post()</code><span>Prepara il prossimo contenuto. Da qui in poi tutte le funzioni parlano di lui.</span></li>
-      <li><code>the_title()</code><span>Stampa il titolo.</span></li>
-      <li><code>the_post_thumbnail()</code><span>Stampa l'immagine in evidenza.</span></li>
-      <li><code>the_content()</code><span>Stampa il testo scritto nell'editor.</span></li>
-      <li><code>the_permalink()</code><span>Stampa l'indirizzo del contenuto, per i link.</span></li>
-      <li><code>endwhile</code><span>Fine del giro: si ricomincia dal prossimo, finché ce ne sono.</span></li>
-    </ul>
-    <h3 style="margin-top:22px">I workshop usano i campi (SCF)</h3>
-    <p>I workshop non hanno il testo dell'editor: le loro informazioni sono campi. Dentro il Loop si leggono con <code>the_field( 'luogo' )</code> (stampa) o <code>get_field( 'copertina' )</code> (prende senza stampare).</p>
+    <div class="pair">
+      <div class="box"><h3>Tema base: understrap</h3><p>Header, menu, footer, Bootstrap 5, i template di partenza. <strong>Non si modifica mai</strong>: si aggiorna da solo.</p></div>
+      <div class="box moi"><h3>Tema MOI: moi-child</h3><p>Le nostre modifiche: i workshop, i template, <code>custom.css</code> e <code>custom.js</code>. <strong>È il repository</strong> su cui lavoriamo.</p></div>
+    </div>
+    <p>I due temi si collegano con una riga sola, in cima a <code>style.css</code> del tema MOI:</p>
+<pre><span class="k">Theme Name:</span> MOI 2026       <span class="c">← il nome in Aspetto &gt; Temi</span>
+<span class="k">Template:</span>   understrap     <span class="c">← il tema base su cui si appoggia</span></pre>
+    <p class="aside" style="margin-top:14px">Nella documentazione di WordPress, in inglese, questa coppia si chiama "parent theme" e "child theme". Per questo la cartella si chiama <code>moi-child</code> e il file di Bootstrap <code>child-theme.min.css</code>: sono nomi tecnici e restano così.</p>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <h2>I campi di un workshop</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>Campo</th><th>Nome nel codice</th></tr></thead>
-    <tbody id="fields"></tbody>
-  </table></div>
-  <p style="margin-top:12px">Un'immagine ha più misure: <code>$copertina['url']</code> è l'originale, <code>$copertina['sizes']['card']</code> e <code>$copertina['sizes']['large']</code> sono più leggere.</p>
+<section class="band" id="file"><div class="wrap">
+  <div class="kicker l-str"><span class="dot"></span>2. I file che contano</div>
+  <h2>Ogni file ha un compito</h2>
+  <div class="two">
+    <div class="scroll"><table>
+      <thead><tr><th>File o cartella</th><th>Il suo compito</th></tr></thead>
+      <tbody>
+        <tr><td><code>style.css</code></td><td>la carta d'identità: nome, versione, tema base. Il CSS non si scrive qui.</td></tr>
+        <tr><td><code>functions.php</code></td><td>la sala macchine: cosa esiste e cosa si carica</td></tr>
+        <tr><td><code>single-workshop.php</code>, <code>archive-workshop.php</code></td><td>i template: la pagina di un workshop e l'elenco</td></tr>
+        <tr><td><code>page-templates/</code></td><td>i template a scelta per pagine e articoli</td></tr>
+        <tr><td><code>snippets/</code></td><td>pezzi di template riusabili (la card, la galleria...)</td></tr>
+        <tr><td><code>css/</code>, <code>js/</code></td><td>lo stile e le interazioni</td></tr>
+        <tr><td><code>acf-json/</code></td><td>i campi del Workshop, salvati come file</td></tr>
+        <tr><td><code>setup/</code></td><td>lo script che crea i workshop di prova</td></tr>
+      </tbody>
+    </table></div>
+    <div>
+      <h3><code>functions.php</code>, la sala macchine</h3>
+      <p>Non disegna niente: dice a WordPress <strong>cosa esiste</strong> e <strong>cosa caricare</strong>. Il nostro è diviso in quattro parti, con un indice in cima:</p>
+      <ul class="lines">
+        <li><span class="t">1. CSS e JS</span><span>Quali file caricare e in che ordine: prima Bootstrap, poi il nostro <code>custom.css</code>.</span></li>
+        <li><span class="t">2. Impostazioni</span><span>La misura <code>card</code> delle immagini: <code>add_image_size( 'card', 900, 900 )</code>.</span></li>
+        <li><span class="t">3. Contenuti</span><span>Crea il Workshop e il Tipo, e decide l'ordine degli elenchi (punto 3 della guida).</span></li>
+        <li><span class="t">4. Protezione</span><span>Se manca il plugin dei campi, un messaggio chiaro invece di un errore.</span></li>
+      </ul>
+      <h3 style="margin-top:20px">Gli agganci: action e filter</h3>
+      <p>WordPress, mentre costruisce una pagina, passa per dei momenti con un nome. <code>functions.php</code> si aggancia a quei momenti:</p>
+<pre><span class="k">add_action</span>( 'init', 'moi_contenuti' );
+<span class="c">// quando WordPress si avvia, esegui moi_contenuti</span>
+
+<span class="k">add_filter</span>( 'theme_mod_understrap_bootstrap_version', 'moi_bootstrap_5', 20 );
+<span class="c">// quando Understrap chiede quale Bootstrap usare, rispondi: il 5</span></pre>
+      <p style="margin-top:12px"><strong>Action</strong>: "a questo punto fai anche questo". <strong>Filter</strong>: "prima di usare questo valore, lascialo cambiare a me". <code>functions.php</code> lo modifica solo chi insegna: se serve qualcosa, chiedi.</p>
+    </div>
+  </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <h2>Come funziona SCF (i campi)</h2>
+<section class="band" id="dati"><div class="wrap two">
+  <div>
+    <div class="kicker l-dati"><span class="dot"></span>3. I dati</div>
+    <h2>L'architettura dei dati: tipi di contenuto e tassonomie</h2>
+    <p>WordPress nasce con due tipi di contenuto: <strong>articoli</strong> e <strong>pagine</strong>. Un sito che racconta workshop ha bisogno di un tipo suo, con la sua voce in bacheca e i suoi indirizzi. Si chiama <strong>custom post type</strong> e il nostro è <strong>Workshop</strong>.</p>
+    <p>Per raggrupparli serve una <strong>tassonomia</strong>, come le categorie degli articoli: la nostra è <strong>Tipo</strong>, con indirizzi come <code>/tipo/nome-del-tipo/</code>.</p>
+    <p>Entrambi nascono in <code>functions.php</code>, nella parte 3. Appena attivi il tema MOI compare la voce <strong>Workshop</strong> nel menu della bacheca. Se non la vedi, il tema attivo non è MOI 2026 oppure la tua copia è vecchia: in GitHub Desktop, Fetch origin e poi Pull.</p>
+    <h3 style="margin-top:20px">Perché nel codice e non con un plugin</h3>
+    <p>Esistono plugin che creano tipi di contenuto dalla bacheca. Noi lo scriviamo nel tema perché così <strong>sta su Git</strong>: chi clona il repository ha subito la stessa struttura, ogni modifica è un commit che si può rileggere, e nessun sito resta diverso dagli altri.</p>
+    <p class="aside">Da sapere: se cambi tema, la voce Workshop sparisce dalla bacheca. I workshop però restano nel database e tornano appena riattivi il tema MOI.</p>
+  </div>
+  <div>
+<pre><span class="k">register_post_type</span>( 'workshop', array(
+    'labels'       =&gt; array( 'name' =&gt; 'Workshop', ... ),
+                       <span class="c">← i nomi in bacheca</span>
+    'public'       =&gt; true,
+                       <span class="c">← si vede sul sito</span>
+    'has_archive'  =&gt; true,
+                       <span class="c">← esiste l'elenco /workshop/</span>
+    'menu_icon'    =&gt; 'dashicons-art',
+                       <span class="c">← l'icona nel menu</span>
+    'supports'     =&gt; array( 'title', 'revisions' ),
+                       <span class="c">← solo il titolo: il resto sono campi</span>
+    'rewrite'      =&gt; array( 'slug' =&gt; 'workshop' ),
+                       <span class="c">← l'indirizzo: /workshop/nome/</span>
+) );
+
+<span class="k">register_taxonomy</span>( 'tipo', 'workshop', array(
+    'hierarchical' =&gt; true,
+                       <span class="c">← come le categorie, non come i tag</span>
+    'rewrite'      =&gt; array( 'slug' =&gt; 'tipo' ),
+) );</pre>
+    <p style="margin-top:12px">Sempre nella parte 3: gli elenchi mostrano tutti i workshop in ordine alfabetico (<code>pre_get_posts</code>) e le pagine di un tipo usano <code>archive-workshop.php</code> (<code>template_include</code>). Quando il tema si attiva, WordPress ricalcola gli indirizzi: se <code>/workshop/</code> dà "Pagina non trovata", Impostazioni &gt; Permalink, Salva.</p>
+  </div>
+</div></section>
+
+<section class="band" id="stile"><div class="wrap">
+  <div class="kicker l-stile"><span class="dot"></span>4. Lo stile</div>
+  <h2>Lo stile si scrive nel codice, non in Personalizza</h2>
+  <div class="two">
+    <div>
+      <p>Tutto il nostro CSS va in <strong><code>css/custom.css</code></strong>, il JavaScript in <strong><code>js/custom.js</code></strong>. <code>functions.php</code> li carica <strong>dopo</strong> Bootstrap: a parità di selettore vince l'ultimo arrivato, cioè il nostro.</p>
+      <p>WordPress offre anche un'altra strada: <strong>Aspetto &gt; Personalizza</strong>, con colori, opzioni e un campo "CSS aggiuntivo". Comodo, ma quello che scegli lì <strong>finisce nel database del tuo sito</strong>, non in un file. Ogni persona ha il suo sito su Local: una scelta fatta in Personalizza resta sul tuo computer e il gruppo non la vedrà mai.</p>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>Aspetto &gt; Personalizza</th><th><code>css/custom.css</code></th></tr></thead>
+        <tbody>
+          <tr><td>Dove si salva</td><td>nel database del tuo sito</td><td>in un file del tema</td></tr>
+          <tr><td>Arriva al gruppo</td><td>no</td><td><strong>sì</strong>, con push e unione serale</td></tr>
+          <tr><td>Storia, annulla</td><td>no</td><td><strong>sì</strong>, un commit per volta</td></tr>
+          <tr><td>Si rilegge insieme</td><td>difficile</td><td><strong>sì</strong>, riga per riga</td></tr>
+          <tr><td>Arriva sul sito online</td><td>va rifatto a mano</td><td><strong>sì</strong>, con il tema</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:14px">Un esempio vero: in Personalizza Understrap offre Bootstrap Version, Container Width, Responsive Navigation Type, Sidebar Positioning e Footer Site Info. La versione di Bootstrap l'abbiamo <strong>fissata nel codice</strong>, con il filter della parte 1 di <code>functions.php</code>, così nessuno la cambia per sbaglio. I temi a blocchi hanno anche l'Editor del sito: stesso discorso, anche lì le scelte finiscono nel database.</p>
+    </div>
+    <div>
+      <h3>Prima Bootstrap, poi il nostro CSS</h3>
+      <p>Prima di scrivere CSS, guarda se Bootstrap ha già una classe che lo fa. La griglia ha 12 parti:</p>
+      <div class="cols12" id="cols12"></div>
+<pre>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-8"&gt;...&lt;/div&gt;
+    &lt;div class="col-md-4"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+      <p style="margin-top:12px">8 + 4 = 12: due colonne dal tablet in su, una sotto l'altra sul telefono. Altre classi utili: <code>mt-3</code>, <code>py-5</code>, <code>d-flex</code>, <code>text-center</code>, <code>img-fluid</code>. Tutto su <a href="https://getbootstrap.com/docs/5.2/getting-started/introduction/">getbootstrap.com/docs/5.2</a>.</p>
+      <p><code>custom.css</code> e <code>custom.js</code> sono divisi in sezioni, una per coppia (cerca "COPPIA"): <strong>scrivi solo nella tua</strong>, così su Git non ci sono conflitti. <code>child-theme.min.css</code> e <code>child-theme.min.js</code> sono Bootstrap già pronto e non si toccano.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="campi"><div class="wrap">
+  <div class="kicker l-dati"><span class="dot"></span>5. I campi</div>
+  <h2>I campi personalizzati: un modulo, non un testo libero</h2>
+  <p>Ogni workshop ha gli stessi pezzi: chi lo tiene, dove, quando, una copertina, una galleria. Potremmo scriverli nell'editor come un testo unico, ma il tema non saprebbe più dov'è cosa.</p>
+  <div class="vs">
+    <div class="box"><h3>Testo libero nell'editor</h3><p class="free">"Talking Objects, workshop di scrittura con Alice Plutino. Ci vediamo il 2 dicembre in aula 14, edificio C..."</p><p>Ogni persona lo scrive a modo suo. Il template riceve un blocco unico e non può mettere le date in colonna o la copertina nella card.</p></div>
+    <div class="box moi"><h3>Campi con un nome</h3>
+      <ul class="slots">
+        <li><b>docenti</b><span>Alice Plutino</span></li>
+        <li><b>luogo</b><span>Edificio C, aula 14</span></li>
+        <li><b>date</b><span>2 dicembre</span></li>
+        <li><b>copertina</b><span>un'immagine</span></li>
+      </ul>
+      <p style="margin-top:10px">Chi compila riempie un modulo, senza HTML. Il template decide dove va ogni pezzo.</p></div>
+  </div>
+  <ul class="lines">
+    <li><span class="t">Pagine coerenti</span><span>Tutti i workshop escono con la stessa impaginazione, chiunque li abbia scritti.</span></li>
+    <li><span class="t">Un dato, più posti</span><span>La stessa <code>copertina</code> va nella card dell'elenco e in cima alla pagina del workshop.</span></li>
+    <li><span class="t">Tre lingue</span><span>Ogni campo si traduce da solo: il testo cambia, la struttura resta.</span></li>
+  </ul>
+
+  <h3 style="margin-top:28px">SCF: il plugin dei campi</h3>
   <p>WordPress da solo ha titolo, testo e immagine in evidenza. <strong>SCF</strong> (Secure Custom Fields) aggiunge altri campi, con un nome e un tipo, e li mostra nella pagina di modifica. È gratuito, è mantenuto da WordPress.org ed è nato da ACF: funziona allo stesso modo, ma ha anche <strong>Ripetitore</strong> e <strong>Galleria</strong>. Il viaggio di un'informazione:</p>
   <div class="flow">
     <div class="fbox"><span class="fn">1 · Bacheca</span>Scrivi "Edificio C, aula 14" nel campo <strong>Luogo e aula</strong> del workshop</div>
@@ -215,15 +343,19 @@ footer{color:var(--soft);font-size:14px}
   </div>
   <div class="two" style="margin-top:28px">
     <div>
-      <h3>Da dove arriva il Workshop</h3>
-      <p>Il tipo di contenuto <strong>Workshop</strong> non si crea a mano: lo crea il tema, in <code>functions.php</code> (<code>register_post_type</code>). Appena attivi <strong>MOI 2026</strong> compare la voce Workshop nel menu della bacheca. Se non la vedi, il tema attivo non è MOI 2026 oppure la tua copia è vecchia: in GitHub Desktop, Fetch origin e poi Pull.</p>
+      <h3>I campi di un workshop</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Campo</th><th>Nome nel codice</th></tr></thead>
+        <tbody id="fields"></tbody>
+      </table></div>
+      <p style="margin-top:12px">Un'immagine ha più misure: <code>$copertina['url']</code> è l'originale, <code>$copertina['sizes']['card']</code> e <code>$copertina['sizes']['large']</code> sono più leggere.</p>
       <h3 style="margin-top:18px">Tre pezzi</h3>
       <ul class="lines">
-        <li><span style="color:var(--ink)">Gruppo di campi</span><span>Una scheda con dei campi dentro. Il nostro è "Workshop". In bacheca: SCF &gt; Gruppi di campi.</span></li>
-        <li><span style="color:var(--ink)">Regola di posizionamento</span><span>Dove compare il gruppo: "Mostra questo gruppo di campo se Post type è uguale a Workshop".</span></li>
-        <li><span style="color:var(--ink)">Nome del campo</span><span>Quello che si scrive nel template: <code>luogo</code>, <code>copertina</code>...</span></li>
+        <li><span class="t">Gruppo di campi</span><span>Una scheda con dei campi dentro. Il nostro è "Workshop". In bacheca: SCF &gt; Gruppi di campi.</span></li>
+        <li><span class="t">Regola di posizionamento</span><span>Dove compare il gruppo: "Mostra questo gruppo di campo se Post type è uguale a Workshop".</span></li>
+        <li><span class="t">Nome del campo</span><span>Quello che si scrive nel template: <code>luogo</code>, <code>copertina</code>...</span></li>
       </ul>
-      <p style="margin-top:14px">I campi stanno nel tema, in <code>acf-json/group_workshop.json</code>: arrivano con il clone e funzionano subito (la cartella si chiama ancora <code>acf-json</code>). In SCF &gt; Gruppi di campi vedrai "Sincronizzazione disponibile": si preme "Sincronizza" solo per vedere e modificare il gruppo in bacheca.</p>
+      <p style="margin-top:14px"><strong>Anche i campi stanno nel codice</strong>, per la stessa ragione dello stile: sono in <code>acf-json/group_workshop.json</code>, arrivano con il clone e funzionano subito (la cartella si chiama ancora <code>acf-json</code>). In SCF &gt; Gruppi di campi vedrai "Sincronizzazione disponibile": si preme "Sincronizza" solo per vedere e modificare il gruppo in bacheca.</p>
     </div>
     <div>
       <h3>Il tipo di campo decide cosa restituisce</h3>
@@ -238,6 +370,7 @@ footer{color:var(--soft);font-size:14px}
           <tr><td>Ripetitore</td><td>delle righe con i loro sotto-campi: <code>have_rows( 'docenti' )</code></td></tr>
         </tbody>
       </table></div>
+      <p style="margin-top:12px"><code>the_field()</code> stampa il campo, <code>get_field()</code> lo prende senza stamparlo, per usarlo dopo.</p>
       <h3 style="margin-top:18px">Il ripetitore: un Loop dentro il Loop</h3>
       <p>Un workshop può avere più docenti. In bacheca "Aggiungi docente" crea una riga con Nome e Bio; nel template si leggono così:</p>
 <pre><span class="k">&lt;?php while ( have_rows( 'docenti' ) ) : ?&gt;</span>
@@ -245,9 +378,9 @@ footer{color:var(--soft);font-size:14px}
     &lt;span&gt;&lt;?php the_sub_field( 'nome' ); ?&gt;&lt;/span&gt;
     &lt;span&gt;&lt;?php the_sub_field( 'bio' ); ?&gt;&lt;/span&gt;
 <span class="k">&lt;?php endwhile; ?&gt;</span></pre>
-      <p style="margin-top:10px"><code>have_rows()</code> e <code>the_row()</code> fanno per le righe quello che <code>have_posts()</code> e <code>the_post()</code> fanno per i contenuti; <code>the_sub_field()</code> è <code>the_field()</code> per un campo della riga.</p>
+      <p style="margin-top:10px"><code>have_rows()</code> e <code>the_row()</code> fanno per le righe quello che <code>have_posts()</code> e <code>the_post()</code> fanno per i contenuti (il Loop, al punto 6); <code>the_sub_field()</code> è <code>the_field()</code> per un campo della riga.</p>
       <h3 style="margin-top:18px">Esercizio: aggiungi un campo</h3>
-      <p>Sul tuo sito, <strong>senza fare commit dei campi</strong>: quelli del sito li decide il docente con la redazione.</p>
+      <p>Sul tuo sito, <strong>senza fare commit dei campi</strong>: quelli del sito li decide chi insegna, insieme alla redazione.</p>
       <ol class="steps">
         <li>SCF &gt; Gruppi di campi &gt; <strong>Sincronizza</strong>, poi apri il gruppo Workshop.</li>
         <li><strong>Aggiungi campo</strong>: Etichetta "Hashtag", Tipo <strong>Testo</strong>. Il nome diventa <code>hashtag</code>. Salva le modifiche.</li>
@@ -259,11 +392,85 @@ footer{color:var(--soft);font-size:14px}
   </div>
 </div></section>
 
+<section class="band" id="template"><div class="wrap">
+  <div class="kicker l-tpl"><span class="dot"></span>6. I template</div>
+  <h2>Quale file disegna quale pagina</h2>
+  <p>Un <strong>template</strong> è un file PHP che prende i dati e li mette in pagina. Quando apri un indirizzo, WordPress prova i file in ordine e usa il primo che esiste: è la <strong>gerarchia dei template</strong>. Scegli un indirizzo e guarda quale file viene usato.</p>
+  <div class="bench">
+    <div class="step">
+      <div class="n">1. Apri un indirizzo</div>
+      <div class="urls" id="urls"></div>
+    </div>
+    <div class="step">
+      <div class="n">2. WordPress cerca il file, prima nel tema MOI, poi nel tema base</div>
+      <div class="folders">
+        <div class="folder moi"><h3>moi-child (tema MOI)</h3><ul id="moiList"></ul></div>
+        <div class="folder base"><h3>understrap (tema base)</h3><ul id="baseList"></ul></div>
+      </div>
+      <ul class="chain" id="chain"></ul>
+    </div>
+    <div class="step s3">
+      <div class="n">3. La pagina che esce</div>
+      <div class="page">
+        <div class="bar"><span>get_header()</span><span>header.php · tema base</span></div>
+        <div class="body" id="pageBody"></div>
+        <div class="bar"><span>get_footer()</span><span>footer.php · tema base</span></div>
+      </div>
+      <div class="note" id="pageNote"></div>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:24px"><table>
+    <thead><tr><th>Indirizzo</th><th>Cosa mostra</th><th>File, nell'ordine in cui li cerca</th></tr></thead>
+    <tbody>
+      <tr><td><code>/workshop/talking-objects/</code></td><td>un workshop</td><td><code>single-workshop.php</code> → <code>single.php</code> → <code>index.php</code></td></tr>
+      <tr><td><code>/workshop/</code></td><td>tutti i workshop</td><td><code>archive-workshop.php</code> → <code>archive.php</code> → <code>index.php</code></td></tr>
+      <tr><td><code>/tipo/nome-del-tipo/</code></td><td>i workshop di un tipo</td><td><code>archive-workshop.php</code> (lo decide <code>functions.php</code>)</td></tr>
+      <tr><td><code>/chi-siamo/</code></td><td>una pagina</td><td>il template scelto nell'editor → <code>page.php</code> → <code>index.php</code></td></tr>
+      <tr><td>un articolo</td><td>un post</td><td>il template scelto nell'editor → <code>single.php</code> → <code>index.php</code></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Il Loop</h2>
+    <p>Ogni template ha la stessa forma: <code>get_header()</code> in cima, il contenuto in mezzo, <code>get_footer()</code> in fondo. Il contenuto lo stampa il <strong>Loop</strong>. Su una pagina o un articolo il giro si fa una volta sola; su un archivio come <code>/workshop/</code> si fa una volta per ogni workshop, e a ogni giro esce una card.</p>
+<pre><span class="k">&lt;?php get_header(); ?&gt;</span>
+
+<span class="k">&lt;?php while ( have_posts() ) : ?&gt;</span>
+    <span class="k">&lt;?php the_post(); ?&gt;</span>
+
+    &lt;h1&gt;&lt;?php the_title(); ?&gt;&lt;/h1&gt;
+    &lt;?php the_post_thumbnail(); ?&gt;
+    &lt;?php the_content(); ?&gt;
+    &lt;a href="&lt;?php the_permalink(); ?&gt;"&gt;Apri&lt;/a&gt;
+
+<span class="k">&lt;?php endwhile; ?&gt;</span>
+
+<span class="k">&lt;?php get_footer(); ?&gt;</span></pre>
+  </div>
+  <div>
+    <ul class="lines">
+      <li><code>have_posts()</code><span>C'è un contenuto da mostrare? Se sì, si fa un giro.</span></li>
+      <li><code>the_post()</code><span>Prepara il prossimo contenuto. Da qui in poi tutte le funzioni parlano di quel contenuto.</span></li>
+      <li><code>the_title()</code><span>Stampa il titolo.</span></li>
+      <li><code>the_post_thumbnail()</code><span>Stampa l'immagine in evidenza.</span></li>
+      <li><code>the_content()</code><span>Stampa il testo scritto nell'editor.</span></li>
+      <li><code>the_permalink()</code><span>Stampa l'indirizzo del contenuto, per i link.</span></li>
+      <li><code>endwhile</code><span>Fine del giro: si ricomincia dal prossimo, finché ce ne sono.</span></li>
+    </ul>
+    <p style="margin-top:14px">I workshop non hanno il testo dell'editor: dentro il Loop leggono i loro campi con <code>the_field()</code> e <code>get_field()</code> (punto 5).</p>
+    <h3 style="margin-top:20px">I pezzi riusabili: snippets/</h3>
+    <p>Un pezzo che serve in più template si scrive una volta in <code>snippets/</code> e si chiama dove serve. La card di un workshop è in <code>snippets/card-workshop.php</code>; l'elenco la chiama a ogni giro del Loop:</p>
+<pre><span class="k">&lt;?php get_template_part( 'snippets/card-workshop' ); ?&gt;</span></pre>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap two">
   <div>
     <h2>I template personalizzati</h2>
     <p>Nella cartella <code>page-templates/</code> ci sono due template che si possono scegliere per <strong>qualsiasi pagina o articolo</strong>: <strong>MOI Copertina</strong> (immagine grande, testo in una colonna al centro) e <strong>MOI Due colonne</strong> (testo a sinistra, immagine e info a destra).</p>
-    <p>In bacheca apri una pagina o un articolo. Nel pannello a destra, sotto <strong>Template</strong>, scegli quello che vuoi, aggiorna e guarda il sito.</p>
+    <p>In bacheca apri una pagina o un articolo. Nel pannello a destra, sotto <strong>Template</strong>, scegli quello che vuoi, aggiorna e guarda il sito. Il template scelto vince su <code>page.php</code> del tema base.</p>
   </div>
   <div>
     <p>Compaiono nel menu a tendina per via di queste righe in cima al file:</p>
@@ -275,43 +482,18 @@ footer{color:var(--soft);font-size:14px}
   </div>
 </div></section>
 
-<section class="band"><div class="wrap two">
+<section class="band" id="lavoro"><div class="wrap two">
   <div>
-    <h2>Dove si scrive</h2>
-    <div class="scroll"><table>
-      <tbody>
-        <tr><td>HTML e PHP</td><td>i template: <code>page-templates/</code>, <code>single-workshop.php</code>, <code>archive-workshop.php</code></td></tr>
-        <tr><td>CSS</td><td><code>css/custom.css</code></td></tr>
-        <tr><td>JavaScript</td><td><code>js/custom.js</code></td></tr>
-      </tbody>
-    </table></div>
-    <p style="margin-top:12px"><code>custom.css</code> e <code>custom.js</code> sono divisi in sezioni, una per coppia: <strong>scrivi solo nella tua</strong>, così su Git non ci sono conflitti. <code>child-theme.min.css</code> e <code>child-theme.min.js</code> sono Bootstrap già pronto e non si toccano.</p>
-  </div>
-  <div>
-    <h3>Bootstrap: la griglia da 12</h3>
-    <p>Prima di scrivere CSS, guarda se Bootstrap ha già una classe che lo fa.</p>
-    <div class="cols12" id="cols12"></div>
-<pre>&lt;div class="container"&gt;
-  &lt;div class="row"&gt;
-    &lt;div class="col-md-8"&gt;...&lt;/div&gt;
-    &lt;div class="col-md-4"&gt;...&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre>
-    <p style="margin-top:12px">8 + 4 = 12: due colonne dal tablet in su, una sotto l'altra sul telefono. Altre classi utili: <code>mt-3</code>, <code>py-5</code>, <code>d-flex</code>, <code>text-center</code>, <code>img-fluid</code>. Tutto su <a href="https://getbootstrap.com/docs/5.2/getting-started/introduction/">getbootstrap.com/docs/5.2</a>.</p>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap two">
-  <div>
+    <div class="kicker l-tools"><span class="dot"></span>7. Al lavoro</div>
     <h2>Partire: il sito lo crei tu</h2>
     <p>Serve: Local 10 o successivo, GitHub Desktop (per fare push serve l'invito al repository), un editor come Visual Studio Code.</p>
     <ol class="steps">
       <li><strong>Nuovo sito in Local.</strong> "+" &gt; "Create a new site", nome <code>moi-2026</code>, ambiente <strong>"Custom" con PHP 8.2.36</strong> (o più recente), utente e password a scelta. "WP Admin" apre la bacheca.</li>
       <li><strong>Lingua e permalink.</strong> Settings &gt; General &gt; Site Language: Italiano. Poi Impostazioni &gt; Permalink: <strong>Nome articolo</strong>, salva.</li>
       <li><strong>Plugin dei campi.</strong> Plugin &gt; Aggiungi nuovo plugin, cerca <strong>Secure Custom Fields</strong>, Installa, Attiva.</li>
-      <li><strong>Tema padre.</strong> Aspetto &gt; Temi &gt; Aggiungi nuovo tema, cerca <strong>Understrap</strong>, Installa. <strong>Non attivarlo.</strong></li>
-      <li><strong>Tema figlio.</strong> GitHub Desktop: File &gt; Clone repository &gt; URL, <code>https://github.com/giansake/moi-2026-theme.git</code>, Local path: <code>app/public/wp-content/themes/moi-child</code> dentro la cartella del sito ("Site folder" in Local).</li>
-      <li><strong>Attiva il figlio.</strong> Aspetto &gt; Temi: attiva <strong>MOI 2026</strong>.</li>
+      <li><strong>Tema base.</strong> Aspetto &gt; Temi &gt; Aggiungi nuovo tema, cerca <strong>Understrap</strong>, Installa. <strong>Non attivarlo.</strong></li>
+      <li><strong>Tema MOI.</strong> GitHub Desktop: File &gt; Clone repository &gt; URL, <code>https://github.com/giansake/moi-2026-theme.git</code>, Local path: <code>app/public/wp-content/themes/moi-child</code> dentro la cartella del sito ("Site folder" in Local).</li>
+      <li><strong>Attiva il tema MOI.</strong> Aspetto &gt; Temi: attiva <strong>MOI 2026</strong>.</li>
       <li><strong>Workshop di prova</strong> (consigliato). In Local, tasto destro sul sito &gt; "Open site shell":<br><code>wp eval-file wp-content/themes/moi-child/setup/contenuti-demo.php</code></li>
       <li><strong>Menu</strong> (facoltativo). Aspetto &gt; Menu, posizione <strong>Primary Menu</strong>.</li>
     </ol>
@@ -321,22 +503,30 @@ footer{color:var(--soft);font-size:14px}
     <ol class="steps">
       <li><strong>Crea il ramo della tua coppia</strong>: <code>coppia-1</code> ... <code>coppia-5</code>.</li>
       <li><strong>Lavora</strong>: salva, ricarica il browser, guarda il risultato.</li>
-      <li><strong>Commit piccoli e frequenti</strong>, push a fine mattina e a fine giornata. La sera il docente unisce i rami.</li>
+      <li><strong>Commit piccoli e frequenti</strong>, push a fine mattina e a fine giornata. La sera chi insegna unisce i rami.</li>
     </ol>
   </div>
   <div>
-    <h3>Chi lavora su cosa</h3>
+    <h3>Dove si scrive</h3>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><td>HTML e PHP</td><td>i template: <code>page-templates/</code>, <code>single-workshop.php</code>, <code>archive-workshop.php</code></td></tr>
+        <tr><td>CSS</td><td><code>css/custom.css</code>, nella sezione della tua coppia</td></tr>
+        <tr><td>JavaScript</td><td><code>js/custom.js</code>, nella sezione della tua coppia</td></tr>
+      </tbody>
+    </table></div>
+    <h3 style="margin-top:22px">Chi lavora su cosa</h3>
     <div class="scroll"><table>
       <thead><tr><th>Coppia</th><th>File</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>header, menu, footer (solo CSS e JS: i file sono di Understrap)</td></tr>
+        <tr><td>1</td><td>header, menu, footer (solo CSS e JS: i file sono del tema base)</td></tr>
         <tr><td>2</td><td><code>page-templates/template-copertina.php</code></td></tr>
         <tr><td>3</td><td><code>page-templates/template-due-colonne.php</code></td></tr>
         <tr><td>4</td><td><code>archive-workshop.php</code>, <code>snippets/card-workshop.php</code></td></tr>
         <tr><td>5</td><td><code>single-workshop.php</code></td></tr>
       </tbody>
     </table></div>
-    <p style="margin-top:12px">Solo il docente tocca <code>functions.php</code>, <code>snippets/</code> (tranne la card), <code>acf-json/</code>, <code>setup/</code> e <code>wpml-config.xml</code>.</p>
+    <p style="margin-top:12px">Solo chi insegna tocca <code>functions.php</code>, <code>snippets/</code> (tranne la card), <code>acf-json/</code>, <code>setup/</code> e <code>wpml-config.xml</code>.</p>
   </div>
 </div></section>
 
@@ -345,10 +535,10 @@ footer{color:var(--soft);font-size:14px}
     <h2>Se qualcosa non va</h2>
     <dl class="faq">
       <dt>Il sito si apre ma la bacheca dà 404 o 502</dt><dd>È la versione di PHP: in Local, scheda del sito (Overview), <strong>PHP version</strong> 8.2.36 o più recente, poi riavvia il sito.</dd>
-      <dt>Windows: 502 e "Un criterio di controllo dell'applicazione ha bloccato il file"</dt><dd>Windows 11 (Smart App Control) blocca i file di PHP di Local. Sicurezza di Windows &gt; Controllo app e browser &gt; Impostazioni Smart App Control &gt; <strong>Disattivato</strong>, poi riavvia Local e il sito. Una volta spento non si riaccende senza reinstallare Windows: decidi tu. Se l'opzione è grigia, il computer è gestito da altri: lavora in coppia con un compagno.</dd>
+      <dt>Windows: 502 e "Un criterio di controllo dell'applicazione ha bloccato il file"</dt><dd>Windows 11 (Smart App Control) blocca i file di PHP di Local. Sicurezza di Windows &gt; Controllo app e browser &gt; Impostazioni Smart App Control &gt; <strong>Disattivato</strong>, poi riavvia Local e il sito. Una volta spento non si riaccende senza reinstallare Windows: decidi tu. Se l'opzione è grigia, il computer è gestito da altri: lavora insieme a un'altra persona del gruppo.</dd>
       <dt>Il sito dice che serve Secure Custom Fields</dt><dd>Il plugin dei campi non è attivo: Plugin &gt; Aggiungi nuovo plugin, Secure Custom Fields, Installa, Attiva.</dd>
       <dt>La bacheca dice che mancano Ripetitore e Galleria</dt><dd>È attivo ACF free invece di SCF: installa e attiva Secure Custom Fields (ACF si spegne da solo).</dd>
-      <dt>"Manca il tema padre" in Aspetto &gt; Temi</dt><dd>Understrap non è installato: vedi il passo 4.</dd>
+      <dt>Aspetto &gt; Temi dice che manca il tema base</dt><dd>Understrap non è installato: vedi il passo 4.</dd>
       <dt>Il tema MOI 2026 non compare</dt><dd>La cartella clonata non si chiama <code>moi-child</code> o non è dentro <code>wp-content/themes/</code>.</dd>
       <dt>Pagina bianca o errore dopo una modifica</dt><dd>Quasi sempre è un errore di PHP nell'ultimo file salvato (un <code>;</code> o un <code>?&gt;</code> mancante). Il messaggio dice file e riga.</dd>
       <dt>Il CSS non cambia</dt><dd>Hai salvato <code>custom.css</code>? Ricarica con Cmd+Shift+R o Ctrl+F5. Se Bootstrap vince ancora, metti la classe del template davanti: <code>.template-copertina .mia-classe</code>.</dd>
@@ -362,38 +552,96 @@ footer{color:var(--soft);font-size:14px}
     <p>Il sito racconta i workshop di Milano in italiano, inglese e cinese. Quindi:</p>
     <ul class="lines">
       <li><code>esc_html_e( 'Testo', 'moi' )</code><span>Ogni testo fisso scritto in un template va in italiano dentro questa funzione, così si può tradurre.</span></li>
-      <li><span style="color:var(--ink)">Niente Google Fonts, YouTube, Vimeo</span><span>In Cina non funzionano: font nel tema, video come file MP4.</span></li>
-      <li><span style="color:var(--ink)">Niente testo nelle immagini</span><span>Non si traduce.</span></li>
+      <li><span class="t">Niente Google Fonts, YouTube, Vimeo</span><span>In Cina non funzionano: font nel tema, video come file MP4.</span></li>
+      <li><span class="t">Niente testo nelle immagini</span><span>Non si traduce.</span></li>
     </ul>
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">MOI 2026 · NABA Milano · tema figlio di Understrap. La stessa guida è nel file <code>README.md</code> del repository.</div></footer>
+<footer class="band"><div class="wrap">MOI 2026 · NABA Milano · tema MOI, costruito su Understrap. La stessa guida è nel file <code>README.md</code> del repository.</div></footer>
 
 <script>
 {
-const CHILD=['functions.php','single-workshop.php','archive-workshop.php','page-templates/template-copertina.php','page-templates/template-due-colonne.php','css/custom.css','js/custom.js'];
-const PARENT=['header.php','footer.php','page.php','single.php','archive.php','index.php'];
+const LAYERS={str:'Struttura',dati:'Dati',stile:'Stile',tpl:'Template',tools:'Strumenti',base:'Tema base'};
+const SEC={str:'#struttura',dati:'#dati',stile:'#stile',tpl:'#template',tools:'#lavoro',base:'#struttura'};
+const MOI=[
+  {f:'style.css',l:'str',what:'La carta d\'identità del tema: nome "MOI 2026", versione e la riga Template: understrap che lo collega al tema base. Il CSS non si scrive qui.',who:'Chi insegna.'},
+  {f:'functions.php',l:'str',what:'La sala macchine. Carica CSS e JS, crea il Workshop e il Tipo, fissa la misura delle immagini. Non disegna niente: dice a WordPress cosa esiste e cosa caricare.',who:'Chi insegna. Se ti serve una modifica, chiedi.',sec:'#file'},
+  {f:'single-workshop.php',l:'tpl',what:'La pagina di un workshop, /workshop/nome/. Legge i campi e li mette in pagina.',who:'Coppia 5.'},
+  {f:'archive-workshop.php',l:'tpl',what:'L\'elenco dei workshop, /workshop/ e /tipo/nome/. Il Loop fa un giro per ogni workshop e stampa una card.',who:'Coppia 4.'},
+  {d:'page-templates/'},
+  {f:'template-copertina.php',p:'page-templates/',l:'tpl',what:'Template a scelta per pagine e articoli: immagine grande, testo in una colonna al centro.',who:'Coppia 2.'},
+  {f:'template-due-colonne.php',p:'page-templates/',l:'tpl',what:'Template a scelta per pagine e articoli: testo a sinistra, immagine e info a destra.',who:'Coppia 3.'},
+  {d:'snippets/'},
+  {f:'card-workshop.php',p:'snippets/',l:'tpl',what:'Un pezzo riusabile: la card di un workshop. L\'elenco la chiama a ogni giro con get_template_part().',who:'Coppia 4.'},
+  {f:'galleria, filtro, tag...',p:'snippets/',l:'tpl',what:'Altri pezzi pronti: galleria del workshop, filtro per tipo, tag, testo fisso traducibile, lingue.',who:'Chi insegna. Si usano come base, senza inventare nuove query.'},
+  {d:'css/ e js/'},
+  {f:'custom.css',p:'css/',l:'stile',what:'Il nostro CSS. Si carica dopo Bootstrap, quindi a parità di selettore vince. Una sezione per coppia.',who:'Ogni coppia, solo nella sua sezione.'},
+  {f:'custom.js',p:'js/',l:'stile',what:'Il nostro JavaScript, semplice, senza librerie. Una sezione per coppia.',who:'Ogni coppia, solo nella sua sezione.'},
+  {f:'child-theme.min.css e .js',p:'css/ js/',l:'stile',what:'Bootstrap 5 e Understrap già pronti. Il nome viene dalla documentazione di WordPress ("child theme").',who:'Nessuno: non si modifica.'},
+  {d:'acf-json/'},
+  {f:'group_workshop.json',p:'acf-json/',l:'dati',what:'I campi del Workshop (docenti, copertina, galleria, luogo...) salvati come file. SCF li legge da qui: arrivano con il clone.',who:'Chi insegna, insieme alla redazione.',sec:'#campi'},
+  {d:'altro'},
+  {f:'setup/contenuti-demo.php',l:'tools',what:'Crea i workshop di prova, con testi e immagini veri, dalla "Open site shell" di Local.',who:'Chi insegna. Tu lo lanci e basta.'},
+  {f:'wpml-config.xml',l:'tools',what:'Dice al plugin delle traduzioni che Workshop e Tipo si traducono.',who:'Chi insegna.'},
+  {f:'README.md, CLAUDE.md',l:'tools',what:'Questa guida in testo, e le regole del progetto, valide per noi e per gli strumenti AI.',who:'Chi insegna.'}
+];
+const BASE=[
+  {f:'header.php',l:'base',what:'La parte alta di ogni pagina: <head>, logo, menu. La chiama get_header().',who:'Nessuno. La coppia 1 lo cambia solo con CSS e JS.'},
+  {f:'footer.php',l:'base',what:'La parte bassa di ogni pagina: footer e script. La chiama get_footer().',who:'Nessuno. La coppia 1 lo cambia solo con CSS e JS.'},
+  {f:'page.php',l:'base',what:'Il template di una pagina, quando nell\'editor non ne scegli un altro.',who:'Nessuno: se serve diverso, si crea un template nel tema MOI.'},
+  {f:'single.php',l:'base',what:'Il template di un articolo. I workshop non lo usano: hanno single-workshop.php.',who:'Nessuno.'},
+  {f:'index.php',l:'base',what:'L\'ultima spiaggia: WordPress lo usa se non trova niente di più preciso.',who:'Nessuno.'},
+  {f:'inc/customizer.php',l:'base',what:'Le opzioni di Aspetto > Personalizza: Bootstrap Version, Container Width, Sidebar... Noi le fissiamo nel codice.',who:'Nessuno.',sec:'#stile'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALL=[...MOI.filter(x=>x.f),...BASE];
+function tree(list,el){
+  el.innerHTML=list.map(x=>{
+    if(!x.f) return '<li class="dir">'+esc(x.d)+'</li>';
+    const i=ALL.indexOf(x);
+    return '<li'+(x.p?' class="in"':'')+'><button type="button" class="l-'+x.l+'" data-f="'+i+'" aria-pressed="false"><span class="dot"></span>'+esc(x.f)+'</button></li>';
+  }).join('');
+}
+function pick(i){
+  const x=ALL[i];
+  document.querySelectorAll('.tree button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===i));
+  const c=$('fileCard');
+  c.className='step card l-'+x.l;
+  const path=(x.p&&x.p.endsWith('/')?x.p:'')+x.f;
+  c.innerHTML='<div class="n">'+(x.l==='base'?'Dal tema base, understrap':'Dal tema MOI, moi-child')+'</div>'
+    +'<div class="fname">'+esc(path)+'</div>'
+    +'<span class="chip"><span class="dot"></span>'+LAYERS[x.l]+'</span>'
+    +'<dl><div><dt>Cosa fa</dt><dd>'+esc(x.what)+'</dd></div><div><dt>Chi lo modifica</dt><dd>'+esc(x.who)+'</dd></div></dl>'
+    +'<a href="'+(x.sec||SEC[x.l])+'">Leggi la sezione</a>'
+    +'<div class="legend">'+Object.keys(LAYERS).map(k=>'<span class="l-'+k+'"><span class="dot"></span>'+LAYERS[k]+'</span>').join('')+'</div>';
+}
+tree(MOI,$('treeMoi'));tree(BASE,$('treeBase'));
+document.querySelectorAll('.tree').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.f)}));
+pick(ALL.findIndex(x=>x.f==='functions.php'));
+
+const MOIF=['functions.php','single-workshop.php','archive-workshop.php','page-templates/template-copertina.php','page-templates/template-due-colonne.php','css/custom.css','js/custom.js'];
+const BASEF=['header.php','footer.php','page.php','single.php','archive.php','index.php'];
 const ROUTES=[
-  {url:'/workshop/talking-objects/',label:'un workshop',tries:['single-workshop.php','single.php','index.php'],hit:'single-workshop.php',body:'workshop',note:'Trovato nel figlio: single-workshop.php legge i campi SCF del workshop.'},
+  {url:'/workshop/talking-objects/',label:'un workshop',tries:['single-workshop.php','single.php','index.php'],hit:'single-workshop.php',body:'workshop',note:'Trovato nel tema MOI: single-workshop.php legge i campi SCF del workshop.'},
   {url:'/workshop/',label:'tutti i workshop',tries:['archive-workshop.php','archive.php','index.php'],hit:'archive-workshop.php',body:'cards',note:'Il Loop fa un giro per ogni workshop: una card a giro.'},
-  {url:'/chi-siamo/',label:'una pagina',tries:['template scelto: nessuno','page.php','index.php'],hit:'page.php',body:'page',note:'Il figlio non ha page.php: WordPress usa quello di Understrap.'},
+  {url:'/chi-siamo/',label:'una pagina',tries:['template scelto: nessuno','page.php','index.php'],hit:'page.php',body:'page',note:'Il tema MOI non ha page.php: WordPress usa quello del tema base.'},
   {url:'/una-pagina/',label:'pagina con "MOI Copertina"',tries:['page-templates/template-copertina.php','page.php','index.php'],hit:'page-templates/template-copertina.php',body:'cover',note:'Il template scelto nell\'editor vince su page.php.'}
 ];
 const FIELDS=[['Sottotitolo inglese','sottotitolo_en'],['Docenti (ripetitore)','docenti: nome, bio'],['Immagine di copertina','copertina'],['Descrizione','descrizione'],['Luogo e aula','luogo'],['Date','date'],['Galleria','galleria'],['Video (file MP4)','video'],['Crediti redazione','crediti']];
 const BODIES={
   workshop:'<div class="lbl">single-workshop.php</div><div class="hero"></div><div class="cols"><div><div class="blk" style="width:80%"></div><div class="blk"></div><div class="blk" style="width:90%"></div></div><div><div class="blk"></div><div class="blk" style="width:60%"></div></div></div>',
-  cards:'<div class="lbl">archive-workshop.php</div><div class="blk" style="width:40%"></div><div class="grid3"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>',
-  page:'<div class="lbl">page.php (padre)</div><div class="blk" style="width:50%;height:18px"></div><div class="blk"></div><div class="blk" style="width:92%"></div><div class="blk" style="width:85%"></div><div class="blk" style="width:70%"></div>',
+  cards:'<div class="lbl">archive-workshop.php</div><div class="blk" style="width:40%"></div><div class="grid3"><div class="wcard"></div><div class="wcard"></div><div class="wcard"></div><div class="wcard"></div><div class="wcard"></div></div>',
+  page:'<div class="lbl">page.php (tema base)</div><div class="blk" style="width:50%;height:18px"></div><div class="blk"></div><div class="blk" style="width:92%"></div><div class="blk" style="width:85%"></div><div class="blk" style="width:70%"></div>',
   cover:'<div class="lbl">template-copertina.php</div><div class="hero" style="height:80px"></div><div style="padding:0 18%"><div class="blk" style="width:70%;height:16px"></div><div class="blk"></div><div class="blk" style="width:90%"></div></div>'
 };
-const $=id=>document.getElementById(id);
 const short=f=>f.replace('page-templates/','page-templates/​');
 function show(i){
   const r=ROUTES[i];
   document.querySelectorAll('#urls button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  $('childList').innerHTML=CHILD.map(f=>'<li'+(f===r.hit?' class="hit"':'')+'>'+short(f)+'</li>').join('');
-  $('parentList').innerHTML=PARENT.map(f=>'<li'+(f===r.hit?' class="hit"':'')+'>'+f+'</li>').join('');
+  $('moiList').innerHTML=MOIF.map(f=>'<li'+(f===r.hit?' class="hit"':'')+'>'+short(f)+'</li>').join('');
+  $('baseList').innerHTML=BASEF.map(f=>'<li'+(f===r.hit?' class="hit"':'')+'>'+f+'</li>').join('');
   let found=false;
   $('chain').innerHTML=r.tries.map(t=>{
     if(found) return '<li><b class="no">-</b><span class="no">'+short(t)+' (non serve più)</span></li>';
