@@ -108,35 +108,36 @@ $simbolo_tema = function ( $slug, $stato = '' ) use ( $temi, $cartella_img ) {
 	 * GIORNO PER GIORNO: cinque card, una per giorno del workshop.
 	 * Telefono e tablet: le card scorrono in orizzontale con il dito.
 	 * Desktop (da 1200px): le cinque card stanno affiancate.
-	 * Ogni card porta all'archivio dei workshop (per ora non c'è un elenco per giorno).
+	 * Ogni card dice il giorno e la data; non è un link: non c'è ancora un elenco per giorno,
+	 * e cinque link uguali verso lo stesso archivio sarebbero una promessa falsa.
 	 */
 	$giorni = array(
-		__( 'Lunedì', 'moi' ),
-		__( 'Martedì', 'moi' ),
-		__( 'Mercoledì', 'moi' ),
-		__( 'Giovedì', 'moi' ),
-		__( 'Venerdì', 'moi' ),
+		__( 'Lunedì', 'moi' )    => __( '30 nov', 'moi' ),
+		__( 'Martedì', 'moi' )   => __( '1 dic', 'moi' ),
+		__( 'Mercoledì', 'moi' ) => __( '2 dic', 'moi' ),
+		__( 'Giovedì', 'moi' )   => __( '3 dic', 'moi' ),
+		__( 'Venerdì', 'moi' )   => __( '4 dic', 'moi' ),
 	);
 	?>
 	<section class="home-sezione home-giorni">
 		<h2 class="visually-hidden"><?php esc_html_e( 'Giorno per giorno', 'moi' ); ?></h2>
 
 		<ul class="home-giorni-lista list-unstyled d-flex">
-			<?php foreach ( $giorni as $numero => $giorno ) : ?>
+			<?php $numero = 0; ?>
+			<?php foreach ( $giorni as $giorno => $data ) : ?>
+				<?php $numero++; ?>
 				<li class="home-giorni-voce flex-shrink-0">
-					<a class="card-giorno d-block position-relative overflow-hidden" href="<?php echo esc_url( get_post_type_archive_link( 'workshop' ) ); ?>">
+					<div class="card-giorno d-block position-relative overflow-hidden">
 
 						<?php // Il pattern del giorno: giorno-1.svg ... giorno-5.svg, solo decorazione ?>
 						<img class="card-giorno-pattern position-absolute top-0 start-0"
-							src="<?php echo esc_url( $cartella_img . '/giorno-' . ( $numero + 1 ) . '.svg' ); ?>"
+							src="<?php echo esc_url( $cartella_img . '/giorno-' . $numero . '.svg' ); ?>"
 							alt="" width="248" height="288" loading="lazy">
 
-						<span class="card-giorno-nome d-block position-relative"><?php echo esc_html( $giorno ); ?></span>
-						<span class="card-giorno-link d-block position-relative">
-							<?php esc_html_e( 'Racconti del giorno', 'moi' ); ?> <span aria-hidden="true">→</span>
-						</span>
+						<h3 class="card-giorno-nome d-block position-relative m-0"><?php echo esc_html( $giorno ); ?></h3>
+						<p class="card-giorno-data d-block position-relative mb-0"><?php echo esc_html( $data ); ?></p>
 
-					</a>
+					</div>
 				</li>
 			<?php endforeach; ?>
 		</ul>
@@ -203,6 +204,10 @@ $simbolo_tema = function ( $slug, $stato = '' ) use ( $temi, $cartella_img ) {
 							<div class="card-racconto-barra d-flex align-items-center">
 								<div class="card-racconto-testi flex-grow-1">
 									<h3 class="card-racconto-titolo"><?php the_title(); ?></h3>
+									<?php // Il tema si vede dal simbolo; chi usa il lettore di schermo lo sente scritto ?>
+									<?php if ( $ha_tema ) : ?>
+										<span class="visually-hidden"><?php echo esc_html( sprintf( __( 'Tema: %s', 'moi' ), $temi[ $slug_tema ] ) ); ?></span>
+									<?php endif; ?>
 									<?php // Sotto il titolo solo i docenti (più di uno: separati dalla virgola, vedi custom.css) ?>
 									<?php if ( have_rows( 'docenti' ) ) : ?>
 										<p class="card-racconto-docenti"><?php while ( have_rows( 'docenti' ) ) : the_row(); ?><span class="card-docente-nome"><?php the_sub_field( 'nome' ); ?></span><?php endwhile; ?></p>
@@ -215,7 +220,7 @@ $simbolo_tema = function ( $slug, $stato = '' ) use ( $temi, $cartella_img ) {
 										alt="" width="96" height="96" loading="lazy">
 									<img class="card-racconto-simbolo simbolo-premuto flex-shrink-0"
 										src="<?php echo esc_url( $simbolo_tema( $slug_tema, 'premuto' ) ); ?>"
-										alt="" width="96" height="96">
+										alt="" width="96" height="96" fetchpriority="low">
 								<?php endif; ?>
 							</div>
 

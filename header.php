@@ -59,6 +59,20 @@ $lingue = function ( $classe ) {
 	<link rel="icon" href="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/favicon.svg' ); ?>" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/favicon-180.png' ); ?>">
 	<meta name="theme-color" content="#561317">
+	<?php
+	// Prima che la pagina si disegni: "js" su <html> (il CSS sa che JavaScript c'è) e
+	// "movimento-fermo" se il sistema o la scelta salvata chiedono niente animazioni.
+	// È l'unico JS scritto nel template: in custom.js arriverebbe troppo tardi (animazioni per un attimo).
+	?>
+	<script>
+		(function (radice) {
+			radice.classList.add('js');
+			var scelta = null;
+			try { scelta = window.localStorage.getItem('moi-movimento'); } catch (errore) {}
+			var fermo = scelta ? scelta === 'fermo' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			if (fermo) { radice.classList.add('movimento-fermo'); }
+		}(document.documentElement));
+	</script>
 	<?php wp_head(); ?>
 </head>
 
@@ -82,7 +96,7 @@ $lingue = function ( $classe ) {
 
 			<?php // Barra di ricerca lunga (cerca nei workshop): nascosta finché non si preme la lente ?>
 			<div class="testata-ricerca" id="testata-ricerca" hidden>
-				<form role="search" aria-label="<?php esc_attr_e( 'Cerca nel sito', 'moi' ); ?>" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<form role="search" aria-label="<?php esc_attr_e( 'Cerca nei racconti', 'moi' ); ?>" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<label class="visually-hidden" for="testata-campo"><?php esc_html_e( 'Cerca nei racconti', 'moi' ); ?></label>
 					<div class="testata-riga">
 						<div class="campo-ricerca">

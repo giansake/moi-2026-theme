@@ -36,6 +36,86 @@ function moi_togli_file_base() {
 }
 add_action( 'wp_enqueue_scripts', 'moi_togli_file_base', 20 );
 
+// Pagine più leggere: via jQuery (nessun nostro script lo usa), il CSS dei blocchi
+// (il sito non usa l'editor a blocchi) e lo script delle emoji (chiama un server esterno).
+function moi_alleggerisci() {
+	if ( is_admin() ) {
+		return;
+	}
+	wp_dequeue_script( 'jquery' );
+	foreach ( array( 'wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles' ) as $stile ) {
+		wp_dequeue_style( $stile );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'moi_alleggerisci', 100 );
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+
+// Sicurezza di base: non dire quale WordPress gira e non mostrare a tutti l'elenco degli utenti
+// (nell'API e nella sitemap). Chi è collegato con i permessi lo vede ancora.
+remove_action( 'wp_head', 'wp_generator' );
+function moi_nascondi_utenti( $percorsi ) {
+	if ( ! current_user_can( 'list_users' ) ) {
+		unset( $percorsi['/wp/v2/users'], $percorsi['/wp/v2/users/(?P<id>[\d]+)'] );
+	}
+	return $percorsi;
+}
+add_filter( 'rest_endpoints', 'moi_nascondi_utenti' );
+function moi_sitemap_senza_utenti( $fornitore, $nome ) {
+	return 'users' === $nome ? false : $fornitore;
+}
+add_filter( 'wp_sitemaps_add_provider', 'moi_sitemap_senza_utenti', 10, 2 );
+// Nella sitemap solo temi e tipi: categorie e tag degli articoli normali qui non si usano
+function moi_sitemap_tassonomie( $tassonomie ) {
+	unset( $tassonomie['category'], $tassonomie['post_tag'] );
+	return $tassonomie;
+}
+add_filter( 'wp_sitemaps_taxonomies', 'moi_sitemap_tassonomie' );
+
+// L'archivio dei workshop si chiama "Racconti" anche nel titolo della scheda del browser
+function moi_titolo_archivio( $titolo, $tipo ) {
+	return 'workshop' === $tipo ? __( 'Racconti', 'moi' ) : $titolo;
+}
+add_filter( 'post_type_archive_title', 'moi_titolo_archivio', 10, 2 );
+
+// ANTEPRIMA quando si condivide un link (social, chat) e descrizione per i motori di ricerca.
+// Senza plugin: titolo, frase e immagine (la copertina del workshop, altrimenti il campo del poster).
+function moi_anteprima() {
+	$titolo      = wp_get_document_title();
+	$descrizione = __( 'Matter of Identity · settimana di workshop intensivi di NABA Milano, 30 nov – 4 dic 2026, raccontata dalla redazione degli studenti.', 'moi' );
+	$immagine    = get_stylesheet_directory_uri() . '/img/copertina-campo.png';
+	$tipo        = 'website';
+	if ( is_singular( 'workshop' ) ) {
+		$tipo = 'article';
+		$temi = get_the_terms( get_the_ID(), 'tema' );
+		if ( $temi && ! is_wp_error( $temi ) ) {
+			/* translators: %s: nome del tema */
+			$descrizione = sprintf( __( 'Workshop del tema “%s” · MOI 2026, NABA Milano.', 'moi' ), $temi[0]->name );
+		}
+		$copertina = function_exists( 'get_field' ) ? get_field( 'copertina' ) : null;
+		if ( $copertina && ! empty( $copertina['sizes']['large'] ) ) {
+			$immagine = $copertina['sizes']['large'];
+		}
+	} elseif ( is_tax( 'tema' ) ) {
+		$termine = get_queried_object();
+		if ( $termine && ! empty( $termine->description ) ) {
+			$descrizione = wp_strip_all_tags( $termine->description );
+		}
+	}
+	$indirizzo = is_singular() ? get_permalink() : home_url( add_query_arg( array() ) );
+	printf( '<meta name="description" content="%s">' . "\n", esc_attr( $descrizione ) );
+	printf( '<meta property="og:type" content="%s">' . "\n", esc_attr( $tipo ) );
+	printf( '<meta property="og:site_name" content="%s">' . "\n", esc_attr( get_bloginfo( 'name' ) ) );
+	printf( '<meta property="og:title" content="%s">' . "\n", esc_attr( $titolo ) );
+	printf( '<meta property="og:description" content="%s">' . "\n", esc_attr( $descrizione ) );
+	printf( '<meta property="og:url" content="%s">' . "\n", esc_url( $indirizzo ) );
+	printf( '<meta property="og:image" content="%s">' . "\n", esc_url( $immagine ) );
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+}
+add_action( 'wp_head', 'moi_anteprima', 5 );
+
 // Versione di un file = data dell'ultima modifica,
 // così il browser prende sempre l'ultima versione salvata.
 function moi_versione( $file ) {

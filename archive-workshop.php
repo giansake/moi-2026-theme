@@ -281,6 +281,17 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 	 */
 	?>
 	<div class="archivio" id="archivio" data-filtri="<?php echo $con_filtri ? 'auto' : 'nessuno'; ?>">
+		<?php if ( $con_filtri ) : ?>
+			<?php // Subito, prima che il pannello si disegni: aperto o chiuso (scelta salvata, altrimenti aperto da 1200px). Senza JS resta "auto": filtri sempre visibili ?>
+			<script>
+				(function (archivio) {
+					var scelta = null;
+					try { scelta = window.localStorage.getItem('moi-filtri'); } catch (errore) {}
+					var aperto = scelta ? scelta === 'aperto' : window.matchMedia('(min-width: 1200px)').matches;
+					archivio.dataset.filtri = aperto ? 'aperto' : 'chiuso';
+				}(document.getElementById('archivio')));
+			</script>
+		<?php endif; ?>
 
 		<?php // Titolo, descrizione del tema, numero di racconti e barra dei filtri attivi ?>
 		<div class="archivio-testa">

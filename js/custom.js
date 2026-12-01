@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (header) {
     window.addEventListener('scroll', function () {
       header.classList.toggle('header-scorrimento', window.scrollY > 50);
-    });
+    }, { passive: true });
   }
 
 
@@ -159,9 +159,10 @@ document.addEventListener('DOMContentLoaded', function () {
   // dei filtri, "Nascondi filtri" lo chiude. I filtri sono link: funzionano anche senza JS
   // (senza JS il pannello è sempre aperto e i due bottoni restano nascosti).
   // La scelta aperto/chiuso resta salvata tra le pagine; la prima volta il pannello
-  // è aperto da 1200px in su e chiuso sul telefono e sul tablet. Il server scrive sempre
-  // data-filtri="auto" (pannello visibile): solo qui JS lo cambia in "aperto" o "chiuso".
-  var archivio = document.querySelector('.archivio[data-filtri="auto"]');
+  // è aperto da 1200px in su e chiuso sul telefono e sul tablet. Il server scrive
+  // data-filtri="auto" (pannello visibile); lo script piccolo in archive-workshop.php lo cambia
+  // subito in "aperto" o "chiuso", prima che la pagina si disegni (niente salti): qui si legge.
+  var archivio = document.querySelector('.archivio[data-filtri="aperto"], .archivio[data-filtri="chiuso"]');
   if (archivio) {
     var bottoneApri = archivio.querySelector('.filtri-apri');
     var bottoneNascondi = archivio.querySelector('.filtri-nascondi');
@@ -174,14 +175,8 @@ document.addEventListener('DOMContentLoaded', function () {
       bottoneNascondi.setAttribute('aria-expanded', aperto ? 'true' : 'false');
     };
 
-    // Stato iniziale, scritto subito: la scelta salvata, altrimenti aperto solo da 1200px in su
-    var filtriSalvati = null;
-    try {
-      filtriSalvati = window.localStorage.getItem('moi-filtri');
-    } catch (errore) {
-      // Navigazione privata: niente memoria
-    }
-    var apertiAllInizio = filtriSalvati ? filtriSalvati === 'aperto' : window.matchMedia('(min-width: 1200px)').matches;
+    // Stato iniziale: già scritto dal template (scelta salvata, altrimenti aperto da 1200px in su)
+    var apertiAllInizio = archivio.dataset.filtri === 'aperto';
     mostraFiltri(apertiAllInizio);
     bottoneApri.hidden = false;
     bottoneNascondi.hidden = false;

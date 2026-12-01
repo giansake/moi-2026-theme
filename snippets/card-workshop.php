@@ -26,7 +26,7 @@ $ordine_temi = array(
 
 $copertina = get_field( 'copertina' );
 
-// Il tema del racconto (uno dei 10): serve solo per il simbolo
+// Il tema del racconto (uno dei 10): serve per il simbolo e per il nome letto dai lettori di schermo
 $temi_racconto = get_the_terms( get_the_ID(), 'tema' );
 $slug_tema     = ( $temi_racconto && ! is_wp_error( $temi_racconto ) ) ? $temi_racconto[0]->slug : '';
 $posizione     = array_search( $slug_tema, $ordine_temi, true );
@@ -48,6 +48,10 @@ if ( false !== $posizione ) {
 	<div class="card-racconto-barra d-flex align-items-center">
 		<div class="card-racconto-testi flex-grow-1">
 			<h3 class="card-racconto-titolo"><?php the_title(); ?></h3>
+			<?php // Il tema si vede dal simbolo; chi usa il lettore di schermo lo sente scritto ?>
+			<?php if ( $slug_tema ) : ?>
+				<span class="visually-hidden"><?php echo esc_html( sprintf( __( 'Tema: %s', 'moi' ), $temi_racconto[0]->name ) ); ?></span>
+			<?php endif; ?>
 			<?php // Solo i docenti: un giro del ripetitore per ogni nome (la virgola la mette custom.css) ?>
 			<?php if ( have_rows( 'docenti' ) ) : ?>
 				<p class="card-racconto-docenti"><?php while ( have_rows( 'docenti' ) ) : the_row(); ?><span class="card-docente-nome"><?php the_sub_field( 'nome' ); ?></span><?php endwhile; ?></p>
@@ -60,7 +64,7 @@ if ( false !== $posizione ) {
 				alt="" width="96" height="96" loading="lazy">
 			<img class="card-racconto-simbolo simbolo-premuto flex-shrink-0"
 				src="<?php echo esc_url( $simbolo . '-premuto.svg' ); ?>"
-				alt="" width="96" height="96">
+				alt="" width="96" height="96" fetchpriority="low">
 		<?php endif; ?>
 	</div>
 

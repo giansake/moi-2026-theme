@@ -34,29 +34,28 @@
 }
 
 /* Il font del sito: Proxima Nova, in tre pesi (normale, grassetto, extra grassetto).
-   I file stanno nella cartella fonts/ del tema (niente Google Fonts né Adobe Fonts online).
+   Per ora solo local(): il browser usa Proxima Nova se è installato sul computer, altrimenti il font
+   di sistema. Quando ci saranno i file .woff2 con la licenza web, si aggiunge per ogni peso
+   url("../fonts/proxima-nova-....woff2") format("woff2") (niente Google Fonts né Adobe Fonts online).
    local(): se il font è già installato sul computer, il browser usa quello.
    font-display: swap = intanto si legge col font di sistema, poi arriva Proxima Nova. */
 @font-face {
   font-family: "Proxima Nova";
-  src: local("Proxima Nova Regular"), local("ProximaNova-Regular"),
-       url("../fonts/proxima-nova-regular.woff2") format("woff2");
+  src: local("Proxima Nova Regular"), local("ProximaNova-Regular");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Proxima Nova";
-  src: local("Proxima Nova Bold"), local("ProximaNova-Bold"),
-       url("../fonts/proxima-nova-bold.woff2") format("woff2");
+  src: local("Proxima Nova Bold"), local("ProximaNova-Bold");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Proxima Nova";
-  src: local("Proxima Nova Extrabold"), local("ProximaNova-Extrabld"),
-       url("../fonts/proxima-nova-extrabold.woff2") format("woff2");
+  src: local("Proxima Nova Extrabold"), local("ProximaNova-Extrabld");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -67,7 +66,7 @@
 body {
   --bs-body-font-family: "Proxima Nova", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-family: var(--bs-body-font-family);
-  color: #111;
+  color: var(--moi-inchiostro);
   line-height: 1.6;
 }
 
@@ -245,12 +244,12 @@ textarea {
 /* Campo e bottone nell'header: alti 48px (3rem), bottone stretto, lente più vicina al testo */
 .testata-ricerca .campo-ricerca {
   min-height: 48px;
-  gap: 12px;
-  padding: 0 12px;
+  gap: 8px;
+  padding: 0 8px 0 12px;
 }
 .testata-ricerca .campo-ricerca-invia {
   min-height: 48px;
-  padding: 0 16px;
+  padding: 0 14px;
 }
 .testata-riga {
   display: flex;
@@ -275,7 +274,8 @@ textarea {
 }
 .campo-ricerca:focus-within {
   border-color: var(--moi-bordeaux);
-  box-shadow: 0 0 0 3px var(--moi-bordeaux);
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
 }
 
 /* Il testo del campo: 16px (sotto i 16px l'iPhone ingrandisce la pagina), senza bordo suo */
@@ -421,10 +421,22 @@ textarea {
   color: var(--moi-bordeaux);
 }
 
-/* TABLET (da 768px): 32px ai lati */
+/* TABLET (da 768px): 32px ai lati; la ricerca si apre nella barra, accanto ai bottoni,
+   larga al massimo 560px (35rem) */
 @media (min-width: 768px) {
   .testata-barra {
     padding: 0 32px;
+  }
+  .testata-ricerca {
+    order: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 560px;
+    margin-left: auto;
+    padding-bottom: 0;
+  }
+  .testata-azioni {
+    flex-shrink: 0;
   }
 }
 
@@ -452,12 +464,7 @@ textarea {
   .testata-cerca-aperta .testata-menu {
     display: none;
   }
-  /* Larga al massimo 560px (35rem): proporzionata all'header, centrata tra logo e bottoni */
-  .testata-ricerca {
-    order: 0;
-    flex: 0 1 560px;
-    padding-bottom: 0;
-  }
+
 
   /* Voci del menu: 14px grassetto, riquadro alto 40px, 16px tra una e l'altra */
   .testata-voci {
@@ -510,7 +517,7 @@ textarea {
   .testata-lingue a,
   .testata-lingue span {
     padding: 0 16px;
-    border: 1px solid var(--moi-grigio-chiaro);
+    border: 1px solid var(--moi-inchiostro-60);
     border-radius: 8px;
   }
   .testata-lingue [aria-current] {
@@ -748,7 +755,7 @@ p.piede-lingue,
 /* Le informazioni a destra: testo piccolo e grigio */
 .due-colonne-info {
   font-size: 0.875rem;
-  color: #6c757d;
+  color: var(--moi-inchiostro-60);
 }
 
 
@@ -1997,16 +2004,10 @@ a.filtro-chip:focus-visible {
   background-color: var(--moi-bianco);
 }
 
-/* Il pattern riempie la card dietro ai testi; al passaggio del mouse sale di 6px.
-   Solo se la card è un link (a.card-giorno, Home): nella pagina Il progetto è ferma */
+/* Il pattern riempie la card dietro ai testi (la card non è un link: niente animazione) */
 .card-giorno-pattern {
   width: 100%;
   height: 100%;
-  transition: transform 0.4s var(--moi-curva);
-}
-a.card-giorno:hover .card-giorno-pattern,
-a.card-giorno:focus-visible .card-giorno-pattern {
-  transform: translateY(-6px);
 }
 
 /* Il nome del giorno: 36px, grassetto */
@@ -2016,19 +2017,12 @@ a.card-giorno:focus-visible .card-giorno-pattern {
   line-height: 44px;
 }
 
-/* "Racconti del giorno →": 14px, grassetto, 8px di spazio sopra e sotto */
-.card-giorno-link {
+/* La data sotto il giorno ("30 nov"): 14/20 grassetto, 8px sopra */
+.card-giorno-data {
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
-  padding: 8px 0;
-  margin-top: 4px;
-}
-
-/* Mouse sopra o tastiera: "Racconti del giorno" si sottolinea (solo nella card link) */
-a.card-giorno:hover .card-giorno-link,
-a.card-giorno:focus-visible .card-giorno-link {
-  text-decoration: underline;
+  margin-top: 8px;
 }
 
 /* Tablet: la fila arriva ai bordi con 32px di spazio */
@@ -2195,8 +2189,6 @@ a.card-giorno:focus-visible .card-giorno-link {
 
 /* Movimento fermo (vedi GENERALE): le card e i moduli restano al loro posto */
 .movimento-fermo .card-racconto:hover,
-.movimento-fermo .card-giorno:hover .card-giorno-pattern,
-.movimento-fermo .card-giorno:focus-visible .card-giorno-pattern,
 .movimento-fermo .card-tema:hover .card-tema-simbolo,
 .movimento-fermo .card-tema:focus-visible .card-tema-simbolo,
 .movimento-fermo .card-tema:active .card-tema-simbolo {
@@ -2861,6 +2853,25 @@ a.card-giorno:focus-visible .card-giorno-link {
     font-size: 20px;
     line-height: 28px;
   }
+}
+
+
+/* --------------------------------------------------------------------------
+   PAGINA NON TROVATA (404.php) · solo chi insegna
+   Riusa l'intestazione delle pagine (pagina-intestazione-...), il campo della ricerca
+   (campo-ricerca) e i link "→" della Home (home-racconti-tutti)
+   -------------------------------------------------------------------------- */
+
+/* La ricerca: larga al massimo 560px (35rem), 24px sotto il titolo */
+.pagina-404-riga {
+  max-width: 560px;
+  margin-top: 24px;
+}
+
+/* Le quattro strade: in fila e vanno a capo, 8px sopra e sotto, 32px tra una e l'altra */
+.pagina-404-strade {
+  gap: 8px 32px;
+  margin-top: 32px;
 }
 
 

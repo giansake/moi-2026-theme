@@ -1,0 +1,5 @@
+# File di lavoro del tema che non devono aprirsi dal browser (guide, istruzioni, dati di setup).
+# Vale sui server Apache; su nginx va scritto nella configurazione del server.
+<FilesMatch "\.(md|json|po|pot|txt)$">
+	Require all denied
+</FilesMatch>

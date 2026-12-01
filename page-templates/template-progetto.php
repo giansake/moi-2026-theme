@@ -138,6 +138,7 @@ $pagina_redazione = moi_pagina( 'redazione' );
 		<p class="pagina-intro"><?php esc_html_e( 'Da lunedì 30 novembre a venerdì 4 dicembre 2026, a NABA Milano.', 'moi' ); ?></p>
 
 		<ul class="home-giorni-lista list-unstyled d-flex mb-0">
+			<?php $date_giorni = array( __( '30 nov', 'moi' ), __( '1 dic', 'moi' ), __( '2 dic', 'moi' ), __( '3 dic', 'moi' ), __( '4 dic', 'moi' ) ); ?>
 			<?php foreach ( $giorni as $numero => $giorno ) : ?>
 				<li class="home-giorni-voce flex-shrink-0">
 					<div class="card-giorno position-relative overflow-hidden">
@@ -146,6 +147,8 @@ $pagina_redazione = moi_pagina( 'redazione' );
 							src="<?php echo esc_url( $cartella_img . '/giorno-' . ( $numero + 1 ) . '.svg' ); ?>"
 							alt="" width="248" height="288" loading="lazy">
 						<span class="card-giorno-nome d-block position-relative"><?php echo esc_html( $giorno ); ?></span>
+						<?php // La data, come nella Home ?>
+						<span class="card-giorno-data d-block position-relative"><?php echo esc_html( $date_giorni[ $numero ] ); ?></span>
 					</div>
 				</li>
 			<?php endforeach; ?>

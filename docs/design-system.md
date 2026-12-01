@@ -173,7 +173,7 @@ Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: 
 | 3 Organismi/Header/Desktop · /Mobile | `header.php` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem) |
 | 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `header.php` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; attuale: linea 3px |
 | 3 Organismi/Navigazione/Menu mobile aperto | `header.php` + `js/custom.js` | `.menu-mobile` `.menu-mobile-velo` `.menu-mobile-chiudi` `.menu-mobile-voci` `.menu-mobile-lingue` | voce 56px (3.5rem), rientro 24px; attuale: barra 4px |
-| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **dentro l'header**: su desktop al posto del menu, larga al massimo 560px (35rem), su telefono e tablet una riga intera sotto logo e bottoni; campo e bottone 48px (3rem); etichetta `visually-hidden` |
+| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **dentro l'header**: da 768px nella barra, accanto ai bottoni, larga al massimo 560px (35rem) e si stringe se manca spazio; sul telefono una riga intera sotto logo e bottoni; campo e bottone 48px (3rem); focus con anello 3px staccato di 2px; etichetta `visually-hidden` |
 | 3 Organismi/Footer | `footer.php` | `.piede` `.piede-fascia` `.piede-colonne` `.piede-titolo` `.piede-elenco` `.piede-ferma` `.piede-legale` | fascia 72px (4.5rem); padding 40/16 → 48/32 → 48/64px |
 | 3 Organismi/Evidenza/Copertina | `page-templates/template-home.php` | `.home-copertina` `.home-copertina-titolo` `.home-copertina-workshop` | da 768px poster in scala: `--u: calc(100cqw / 834)` (tablet), `/ 1440` (desktop) |
 | 2 Molecole/Card/Giorno | `template-home.php` | `.card-giorno` `.card-giorno-pattern` `.card-giorno-nome` `.card-giorno-link` | alta 288px (18rem), padding 24px |
@@ -278,3 +278,15 @@ Stati dei controlli (uguali ovunque):
 | Torna su | quadratini che salgono uno dopo l’altro, 600 ms |
 | Header del tema | quadrati che crescono da sinistra, 1200 ms, una volta |
 | Sempre | curva `var(--moi-curva)`, solo `transform` e `opacity`, niente lampeggi, tutto fermo con `.movimento-fermo` |
+
+## 10. Pagine di servizio e pulizia (1 dic 2026)
+
+| Cosa | Regola |
+|---|---|
+| Card dei giorni | giorno + data (“Lunedì · 30 nov”), **non sono link** finché non c’è un elenco per giorno |
+| Pagina non trovata | `404.php`: intestazione bordeaux, ricerca nei racconti, 4 link per ripartire |
+| Anteprima nei social e descrizione | `functions.php` → `moi_anteprima()`: meta description, Open Graph (titolo, frase, immagine: copertina del workshop o campo del poster) |
+| Pagine leggere | via jQuery, CSS dei blocchi, global styles ed emoji (`moi_alleggerisci()`); font solo `local()` finché non ci sono i .woff2 con licenza |
+| Sicurezza di base | niente generator, elenco utenti nascosto (API e sitemap), `.htaccess` che blocca .md/.json e le cartelle setup, docs, esercizi (solo Apache) |
+| Movimento e filtri | `movimento-fermo` e classe `js` messe da uno script nell’head; stato dei filtri scritto subito nel template: niente animazioni o salti all’apertura |
+| Card | nome del tema scritto per i lettori di schermo (`Tema: …`) |

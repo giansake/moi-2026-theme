@@ -134,7 +134,7 @@ $ordine_temi = array(
 							<span class="articolo-occhiello-voce"><?php echo esc_html( $tipo->name ); ?></span>
 						<?php endif; ?>
 						<?php if ( $codice ) : ?>
-							<span class="articolo-occhiello-voce"><?php echo esc_html( $codice ); ?></span>
+							<span class="articolo-occhiello-voce"><?php echo esc_html( sprintf( __( 'Codice %s', 'moi' ), $codice ) ); ?></span>
 						<?php endif; ?>
 					</p>
 				<?php endif; ?>
