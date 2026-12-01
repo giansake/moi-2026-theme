@@ -45,6 +45,8 @@ Nella documentazione di WordPress, in inglese, questa coppia si chiama "parent t
 | `snippets/` | pezzi di template riusabili (la card, la galleria...) |
 | `css/`, `js/` | lo stile e le interazioni |
 | `acf-json/` | i campi del Workshop, salvati come file |
+| `languages/` | la traduzione inglese dei testi fissi dei template |
+| `wpml-config.xml` | le istruzioni per Polylang: cosa si traduce e cosa resta uguale nelle due lingue |
 | `setup/` | lo script che crea i workshop di prova |
 
 ### functions.php, la sala macchine
@@ -152,7 +154,7 @@ Con i campi, chi compila riempie un modulo (Docenti, Luogo, Date, Copertina), se
 
 - **Pagine coerenti**: tutti i workshop escono con la stessa impaginazione, chiunque li abbia scritti.
 - **Un dato, più posti**: la stessa `copertina` va nella card dell'elenco e in cima alla pagina del workshop.
-- **Tre lingue**: ogni campo si traduce da solo, il testo cambia e la struttura resta.
+- **Due lingue**: ogni campo si traduce da solo, il testo cambia e la struttura resta.
 
 ### SCF, il plugin dei campi
 
@@ -330,6 +332,7 @@ Il sito WordPress lo crea ogni persona sul proprio computer. Poi si installano i
 
    Crea 5 workshop dell'edizione 2025 con testi e immagini veri. Oppure aggiungine qualcuno a mano da Workshop > Aggiungi workshop.
 8. **Menu** (facoltativo). Aspetto > Menu: crea un menu con "Workshop" e le pagine che vuoi, posizione **Primary Menu**, salva.
+9. **Due lingue.** Installa e configura Polylang come spiegato nella sezione 8.
 
 Apri `/workshop/`: devono comparire le card dei workshop.
 
@@ -362,7 +365,7 @@ Il 1° dicembre il tema è passato da ACF a **Secure Custom Fields**, per avere 
 | 4 | `archive-workshop.php`, `snippets/card-workshop.php` |
 | 5 | `single-workshop.php` |
 
-Solo chi insegna tocca `functions.php`, `snippets/` (tranne la card), `acf-json/`, `setup/` e `wpml-config.xml`.
+Solo chi insegna tocca `functions.php`, `snippets/` (tranne la card), `acf-json/`, `setup/`, `languages/` e `wpml-config.xml`.
 
 ### Dove si scrive
 
@@ -371,6 +374,68 @@ Solo chi insegna tocca `functions.php`, `snippets/` (tranne la card), `acf-json/
 | HTML e PHP | i template (`page-templates/`, `single-workshop.php`, `archive-workshop.php`) |
 | CSS | **`css/custom.css`**, nella sezione della tua coppia |
 | JavaScript | **`js/custom.js`**, nella sezione della tua coppia |
+
+---
+
+## 8. Due lingue: italiano e inglese
+
+Il sito è in italiano, con una versione inglese. Ogni workshop e ogni pagina ha **una copia per lingua**, collegata all'originale: stesso gruppo di campi, testi diversi. L'italiano resta all'indirizzo di sempre, l'inglese ha `/en/` davanti:
+
+| Italiano | Inglese |
+|---|---|
+| `/` | `/en/` |
+| `/workshop/` | `/en/workshop/` |
+| `/workshop/talking-objects/` | `/en/workshop/talking-objects-2/` |
+
+Lo fa il plugin **Polylang**, gratuito. L'inglese lo scrive la redazione: non c'è traduzione automatica (si può partire da DeepL e poi rileggere).
+
+### Configurare Polylang (una volta)
+
+1. **Plugin > Aggiungi nuovo plugin**: cerca **Polylang**, Installa, Attiva.
+2. **Lingue > Lingue**: aggiungi prima **Italiano**, poi **English**. La prima che aggiungi diventa la **Lingua predefinita**: deve essere l'italiano.
+3. Se in cima compare l'avviso sul **Contenuto senza lingua**, accetta di assegnare tutto all'italiano: sono i workshop e le pagine che hai già.
+4. **Lingue > Impostazioni > Modifiche dell'URL**: lascia l'inglese nella cartella `/en/`, lascia nascosta la lingua predefinita (l'italiano non ha `/it/`), e spunta **"L'URL della pagina iniziale contiene il codice della lingua invece del suo nome o del suo ID"**. Salva. Così la home inglese è `/en/`.
+5. **Workshop** e **Tipi** sono già traducibili: lo dice il tema, nel file `wpml-config.xml`. Non c'è niente da spuntare.
+6. **La home inglese.** Pagine: accanto alla pagina Home premi **+** nella colonna dell'inglese, titolo "Home", Pubblica.
+7. **Il menu inglese.** Aspetto > Menu: crea un secondo menu (per esempio "Main") con le voci in inglese. In **Gestisci posizioni**, Primary Menu ha una riga per lingua: Italiano → il menu italiano, English → "Main".
+8. **Il selettore di lingua** (IT / EN). In Aspetto > Menu, a sinistra c'è il riquadro **Selettore di lingua**: se non lo vedi, aprilo da **Impostazioni schermata** in alto a destra. Aggiungilo a tutti e due i menu; nelle sue opzioni scegli i codici delle lingue e nascondi la lingua corrente. Il selettore porta alla traduzione della pagina in cui sei.
+9. Impostazioni > Permalink > **Salva le modifiche**, senza cambiare nulla.
+
+### Tradurre un workshop
+
+1. **Workshop > Tutti i workshop**: c'è una colonna per l'inglese, con un **+** accanto a ogni workshop.
+2. Premi **+**: si apre la copia inglese, **già compilata con tutto quello che c'è in italiano**. Traduci titolo, sottotitolo, descrizione, luogo, date, crediti e la bio di ogni docente, poi Pubblica.
+3. Le **foto** (copertina, galleria, video) restano uguali nelle due lingue: se cambi una foto o l'ordine della galleria in italiano, cambia anche in inglese.
+4. I **testi**, dopo la copia, sono indipendenti: cambiare l'inglese non tocca l'italiano, e viceversa.
+5. L'indirizzo della copia inglese finisce con `-2`: Polylang gratuito non permette lo stesso indirizzo nelle due lingue. Se vuoi, cambialo nel riquadro dell'indirizzo (slug), per esempio `talking-objects-en`.
+
+Le pagine si traducono allo stesso modo: **+** nella colonna dell'inglese.
+
+Chi decide cosa si copia e cosa si traduce è `wpml-config.xml` (il nome viene da un altro plugin, WPML, ma Polylang lo legge allo stesso modo):
+
+```xml
+<custom-field action="copy">galleria</custom-field>        ← uguale nelle due lingue
+<custom-field action="translate">descrizione</custom-field> ← ogni lingua il suo testo
+```
+
+### Nei template non cambia niente
+
+Sulla pagina inglese `the_field( 'descrizione' )` stampa la descrizione inglese, `have_rows( 'docenti' )` gira sulle righe inglesi. Il Loop, `get_field`, i template: tutto uguale. Se serve sapere in che lingua è la pagina, `pll_current_language()` restituisce `it` o `en`.
+
+### I testi fissi dei template
+
+"Docenti", "Tutti i workshop", "Redazione": sono scritti nei template, non in bacheca. Per questo si scrivono sempre in italiano dentro una funzione:
+
+```php
+<?php esc_html_e( 'Tutti i workshop', 'moi' ); ?>
+```
+
+Sulle pagine inglesi WordPress cerca la traduzione nel file `languages/en_US.po` del tema e stampa "All workshops". Se aggiungi un testo fisso nuovo, scrivilo così e avvisa chi insegna: lo aggiunge a `en_US.po` (vedi `snippets/testo-fisso.php`).
+
+Due regole in più:
+
+- niente testo dentro le immagini, perché non si traduce
+- l'inglese è spesso più corto o più lungo dell'italiano: controlla che il layout regga in tutte e due le lingue
 
 ---
 
@@ -386,14 +451,8 @@ Solo chi insegna tocca `functions.php`, `snippets/` (tranne la card), `acf-json/
 - **Il CSS non cambia.** Hai salvato `css/custom.css`? Ricarica con Cmd+Shift+R (Mac) o Ctrl+F5 (Windows). Se Bootstrap vince ancora, il tuo selettore è meno specifico: aggiungi la classe del template davanti (`.template-copertina .mia-classe`).
 - **Il JS non parte.** Tasto destro > Ispeziona > Console: deve comparire "MOI 2026: custom.js caricato", e gli errori sono in rosso.
 - **"Pagina non trovata" su /workshop/.** In bacheca, Impostazioni > Permalink, premi "Salva le modifiche" senza cambiare nulla.
+- **`/en/` mostra la home italiana o "Pagina non trovata".** Manca la home inglese: Pagine > Home > **+** nella colonna dell'inglese. Poi Impostazioni > Permalink > Salva le modifiche.
+- **Il menu inglese è vuoto.** Aspetto > Menu > Gestisci posizioni: assegna il menu inglese alla riga English di Primary Menu.
+- **Sulla pagina inglese le foto o i docenti non compaiono.** La copia inglese è stata fatta con una versione vecchia del tema: fai Pull, apri la copia inglese e premi Aggiorna.
+- **I testi fissi restano in italiano sulle pagine inglesi.** Manca la loro traduzione in `languages/en_US.po`: avvisa chi insegna.
 - **Il template non compare nel menu a tendina.** Controlla la riga `Template Name:` in cima al file e che il file sia dentro `page-templates/`.
-
----
-
-## Tre lingue
-
-Il sito avrà italiano, inglese e cinese. Quindi:
-
-- i testi fissi scritti nei template vanno in italiano dentro `esc_html_e( 'Testo', 'moi' )` (vedi `snippets/testo-fisso.php`)
-- niente Google Fonts, YouTube o Vimeo (in Cina non funzionano): font nel tema, video come file MP4
-- niente testo dentro le immagini, perché non si traduce

@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Istruzioni per WPML (solo docente).
-  Dice a WPML che workshop e tipo si traducono.
-  Le preferenze dei singoli campi sono in acf-json/group_workshop.json (wpml_cf_preferences).
-  Finché WPML non è installato questo file non fa nulla.
+  Istruzioni per Polylang (solo docente). Il nome del file viene da WPML,
+  ma Polylang lo legge allo stesso modo.
+
+  custom-types / taxonomies: workshop e tipo hanno una versione per lingua.
+
+  custom-fields: cosa succede ai campi quando si crea la versione inglese.
+    copy       copiato e poi tenuto uguale: si cambia una foto in italiano,
+               cambia anche in inglese
+    translate  copiato una volta sola, poi ogni lingua ha il suo testo
+  I campi non elencati qui (il ripetitore "docenti") si comportano come translate.
 -->
 <wpml-config>
     <custom-types>
@@ -12,4 +18,14 @@
     <taxonomies>
         <taxonomy translate="1">tipo</taxonomy>
     </taxonomies>
+    <custom-fields>
+        <custom-field action="copy">copertina</custom-field>
+        <custom-field action="copy">galleria</custom-field>
+        <custom-field action="copy">video</custom-field>
+        <custom-field action="translate">sottotitolo_en</custom-field>
+        <custom-field action="translate">descrizione</custom-field>
+        <custom-field action="translate">luogo</custom-field>
+        <custom-field action="translate">date</custom-field>
+        <custom-field action="translate">crediti</custom-field>
+    </custom-fields>
 </wpml-config>

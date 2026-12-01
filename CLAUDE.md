@@ -18,7 +18,8 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 - Non modificare functions.php, non installare plugin
 
 ## Testi e lingue
-- Il sito avrà italiano, inglese e cinese
+- Il sito ha italiano (predefinito) e inglese, con il plugin Polylang: una copia per lingua di ogni workshop e pagina
+- Nei template non si controlla la lingua: the_field e have_rows restituiscono già la lingua della pagina
 - Ogni testo fisso scritto in un template va in italiano dentro esc_html_e( 'Testo', 'moi' ), vedi snippets/testo-fisso.php
 - Niente Google Fonts, niente YouTube o Vimeo: font e video stanno nel tema o nella libreria media
 - Niente testo dentro le immagini
@@ -29,7 +30,7 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 - Coppia 3: page-templates/template-due-colonne.php
 - Coppia 4: archive-workshop.php, snippets/card-workshop.php
 - Coppia 5: single-workshop.php
-- Solo chi insegna: functions.php, snippets/ (tranne card-workshop.php), acf-json/, setup/, wpml-config.xml
+- Solo chi insegna: functions.php, snippets/ (tranne card-workshop.php), acf-json/, setup/, languages/, wpml-config.xml
 
 ## Lavoro con l'AI
 - Prima di generare codice, chiedere quale template e quale sezione di custom.css si sta modificando

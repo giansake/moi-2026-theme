@@ -13,7 +13,7 @@
    COLOUR plum-black ground, white ink, rose for "ours / found", dusk for the tema base, one colour per layer
    TYPE Inter Tight 300 display + Inter text, JetBrains Mono for code
    LAYOUT laptop: title across the top, folder tree beside the file card; phone: title, tree, card stacked */
-:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3b2a45;--ink:#fff;--soft:#cbbfd4;--rose:#ff8fa3;--dusk:#8f7aa8;--code:#130b17;--str:#f2c46d;--dati:#7fd6c8;--stile:#ff9e7a;--tpl:#b8a6ff;--tools:#a596b3}
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3b2a45;--ink:#fff;--soft:#cbbfd4;--rose:#ff8fa3;--dusk:#8f7aa8;--code:#130b17;--str:#f2c46d;--dati:#7fd6c8;--stile:#ff9e7a;--tpl:#b8a6ff;--tools:#a596b3;--lang:#8fc6ff}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -33,7 +33,7 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:10px;paddi
 .repo{font-size:14px;color:var(--soft);text-align:right}
 .repo code{display:inline-block;margin-top:4px}
 /* layer colours */
-.l-str{--lc:var(--str)}.l-dati{--lc:var(--dati)}.l-stile{--lc:var(--stile)}.l-tpl{--lc:var(--tpl)}.l-tools{--lc:var(--tools)}.l-base{--lc:var(--dusk)}
+.l-str{--lc:var(--str)}.l-dati{--lc:var(--dati)}.l-stile{--lc:var(--stile)}.l-tpl{--lc:var(--tpl)}.l-tools{--lc:var(--tools)}.l-lang{--lc:var(--lang)}.l-base{--lc:var(--dusk)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lc);flex:none}
 .kicker{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--lc);margin-bottom:8px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
@@ -148,7 +148,6 @@ footer{color:var(--soft);font-size:14px}
 
 </head>
 <body>
-
 <div class="band"><div class="wrap">
   <div class="head">
     <div>
@@ -166,6 +165,7 @@ footer{color:var(--soft);font-size:14px}
     <li><a class="l-dati" href="#campi"><span class="dot"></span>5. I campi</a></li>
     <li><a class="l-tpl" href="#template"><span class="dot"></span>6. I template</a></li>
     <li><a class="l-tools" href="#lavoro"><span class="dot"></span>7. Al lavoro</a></li>
+    <li><a class="l-lang" href="#lingue"><span class="dot"></span>8. Due lingue</a></li>
   </ul>
 
   <div class="anat">
@@ -327,7 +327,7 @@ footer{color:var(--soft);font-size:14px}
   <ul class="lines">
     <li><span class="t">Pagine coerenti</span><span>Tutti i workshop escono con la stessa impaginazione, chiunque li abbia scritti.</span></li>
     <li><span class="t">Un dato, più posti</span><span>La stessa <code>copertina</code> va nella card dell'elenco e in cima alla pagina del workshop.</span></li>
-    <li><span class="t">Tre lingue</span><span>Ogni campo si traduce da solo: il testo cambia, la struttura resta.</span></li>
+    <li><span class="t">Due lingue</span><span>Ogni campo si traduce da solo: il testo cambia, la struttura resta.</span></li>
   </ul>
 
   <h3 style="margin-top:28px">SCF: il plugin dei campi</h3>
@@ -496,6 +496,7 @@ footer{color:var(--soft);font-size:14px}
       <li><strong>Attiva il tema MOI.</strong> Aspetto &gt; Temi: attiva <strong>MOI 2026</strong>.</li>
       <li><strong>Workshop di prova</strong> (consigliato). In Local, tasto destro sul sito &gt; "Open site shell":<br><code>wp eval-file wp-content/themes/moi-child/setup/contenuti-demo.php</code></li>
       <li><strong>Menu</strong> (facoltativo). Aspetto &gt; Menu, posizione <strong>Primary Menu</strong>.</li>
+      <li><strong>Due lingue.</strong> Installa e configura Polylang: <a href="#lingue">sezione 8</a>.</li>
     </ol>
     <div class="warn"><strong>Attenzione al nome della cartella.</strong> GitHub Desktop propone <code>moi-2026-theme</code>: va cambiato in <code>moi-child</code>, altrimenti WordPress non trova il tema.</div>
     <div class="warn"><strong>Se avevi già installato ACF.</strong> Dal 1° dicembre il tema usa Secure Custom Fields. In GitHub Desktop fai Pull, poi Plugin &gt; Aggiungi nuovo plugin: <strong>Secure Custom Fields</strong>, Installa, Attiva (ACF si spegne da solo). Se avevi i workshop di prova, nella "Open site shell":<br><code>wp eval-file wp-content/themes/moi-child/setup/contenuti-demo.php cancella</code><br><code>wp eval-file wp-content/themes/moi-child/setup/contenuti-demo.php</code><br>I workshop scritti a mano: compila di nuovo Docenti e Galleria.</div>
@@ -526,7 +527,55 @@ footer{color:var(--soft);font-size:14px}
         <tr><td>5</td><td><code>single-workshop.php</code></td></tr>
       </tbody>
     </table></div>
-    <p style="margin-top:12px">Solo chi insegna tocca <code>functions.php</code>, <code>snippets/</code> (tranne la card), <code>acf-json/</code>, <code>setup/</code> e <code>wpml-config.xml</code>.</p>
+    <p style="margin-top:12px">Solo chi insegna tocca <code>functions.php</code>, <code>snippets/</code> (tranne la card), <code>acf-json/</code>, <code>setup/</code>, <code>languages/</code> e <code>wpml-config.xml</code>.</p>
+  </div>
+</div></section>
+
+<section class="band" id="lingue"><div class="wrap">
+  <div class="kicker l-lang"><span class="dot"></span>8. Due lingue</div>
+  <h2>Italiano e inglese con Polylang</h2>
+  <p>Ogni workshop e ogni pagina ha <strong>una copia per lingua</strong>, collegata all'originale: stesso gruppo di campi, testi diversi. L'italiano resta all'indirizzo di sempre, l'inglese ha <code>/en/</code> davanti. Lo fa il plugin <strong>Polylang</strong>, gratuito; l'inglese lo scrive la redazione (si può partire da DeepL e poi rileggere).</p>
+  <div class="scroll" style="margin:16px 0 8px"><table>
+    <thead><tr><th>Italiano</th><th>Inglese</th></tr></thead>
+    <tbody>
+      <tr><td><code>/</code></td><td><code>/en/</code></td></tr>
+      <tr><td><code>/workshop/</code></td><td><code>/en/workshop/</code></td></tr>
+      <tr><td><code>/workshop/talking-objects/</code></td><td><code>/en/workshop/talking-objects-2/</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="two" style="margin-top:24px">
+    <div>
+      <h3>Configurare Polylang (una volta)</h3>
+      <ol class="steps">
+        <li><strong>Plugin &gt; Aggiungi nuovo plugin</strong>: cerca <strong>Polylang</strong>, Installa, Attiva.</li>
+        <li><strong>Lingue &gt; Lingue</strong>: aggiungi prima <strong>Italiano</strong>, poi <strong>English</strong>. La prima diventa la <strong>Lingua predefinita</strong>: deve essere l'italiano.</li>
+        <li>Se compare l'avviso sul <strong>Contenuto senza lingua</strong>, assegna tutto all'italiano.</li>
+        <li><strong>Lingue &gt; Impostazioni &gt; Modifiche dell'URL</strong>: inglese nella cartella <code>/en/</code>, italiano senza codice, e spunta <strong>"L'URL della pagina iniziale contiene il codice della lingua invece del suo nome o del suo ID"</strong>. Salva.</li>
+        <li><strong>Workshop</strong> e <strong>Tipi</strong> sono già traducibili: lo dice il tema, in <code>wpml-config.xml</code>.</li>
+        <li><strong>Home inglese</strong>: Pagine, accanto a Home premi <strong>+</strong> nella colonna dell'inglese, Pubblica.</li>
+        <li><strong>Menu inglese</strong>: Aspetto &gt; Menu, crea "Main". In Gestisci posizioni, Primary Menu ha una riga per lingua: Italiano → il menu italiano, English → "Main".</li>
+        <li><strong>Selettore di lingua</strong>: in Aspetto &gt; Menu, riquadro a sinistra (da <strong>Impostazioni schermata</strong> se non si vede). Aggiungilo a tutti e due i menu, con i codici delle lingue e la lingua corrente nascosta.</li>
+        <li>Impostazioni &gt; Permalink &gt; <strong>Salva le modifiche</strong>.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Tradurre un workshop</h3>
+      <ol class="steps">
+        <li><strong>Workshop &gt; Tutti i workshop</strong>: nella colonna dell'inglese c'è un <strong>+</strong> accanto a ogni workshop.</li>
+        <li>Premi <strong>+</strong>: si apre la copia inglese, <strong>già compilata con tutto l'italiano</strong>. Traduci titolo, sottotitolo, descrizione, luogo, date, crediti e la bio di ogni docente. Pubblica.</li>
+        <li>L'indirizzo finisce con <code>-2</code> (Polylang gratuito non permette lo stesso indirizzo nelle due lingue): se vuoi, cambia lo slug in <code>talking-objects-en</code>.</li>
+      </ol>
+      <h3 style="margin-top:20px">Cosa resta uguale, cosa si traduce</h3>
+      <ul class="lines">
+        <li><span class="t">Foto: copertina, galleria, video</span><span>Uguali nelle due lingue. Cambi una foto o l'ordine della galleria in italiano, cambia anche in inglese.</span></li>
+        <li><span class="t">Testi e docenti</span><span>Copiati una volta, quando nasce la copia inglese; poi ogni lingua ha i suoi.</span></li>
+        <li><span class="t">Chi lo decide</span><span><code>wpml-config.xml</code>: <code>copy</code> = uguale, <code>translate</code> = ogni lingua il suo testo.</span></li>
+      </ul>
+      <h3 style="margin-top:20px">Nei template non cambia niente</h3>
+      <p>Sulla pagina inglese <code>the_field( 'descrizione' )</code> stampa la descrizione inglese e <code>have_rows( 'docenti' )</code> gira sulle righe inglesi. Per sapere la lingua della pagina: <code>pll_current_language()</code>, che restituisce <code>it</code> o <code>en</code>.</p>
+      <h3 style="margin-top:20px">I testi fissi dei template</h3>
+      <p>"Docenti", "Tutti i workshop": si scrivono in italiano dentro <code>esc_html_e( 'Tutti i workshop', 'moi' )</code>. Sulle pagine inglesi WordPress usa la traduzione in <code>languages/en_US.po</code> ("All workshops"). Testo fisso nuovo? Scrivilo così e avvisa chi insegna. E niente testo dentro le immagini: non si traduce.</p>
+    </div>
   </div>
 </div></section>
 
@@ -548,13 +597,14 @@ footer{color:var(--soft);font-size:14px}
     </dl>
   </div>
   <div>
-    <h2>Tre lingue</h2>
-    <p>Il sito racconta i workshop di Milano in italiano, inglese e cinese. Quindi:</p>
-    <ul class="lines">
-      <li><code>esc_html_e( 'Testo', 'moi' )</code><span>Ogni testo fisso scritto in un template va in italiano dentro questa funzione, così si può tradurre.</span></li>
-      <li><span class="t">Niente Google Fonts, YouTube, Vimeo</span><span>In Cina non funzionano: font nel tema, video come file MP4.</span></li>
-      <li><span class="t">Niente testo nelle immagini</span><span>Non si traduce.</span></li>
-    </ul>
+    <h2>Due lingue: se qualcosa non va</h2>
+    <dl class="faq">
+      <dt><code>/en/</code> mostra la home italiana o "Pagina non trovata"</dt><dd>Manca la home inglese: Pagine &gt; Home &gt; <strong>+</strong> nella colonna dell'inglese. Poi Impostazioni &gt; Permalink &gt; Salva le modifiche.</dd>
+      <dt>Il menu inglese è vuoto</dt><dd>Aspetto &gt; Menu &gt; Gestisci posizioni: assegna il menu inglese alla riga English di Primary Menu.</dd>
+      <dt>Sulla pagina inglese le foto o i docenti non compaiono</dt><dd>La copia inglese è stata fatta con una versione vecchia del tema: fai Pull, apri la copia inglese e premi Aggiorna.</dd>
+      <dt>I testi fissi restano in italiano</dt><dd>Manca la loro traduzione in <code>languages/en_US.po</code>: avvisa chi insegna.</dd>
+      <dt>Il selettore IT / EN non c'è</dt><dd>Aspetto &gt; Menu: aggiungi il <strong>Selettore di lingua</strong> a tutti e due i menu (riquadro a sinistra, da Impostazioni schermata se non si vede).</dd>
+    </dl>
   </div>
 </div></section>
 

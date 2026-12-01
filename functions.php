@@ -181,3 +181,37 @@ function moi_blocco_senza_campi() {
 	}
 }
 add_action( 'template_redirect', 'moi_blocco_senza_campi' );
+
+
+/* -------------------------------------------------------------------------
+ * 5. Due lingue con Polylang: italiano e inglese
+ *
+ * Quali campi si copiano nella versione inglese lo dice wpml-config.xml.
+ * SCF però, accanto a ogni campo, salva un "promemoria" nascosto
+ * (per esempio _copertina = field_moi_copertina) che gli dice di che campo
+ * si tratta. Polylang non copia i campi nascosti: qui li aggiungiamo,
+ * altrimenti nella versione inglese immagini e docenti non si leggerebbero.
+ * ---------------------------------------------------------------------- */
+
+function moi_copia_promemoria_campi( $chiavi, $sincronizza, $da ) {
+	foreach ( $chiavi as $chiave ) {
+		$promemoria = get_post_meta( $da, '_' . $chiave, true );
+		if ( is_string( $promemoria ) && 0 === strpos( $promemoria, 'field_' ) ) {
+			$chiavi[] = '_' . $chiave;
+		}
+	}
+	// I workshop di prova (setup/contenuti-demo.php): anche la versione inglese
+	// resta segnata come prova, così "cancella" toglie anche lei.
+	if ( ! $sincronizza && get_post_meta( $da, '_moi_demo', true ) ) {
+		$chiavi[] = '_moi_demo';
+	}
+	return array_unique( $chiavi );
+}
+add_filter( 'pll_copy_post_metas', 'moi_copia_promemoria_campi', 30, 3 );
+
+// I testi fissi dei template (esc_html_e( '...', 'moi' )) in inglese:
+// le traduzioni stanno in languages/en_US.po e en_US.mo.
+function moi_traduzioni() {
+	load_child_theme_textdomain( 'moi', get_stylesheet_directory() . '/languages' );
+}
+add_action( 'after_setup_theme', 'moi_traduzioni' );
