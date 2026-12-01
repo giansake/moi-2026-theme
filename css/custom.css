@@ -16,10 +16,50 @@
    GENERALE · solo chi insegna
    -------------------------------------------------------------------------- */
 
-/* Il testo del sito: colore e interlinea un po' più ariosa di Bootstrap */
+/* Il font del sito: Proxima Nova, in tre pesi (normale, grassetto, extra grassetto).
+   I file stanno nella cartella fonts/ del tema (niente Google Fonts né Adobe Fonts online).
+   local(): se il font è già installato sul computer, il browser usa quello.
+   font-display: swap = intanto si legge col font di sistema, poi arriva Proxima Nova. */
+@font-face {
+  font-family: "Proxima Nova";
+  src: local("Proxima Nova Regular"), local("ProximaNova-Regular"),
+       url("../fonts/proxima-nova-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Proxima Nova";
+  src: local("Proxima Nova Bold"), local("ProximaNova-Bold"),
+       url("../fonts/proxima-nova-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Proxima Nova";
+  src: local("Proxima Nova Extrabold"), local("ProximaNova-Extrabld"),
+       url("../fonts/proxima-nova-extrabold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tutti i testi del sito in Proxima Nova (anche titoli, bottoni e campi dei moduli).
+   Se il font manca, si usa quello di sistema. */
 body {
+  --bs-body-font-family: "Proxima Nova", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--bs-body-font-family);
   color: #111;
   line-height: 1.6;
+}
+
+/* Bottoni e campi dei moduli non ereditano il font da soli: glielo diamo noi */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 
@@ -83,6 +123,377 @@ body {
 .workshop-etichetta {
   font-size: 0.75rem;
   color: #6c757d;
+}
+
+
+/* --------------------------------------------------------------------------
+   HOME · Template Home (page-templates/template-home.php)
+   -------------------------------------------------------------------------- */
+
+/* MOBILE FIRST: le regole qui sotto valgono per il telefono.
+   Il desktop arriva più in basso, dentro @media (min-width: 768px). */
+
+/* Copertina (telefono): blocco bianco alto almeno 440px, testi in alto e moduli in fondo */
+.home-copertina {
+  min-height: 440px;
+  padding: 16px 16px 17px;
+  background-color: #fff;
+}
+
+/* Colonna dei testi: larga al massimo 300px come in Figma mobile */
+.home-copertina-contenuto {
+  max-width: 300px;
+}
+
+/* Il titolo MOI 2026: occupa tutta la colonna, 16px di spazio sotto */
+.home-copertina-titolo {
+  margin: 0 0 16px;
+}
+
+/* "Intensive workshop" e date: rosso scuro MOI, grassetto pieno, maiuscolo */
+.home-copertina-date {
+  color: #561317;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* "Intensive workshop": 28px, allineato a sinistra, 13px di spazio sotto */
+.home-copertina-workshop {
+  font-size: 28px;
+  letter-spacing: 0.01em;
+  margin: 0 0 13px;
+}
+
+/* Le date: 17px, allineate a destra della colonna */
+.home-copertina-giorni {
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  text-align: right;
+  margin: 0;
+}
+
+/* Il contenitore <picture> non fa da scatola: conta solo l'immagine dentro */
+.home-copertina-sfondo {
+  display: contents;
+}
+
+/* La fascia di moduli: in fondo alla copertina, larga quanto lo schermo */
+.home-copertina-campo {
+  display: block;
+  width: calc(100% + 32px);
+  max-width: none;
+  height: auto;
+  margin: auto -16px 0;
+}
+
+/* DESKTOP (da 768px): copertina alta 480px, moduli su tutto lo sfondo,
+   titolo in alto a sinistra e date in basso a destra */
+@media (min-width: 768px) {
+  .home-copertina {
+    height: 480px;
+    padding: 0;
+  }
+  .home-copertina-campo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+  }
+  .home-copertina-contenuto {
+    position: relative;
+    z-index: 1;
+    max-width: none;
+    height: 100%;
+    padding: 64px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .home-copertina-titolo {
+    max-width: 440px;
+    margin: 0;
+  }
+  .home-copertina-date {
+    align-self: flex-end;
+    text-align: right;
+  }
+  .home-copertina-workshop {
+    font-size: 40px;
+    max-width: 260px;
+    margin-left: auto;
+    margin-bottom: 18px;
+  }
+  .home-copertina-giorni {
+    font-size: 24px;
+  }
+}
+
+
+/* GIORNO PER GIORNO (telefono): sezione con 32px sopra e sotto, 16px ai lati */
+.home-giorni {
+  padding: 32px 16px;
+}
+
+/* La fila di card: scorre in orizzontale, 16px tra una card e l'altra,
+   e si ferma sempre all'inizio di una card (scroll-snap) */
+.home-giorni-lista {
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 16px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  scrollbar-width: none;
+}
+
+/* Su telefono la barra di scorrimento non si vede (si scorre col dito) */
+.home-giorni-lista::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ogni card: larga 248px, si aggancia al bordo sinistro quando si scorre */
+.home-giorni-voce {
+  width: 248px;
+  scroll-snap-align: start;
+}
+
+/* La card del giorno: bianca, alta 288px, testi a 24px dal bordo */
+.card-giorno {
+  height: 288px;
+  padding: 24px;
+  background-color: #fff;
+  color: #561317;
+}
+
+/* Il pattern riempie la card dietro ai testi */
+.card-giorno-pattern {
+  width: 100%;
+  height: 100%;
+}
+
+/* Il nome del giorno: grande, 36px, grassetto */
+.card-giorno-nome {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+/* "Racconti del giorno →": piccolo, grassetto, 8px di spazio sopra e sotto */
+.card-giorno-link {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.22;
+  padding: 8px 0;
+  margin-top: 4px;
+}
+
+/* Al passaggio del mouse (o con la tastiera) il testo del link si sottolinea */
+.card-giorno:hover .card-giorno-link,
+.card-giorno:focus-visible .card-giorno-link {
+  text-decoration: underline;
+}
+
+/* DESKTOP (da 1200px): spazio di 64px e le cinque card affiancate, larghe uguali */
+@media (min-width: 1200px) {
+  .home-giorni {
+    padding: 64px;
+  }
+  .home-giorni-lista {
+    overflow-x: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .home-giorni-voce {
+    width: auto;
+    flex: 1 1 0;
+  }
+  .card-giorno-pattern {
+    object-fit: cover;
+    object-position: left top;
+  }
+}
+
+
+/* ULTIMI RACCONTI (telefono): 32px sopra e sotto, 16px ai lati */
+.home-racconti {
+  padding: 32px 16px;
+}
+
+/* Titolo e link "Tutti i racconti": uno sotto l'altro, 16px tra i due, 24px sotto */
+.home-racconti-testa {
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* "Ultimi racconti": 24px, grassetto, lettere un po' strette */
+.home-racconti-titolo {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  color: #231f20;
+  margin: 0;
+}
+
+/* "Tutti i racconti →": piccolo, grassetto, sottolineato */
+.home-racconti-tutti {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #231f20;
+  text-decoration: underline;
+}
+
+/* La card del racconto: bordo sottile rosso scuro, testo rosso scuro */
+.card-racconto {
+  border: 1px solid #561317;
+  background-color: #fff;
+  color: #561317;
+}
+
+/* La copertina: alta 240px, grigio chiaro finché l'immagine non arriva */
+.card-racconto-immagine {
+  height: 240px;
+  background-color: #eaeaea;
+}
+
+/* L'immagine riempie lo spazio, ritagliata senza deformarsi */
+.card-racconto-immagine img {
+  object-fit: cover;
+}
+
+/* La barra in basso: alta 96px, 20px a sinistra, linea spessa 4px sotto */
+.card-racconto-barra {
+  min-height: 96px;
+  gap: 16px;
+  padding-left: 20px;
+  border-bottom: 4px solid #561317;
+}
+
+/* Il titolo del racconto: 16px grassetto, 4px di spazio sotto */
+.card-racconto-titolo {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  margin: 0 0 4px;
+}
+
+/* Tipo, docenti e date: 12px */
+.card-racconto-meta {
+  font-size: 12px;
+  line-height: 16px;
+  margin: 0;
+}
+
+/* Tra un dato e l'altro compare " · " */
+.card-racconto-dato + .card-racconto-dato::before {
+  content: " · ";
+}
+
+/* Il simbolo del tema: largo 96px, alto 92px per fermarsi sopra la linea spessa
+   (il modulo è ritagliato di 2px sopra e sotto, come in Figma) */
+.card-racconto-simbolo {
+  width: 96px;
+  height: 92px;
+  object-fit: cover;
+  align-self: flex-start;
+}
+
+/* Al passaggio del mouse (o con la tastiera) il titolo si sottolinea */
+.card-racconto:hover .card-racconto-titolo,
+.card-racconto:focus-visible .card-racconto-titolo {
+  text-decoration: underline;
+}
+
+/* DESKTOP (da 1200px): 64px di spazio, titolo più grande */
+@media (min-width: 1200px) {
+  .home-racconti {
+    padding: 64px;
+  }
+  .home-racconti-titolo {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -1px;
+  }
+}
+
+
+/* ESPLORA PER TEMA (telefono): sfondo rosa chiarissimo, 32px sopra e sotto, 16px ai lati */
+.home-temi {
+  padding: 32px 16px;
+  background-color: #f8f1f2;
+}
+
+/* "Esplora per tema": stesso stile del titolo "Ultimi racconti", 24px di spazio sotto */
+.home-temi-titolo {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  color: #231f20;
+  margin: 0 0 24px;
+}
+
+/* La frase sotto il titolo: 16px, grigio caldo, 24px di spazio sotto */
+.home-temi-intro {
+  font-size: 16px;
+  line-height: 24px;
+  color: #6b5e62;
+  margin: 0 0 24px;
+}
+
+/* Il riquadro del tema: bianco, angoli arrotondati di 8px, alto almeno 140px,
+   simbolo e nome uno sotto l'altro con 12px tra i due */
+.card-tema {
+  min-height: 140px;
+  gap: 12px;
+  padding: 24px 16px;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #561317;
+}
+
+/* Il simbolo del tema: quadrato di 32px */
+.card-tema-simbolo {
+  width: 32px;
+  height: 32px;
+}
+
+/* Il nome del tema: 16px grassetto */
+.card-tema-nome {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Al passaggio del mouse (o con la tastiera) il nome si sottolinea */
+.card-tema:hover .card-tema-nome,
+.card-tema:focus-visible .card-tema-nome {
+  text-decoration: underline;
+}
+
+/* DESKTOP (da 1200px): 64px di spazio, titolo più grande,
+   riquadri alti 120px con il simbolo accanto al nome */
+@media (min-width: 1200px) {
+  .home-temi {
+    padding: 64px;
+  }
+  .home-temi-titolo {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -1px;
+  }
+  .card-tema {
+    min-height: 120px;
+    gap: 16px;
+  }
+  .card-tema-nome {
+    font-size: 18px;
+    padding-top: 4px;
+  }
 }
 
 
