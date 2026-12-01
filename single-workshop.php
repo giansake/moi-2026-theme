@@ -43,7 +43,7 @@ get_header();
 					<?php endif; ?>
 				</div>
 
-				<?php // Colonna piccola: docente, luogo, date, città, crediti ?>
+				<?php // Colonna piccola: docente, luogo, date, tipo, crediti ?>
 				<div class="col-lg-4">
 					<div class="workshop-info">
 						<span class="workshop-etichetta d-block"><?php esc_html_e( 'Docente', 'moi' ); ?></span>
@@ -53,7 +53,7 @@ get_header();
 						<span class="workshop-luogo d-block"><?php the_field( 'luogo' ); ?></span>
 						<span class="workshop-date d-block mb-3"><?php the_field( 'date' ); ?></span>
 
-						<?php // Città del workshop come etichette cliccabili ?>
+						<?php // Tipo del workshop come etichette cliccabili ?>
 						<?php get_template_part( 'snippets/tag-workshop' ); ?>
 
 						<span class="workshop-etichetta d-block mt-3"><?php esc_html_e( 'Redazione', 'moi' ); ?></span>

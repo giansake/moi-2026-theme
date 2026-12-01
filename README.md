@@ -1,6 +1,6 @@
 # MOI 2026 · Tema del sito
 
-Il tema WordPress del sito Matter of Identity 2026 di NABA, costruito durante la settimana dei workshop (30 novembre - 4 dicembre 2026).
+Il tema WordPress del sito Matter of Identity 2026 di NABA Milano, costruito durante la settimana dei workshop (30 novembre - 4 dicembre 2026). Il sito racconta solo i workshop di Milano: Roma quest'anno ha un sito suo.
 
 È un **tema figlio di [Understrap](https://understrap.com/)**, che porta con sé [Bootstrap 5](https://getbootstrap.com/docs/5.2/). Le regole del progetto sono in [CLAUDE.md](CLAUDE.md): valgono per noi e per qualsiasi strumento AI.
 
@@ -29,7 +29,7 @@ Quando apri un indirizzo, WordPress cerca il template più specifico che esiste,
 |---|---|---|
 | `/workshop/talking-objects/` | un workshop | `single-workshop.php` → `single.php` → `index.php` |
 | `/workshop/` | tutti i workshop | `archive-workshop.php` → `archive.php` → `index.php` |
-| `/citta/milano/` | i workshop di Milano | `archive-workshop.php` (lo decide `functions.php`) |
+| `/tipo/nome-del-tipo/` | i workshop di un tipo | `archive-workshop.php` (lo decide `functions.php`) |
 | `/chi-siamo/` | una pagina | il **template scelto nell'editor** → `page.php` → `index.php` |
 | un articolo | un post | il **template scelto nell'editor** → `single.php` → `index.php` |
 

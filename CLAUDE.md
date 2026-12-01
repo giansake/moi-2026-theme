@@ -1,6 +1,6 @@
 # MOI 2026 · Regole del progetto
 
-Tema figlio di Understrap (Bootstrap 5.2) per il sito Matter of Identity 2026 di NABA. La guida per gli studenti è in README.md.
+Tema figlio di Understrap (Bootstrap 5.2) per il sito Matter of Identity 2026 di NABA Milano. Il sito riguarda solo Milano: niente città, niente Roma. La guida per gli studenti è in README.md.
 
 ## Codice
 - Bootstrap 5.2 è disponibile: usare prima le sue classi (griglia, spaziature, card, badge, nav), poi CSS nostro

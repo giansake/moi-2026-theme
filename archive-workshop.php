@@ -1,7 +1,7 @@
 <?php
 /**
- * ARCHIVIO WORKSHOP. Indirizzi: /workshop/  /citta/milano/  /tipo/nome-del-tipo/
- * (functions.php manda qui anche le pagine di una città o di un tipo)
+ * ARCHIVIO WORKSHOP. Indirizzi: /workshop/  /tipo/nome-del-tipo/
+ * (functions.php manda qui anche le pagine di un tipo)
  * CSS: css/custom.css, sezione "Archivio workshop" e "Card workshop"
  *
  * Qui WordPress ha già preparato l'elenco dei workshop:
@@ -16,14 +16,14 @@ get_header();
 
 		<div class="archivio-intestazione mb-4">
 			<?php if ( is_tax() ) : ?>
-				<?php // Pagina di una città o di un tipo: il titolo è il nome (Milano, Roma...) ?>
+				<?php // Pagina di un tipo: il titolo è il nome del tipo ?>
 				<h1 class="archivio-titolo"><?php single_term_title(); ?></h1>
 			<?php else : ?>
 				<h1 class="archivio-titolo"><?php esc_html_e( 'Workshop', 'moi' ); ?></h1>
 			<?php endif; ?>
 
-			<?php // Link per filtrare per città: vedi snippets/filtro-citta.php ?>
-			<?php get_template_part( 'snippets/filtro-citta' ); ?>
+			<?php // Link per filtrare per tipo: vedi snippets/filtro-tipo.php ?>
+			<?php get_template_part( 'snippets/filtro-tipo' ); ?>
 		</div>
 
 		<?php

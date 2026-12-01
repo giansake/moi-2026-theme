@@ -4,13 +4,13 @@
  *
  * QUESTO FILE LO GESTISCE SOLO IL DOCENTE.
  * Qui si decide quali file CSS e JS vengono caricati
- * e quali contenuti esistono (workshop, città, tipo).
+ * e quali contenuti esistono (workshop, tipo).
  * Se serve una modifica, chiedila al docente.
  *
  * Indice
  * 1. CSS e JS: Understrap (Bootstrap) + i nostri custom.css e custom.js
  * 2. Impostazioni di base del tema
- * 3. Contenuti: workshop, città, tipo
+ * 3. Contenuti: workshop, tipo
  * 4. Protezione se il plugin ACF è spento
  */
 
@@ -73,7 +73,10 @@ add_action( 'after_setup_theme', 'moi_setup' );
 
 
 /* -------------------------------------------------------------------------
- * 3. Contenuti: workshop, città, tipo
+ * 3. Contenuti: workshop, tipo
+ *
+ * Dal 2026 il sito racconta solo i workshop di Milano (Roma ha un sito suo),
+ * quindi non c'è più la tassonomia "città".
  * ---------------------------------------------------------------------- */
 
 function moi_contenuti() {
@@ -99,26 +102,6 @@ function moi_contenuti() {
 			// Solo il titolo: tutto il resto sono campi ACF (gruppo "Workshop").
 			'supports'      => array( 'title', 'revisions' ),
 			'rewrite'       => array( 'slug' => 'workshop' ),
-		)
-	);
-
-	// Città: Milano, Roma. Indirizzo: /citta/milano/
-	register_taxonomy(
-		'citta',
-		'workshop',
-		array(
-			'labels'            => array(
-				'name'          => 'Città',
-				'singular_name' => 'Città',
-				'all_items'     => 'Tutte le città',
-				'edit_item'     => 'Modifica città',
-				'add_new_item'  => 'Aggiungi città',
-			),
-			'public'            => true,
-			'hierarchical'      => true,
-			'show_in_rest'      => true,
-			'show_admin_column' => true,
-			'rewrite'           => array( 'slug' => 'citta' ),
 		)
 	);
 
@@ -151,12 +134,12 @@ function moi_attivazione() {
 }
 add_action( 'after_switch_theme', 'moi_attivazione' );
 
-// Elenchi di workshop (archivio, città, tipo): tutti in una pagina, in ordine alfabetico.
+// Elenchi di workshop (archivio, tipo): tutti in una pagina, in ordine alfabetico.
 function moi_tutti_i_workshop( $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {
 		return;
 	}
-	if ( $query->is_post_type_archive( 'workshop' ) || $query->is_tax( array( 'citta', 'tipo' ) ) ) {
+	if ( $query->is_post_type_archive( 'workshop' ) || $query->is_tax( 'tipo' ) ) {
 		$query->set( 'posts_per_page', -1 );
 		$query->set( 'orderby', 'title' );
 		$query->set( 'order', 'ASC' );
@@ -164,14 +147,14 @@ function moi_tutti_i_workshop( $query ) {
 }
 add_action( 'pre_get_posts', 'moi_tutti_i_workshop' );
 
-// Le pagine di una città o di un tipo usano lo stesso template dell'archivio workshop.
-function moi_template_citta_tipo( $template ) {
-	if ( is_tax( array( 'citta', 'tipo' ) ) ) {
+// Le pagine di un tipo usano lo stesso template dell'archivio workshop.
+function moi_template_tipo( $template ) {
+	if ( is_tax( 'tipo' ) ) {
 		return get_stylesheet_directory() . '/archive-workshop.php';
 	}
 	return $template;
 }
-add_filter( 'template_include', 'moi_template_citta_tipo' );
+add_filter( 'template_include', 'moi_template_tipo' );
 
 
 /* -------------------------------------------------------------------------
