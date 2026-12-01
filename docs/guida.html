@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guida al tema MOI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study guide for design students in a workshop week
+   IDEA a lab bench: you choose an address and watch WordPress pick the file and build the page
+   PICTURE the live lookup: address -> child folder, then parent folder -> page wireframe
+   COLOUR plum-black ground, white ink, rose for "found / ours", dusk for the parent theme
+   TYPE Inter Tight 300 display + Inter text, JetBrains Mono for code
+   LAYOUT laptop: title across the top, the 3-step lookup beneath full width; phone: title, picker, folders, page stacked */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3b2a45;--ink:#fff;--soft:#cbbfd4;--rose:#ff8fa3;--dusk:#8f7aa8;--code:#130b17}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:300 clamp(36px,5vw,52px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 clamp(24px,3vw,32px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+h3{font:600 18px/1.3 Inter,sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch;color:var(--soft)}
+p strong,li strong{color:var(--ink)}
+a{color:var(--rose)}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0;overflow-x:auto;line-height:1.7}
+.c{color:var(--dusk)}.k{color:var(--rose)}
+.lead{font-size:18px;max-width:60ch}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:24px}
+.repo{font-size:14px;color:var(--soft);text-align:right}
+.repo code{display:inline-block;margin-top:4px}
+/* the lab bench */
+.bench{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step>.n{font-size:13px;color:var(--soft);margin-bottom:10px}
+.urls{display:grid;gap:8px}
+.urls button{all:unset;cursor:pointer;display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font:14px/1.35 "JetBrains Mono",monospace;overflow-wrap:anywhere;min-height:44px}
+.urls button span{display:block;font:13px Inter,sans-serif;color:var(--soft);margin-top:2px}
+.urls button:hover{border-color:var(--dusk)}
+.urls button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.urls button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose)}
+.urls button[aria-pressed=true] span{color:#3a1f2a}
+.folders{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.folder{border-radius:10px;padding:12px;border:1px solid var(--line)}
+.folder.child{border-color:var(--rose)}
+.folder h3{font-size:14px;margin-bottom:8px}
+.folder.child h3{color:var(--rose)}.folder.parent h3{color:var(--dusk)}
+.folder ul{list-style:none;margin:0;padding:0;font:13px/1.4 "JetBrains Mono",monospace}
+.folder li{padding:5px 8px;border-radius:6px;color:var(--soft);overflow-wrap:anywhere;transition:background .25s}
+.folder li.hit{background:var(--rose);color:#1a0f1f;font-weight:600}
+.folder.parent li.hit{background:var(--dusk);color:#fff}
+.chain{list-style:none;margin:14px 0 0;padding:0;font-size:14px}
+.chain li{display:flex;gap:10px;padding:4px 0;border-top:1px solid var(--line)}
+.chain b{white-space:nowrap;width:2.4em;flex:none}
+.chain .si{color:var(--rose)}.chain .no{color:var(--soft)}
+.page{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+.page .bar{padding:8px 10px;background:var(--dusk);color:#fff;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.page .body{padding:12px;min-height:190px;background:#2c1d34}
+.page .lbl{color:var(--rose);font-family:"JetBrains Mono",monospace;margin-bottom:8px}
+.blk{background:#46324f;border-radius:5px;height:12px;margin-bottom:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.card{background:#46324f;border-radius:5px;height:58px}
+.hero{background:#5a4166;border-radius:5px;height:64px;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.note{margin-top:10px;color:var(--soft);font-size:14px}
+/* sections */
+section{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.box.child{border-color:var(--rose)}
+.rule{border-left:3px solid var(--rose);padding:4px 0 4px 14px;color:var(--ink);font-size:18px;max-width:60ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:14px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
+.lines li code{justify-self:start}
+.cols12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:12px 0 4px}
+.cols12 div{height:44px;border-radius:5px;display:grid;place-items:center;font:600 14px "JetBrains Mono",monospace;color:#1a0f1f}
+ol.steps{margin:0;padding-left:1.3em}
+ol.steps li{margin-bottom:10px;color:var(--soft)}
+.warn{background:#3a1f2a;border:1px solid var(--rose);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.faq dt{font-weight:600;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--soft)}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bench .s3{grid-column:1/-1}}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.repo{text-align:left}}
+@media(max-width:600px){.bench,.folders,.pair{grid-template-columns:minmax(0,1fr)}.lines li{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}th,td{padding:6px 4px}.urls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.folder li{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Guida al tema MOI 2026</h1>
+      <p class="lead">Come WordPress trasforma un indirizzo in una pagina, e dove mettiamo le mani noi. Scegli un indirizzo qui sotto e guarda quale file viene usato.</p>
+    </div>
+    <div class="repo">Repository del tema<br><code>github.com/giansake/moi-2026-theme</code></div>
+  </div>
+
+  <div class="bench">
+    <div class="step">
+      <div class="n">1. Apri un indirizzo</div>
+      <div class="urls" id="urls"></div>
+    </div>
+    <div class="step">
+      <div class="n">2. WordPress cerca il file, prima nel figlio, poi nel padre</div>
+      <div class="folders">
+        <div class="folder child"><h3>moi-child (il nostro)</h3><ul id="childList"></ul></div>
+        <div class="folder parent"><h3>understrap (il padre)</h3><ul id="parentList"></ul></div>
+      </div>
+      <ul class="chain" id="chain"></ul>
+    </div>
+    <div class="step s3">
+      <div class="n">3. La pagina che esce</div>
+      <div class="page">
+        <div class="bar"><span>get_header()</span><span>header.php · padre</span></div>
+        <div class="body" id="pageBody"></div>
+        <div class="bar"><span>get_footer()</span><span>footer.php · padre</span></div>
+      </div>
+      <div class="note" id="pageNote"></div>
+    </div>
+  </div>
+</div></div>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Il figlio vince sul padre</h2>
+    <p>Un tema è una cartella di file PHP, CSS e JS dentro <code>wp-content/themes/</code>. WordPress prende i <strong>contenuti</strong> dal database (titoli, testi, immagini scritti in bacheca) e il tema decide <strong>come mostrarli</strong>.</p>
+    <p class="rule">Se nel figlio c'è un file con lo stesso nome di uno del padre, vince quello del figlio. Tutto quello che il figlio non ha, WordPress lo prende dal padre.</p>
+  </div>
+  <div class="pair">
+    <div class="box"><h3>Tema padre: understrap</h3><p>Header, menu, footer, Bootstrap 5 e tutti i template di base. <strong>Non si modifica mai</strong>: si aggiorna da solo.</p></div>
+    <div class="box child"><h3>Tema figlio: moi-child</h3><p>Le nostre modifiche: i template personalizzati, i workshop, <code>custom.css</code> e <code>custom.js</code>. <strong>È il repository</strong> su cui lavoriamo.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Quale file disegna quale pagina</h2>
+  <p>È la <strong>gerarchia dei template</strong>: WordPress prova i file in ordine e usa il primo che esiste. Ogni template ha la stessa forma: <code>get_header()</code> in cima, il contenuto in mezzo, <code>get_footer()</code> in fondo.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Indirizzo</th><th>Cosa mostra</th><th>File, nell'ordine in cui li cerca</th></tr></thead>
+    <tbody>
+      <tr><td><code>/workshop/talking-objects/</code></td><td>un workshop</td><td><code>single-workshop.php</code> → <code>single.php</code> → <code>index.php</code></td></tr>
+      <tr><td><code>/workshop/</code></td><td>tutti i workshop</td><td><code>archive-workshop.php</code> → <code>archive.php</code> → <code>index.php</code></td></tr>
+      <tr><td><code>/tipo/nome-del-tipo/</code></td><td>i workshop di un tipo</td><td><code>archive-workshop.php</code> (lo decide <code>functions.php</code>)</td></tr>
+      <tr><td><code>/chi-siamo/</code></td><td>una pagina</td><td>il template scelto nell'editor → <code>page.php</code> → <code>index.php</code></td></tr>
+      <tr><td>un articolo</td><td>un post</td><td>il template scelto nell'editor → <code>single.php</code> → <code>index.php</code></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Il Loop</h2>
+    <p>Il <strong>Loop</strong> è il pezzo di codice che stampa i contenuti. Lo trovi in ogni template. Su una pagina o un articolo il giro si fa una volta sola; su un archivio come <code>/workshop/</code> si fa una volta per ogni workshop, e a ogni giro esce una card.</p>
+<pre><span class="k">&lt;?php while ( have_posts() ) : ?&gt;</span>
+    <span class="k">&lt;?php the_post(); ?&gt;</span>
+
+    &lt;h1&gt;&lt;?php the_title(); ?&gt;&lt;/h1&gt;
+    &lt;?php the_post_thumbnail(); ?&gt;
+    &lt;?php the_content(); ?&gt;
+    &lt;a href="&lt;?php the_permalink(); ?&gt;"&gt;Apri&lt;/a&gt;
+
+<span class="k">&lt;?php endwhile; ?&gt;</span></pre>
+  </div>
+  <div>
+    <ul class="lines">
+      <li><code>have_posts()</code><span>C'è un contenuto da mostrare? Se sì, si fa un giro.</span></li>
+      <li><code>the_post()</code><span>Prepara il prossimo contenuto. Da qui in poi tutte le funzioni parlano di lui.</span></li>
+      <li><code>the_title()</code><span>Stampa il titolo.</span></li>
+      <li><code>the_post_thumbnail()</code><span>Stampa l'immagine in evidenza.</span></li>
+      <li><code>the_content()</code><span>Stampa il testo scritto nell'editor.</span></li>
+      <li><code>the_permalink()</code><span>Stampa l'indirizzo del contenuto, per i link.</span></li>
+      <li><code>endwhile</code><span>Fine del giro: si ricomincia dal prossimo, finché ce ne sono.</span></li>
+    </ul>
+    <h3 style="margin-top:22px">I workshop usano i campi ACF</h3>
+    <p>I workshop non hanno il testo dell'editor: le loro informazioni sono campi. Dentro il Loop si leggono con <code>the_field( 'docente' )</code> (stampa) o <code>get_field( 'copertina' )</code> (prende senza stampare).</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>I campi di un workshop</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Campo</th><th>Nome nel codice</th></tr></thead>
+    <tbody id="fields"></tbody>
+  </table></div>
+  <p style="margin-top:12px">Un'immagine ha più misure: <code>$copertina['url']</code> è l'originale, <code>$copertina['sizes']['card']</code> e <code>$copertina['sizes']['large']</code> sono più leggere.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>I template personalizzati</h2>
+    <p>Nella cartella <code>page-templates/</code> ci sono due template che si possono scegliere per <strong>qualsiasi pagina o articolo</strong>: <strong>MOI Copertina</strong> (immagine grande, testo in una colonna al centro) e <strong>MOI Due colonne</strong> (testo a sinistra, immagine e info a destra).</p>
+    <p>In bacheca apri una pagina o un articolo. Nel pannello a destra, sotto <strong>Template</strong>, scegli quello che vuoi, aggiorna e guarda il sito.</p>
+  </div>
+  <div>
+    <p>Compaiono nel menu a tendina per via di queste righe in cima al file:</p>
+<pre><span class="c">/**</span>
+<span class="c"> *</span> <span class="k">Template Name:</span> MOI Copertina      <span class="c">← il nome nel menu</span>
+<span class="c"> *</span> <span class="k">Template Post Type:</span> post, page    <span class="c">← articoli e pagine</span>
+<span class="c"> */</span></pre>
+    <p style="margin-top:12px"><strong>Per crearne uno nuovo:</strong> copia uno dei due file dentro <code>page-templates/</code>, dagli un nome nuovo, cambia la riga <code>Template Name:</code> e modifica l'HTML. Compare subito nel menu.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Dove si scrive</h2>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><td>HTML e PHP</td><td>i template: <code>page-templates/</code>, <code>single-workshop.php</code>, <code>archive-workshop.php</code></td></tr>
+        <tr><td>CSS</td><td><code>css/custom.css</code></td></tr>
+        <tr><td>JavaScript</td><td><code>js/custom.js</code></td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:12px"><code>custom.css</code> e <code>custom.js</code> sono divisi in sezioni, una per coppia: <strong>scrivi solo nella tua</strong>, così su Git non ci sono conflitti. <code>child-theme.min.css</code> e <code>child-theme.min.js</code> sono Bootstrap già pronto e non si toccano.</p>
+  </div>
+  <div>
+    <h3>Bootstrap: la griglia da 12</h3>
+    <p>Prima di scrivere CSS, guarda se Bootstrap ha già una classe che lo fa.</p>
+    <div class="cols12" id="cols12"></div>
+<pre>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-8"&gt;...&lt;/div&gt;
+    &lt;div class="col-md-4"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    <p style="margin-top:12px">8 + 4 = 12: due colonne dal tablet in su, una sotto l'altra sul telefono. Altre classi utili: <code>mt-3</code>, <code>py-5</code>, <code>d-flex</code>, <code>text-center</code>, <code>img-fluid</code>. Tutto su <a href="https://getbootstrap.com/docs/5.2/getting-started/introduction/">getbootstrap.com/docs/5.2</a>.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Partire</h2>
+    <ol class="steps">
+      <li><strong>Importa il sito in Local.</strong> Trascina <code>moi-2026.zip</code> (link dal docente) dentro la finestra di Local, nome <code>moi-2026</code>, poi "Open site". Bacheca: "WP Admin", utente <code>admin</code>, password <code>admin</code>.</li>
+      <li><strong>Collega il tema a GitHub.</strong> In Local, "Site folder" apre la cartella del sito. In <code>app/public/wp-content/themes/</code> cancella <code>moi-child</code>, poi in GitHub Desktop: File &gt; Clone repository, indirizzo <code>https://github.com/giansake/moi-2026-theme.git</code>, destinazione <code>wp-content/themes/moi-child</code>.</li>
+      <li><strong>Crea il ramo della tua coppia</strong>: <code>coppia-1</code> ... <code>coppia-5</code>.</li>
+      <li><strong>Lavora</strong>: salva, ricarica il browser, guarda il risultato.</li>
+      <li><strong>Commit piccoli e frequenti</strong>, push a fine mattina e a fine giornata. La sera il docente unisce i rami.</li>
+    </ol>
+    <div class="warn"><strong>Attenzione al nome della cartella.</strong> GitHub Desktop propone <code>moi-2026-theme</code>: va cambiato in <code>moi-child</code>, altrimenti WordPress non trova il tema.</div>
+  </div>
+  <div>
+    <h3>Chi lavora su cosa</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Coppia</th><th>File</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>header, menu, footer (solo CSS e JS: i file sono di Understrap)</td></tr>
+        <tr><td>2</td><td><code>page-templates/template-copertina.php</code></td></tr>
+        <tr><td>3</td><td><code>page-templates/template-due-colonne.php</code></td></tr>
+        <tr><td>4</td><td><code>archive-workshop.php</code>, <code>snippets/card-workshop.php</code></td></tr>
+        <tr><td>5</td><td><code>single-workshop.php</code></td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:12px">Solo il docente tocca <code>functions.php</code>, <code>snippets/</code> (tranne la card), <code>acf-json/</code> e <code>wpml-config.xml</code>.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Se qualcosa non va</h2>
+    <dl class="faq">
+      <dt>Pagina bianca o errore dopo una modifica</dt><dd>Quasi sempre è un errore di PHP nell'ultimo file salvato (un <code>;</code> o un <code>?&gt;</code> mancante). Il messaggio dice file e riga.</dd>
+      <dt>Il CSS non cambia</dt><dd>Hai salvato <code>custom.css</code>? Ricarica con Cmd+Shift+R o Ctrl+F5. Se Bootstrap vince ancora, metti la classe del template davanti: <code>.template-copertina .mia-classe</code>.</dd>
+      <dt>Il JS non parte</dt><dd>Tasto destro &gt; Ispeziona &gt; Console: deve comparire "MOI 2026: custom.js caricato". Gli errori sono in rosso.</dd>
+      <dt>"Pagina non trovata" su /workshop/</dt><dd>Bacheca, Impostazioni &gt; Permalink, "Salva le modifiche" senza cambiare nulla.</dd>
+      <dt>Il template non compare nel menu</dt><dd>Controlla la riga <code>Template Name:</code> e che il file sia dentro <code>page-templates/</code>.</dd>
+    </dl>
+  </div>
+  <div>
+    <h2>Tre lingue</h2>
+    <p>Il sito racconta i workshop di Milano in italiano, inglese e cinese. Quindi:</p>
+    <ul class="lines">
+      <li><code>esc_html_e( 'Testo', 'moi' )</code><span>Ogni testo fisso scritto in un template va in italiano dentro questa funzione, così si può tradurre.</span></li>
+      <li><span style="color:var(--ink)">Niente Google Fonts, YouTube, Vimeo</span><span>In Cina non funzionano: font nel tema, video come file MP4.</span></li>
+      <li><span style="color:var(--ink)">Niente testo nelle immagini</span><span>Non si traduce.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">MOI 2026 · NABA Milano · tema figlio di Understrap. La stessa guida è nel file <code>README.md</code> del repository.</div></footer>
+
+<script>
+{
+const CHILD=['functions.php','single-workshop.php','archive-workshop.php','page-templates/template-copertina.php','page-templates/template-due-colonne.php','css/custom.css','js/custom.js'];
+const PARENT=['header.php','footer.php','page.php','single.php','archive.php','index.php'];
+const ROUTES=[
+  {url:'/workshop/talking-objects/',label:'un workshop',tries:['single-workshop.php','single.php','index.php'],hit:'single-workshop.php',body:'workshop',note:'Trovato nel figlio: single-workshop.php legge i campi ACF del workshop.'},
+  {url:'/workshop/',label:'tutti i workshop',tries:['archive-workshop.php','archive.php','index.php'],hit:'archive-workshop.php',body:'cards',note:'Il Loop fa un giro per ogni workshop: una card a giro.'},
+  {url:'/chi-siamo/',label:'una pagina',tries:['template scelto: nessuno','page.php','index.php'],hit:'page.php',body:'page',note:'Il figlio non ha page.php: WordPress usa quello di Understrap.'},
+  {url:'/una-pagina/',label:'pagina con "MOI Copertina"',tries:['page-templates/template-copertina.php','page.php','index.php'],hit:'page-templates/template-copertina.php',body:'cover',note:'Il template scelto nell\'editor vince su page.php.'}
+];
+const FIELDS=[['Sottotitolo inglese','sottotitolo_en'],['Docente','docente'],['Bio docente','bio_docente'],['Immagine di copertina','copertina'],['Descrizione','descrizione'],['Luogo e aula','luogo'],['Date','date'],['Galleria 1 ... 6','galleria_1 ... galleria_6'],['Video (file MP4)','video'],['Crediti redazione','crediti']];
+const BODIES={
+  workshop:'<div class="lbl">single-workshop.php</div><div class="hero"></div><div class="cols"><div><div class="blk" style="width:80%"></div><div class="blk"></div><div class="blk" style="width:90%"></div></div><div><div class="blk"></div><div class="blk" style="width:60%"></div></div></div>',
+  cards:'<div class="lbl">archive-workshop.php</div><div class="blk" style="width:40%"></div><div class="grid3"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>',
+  page:'<div class="lbl">page.php (padre)</div><div class="blk" style="width:50%;height:18px"></div><div class="blk"></div><div class="blk" style="width:92%"></div><div class="blk" style="width:85%"></div><div class="blk" style="width:70%"></div>',
+  cover:'<div class="lbl">template-copertina.php</div><div class="hero" style="height:80px"></div><div style="padding:0 18%"><div class="blk" style="width:70%;height:16px"></div><div class="blk"></div><div class="blk" style="width:90%"></div></div>'
+};
+const $=id=>document.getElementById(id);
+const short=f=>f.replace('page-templates/','page-templates/​');
+function show(i){
+  const r=ROUTES[i];
+  document.querySelectorAll('#urls button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  $('childList').innerHTML=CHILD.map(f=>'<li'+(f===r.hit?' class="hit"':'')+'>'+short(f)+'</li>').join('');
+  $('parentList').innerHTML=PARENT.map(f=>'<li'+(f===r.hit?' class="hit"':'')+'>'+f+'</li>').join('');
+  let found=false;
+  $('chain').innerHTML=r.tries.map(t=>{
+    if(found) return '<li><b class="no">-</b><span class="no">'+short(t)+' (non serve più)</span></li>';
+    const ok=t===r.hit; if(ok) found=true;
+    return '<li><b class="'+(ok?'si':'no')+'">'+(ok?'sì':'no')+'</b><span>'+short(t)+'</span></li>';
+  }).join('');
+  $('pageBody').innerHTML=BODIES[r.body];
+  $('pageNote').textContent=r.note;
+}
+$('urls').innerHTML=ROUTES.map((r,i)=>'<button type="button" data-i="'+i+'">'+r.url+'<span>'+r.label+'</span></button>').join('');
+$('urls').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('fields').innerHTML=FIELDS.map(f=>'<tr><td>'+f[0]+'</td><td><code>'+f[1]+'</code></td></tr>').join('');
+$('cols12').innerHTML=Array.from({length:12},(_,i)=>'<div style="background:'+(i<8?'var(--rose)':'var(--dusk)')+'">'+(i===3?'8':i===10?'4':'')+'</div>').join('');
+show(0);
+}
+</script>
+</body>
+</html>

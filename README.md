@@ -4,6 +4,8 @@ Il tema WordPress del sito Matter of Identity 2026 di NABA Milano, costruito dur
 
 È un **tema figlio di [Understrap](https://understrap.com/)**, che porta con sé [Bootstrap 5](https://getbootstrap.com/docs/5.2/). Le regole del progetto sono in [CLAUDE.md](CLAUDE.md): valgono per noi e per qualsiasi strumento AI.
 
+Questa guida esiste anche come pagina web, con un esempio interattivo della gerarchia dei template: [docs/guida.html](docs/guida.html) (scaricala, o aprila dalla cartella del tema, e aprila nel browser).
+
 ---
 
 ## 1. Come funziona un tema
