@@ -91,6 +91,43 @@ I workshop non hanno il testo dell'editor: le loro informazioni sono campi (doce
 | Video (file MP4) | `video` (è l'indirizzo del file) |
 | Crediti redazione | `crediti` |
 
+### Da dove arriva il Workshop
+
+Il tipo di contenuto **Workshop** non si crea a mano: lo crea il tema, in `functions.php` (la funzione `register_post_type`). Appena attivi **MOI 2026** compare la voce **Workshop** nel menu a sinistra della bacheca, con "Aggiungi workshop". Se non la vedi, il tema attivo non è MOI 2026, oppure la tua copia del tema è vecchia (in GitHub Desktop: Fetch origin, poi Pull).
+
+### Come funziona ACF
+
+WordPress da solo ha titolo, testo e immagine in evidenza. **ACF** (Advanced Custom Fields) aggiunge altri campi, con un nome e un tipo, e li mostra nella pagina di modifica.
+
+Tre pezzi:
+
+1. **Il gruppo di campi**: una scheda con dei campi dentro. Il nostro si chiama "Workshop" (docente, date, copertina...). Si vede in bacheca, ACF > Gruppi di campi.
+2. **La regola di posizionamento**: dove compare il gruppo. Il nostro dice "Mostra questo gruppo di campi se Post type è uguale a Workshop": per questo i campi compaiono solo nei workshop.
+3. **Il template**: legge il campo con il suo **nome del campo** (`docente`, `copertina`...), con `the_field()` o `get_field()`.
+
+Il viaggio di un'informazione: la scrivi in bacheca nel campo "Docente" → WordPress la salva nel database → `the_field( 'docente' )` nel template la stampa nella pagina.
+
+Il **tipo di campo** decide che cosa restituisce `get_field()`:
+
+| Tipo di campo | Cosa restituisce | Esempio |
+|---|---|---|
+| Testo, Area di testo | il testo | `the_field( 'docente' )` |
+| Editor WYSIWYG | HTML già pronto (paragrafi, grassetti) | `the_field( 'descrizione' )` |
+| Immagine (Formato di ritorno: Array di immagini) | un elenco con `url`, `alt`, `sizes` | `$copertina['url']` |
+| File | l'indirizzo del file | `get_field( 'video' )` |
+
+**Dove stanno i campi.** Nel tema, in `acf-json/group_workshop.json`: ACF li legge da lì, per questo arrivano con il clone del repository e funzionano subito. In ACF > Gruppi di campi vedrai "Sincronizzazione disponibile": per usare i campi non serve premere nulla. Si preme "Sincronizza" solo per vedere e modificare il gruppo in bacheca.
+
+### Esercizio: aggiungi un campo
+
+Da provare sul tuo sito, **senza fare commit** dei campi (i campi del sito li decide il docente con la redazione).
+
+1. ACF > Gruppi di campi > Sincronizza, poi apri il gruppo **Workshop**.
+2. **Aggiungi campo**: Etichetta del campo "Hashtag", Tipo di campo **Testo**. Il nome del campo diventa `hashtag`. **Salva le modifiche**.
+3. Workshop > apri un workshop: in fondo c'è il campo Hashtag. Scrivi `#moi2026` e aggiorna.
+4. In `single-workshop.php`, dentro il Loop, aggiungi `<span class="workshop-hashtag"><?php the_field( 'hashtag' ); ?></span>` e ricarica la pagina del workshop.
+5. Fine: in GitHub Desktop vedrai `acf-json/group_workshop.json` modificato. Tasto destro sul file > **Discard changes**. Se non sei della coppia 5, fai lo stesso con `single-workshop.php`. Fai commit solo dei file della tua coppia.
+
 ---
 
 ## 4. I template personalizzati
