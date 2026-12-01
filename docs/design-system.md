@@ -159,7 +159,7 @@ Quando si attiverà il dark: `@media (prefers-color-scheme: dark)` che cambia so
 | Stato | Aspetto | File e CSS |
 |---|---|---|
 | Riposo | colori del tema | `img/tema-NN.svg` · `.simbolo-riposo` |
-| Hover e tastiera | ruota di un quarto, 0.4s, `var(--moi-curva)` | `transform: rotate(90deg)` |
+| Hover e tastiera | si rimpicciolisce al 50% mentre ruota di un quarto, 0.4s, `var(--moi-curva)`; togliendo il mouse torna grande | `transform: scale(0.5) rotate(90deg)` |
 | Premuto | fondo giallo; forma principale bordeaux, forme secondarie rosa `#F182B3`; il quadrato di fondo sparisce (09: il quadratino centrale prende il colore del fondo) | `img/tema-NN-premuto.svg` · `.simbolo-premuto` (si vede con `:active`) |
 
 Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: il simbolo è decorativo (`alt=""`) e il nome del tema è sempre scritto accanto.
@@ -173,7 +173,7 @@ Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: 
 | 3 Organismi/Header/Desktop · /Mobile | `header.php` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem) |
 | 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `header.php` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; attuale: linea 3px |
 | 3 Organismi/Navigazione/Menu mobile aperto | `header.php` + `js/custom.js` | `.menu-mobile` `.menu-mobile-velo` `.menu-mobile-chiudi` `.menu-mobile-voci` `.menu-mobile-lingue` | voce 56px (3.5rem), rientro 24px; attuale: barra 4px |
-| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **dentro l'header, lunga**: su desktop al posto del menu (campo e bottone 48px · 3rem), su telefono e tablet una riga intera sotto logo e bottoni (56px · 3.5rem); etichetta `visually-hidden` |
+| 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **dentro l'header**: su desktop al posto del menu, larga al massimo 560px (35rem), su telefono e tablet una riga intera sotto logo e bottoni; campo e bottone 48px (3rem); etichetta `visually-hidden` |
 | 3 Organismi/Footer | `footer.php` | `.piede` `.piede-fascia` `.piede-colonne` `.piede-titolo` `.piede-elenco` `.piede-ferma` `.piede-legale` | fascia 72px (4.5rem); padding 40/16 → 48/32 → 48/64px |
 | 3 Organismi/Evidenza/Copertina | `page-templates/template-home.php` | `.home-copertina` `.home-copertina-titolo` `.home-copertina-workshop` | da 768px poster in scala: `--u: calc(100cqw / 834)` (tablet), `/ 1440` (desktop) |
 | 2 Molecole/Card/Giorno | `template-home.php` | `.card-giorno` `.card-giorno-pattern` `.card-giorno-nome` `.card-giorno-link` | alta 288px (18rem), padding 24px |
@@ -264,3 +264,16 @@ Stati dei controlli (uguali ovunque):
 | Movimento | `prefers-reduced-motion` e bottone *Ferma movimento* (`aria-pressed`) |
 | Contrasto | vedi tabella colori: testo ≥ 4.5:1, grafica ≥ 3:1 |
 | Controllo | Chrome **e** Safari, a 390, 834, 1440px, anche con la sola tastiera |
+
+## 9. Menu, favicon e animazioni
+
+| Cosa | Regola |
+|---|---|
+| Bottone Menu (burger) | icona 3 × 3 quadratini 18px + parola “Menu”, alto 44px (2.75rem); hover arancio, aperto giallo |
+| Favicon | `img/favicon.svg` (modulo “Più con angoli” su bordeaux), `img/favicon-180.png` per iPhone, `theme-color` #561317; niente testo |
+| Hover dei simboli | `scale(0.5) rotate(90deg)`, 400 ms |
+| Card in hover | `translateY(-2px)` + ombra più larga, 200 ms |
+| Pattern dei giorni | `translateY(-6px)`, 400 ms |
+| Torna su | quadratini che salgono uno dopo l’altro, 600 ms |
+| Header del tema | quadrati che crescono da sinistra, 1200 ms, una volta |
+| Sempre | curva `var(--moi-curva)`, solo `transform` e `opacity`, niente lampeggi, tutto fermo con `.movimento-fermo` |
