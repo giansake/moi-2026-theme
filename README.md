@@ -227,6 +227,7 @@ Solo il docente tocca `functions.php`, `snippets/` (tranne la card), `acf-json/`
 ## 7. Se qualcosa non va
 
 - **Il sito si apre ma la bacheca dà 404 o 502.** È la versione di PHP: in Local, nella scheda del sito (Overview), cambia **PHP version** in 8.2.36 o più recente, poi riavvia il sito.
+- **Windows: la bacheca dà 502 e in "Open site shell" compare "Un criterio di controllo dell'applicazione ha bloccato il file".** Windows 11 (Smart App Control) blocca i file di PHP di Local. Sicurezza di Windows > Controllo app e browser > Impostazioni Smart App Control > **Disattivato**, poi riavvia Local e il sito. Attenzione: una volta spento non si riaccende senza reinstallare Windows, quindi decidi tu. Se l'opzione è grigia, il computer è gestito dalla scuola o dall'azienda: lavora in coppia con un compagno.
 - **Il sito dice che serve Advanced Custom Fields.** Il plugin ACF non è attivo: Plugin > attiva Advanced Custom Fields.
 - **"Manca il tema padre" in Aspetto > Temi.** Understrap non è installato: vedi il passo 4.
 - **Il tema MOI 2026 non compare.** La cartella clonata non si chiama `moi-child` o non è dentro `wp-content/themes/`.

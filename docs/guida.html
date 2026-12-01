@@ -334,6 +334,7 @@ footer{color:var(--soft);font-size:14px}
     <h2>Se qualcosa non va</h2>
     <dl class="faq">
       <dt>Il sito si apre ma la bacheca dà 404 o 502</dt><dd>È la versione di PHP: in Local, scheda del sito (Overview), <strong>PHP version</strong> 8.2.36 o più recente, poi riavvia il sito.</dd>
+      <dt>Windows: 502 e "Un criterio di controllo dell'applicazione ha bloccato il file"</dt><dd>Windows 11 (Smart App Control) blocca i file di PHP di Local. Sicurezza di Windows &gt; Controllo app e browser &gt; Impostazioni Smart App Control &gt; <strong>Disattivato</strong>, poi riavvia Local e il sito. Una volta spento non si riaccende senza reinstallare Windows: decidi tu. Se l'opzione è grigia, il computer è gestito da altri: lavora in coppia con un compagno.</dd>
       <dt>Il sito dice che serve Advanced Custom Fields</dt><dd>Il plugin ACF non è attivo: Plugin &gt; attiva Advanced Custom Fields.</dd>
       <dt>"Manca il tema padre" in Aspetto &gt; Temi</dt><dd>Understrap non è installato: vedi il passo 4.</dd>
       <dt>Il tema MOI 2026 non compare</dt><dd>La cartella clonata non si chiama <code>moi-child</code> o non è dentro <code>wp-content/themes/</code>.</dd>
