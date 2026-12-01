@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T12:45:52+00:00\n"
+"POT-Creation-Date: 2026-12-01T14:22:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: moi\n"
@@ -35,6 +35,7 @@ msgid "Hapto / NABA"
 msgstr ""
 
 #: archive-workshop.php:22
+#: single-workshop.php:57
 #: snippets/card-workshop.php:16
 msgid "Workshop"
 msgstr ""
@@ -47,19 +48,33 @@ msgstr ""
 msgid "MOI Due colonne"
 msgstr ""
 
-#: single-workshop.php:49
+#. translators: 1: minuti di lettura, 2: numero di battute
+#: single-workshop.php:94
+#, php-format
+msgid "Lettura %1$d min · %2$d battute"
+msgstr ""
+
+#: single-workshop.php:132
 msgid "Docenti"
 msgstr ""
 
-#: single-workshop.php:73
+#: single-workshop.php:151
+msgid "Dove e quando"
+msgstr ""
+
+#: single-workshop.php:160
 msgid "Redazione"
 msgstr ""
 
-#: single-workshop.php:80
+#: single-workshop.php:164
 #: snippets/testo-fisso.php:19
 msgid "Tutti i workshop"
 msgstr ""
 
 #: snippets/filtro-tipo.php:20
 msgid "Tutti"
+msgstr ""
+
+#: snippets/suggeriti-workshop.php:40
+msgid "Suggeriti"
 msgstr ""

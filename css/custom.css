@@ -79,10 +79,321 @@ body {
    COPPIA 5 · Singolo workshop (single-workshop.php)
    -------------------------------------------------------------------------- */
 
-/* Le etichette "Docente" e "Redazione": piccole e grigie */
+/* Design: Figma "MOI 2026", frame "Pagina · Articolo · desktop · solo testo".
+   Colori: bordeaux #561317 (testo), arancio #f38023 (tema 05), grigio #eaeaea.
+   Font: Proxima Nova se è installata, altrimenti il font di sistema. */
+
+/* Tutta la pagina: testo bordeaux, font del design */
+.workshop {
+  font-family: "Proxima Nova", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #561317;
+}
+
+/* APERTURA: filetto arancio in alto, spazio di 40 px sopra e sotto */
+.workshop-apertura {
+  border-top: 8px solid #f38023;
+  padding: 40px 0;
+}
+
+/* Su schermi grandi l'apertura riempie il 70% dell'altezza e i testi scendono in fondo */
+@media (min-width: 992px) {
+  .workshop-apertura {
+    min-height: 70svh;
+    display: flex;
+  }
+  .workshop-apertura > .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+  }
+}
+
+/* La fascia di moduli: larga quanto il contenitore, proporzioni intatte */
+.apertura-moduli img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Il blocco dei testi: occhiello, titolo, sottotitolo, metadati uno sotto l'altro */
+.apertura-testi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* Occhiello: il modulo quadrato e il testo piccolo in maiuscolo, affiancati */
+.apertura-occhiello {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.96px;
+  text-transform: uppercase;
+}
+
+/* Titolo grande: 48 px su desktop, più piccolo su telefono */
+.apertura-titolo {
+  margin: 0;
+  font-size: clamp(32px, 1.25rem + 2.5vw, 48px);
+  line-height: 1.17;
+  font-weight: 700;
+  color: inherit;
+}
+
+/* Sottotitolo: più grande del testo, non più largo di 967 px */
+.apertura-sottotitolo {
+  margin: 0;
+  max-width: 967px;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+/* Metadati (docenti, date): in fila, in grassetto, 24 px di distanza */
+.apertura-metadati {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+/* CORPO: spazio sopra e sotto la colonna di lettura */
+.workshop-corpo {
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+
+/* "Lettura 6 min · 1300 battute": piccolo, maiuscolo, spaziato */
+.workshop-lettura {
+  margin-bottom: 24px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.96px;
+  text-transform: uppercase;
+}
+
+/* I paragrafi del testo: 18 px, interlinea ampia, 24 px tra uno e l'altro */
+.workshop-testo p {
+  margin: 0 0 24px;
+  font-size: 18px;
+  line-height: 32px;
+}
+
+/* Citazione (blockquote): grande, in grassetto, spostata a destra di una colonna su sei */
+.workshop-testo blockquote {
+  margin: 0;
+  padding: 24px 0 24px calc(100% / 6);
+}
+.workshop-testo blockquote p {
+  margin: 0;
+  font-size: clamp(28px, 1rem + 2.5vw, 44px);
+  line-height: 1.18;
+  font-weight: 700;
+}
+
+/* La "Pausa" (linea orizzontale dell'editor): diventa una fascia di moduli alta 48 px */
+.workshop-testo hr {
+  height: 48px;
+  margin: 0 0 24px;
+  border: 0;
+  opacity: 1;
+  background: url("../img/pattern-pausa.svg") left center / auto 48px no-repeat;
+}
+
+/* Foto nel testo e copertina: larghe quanto la colonna, fondo grigio mentre caricano */
+.workshop-testo img,
+.workshop-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #eaeaea;
+}
+
+/* La copertina è sempre 16:9, ritagliata al centro */
+.workshop-foto img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Foto con didascalia: WordPress scrive una larghezza fissa, la togliamo (serve !important) */
+.workshop-testo .wp-caption,
+.workshop-testo figure,
+.workshop-foto {
+  width: auto !important;
+  max-width: 100%;
+  margin: 0 0 24px;
+}
+
+/* Didascalie: piccole, 8 px sotto la foto */
+.workshop-testo .wp-caption-text,
+.workshop-testo figcaption,
+.workshop-foto figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* SCHEDA: le informazioni sotto il testo */
+.workshop-scheda {
+  margin-top: 48px;
+}
+
+/* Le etichette "Docenti", "Dove e quando", "Redazione": piccole e maiuscole */
 .workshop-etichetta {
-  font-size: 0.75rem;
-  color: #6c757d;
+  margin: 32px 0 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.96px;
+  text-transform: uppercase;
+}
+
+/* Docenti, luogo, date, crediti: testo normale */
+.workshop-docente,
+.workshop-luogo,
+.workshop-date,
+.workshop-crediti {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Tra un docente e l'altro un po' di spazio, il nome in grassetto */
+.workshop-docente + .workshop-docente {
+  margin-top: 16px;
+}
+.workshop-docente-nome {
+  font-weight: 700;
+}
+
+/* Il video: largo quanto la colonna */
+.workshop-video video {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+}
+
+/* Le etichette del tipo: un po' di spazio sopra */
+.workshop .tag-workshop {
+  margin-top: 16px;
+}
+
+/* "Tutti i workshop": link in grassetto, sottolineato, del colore del testo */
+.workshop-indietro {
+  display: inline-block;
+  margin-top: 48px;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 700;
+  color: inherit;
+}
+
+/* SUGGERITI: su telefono stanno sotto il testo */
+.suggeriti {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 64px;
+}
+
+/* Su schermi grandi stanno a destra e restano fermi mentre si scorre */
+@media (min-width: 992px) {
+  .suggeriti {
+    position: sticky;
+    top: 96px;
+    margin-top: 0;
+  }
+}
+
+/* "Suggeriti": il titolo della colonna */
+.suggeriti-titolo {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+/* La card è un unico link: bordo bordeaux sottile, niente sottolineatura */
+.suggerito {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #561317;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Al passaggio del mouse o con la tastiera: filetto bordeaux in alto */
+.suggerito::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #561317;
+  opacity: 0;
+  z-index: 1;
+}
+.suggerito:hover::before,
+.suggerito:focus-visible::before {
+  opacity: 1;
+}
+
+/* ... e il titolo sottolineato */
+.suggerito:hover .suggerito-nome,
+.suggerito:focus-visible .suggerito-nome {
+  text-decoration: underline;
+}
+
+/* L'immagine della card: alta 240 px, ritagliata al centro, grigia se manca */
+.suggerito-immagine {
+  height: 240px;
+  background: #eaeaea;
+}
+.suggerito-immagine img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* La barra bianca sotto: alta 96 px, linea bordeaux spessa in basso */
+.suggerito-barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 96px;
+  padding-left: 20px;
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 4px solid #561317;
+}
+
+/* Il titolo nella barra: grassetto, al massimo due righe */
+.suggerito-nome {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Il simbolo del tema: sempre un quadrato di 96 px, a destra */
+.suggerito-simbolo {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
 }
 
 

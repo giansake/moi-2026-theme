@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Modulo 11 Quadrifoglio">
+<path id="verde-acqua" d="M22 0H0V22H22V0Z" fill="#1EBAAB"/>
+<path id="giallo" d="M6.38615 10.1784H1.70599V1.83085H10.0536V6.51101C10.0536 8.53649 8.41163 10.1784 6.38615 10.1784Z" fill="#FAB516"/>
+<path id="giallo_2" d="M15.6139 10.1784H20.294V1.83085H11.9464V6.51101C11.9464 8.53649 13.5884 10.1784 15.6139 10.1784Z" fill="#FAB516"/>
+<path id="giallo_3" d="M15.6139 11.8216H20.294V20.1691H11.9464V15.489C11.9464 13.4635 13.5884 11.8216 15.6139 11.8216Z" fill="#FAB516"/>
+<path id="giallo_4" d="M6.38615 11.8216H1.70599V20.1691H10.0536V15.489C10.0536 13.4635 8.41163 11.8216 6.38615 11.8216Z" fill="#FAB516"/>
+</g>
+</svg>
