@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <!-- Icona del team Web (Figma 1 Atomi/Icona team), griglia 96px, decorativa -->
+  <rect x="0" y="0" width="96" height="96" fill="#F38023"/>
+  <rect x="12" y="12" width="72" height="72" fill="#DBCDC9"/>
+  <rect x="12" y="12" width="72" height="14" fill="#561317"/>
+  <rect x="12" y="12" width="4" height="72" fill="#561317"/>
+  <rect x="80" y="12" width="4" height="72" fill="#561317"/>
+  <rect x="12" y="80" width="72" height="4" fill="#561317"/>
+  <rect x="20" y="16" width="6" height="6" fill="#FAB516"/>
+  <rect x="30" y="16" width="6" height="6" fill="#FAB516"/>
+  <rect x="40" y="16" width="6" height="6" fill="#FAB516"/>
+  <rect x="22" y="32" width="24" height="42" fill="#C63F5D"/>
+  <rect x="50" y="32" width="24" height="19" fill="#561317"/>
+  <rect x="50" y="55" width="24" height="19" fill="#561317"/>
+</svg>

@@ -56,9 +56,10 @@ $simbolo_tema = function ( $slug, $stato = '' ) use ( $temi, $cartella_img ) {
 ?>
 
 <?php
-// id="content": qui arriva il link "Vai al contenuto" di Understrap (tabindex -1 per ricevere il focus)
+// id="content": qui arriva il link "Vai al contenuto" di Understrap (tabindex -1 per ricevere il focus).
+// <main>: il contenuto principale della pagina, per chi si muove tra le zone con il lettore di schermo
 ?>
-<div class="wrapper template-home p-0" id="content" tabindex="-1">
+<main class="wrapper template-home p-0" id="content" tabindex="-1">
 
 	<?php
 	/*
@@ -279,7 +280,8 @@ $simbolo_tema = function ( $slug, $stato = '' ) use ( $temi, $cartella_img ) {
 	<?php
 	/*
 	 * TORNA SU: casella fissa in basso a destra, freccia di quadratini. Compare dopo uno schermo di scorrimento
-	 * (lo fa js/custom.js, sezione HOME). È un link a #page: funziona anche senza JavaScript.
+	 * (lo fa js/custom.js, sezione HOME): senza JavaScript resta nascosta
+	 * e per tornare su c'è il link "Torna su" nel footer.
 	 */
 	?>
 	<a class="torna-su" href="#page" aria-label="<?php esc_attr_e( 'Torna all’inizio della pagina', 'moi' ); ?>">
@@ -296,7 +298,7 @@ $simbolo_tema = function ( $slug, $stato = '' ) use ( $temi, $cartella_img ) {
 		</svg>
 	</a>
 
-</div>
+</main>
 
 <?php
 get_footer();

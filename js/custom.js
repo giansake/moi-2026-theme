@@ -155,10 +155,195 @@ document.addEventListener('DOMContentLoaded', function () {
      COPPIA 4 · Archivio workshop e card
      ------------------------------------------------------------------------ */
 
+  // ARCHIVIO (archive-workshop.php, anche ricerca): il bottone "Filtri" apre il pannello
+  // dei filtri, "Nascondi filtri" lo chiude. I filtri sono link: funzionano anche senza JS
+  // (senza JS il pannello è sempre aperto e i due bottoni restano nascosti).
+  // La scelta aperto/chiuso resta salvata tra le pagine; la prima volta il pannello
+  // è aperto da 1200px in su e chiuso sul telefono e sul tablet. Il server scrive sempre
+  // data-filtri="auto" (pannello visibile): solo qui JS lo cambia in "aperto" o "chiuso".
+  var archivio = document.querySelector('.archivio[data-filtri="auto"]');
+  if (archivio) {
+    var bottoneApri = archivio.querySelector('.filtri-apri');
+    var bottoneNascondi = archivio.querySelector('.filtri-nascondi');
+    var titoloFiltri = archivio.querySelector('.archivio-filtri-titolo');
+
+    // Apre o chiude il pannello e aggiorna aria-expanded sui due bottoni
+    var mostraFiltri = function (aperto) {
+      archivio.dataset.filtri = aperto ? 'aperto' : 'chiuso';
+      bottoneApri.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+      bottoneNascondi.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+    };
+
+    // Stato iniziale, scritto subito: la scelta salvata, altrimenti aperto solo da 1200px in su
+    var filtriSalvati = null;
+    try {
+      filtriSalvati = window.localStorage.getItem('moi-filtri');
+    } catch (errore) {
+      // Navigazione privata: niente memoria
+    }
+    var apertiAllInizio = filtriSalvati ? filtriSalvati === 'aperto' : window.matchMedia('(min-width: 1200px)').matches;
+    mostraFiltri(apertiAllInizio);
+    bottoneApri.hidden = false;
+    bottoneNascondi.hidden = false;
+
+    // Salva la scelta per le pagine successive
+    var salvaFiltri = function (aperto) {
+      try {
+        window.localStorage.setItem('moi-filtri', aperto ? 'aperto' : 'chiuso');
+      } catch (errore) {
+        // Navigazione privata: la scelta vale solo per questa pagina
+      }
+    };
+
+    // "Filtri": il pannello si apre e il focus va sul suo titolo, così si continua da lì
+    bottoneApri.addEventListener('click', function () {
+      mostraFiltri(true);
+      salvaFiltri(true);
+      titoloFiltri.focus();
+    });
+
+    // "Nascondi filtri": il pannello si chiude e il focus torna sul bottone "Filtri"
+    bottoneNascondi.addEventListener('click', function () {
+      mostraFiltri(false);
+      salvaFiltri(false);
+      bottoneApri.focus();
+    });
+  }
+
 
   /* ------------------------------------------------------------------------
      COPPIA 5 · Singolo workshop
      ------------------------------------------------------------------------ */
+
+  /* ---- ARTICOLO · "Come vuoi leggerlo?" (single-workshop.php) ----
+     Schede con role="tab": un clic (o Invio/Spazio) mostra il pannello della scheda
+     e nasconde gli altri. Con la tastiera: frecce sinistra/destra per passare alla
+     scheda vicina, Home e Fine per la prima e l'ultima (focus "a giro": solo la
+     scheda scelta ha tabindex 0). Senza JavaScript il selettore resta nascosto
+     e si legge il racconto completo. */
+  var selettore = document.querySelector('.articolo-selettore');
+  if (selettore) {
+    var schede = Array.prototype.slice.call(selettore.querySelectorAll('[role="tab"]'));
+
+    // I pannelli diventano tabpanel solo qui (senza JS non ci sono schede che li controllano):
+    // role, nome dalla scheda e tabindex 0 solo se dentro non c'è niente che prende già il focus
+    var elementiFocus = 'a[href], button, input, select, textarea, video[controls], audio[controls], [tabindex]:not([tabindex="-1"])';
+    schede.forEach(function (scheda) {
+      var pannello = document.getElementById(scheda.getAttribute('aria-controls'));
+      pannello.setAttribute('role', 'tabpanel');
+      pannello.setAttribute('aria-labelledby', scheda.id);
+      if (!pannello.querySelector(elementiFocus)) {
+        pannello.tabIndex = 0;
+      }
+    });
+
+    // Sceglie una scheda: aria-selected, tabindex e pannello visibile
+    var scegliScheda = function (scelta, spostaFocus) {
+      schede.forEach(function (scheda) {
+        var attiva = scheda === scelta;
+        scheda.setAttribute('aria-selected', attiva ? 'true' : 'false');
+        scheda.tabIndex = attiva ? 0 : -1;
+        document.getElementById(scheda.getAttribute('aria-controls')).hidden = !attiva;
+      });
+      if (spostaFocus) {
+        scelta.focus();
+      }
+    };
+
+    selettore.hidden = false;
+
+    schede.forEach(function (scheda, posizione) {
+      scheda.addEventListener('click', function () {
+        scegliScheda(scheda, false);
+      });
+      scheda.addEventListener('keydown', function (evento) {
+        var nuova = null;
+        if (evento.key === 'ArrowRight') {
+          nuova = schede[(posizione + 1) % schede.length];
+        } else if (evento.key === 'ArrowLeft') {
+          nuova = schede[(posizione - 1 + schede.length) % schede.length];
+        } else if (evento.key === 'Home') {
+          nuova = schede[0];
+        } else if (evento.key === 'End') {
+          nuova = schede[schede.length - 1];
+        }
+        if (nuova) {
+          evento.preventDefault();
+          scegliScheda(nuova, true);
+        }
+      });
+    });
+
+    // "Leggi il racconto completo": sceglie la scheda del racconto completo e ci porta il focus
+    var leggiTutto = document.querySelector('.articolo-leggi-tutto');
+    if (leggiTutto) {
+      leggiTutto.addEventListener('click', function () {
+        scegliScheda(document.getElementById('articolo-scheda-' + leggiTutto.dataset.scheda), true);
+      });
+    }
+  }
+
+  /* ---- ARTICOLO · Visore della galleria ----
+     Ogni foto della galleria è un link all'immagine grande. Con JavaScript il clic apre
+     il visore (<dialog>, che tiene il focus dentro e si chiude con Esc): frecce
+     o bottoni per scorrere, alla chiusura il focus torna alla foto di partenza. */
+  var visore = document.querySelector('.articolo-visore');
+  var fotoGalleria = Array.prototype.slice.call(document.querySelectorAll('.articolo-galleria-foto'));
+  if (visore && fotoGalleria.length && typeof visore.showModal === 'function') {
+    var didascaliaVisore = visore.querySelector('.articolo-visore-didascalia');
+    var fotoAperta = 0;
+
+    // L'immagine del visore la crea JS (nell'HTML non c'è un <img> senza src), prima della didascalia
+    var immagineVisore = document.createElement('img');
+    immagineVisore.className = 'articolo-visore-immagine';
+    immagineVisore.alt = '';
+    didascaliaVisore.parentNode.insertBefore(immagineVisore, didascaliaVisore);
+
+    // Mostra la foto numero "indice" (dopo l'ultima si torna alla prima),
+    // nella misura "large" (data-grande), non il file originale che può essere molto pesante
+    var mostraFoto = function (indice) {
+      fotoAperta = (indice + fotoGalleria.length) % fotoGalleria.length;
+      var link = fotoGalleria[fotoAperta];
+      var miniatura = link.querySelector('img');
+      immagineVisore.src = link.dataset.grande || link.href;
+      immagineVisore.alt = miniatura ? miniatura.alt : '';
+      // "3 / 6" e la didascalia, letti dai lettori di schermo a ogni cambio (aria-live)
+      didascaliaVisore.textContent = (fotoAperta + 1) + ' / ' + fotoGalleria.length +
+        (link.dataset.didascalia ? ' · ' + link.dataset.didascalia : '');
+    };
+
+    fotoGalleria.forEach(function (link, indice) {
+      link.addEventListener('click', function (evento) {
+        evento.preventDefault();
+        mostraFoto(indice);
+        visore.showModal();
+      });
+    });
+
+    // Bottoni Precedente e Successiva (data-passo = -1 o 1) e Chiudi
+    visore.querySelectorAll('[data-passo]').forEach(function (bottone) {
+      bottone.addEventListener('click', function () {
+        mostraFoto(fotoAperta + Number(bottone.dataset.passo));
+      });
+    });
+    visore.querySelector('.articolo-visore-chiudi').addEventListener('click', function () {
+      visore.close();
+    });
+
+    // Frecce della tastiera per scorrere (Esc lo gestisce già <dialog>)
+    visore.addEventListener('keydown', function (evento) {
+      if (evento.key === 'ArrowRight') {
+        mostraFoto(fotoAperta + 1);
+      } else if (evento.key === 'ArrowLeft') {
+        mostraFoto(fotoAperta - 1);
+      }
+    });
+
+    // Alla chiusura (Chiudi o Esc) il focus torna alla foto che si stava guardando
+    visore.addEventListener('close', function () {
+      fotoGalleria[fotoAperta].focus();
+    });
+  }
 
 
   /* ------------------------------------------------------------------------

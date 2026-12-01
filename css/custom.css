@@ -756,23 +756,431 @@ p.piede-lingue,
    COPPIA 4 · Archivio workshop e card (archive-workshop.php, snippets/card-workshop.php)
    -------------------------------------------------------------------------- */
 
-/* Card workshop: l'etichetta "Workshop" piccola, sopra il titolo */
-.card-etichetta {
-  font-size: 0.75rem;
-  margin-bottom: 0.25rem;
-}
+/* Pagine: archivio dei racconti con i filtri, pagina del tema, risultati della ricerca (search.php).
+   MOBILE FIRST: prima il telefono, poi TABLET (da 768px), poi DESKTOP (da 1200px).
+   La card è la stessa della Home: le sue regole (card-racconto-...) stanno nella sezione HOME. */
 
-/* Card workshop: tra un docente e l'altro compare una virgola */
+
+/* ---- CARD ---- */
+
+/* Tra un docente e l'altro compare una virgola (Home, archivio, racconti vicini) */
 .card-docente-nome + .card-docente-nome::before {
   content: ", ";
 }
 
-/* Card workshop: al passaggio del mouse la card si alza un poco */
-.card-workshop {
-  transition: transform 0.2s;
+
+/* ---- TITOLO, CONTEGGIO, BARRA ---- */
+
+/* Testa della pagina (telefono): 32px sopra, 16px ai lati, 24px sotto */
+.archivio-testa {
+  padding: 32px 16px 24px;
 }
-.card-workshop:hover {
-  transform: translateY(-4px);
+
+/* Titolo della pagina (unico H1): 28/36 extra grassetto, inchiostro, righe bilanciate;
+   una parola cercata lunghissima va a capo invece di uscire dallo schermo */
+.archivio-titolo {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+  color: var(--moi-inchiostro);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* Descrizione del tema: 16/24, colonna di 680px al massimo, 16px sotto il titolo */
+.archivio-descrizione {
+  max-width: 680px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--moi-inchiostro);
+  text-wrap: pretty;
+}
+.archivio-descrizione p:last-child {
+  margin-bottom: 0;
+}
+
+/* "81 racconti": 14/20 grassetto, grigio (6.2:1, solo su bianco), 8px sotto il titolo */
+.archivio-conteggio {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--moi-inchiostro-60);
+}
+
+/* Barra a pannello chiuso: bottone "Filtri", filtri attivi e "Togli i filtri" in fila
+   (vanno a capo se non ci stanno), centrati in altezza, 8px tra loro */
+.archivio-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+.archivio-attivi {
+  gap: 8px;
+}
+
+
+/* ---- BOTTONE FILTRI (1 Atomi/Filtro/Interruttore) ---- */
+
+/* Alto 44px, bordo bordeaux, angoli di 8px, testo 14/20 grassetto;
+   --fondo è il colore del fondo, lo prendono anche i pallini dell'icona */
+.filtri-interruttore {
+  --fondo: var(--moi-bianco);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--moi-bordeaux);
+  border-radius: 8px;
+  background-color: var(--fondo);
+  color: var(--moi-bordeaux);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  transition: background-color 0.2s;
+}
+
+/* Senza JavaScript i bottoni restano nascosti (hidden vince su display: inline-flex) */
+.filtri-interruttore[hidden] {
+  display: none;
+}
+
+/* "Nascondi filtri" (pannello aperto): bordo di 1px come in Figma */
+.filtri-nascondi {
+  border-width: 1px;
+}
+
+/* L'icona a levette: i pallini sono pieni del colore del fondo */
+.filtri-icona {
+  flex-shrink: 0;
+}
+.filtri-icona circle {
+  fill: var(--fondo);
+}
+
+/* Il numero dei filtri attivi: pastiglia bordeaux, testo bianco 12/16 */
+.filtri-numero {
+  padding: 0 8px;
+  border-radius: 999px;
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1px;
+}
+
+/* Stati: arancio col mouse, giallo premuto (testo sempre bordeaux), contorno 3px con la tastiera */
+@media (hover: hover) {
+  .filtri-interruttore:hover {
+    --fondo: var(--moi-arancio);
+  }
+}
+.filtri-interruttore:active {
+  --fondo: var(--moi-giallo);
+}
+.filtri-interruttore:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+
+/* ---- CHIP DEI FILTRI (1 Atomi/Filtro/Chip) ---- */
+
+/* Pillola alta 44px, bordo bordeaux di 1px, nome 14/20 grassetto e numero normale, 8px tra loro */
+.filtro-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--moi-bordeaux);
+  border-radius: 999px;
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.filtro-chip-numero {
+  font-weight: 400;
+}
+.filtro-chip-togli {
+  flex-shrink: 0;
+}
+
+/* Chip scelto (aria-current): fondo bordeaux, testo bianco (14:1) e la "x" per toglierlo */
+.filtro-chip[aria-current="true"] {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+
+/* Mouse sopra: arancio; premuto: giallo; il testo resta bordeaux (bianco su arancio non basta) */
+@media (hover: hover) {
+  a.filtro-chip:hover {
+    border-color: var(--moi-arancio);
+    background-color: var(--moi-arancio);
+    color: var(--moi-bordeaux);
+  }
+}
+a.filtro-chip:active {
+  border-color: var(--moi-giallo);
+  background-color: var(--moi-giallo);
+  color: var(--moi-bordeaux);
+}
+
+/* Tastiera: contorno bordeaux di 3px, staccato di 2px */
+a.filtro-chip:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+/* Chip spento (0 racconti): non è un link. Il bordo tratteggiato dice "non si sceglie";
+   il testo resta inchiostro, ben leggibile sul grigio del pannello */
+.filtro-chip-spento {
+  border-style: dashed;
+  border-color: var(--moi-inchiostro-60);
+  background-color: transparent;
+  color: var(--moi-inchiostro);
+}
+
+
+/* ---- "TOGLI I FILTRI" ---- */
+
+/* Link 14/20 grassetto, sempre sottolineato e scuro, alto 44px (facile da toccare);
+   4px tra il testo e la freccia di "Tutti i racconti →" */
+.archivio-togli,
+.archivio-togli:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--moi-inchiostro);
+  text-decoration: underline;
+}
+.archivio-togli:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+
+/* ---- PANNELLO DEI FILTRI ---- */
+
+/* Telefono e tablet: fascia grigio chiaro su tutta la larghezza, sopra le card, 24px sotto */
+.archivio-filtri {
+  margin-bottom: 24px;
+  padding: 24px 16px 32px;
+  background-color: var(--moi-grigio-chiaro);
+}
+
+/* "Filtri" e "Nascondi filtri" sulla stessa riga, ai due lati */
+.archivio-filtri-testa {
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+/* "Filtri": 24/32 extra grassetto, inchiostro (10:1 sul grigio); riceve il focus quando il pannello si apre */
+.archivio-filtri-titolo {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 32px;
+  color: var(--moi-inchiostro);
+}
+.archivio-filtri-titolo:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+/* Il campo di ricerca: 16px sopra, 24px sotto; l'etichetta si vede sempre (14/20 grassetto) */
+.archivio-ricerca {
+  margin: 16px 0 24px;
+}
+.archivio-etichetta {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--moi-inchiostro);
+}
+
+/* Gruppi (Tema, Tipo): titolo 20/28 extra grassetto, 16px sopra i chip, 24px tra un gruppo e l'altro */
+.archivio-gruppo + .archivio-gruppo {
+  margin-top: 24px;
+}
+.archivio-gruppo-titolo {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 28px;
+  color: var(--moi-inchiostro);
+}
+
+/* I chip vanno a capo, 8px tra uno e l'altro */
+.archivio-chip {
+  gap: 8px;
+}
+
+/* APERTO O CHIUSO (data-filtri, vedi archive-workshop.php e js/custom.js):
+   il pannello sparisce solo quando JS ha scritto "chiuso" (sul telefono e sul tablet lo fa
+   all'apertura della pagina): senza JavaScript resta "auto" e i filtri si vedono sempre.
+   Con il pannello visibile ("auto" o "aperto") la barra non serve: i filtri attivi sono nel pannello */
+.archivio[data-filtri="chiuso"] .archivio-filtri,
+.archivio[data-filtri="auto"] .archivio-barra,
+.archivio[data-filtri="aperto"] .archivio-barra {
+  display: none;
+}
+
+
+/* ---- RISULTATI ---- */
+
+/* La griglia (telefono): 16px ai lati, 48px sotto l'ultima card */
+.archivio-risultati {
+  padding: 0 16px 48px;
+}
+
+/* Nessun risultato: riquadro sabbia con la frase, un consiglio e il link per uscirne */
+.archivio-vuoto {
+  padding: 32px 24px;
+  background-color: var(--moi-sabbia);
+  color: var(--moi-inchiostro);
+}
+.archivio-vuoto-titolo {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 28px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.archivio-vuoto-testo {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+
+/* ---- HEADER DEL TEMA (3 Organismi/Header tema) ---- */
+
+/* La fascia di moduli: 144px sul telefono (6 righe da 24px), grigio chiaro, quello che avanza si taglia */
+.tema-testata {
+  height: 144px;
+  overflow: hidden;
+  background-color: var(--moi-grigio-chiaro);
+}
+
+/* Il campo resta alla sua misura vera (1920 × 288), appoggiato in alto a sinistra */
+.tema-testata-campo {
+  display: block;
+  max-width: none;
+}
+
+/* I moduli grandi crescono dal centro, uno dopo l'altro da sinistra a destra:
+   10ms di ritardo per colonna (--c), 400ms ciascuno, in tutto circa 1200ms, una volta sola */
+.tema-testata-modulo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tema-cresce 0.4s var(--moi-curva) backwards;
+  animation-delay: calc(var(--c) * 10ms);
+}
+@keyframes tema-cresce {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* Riduci movimento (sistema): i moduli sono subito al loro posto.
+   Con "Ferma movimento" ci pensa la regola movimento-fermo di GENERALE */
+@media (prefers-reduced-motion: reduce) {
+  .tema-testata-modulo {
+    animation: none;
+  }
+}
+
+
+/* ---- TABLET (da 768px) ---- */
+
+/* Lati a 32px, titolo 32/40, pannello con 32px di spazio dentro, fascia del tema di 8 righe */
+@media (min-width: 768px) {
+  .archivio-testa {
+    padding: 48px 32px 24px;
+  }
+  .archivio-titolo {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.75px;
+  }
+  .archivio-filtri {
+    padding: 32px;
+  }
+  .archivio-risultati {
+    padding: 0 32px 64px;
+  }
+  .tema-testata {
+    height: 192px;
+  }
+}
+
+
+/* ---- DESKTOP (da 1200px) ---- */
+
+/* Due colonne: pannello grigio largo 456px a sinistra (alto quanto la pagina), titolo e card a destra.
+   Pannello chiuso o pagina del tema: una colonna sola */
+@media (min-width: 1200px) {
+  .archivio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "testa" "risultati";
+  }
+  .archivio[data-filtri="auto"],
+  .archivio[data-filtri="aperto"] {
+    grid-template-columns: 456px minmax(0, 1fr);
+    grid-template-areas: "filtri testa" "filtri risultati";
+  }
+  .archivio-testa {
+    grid-area: testa;
+    padding: 48px 48px 24px;
+  }
+  .archivio-titolo {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -1px;
+  }
+  .archivio-filtri {
+    grid-area: filtri;
+    margin: 0;
+    padding: 32px;
+  }
+  .archivio-risultati {
+    grid-area: risultati;
+    padding: 0 48px 64px;
+  }
+
+  /* Pannello chiuso o pagina del tema: quattro card per riga invece di tre */
+  .archivio[data-filtri="chiuso"] .archivio-griglia > *,
+  .archivio[data-filtri="nessuno"] .archivio-griglia > * {
+    flex: 0 0 auto;
+    width: 25%;
+  }
+
+  /* Fascia del tema: 12 righe, 288px come in Figma */
+  .tema-testata {
+    height: 288px;
+  }
 }
 
 
@@ -780,10 +1188,577 @@ p.piede-lingue,
    COPPIA 5 · Singolo workshop (single-workshop.php)
    -------------------------------------------------------------------------- */
 
-/* Le etichette "Docente" e "Redazione": piccole e grigie */
-.workshop-etichetta {
-  font-size: 0.75rem;
-  color: #6c757d;
+/* MOBILE FIRST, come la HOME: prima il telefono, poi TABLET (min-width: 768px),
+   poi DESKTOP (min-width: 1200px). Misure in px come in Figma (÷ 16 = rem).
+   Due larghezze: "articolo-larga" 880px (55rem: intestazione, apertura, galleria)
+   e "articolo-colonna" 680px (42.5rem: il testo, 45–75 caratteri per riga), centrate. */
+
+/* La pagina: spazi come le sezioni della Home (32/16px telefono), testo inchiostro */
+.articolo {
+  padding: 32px 16px;
+  color: var(--moi-inchiostro);
+}
+
+/* Le due larghezze massime, centrate nella pagina */
+.articolo-larga {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.articolo-colonna {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* ---- INTESTAZIONE: occhiello, titolo, sottotitolo, firma ---- */
+
+/* I quattro pezzi uno sotto l'altro, 16px tra l'uno e l'altro, 32px prima di ciò che segue */
+.articolo-intestazione {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+/* Occhiello: 12/16 grassetto maiuscolo, lettere distanziate di 1px, 8px tra le voci */
+.articolo-occhiello {
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Tra una voce e l'altra un punto medio (i lettori di schermo non lo leggono: "/ ''") */
+.articolo-occhiello > * + *::before {
+  content: "·";
+  content: "·" / "";
+  margin-right: 8px;
+}
+
+/* Il nome del tema: link bordeaux con il simbolo accanto (8px).
+   Bersaglio alto 44px (min-height e 10px sopra e sotto), ma il margine di -10px
+   gli fa occupare solo 24px nella riga: l'occhiello resta alto come prima */
+.articolo-occhiello-tema {
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 0;
+  margin: -10px 0;
+  color: var(--moi-bordeaux);
+  text-decoration: none;
+}
+
+/* Mouse sopra: il nome resta bordeaux (non il blu di Bootstrap) e si sottolinea */
+.articolo-occhiello-tema:hover {
+  color: var(--moi-bordeaux);
+  text-decoration: underline;
+}
+
+/* Tastiera: contorno bordeaux di 3px, staccato di 2px */
+.articolo-occhiello-tema:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+/* Il simbolo del tema nell'occhiello: quadrato di 16px */
+.articolo-occhiello-simbolo {
+  width: 16px;
+  height: 16px;
+}
+
+/* Il titolo H1: 32/40 extra grassetto, lettere strette, righe bilanciate;
+   i titoli ufficiali lunghissimi vanno a capo anche dentro le parole lunghe */
+.articolo-titolo {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 40px;
+  letter-spacing: -1px;
+  color: var(--moi-inchiostro);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Il sottotitolo in inglese: 16/24, senza parola sola in fondo */
+.articolo-sottotitolo {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+/* La firma: 14/20, docenti in grassetto */
+.articolo-firma {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Tra una voce della firma e l'altra " · " (non letto dai lettori di schermo) */
+.articolo-firma-voce + .articolo-firma-voce::before {
+  content: " · ";
+  content: " · " / "";
+}
+
+
+/* ---- FOTO DI APERTURA E DIDASCALIE ---- */
+
+/* La foto di apertura: 32px sotto, nessun margine del <figure> */
+.articolo-apertura {
+  margin-bottom: 32px;
+}
+
+/* La copertina ritagliata in 16:9, grigio chiaro finché l'immagine non arriva */
+.articolo-apertura-immagine {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  background-color: var(--moi-grigio-chiaro);
+}
+
+/* Didascalia e credito sotto foto e galleria: 14/20 grigio inchiostro (6.2:1 su bianco), 8px sopra */
+.articolo-didascalia {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--moi-inchiostro-60);
+}
+
+
+/* ---- COME VUOI LEGGERLO? (schede) ---- */
+
+/* Il selettore: 32px sotto, prima del testo */
+.articolo-selettore {
+  margin-bottom: 32px;
+}
+
+/* La domanda sopra le schede: 14/20 grassetto, 8px sotto */
+.articolo-selettore-domanda {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+/* Il contenitore delle schede: fondo grigio chiaro, angoli di 8px, 4px intorno e tra le schede */
+.articolo-schede {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background-color: var(--moi-grigio-chiaro);
+}
+
+/* Una scheda (telefono): alta almeno 44px, si allarga per riempire la riga, testo 14/20 grassetto centrato */
+.articolo-scheda {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--moi-inchiostro);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Mouse sopra: fondo arancio, testo bordeaux (il bianco su arancio non basta per il contrasto) */
+@media (hover: hover) {
+  .articolo-scheda:hover {
+    background-color: var(--moi-arancio);
+    color: var(--moi-bordeaux);
+  }
+}
+
+/* Premuta: fondo giallo, testo bordeaux */
+.articolo-scheda:active {
+  background-color: var(--moi-giallo);
+  color: var(--moi-bordeaux);
+}
+
+/* Scheda scelta (aria-selected="true"): fondo bordeaux, testo bianco, anche al passaggio del mouse */
+.articolo-scheda[aria-selected="true"],
+.articolo-scheda[aria-selected="true"]:hover {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+
+/* Tastiera: contorno bordeaux di 3px staccato di 2px (schede e pannelli) */
+.articolo-scheda:focus-visible,
+.articolo-pannello:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+/* "Leggi il racconto completo →": bottone alto 44px con bordo bordeaux e angoli di 8px, 24px sopra */
+.articolo-leggi-tutto {
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 0 16px;
+  border: 1px solid var(--moi-bordeaux);
+  border-radius: 8px;
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  transition: background-color 0.2s;
+}
+
+/* Bottone: mouse sopra arancio, premuto giallo, tastiera contorno di 3px */
+@media (hover: hover) {
+  .articolo-leggi-tutto:hover {
+    background-color: var(--moi-arancio);
+  }
+}
+.articolo-leggi-tutto:active {
+  background-color: var(--moi-giallo);
+}
+.articolo-leggi-tutto:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+
+/* ---- CORPO DEL TESTO (campo "descrizione") ---- */
+
+/* Il testo: 16/24 sul telefono, paragrafi senza parola sola in fondo, 24px tra i paragrafi */
+.articolo-testo {
+  font-size: 16px;
+  line-height: 24px;
+}
+.articolo-testo p {
+  margin: 0 0 24px;
+  text-wrap: pretty;
+}
+.articolo-testo > :last-child {
+  margin-bottom: 0;
+}
+
+/* I link nel testo: bordeaux e sottolineati */
+.articolo-testo a {
+  color: var(--moi-bordeaux);
+  text-decoration: underline;
+}
+
+/* Elenchi puntati e numerati: rientro di 24px, 24px sotto */
+.articolo-testo ul,
+.articolo-testo ol {
+  margin: 0 0 24px;
+  padding-left: 24px;
+}
+
+/* Intertitoli scritti nella descrizione: 24/32 grassetto, 48px sopra e 16px sotto */
+.articolo-testo h2 {
+  margin: 48px 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  text-wrap: balance;
+}
+
+/* Intervista: la domanda è un H3 di 18/24 grassetto, 32px sopra e 8px prima della risposta */
+.articolo-testo h3 {
+  margin: 32px 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+/* Citazione in evidenza (<blockquote>): filo inchiostro in alto, testo 24/32 extra grassetto,
+   24px sopra e sotto il testo, 32px fuori */
+.articolo-testo blockquote {
+  margin: 32px 0;
+  padding: 24px 0;
+  border-top: 2px solid var(--moi-inchiostro);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+}
+.articolo-testo blockquote p {
+  margin: 0;
+}
+
+/* Chi l'ha detto (<cite> sotto la citazione): 12/16 maiuscolo, lettere distanziate, 16px sopra */
+.articolo-testo blockquote cite {
+  display: block;
+  margin-top: 16px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+/* ---- GALLERIA, VIDEO, DOCENTI ---- */
+
+/* La galleria: 32px sopra e sotto */
+.articolo-galleria {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
+/* Ogni foto della galleria: quadrata, angoli di 8px, grigio chiaro finché non arriva */
+.articolo-galleria-foto {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--moi-grigio-chiaro);
+}
+
+/* La foto riempie il quadrato senza deformarsi; mouse sopra o tastiera: si ingrandisce un poco */
+.articolo-galleria-foto img {
+  object-fit: cover;
+  transition: transform 0.4s var(--moi-curva);
+}
+.articolo-galleria-foto:hover img,
+.articolo-galleria-foto:focus-visible img {
+  transform: scale(1.03);
+}
+
+/* Foto raggiunta con la tastiera: contorno bordeaux di 3px staccato di 2px */
+.articolo-galleria-foto:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+/* Il video: 32px sopra e sotto, fondo inchiostro, angoli di 8px, sempre 16:9 */
+.articolo-video {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+.articolo-video-file {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background-color: var(--moi-inchiostro);
+}
+
+/* Chi insegna: 48px sopra, filo grigio, poi titolo 24/32 grassetto */
+.articolo-docenti {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--moi-grigio-chiaro);
+}
+.articolo-docenti-titolo {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+/* Ogni docente: nome 16/24 grassetto, bio 16/24 sotto, 16px tra un docente e l'altro */
+.articolo-docente + .articolo-docente {
+  margin-top: 16px;
+}
+.articolo-docente-nome {
+  margin: 0;
+  font-weight: 700;
+  line-height: 24px;
+}
+.articolo-docente-bio {
+  margin: 4px 0 0;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+/* Solo immagini: le foto grandi una sotto l'altra, 32px tra l'una e l'altra */
+.articolo-immagine-grande {
+  margin: 0 0 32px;
+}
+
+
+/* ---- VISORE DELLA GALLERIA (<dialog>) ---- */
+
+/* Il visore: tutto lo schermo, fondo inchiostro, testo bianco, 16px dai bordi */
+.articolo-visore {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background-color: var(--moi-inchiostro);
+  color: var(--moi-bianco);
+}
+
+/* Aperto: foto in alto (prende tutto lo spazio libero), comandi in fondo */
+.articolo-visore[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Il fondo dietro il visore: inchiostro (si vede solo durante l'apertura) */
+.articolo-visore::backdrop {
+  background-color: var(--moi-inchiostro);
+}
+
+/* La foto: centrata, intera (contain), mai più grande dello spazio */
+.articolo-visore-figura {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.articolo-visore-immagine {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* La didascalia nel visore: 14/20 bianco, 8px sopra */
+.articolo-visore-didascalia {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* I comandi: 8px tra i bottoni, 16px sopra */
+.articolo-visore-comandi {
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Bottoni del visore: alti 44px, bordo bianco, angoli di 8px, 14/20 grassetto */
+.articolo-visore-bottone {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--moi-bianco);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--moi-bianco);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Mouse sopra arancio e premuto giallo, con testo bordeaux (contrasto); tastiera: anello bianco */
+@media (hover: hover) {
+  .articolo-visore-bottone:hover {
+    background-color: var(--moi-arancio);
+    color: var(--moi-bordeaux);
+  }
+}
+.articolo-visore-bottone:active {
+  background-color: var(--moi-giallo);
+  color: var(--moi-bordeaux);
+}
+.articolo-visore-bottone:focus-visible {
+  outline: 3px solid var(--moi-bianco);
+  outline-offset: 2px;
+}
+
+
+/* ---- RACCONTI VICINI ---- */
+
+/* La sezione delle card: 48px sopra (il titolo usa .home-sezione-titolo della HOME) */
+.articolo-vicini {
+  margin-top: 48px;
+}
+
+/* Movimento fermo (vedi GENERALE): le foto della galleria restano ferme */
+.movimento-fermo .articolo-galleria-foto:hover img,
+.movimento-fermo .articolo-galleria-foto:focus-visible img {
+  transform: none;
+}
+
+
+/* ---- TABLET (da 768px) ---- */
+@media (min-width: 768px) {
+  /* Pagina: 48px sopra e sotto, 32px ai lati */
+  .articolo {
+    padding: 48px 32px;
+  }
+  /* Titolo 40/48 */
+  .articolo-titolo {
+    font-size: 40px;
+    line-height: 48px;
+  }
+  /* Le schede non si allargano più: larghe quanto il loro testo, 16px ai lati */
+  .articolo-scheda {
+    flex: 0 0 auto;
+    padding: 0 16px;
+  }
+  /* Testo 18/28 (i paragrafi restano a 24px: gli spazi sono multipli di 8) */
+  .articolo-testo {
+    font-size: 18px;
+    line-height: 28px;
+  }
+  /* Galleria e video più staccati dal testo: 48px */
+  .articolo-galleria,
+  .articolo-video {
+    margin-top: 48px;
+    margin-bottom: 48px;
+  }
+  /* Il visore ha 32px dai bordi */
+  .articolo-visore {
+    padding: 32px;
+  }
+  .articolo-vicini {
+    margin-top: 64px;
+  }
+}
+
+
+/* ---- DESKTOP (da 1200px) ---- */
+@media (min-width: 1200px) {
+  /* Pagina: 64px intorno */
+  .articolo {
+    padding: 64px;
+  }
+  /* Titolo 56/64 (Display), sottotitolo 20/32 */
+  .articolo-titolo {
+    font-size: 56px;
+    line-height: 64px;
+  }
+  .articolo-sottotitolo {
+    font-size: 20px;
+    line-height: 32px;
+  }
+  /* Intestazione, apertura e selettore: 48px sotto */
+  .articolo-intestazione,
+  .articolo-apertura,
+  .articolo-selettore {
+    margin-bottom: 48px;
+  }
+  /* Testo dell'articolo 20/32, paragrafi a 32px */
+  .articolo-testo {
+    font-size: 20px;
+    line-height: 32px;
+  }
+  .articolo-testo p,
+  .articolo-testo ul,
+  .articolo-testo ol {
+    margin-bottom: 32px;
+  }
+  /* Citazione 32/40, lettere strette di 1px */
+  .articolo-testo blockquote {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -1px;
+  }
+  /* Risposta e bio dei docenti seguono il corpo: nome e bio 20/32 */
+  .articolo-docente-nome,
+  .articolo-docente-bio {
+    font-size: 20px;
+    line-height: 32px;
+  }
 }
 
 
@@ -1022,14 +1997,15 @@ p.piede-lingue,
   background-color: var(--moi-bianco);
 }
 
-/* Il pattern riempie la card dietro ai testi; al passaggio del mouse sale di 6px */
+/* Il pattern riempie la card dietro ai testi; al passaggio del mouse sale di 6px.
+   Solo se la card è un link (a.card-giorno, Home): nella pagina Il progetto è ferma */
 .card-giorno-pattern {
   width: 100%;
   height: 100%;
   transition: transform 0.4s var(--moi-curva);
 }
-.card-giorno:hover .card-giorno-pattern,
-.card-giorno:focus-visible .card-giorno-pattern {
+a.card-giorno:hover .card-giorno-pattern,
+a.card-giorno:focus-visible .card-giorno-pattern {
   transform: translateY(-6px);
 }
 
@@ -1049,9 +2025,9 @@ p.piede-lingue,
   margin-top: 4px;
 }
 
-/* Mouse sopra o tastiera: "Racconti del giorno" si sottolinea */
-.card-giorno:hover .card-giorno-link,
-.card-giorno:focus-visible .card-giorno-link {
+/* Mouse sopra o tastiera: "Racconti del giorno" si sottolinea (solo nella card link) */
+a.card-giorno:hover .card-giorno-link,
+a.card-giorno:focus-visible .card-giorno-link {
   text-decoration: underline;
 }
 
@@ -1410,6 +2386,481 @@ p.piede-lingue,
 .movimento-fermo .torna-su-parte rect {
   transform: none;
   opacity: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   PAGINE · Redazione e Il progetto (template-redazione.php, template-progetto.php)
+   -------------------------------------------------------------------------- */
+
+/* MOBILE FIRST: prima il telefono, poi TABLET (min-width: 768px), poi DESKTOP (min-width: 1200px).
+   Le due pagine riusano le classi della Home: home-sezione, home-sezione-sabbia,
+   home-sezione-titolo, home-giorni-lista e card-giorno, card-tema, home-racconti-tutti, torna-su.
+   Qui solo quello che la Home non ha: intestazione, indice, team, foto, passi, AI, contatti. */
+
+
+/* ---- INTESTAZIONE (le due pagine) ---- */
+
+/* Fondo bordeaux e testi bianchi (14:1): 56px sopra, 16px ai lati, 24px sotto,
+   16px tra occhiello, titolo, frase e striscia di moduli */
+.pagina-intestazione {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 56px 16px 24px;
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+
+/* Occhiello "MOI 2026 · Chi racconta": 12/16, grassetto, maiuscolo, lettere un po' larghe */
+.pagina-intestazione-occhiello {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Il titolo della pagina (l'unico H1): 40/48, extra grassetto, lettere strette, righe bilanciate */
+.pagina-intestazione-titolo {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 48px;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+  margin: 0;
+}
+
+/* La frase di apertura: 18/24 grassetto, senza parola sola in fondo */
+.pagina-intestazione-intro {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+/* Il contenitore <picture> non fa da scatola: conta solo l'immagine dentro */
+.pagina-intestazione-sfondo {
+  display: contents;
+}
+
+/* Striscia di moduli (telefono e tablet): 390 × 72 come in Figma, attaccata al bordo sinistro;
+   sugli schermi stretti la parte in più si taglia (overflow-hidden sulla sezione) */
+.pagina-intestazione-campo {
+  display: block;
+  align-self: flex-start;
+  width: 390px;
+  max-width: none;
+  height: 72px;
+  margin-left: -16px;
+}
+
+
+/* ---- INDICE DELLA PAGINA ---- */
+
+/* La fascia dell'indice: 8px sopra e sotto, 16px ai lati; su fondo bianco una linea sottile sotto */
+.pagina-indice {
+  padding: 8px 16px;
+}
+.pagina-indice:not(.home-sezione-sabbia) {
+  border-bottom: 1px solid var(--moi-grigio-chiaro);
+}
+
+/* Le voci: vanno a capo se non ci stanno, 8px tra le righe e 16px tra le voci;
+   -8px ai lati così il testo della prima voce è allineato al resto della pagina */
+.pagina-indice-voci {
+  gap: 8px 16px;
+  margin: 0 -8px;
+}
+
+/* Ogni voce: bersaglio alto 44px, 14/20 grassetto, inchiostro (anche su sabbia), sottolineata */
+.pagina-indice-voci a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--moi-inchiostro);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: background-color 0.2s;
+}
+
+/* Mouse sopra: fondo arancio e testo bordeaux (5.3:1), come le voci del menu */
+@media (hover: hover) {
+  .pagina-indice-voci a:hover {
+    background-color: var(--moi-arancio);
+    color: var(--moi-bordeaux);
+  }
+}
+
+/* Premuto: fondo giallo */
+.pagina-indice-voci a:active {
+  background-color: var(--moi-giallo);
+  color: var(--moi-bordeaux);
+}
+
+
+/* ---- REGOLE COMUNI DELLE SEZIONI ---- */
+
+/* Testo delle sezioni in inchiostro (su sabbia 10.5:1, su bianco 16:1);
+   con un'ancora la sezione si ferma 16px sotto il bordo dello schermo */
+.pagina-sezione {
+  color: var(--moi-inchiostro);
+  scroll-margin-top: 16px;
+}
+
+/* La frase sotto il titolo: 16/24, 16px dal titolo e 24px dal contenuto, larga al massimo 720px */
+.pagina-intro {
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+  margin: 16px 0 24px;
+}
+
+/* Tastiera: contorno bordeaux di 3px staccato di 2px su tutti i link delle due pagine */
+.pagina-indice-voci a:focus-visible,
+.card-team-link:focus-visible,
+.pagina-team-link:focus-visible,
+.pagina-contenuto a:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+
+/* ---- I TEAM (Redazione) ---- */
+
+/* Il riquadro del team (telefono e tablet): bianco, angoli di 8px, icona a sinistra e testi accanto */
+.card-team {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+}
+
+/* L'icona del team: quadrato di 40px (decorativa, il nome è sempre accanto) */
+.card-team-icona {
+  width: 40px;
+  height: 40px;
+}
+
+/* I testi possono restringersi: le parole lunghe non escono dal riquadro */
+.card-team-testi {
+  min-width: 0;
+}
+
+/* Il nome del team: 18/24 grassetto, 4px di spazio sotto */
+.card-team-nome {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  text-wrap: balance;
+  margin: 0 0 4px;
+}
+
+/* Cosa fa il team: 14/20 */
+.card-team-descrizione {
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+}
+
+/* "Il racconto del team →": 14/20 grassetto, sottolineato; 12px sopra e sotto
+   fanno un bersaglio alto 44px (il margine negativo non allarga il riquadro) */
+.card-team-link {
+  display: inline-block;
+  padding: 12px 0;
+  margin-bottom: -12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--moi-bordeaux);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Mouse sopra: la sottolineatura si fa più spessa */
+.card-team-link:hover {
+  color: var(--moi-bordeaux);
+  text-decoration-thickness: 2px;
+}
+
+
+/* ---- FOTO DI GRUPPO (Redazione) ---- */
+
+/* La foto in 16:9, ritagliata senza deformarsi, grigio chiaro finché non arriva */
+.pagina-foto-immagine {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  background-color: var(--moi-grigio-chiaro);
+}
+
+/* La didascalia: 14/20, 8px sotto la foto */
+.pagina-foto-didascalia {
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 8px;
+}
+
+/* Promemoria per chi modifica la pagina (la foto manca): riquadro grigio in 16:9 con la frase al centro */
+.pagina-foto-vuota {
+  aspect-ratio: 16 / 9;
+  padding: 24px;
+  background-color: var(--moi-grigio-chiaro);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+
+/* ---- COME LAVORIAMO (Redazione) ---- */
+
+/* Ogni passo: linea bordeaux di 3px sopra, 16px tra la linea e il titolo */
+.pagina-passo {
+  padding-top: 16px;
+  border-top: 3px solid var(--moi-bordeaux);
+}
+
+/* Numero e titolo del passo sulla stessa riga ("01 · In aula"): 18/24 grassetto */
+.pagina-passo-titolo {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  margin: 0 0 8px;
+}
+
+/* La frase del passo: 16/24 */
+.pagina-passo-testo {
+  font-size: 16px;
+  line-height: 24px;
+  margin: 0;
+}
+
+
+/* ---- INTELLIGENZA ARTIFICIALE (Redazione) ---- */
+
+/* Ogni colonna (dove la usiamo, dove no): linea bordeaux di 3px sopra, come i passi */
+.pagina-ai {
+  padding-top: 16px;
+  border-top: 3px solid var(--moi-bordeaux);
+}
+
+/* Titolo della colonna: 18/24 grassetto */
+.pagina-ai-titolo {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  margin: 0 0 8px;
+}
+
+/* Le voci dell'elenco: 16/24, 8px tra una e l'altra, 24px di rientro per il quadratino */
+.pagina-elenco li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+.pagina-elenco li + li {
+  margin-top: 8px;
+}
+
+/* Il punto dell'elenco è un quadratino bordeaux di 8px, come i moduli del poster */
+.pagina-elenco li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--moi-bordeaux);
+}
+
+/* La frase finale: 14/20 grassetto, 24px sopra */
+.pagina-nota {
+  max-width: 720px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  margin: 24px 0 0;
+}
+
+
+/* ---- TESTO DELLA PAGINA (Contatti, Cos'è MOI) ---- */
+
+/* Colonna comoda da leggere: al massimo 680px, 16/24, 16px tra i paragrafi */
+.pagina-contenuto {
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+.pagina-contenuto p {
+  margin: 0 0 16px;
+}
+.pagina-contenuto > :last-child {
+  margin-bottom: 0;
+}
+
+/* I link nel testo: dello stesso colore del testo, sempre sottolineati */
+.pagina-contenuto a,
+.pagina-contenuto a:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* ---- CHI RACCONTA (Il progetto) ---- */
+
+/* Il link al team: riquadro bianco alto almeno 48px, bordo bordeaux, angoli di 8px,
+   icona di 24px e nome 14/20 grassetto, 12px tra i due */
+.pagina-team-link {
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid var(--moi-bordeaux);
+  border-radius: 8px;
+  background-color: var(--moi-bianco);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--moi-bordeaux);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+/* L'icona del team: quadrato di 24px (decorativa) */
+.pagina-team-icona {
+  width: 24px;
+  height: 24px;
+}
+
+/* Mouse sopra: fondo arancio (testo bordeaux 5.3:1). Premuto: fondo giallo */
+.pagina-team-link:hover {
+  color: var(--moi-bordeaux);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .pagina-team-link:hover {
+    background-color: var(--moi-arancio);
+  }
+}
+.pagina-team-link:active {
+  background-color: var(--moi-giallo);
+}
+
+
+/* ---- TABLET (da 768px) ---- */
+
+@media (min-width: 768px) {
+  /* Intestazione: 48px sopra, 32px ai lati; titolo 48/56; la striscia parte dal bordo */
+  .pagina-intestazione {
+    padding: 48px 32px 24px;
+  }
+  .pagina-intestazione-titolo {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -1px;
+  }
+  .pagina-intestazione-intro {
+    max-width: 640px;
+  }
+  .pagina-intestazione-campo {
+    margin-left: -32px;
+  }
+
+  /* Indice: 32px ai lati, come le sezioni */
+  .pagina-indice {
+    padding: 8px 32px;
+  }
+}
+
+
+/* ---- DESKTOP (da 1200px) ---- */
+
+@media (min-width: 1200px) {
+  /* Intestazione: 96px sopra e sotto, 64px a sinistra; a destra 560px liberi per il campo
+     di moduli (480 × 320, 16px dall'alto e 32px dal bordo destro) */
+  .pagina-intestazione {
+    min-height: 352px;
+    padding: 96px 560px 96px 64px;
+  }
+  .pagina-intestazione-titolo {
+    font-size: 56px;
+    line-height: 64px;
+  }
+  .pagina-intestazione-intro {
+    max-width: none;
+  }
+  .pagina-intestazione-campo {
+    position: absolute;
+    top: 16px;
+    right: 32px;
+    width: 480px;
+    height: 320px;
+    margin: 0;
+  }
+
+  /* Indice: 64px ai lati, come le sezioni */
+  .pagina-indice {
+    padding: 8px 64px;
+  }
+
+  /* Frase sotto il titolo e testo della pagina: 18/28 */
+  .pagina-intro,
+  .pagina-contenuto {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  /* Team: icona di 56px sopra il nome, 32px di spazio interno */
+  .card-team {
+    flex-direction: column;
+    padding: 32px;
+  }
+  .card-team-icona {
+    width: 56px;
+    height: 56px;
+  }
+  .card-team-nome {
+    font-size: 24px;
+    line-height: 32px;
+    margin-bottom: 16px;
+  }
+  .card-team-descrizione {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  /* Passi in tre colonne: numero grande sopra il titolo (il " · " non serve più) */
+  .pagina-passo {
+    padding-top: 24px;
+  }
+  .pagina-passo-numero {
+    display: block;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 48px;
+    margin-bottom: 8px;
+  }
+  .pagina-passo-punto {
+    display: none;
+  }
+  .pagina-passo-titolo {
+    font-size: 20px;
+    line-height: 28px;
+  }
 }
 
 

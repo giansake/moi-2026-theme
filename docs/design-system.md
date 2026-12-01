@@ -198,8 +198,8 @@ Stati dei controlli (uguali ovunque):
 | Pagina | File | Regole |
 |---|---|---|
 | Articolo | `single-workshop.php` | occhiello → H1 → sottotitolo → firma → “Come vuoi leggerlo?” (`role="tablist"`) → corpo in colonna 680px (42.5rem), 20/32px (1.25/2rem) → racconti vicini |
-| Archivio e risultati | `archive-workshop.php`, `snippets/card-workshop.php` (ricerca: `search.php` da progettare) | filtri a chip alti 44px con `aria-pressed`; conteggio con `aria-live`; con zero risultati frase chiara + “Togli i filtri” |
-| Pagina del tema | stesso template dell’archivio (tassonomia `tema`) | header animato del tema, H1 = nome del tema, stessa griglia |
+| Archivio e risultati | `archive-workshop.php`, `snippets/card-workshop.php`; ricerca: `search.php` (carica lo stesso template, cerca solo nei racconti) | filtri a chip alti 44px: ogni chip è un link (`?tema=…`, `?tipo=…`), il filtro lavora sul server e la pagina si ricarica, quindi niente `aria-live`; il chip scelto ha `aria-current="true"` e la “x” per toglierlo; il numero nel chip = quanti racconti si vedono scegliendolo (con 0 il chip è spento, non è un link); senza JavaScript il pannello dei filtri resta aperto; con zero risultati frase chiara + “Togli i filtri” |
+| Pagina del tema | stesso template dell’archivio (tassonomia `tema`) | header del tema generato dal simbolo del tema (campo di moduli che crescono una volta sola, fermi con “riduci movimento”), H1 = nome del tema, stessa griglia |
 | Chi siamo · Redazione | pagina WordPress (da creare) | indice con ancore, 6 team (icona + nome), foto con alt, sezione sull’uso dell’AI |
 
 ### Contenuti

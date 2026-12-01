@@ -82,7 +82,7 @@ $lingue = function ( $classe ) {
 
 			<?php // Barra di ricerca lunga (cerca nei workshop): nascosta finché non si preme la lente ?>
 			<div class="testata-ricerca" id="testata-ricerca" hidden>
-				<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<form role="search" aria-label="<?php esc_attr_e( 'Cerca nel sito', 'moi' ); ?>" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<label class="visually-hidden" for="testata-campo"><?php esc_html_e( 'Cerca nei racconti', 'moi' ); ?></label>
 					<div class="testata-riga">
 						<div class="campo-ricerca">
