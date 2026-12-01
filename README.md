@@ -147,7 +147,7 @@ Altre classi utili: `mt-3` (margine sopra), `py-5` (spazio sopra e sotto), `d-fl
 Serve: [Local](https://localwp.com/) 10 o successivo, [GitHub Desktop](https://desktop.github.com/), un editor come [Visual Studio Code](https://code.visualstudio.com/).
 
 1. **Importa il sito in Local.** Trascina `moi-2026.zip` (link dal docente) dentro la finestra di Local, nome `moi-2026`, poi "Open site". Bacheca: pulsante "WP Admin", utente `admin`, password `admin`.
-2. **Collega il tema a GitHub.** In Local, "Site folder" apre la cartella del sito. Dentro `app/public/wp-content/themes/` cancella la cartella `moi-child`, poi in GitHub Desktop: File > Clone repository, indirizzo `INDIRIZZO-DEL-REPOSITORY`, cartella di destinazione `wp-content/themes/moi-child`. Ricarica il sito: deve essere identico a prima.
+2. **Collega il tema a GitHub.** In Local, "Site folder" apre la cartella del sito. Dentro `app/public/wp-content/themes/` cancella la cartella `moi-child`, poi in GitHub Desktop: File > Clone repository, indirizzo `https://github.com/giansake/moi-2026-theme.git`, cartella di destinazione `wp-content/themes/moi-child`. Ricarica il sito: deve essere identico a prima.
 3. **Crea il ramo della tua coppia**: `coppia-1` ... `coppia-5`.
 4. **Lavora**: salva, ricarica il browser, guarda il risultato.
 5. **Commit piccoli e frequenti**, con un messaggio che dice cosa è cambiato. Push a fine mattina e a fine giornata. La sera il docente unisce i rami.
