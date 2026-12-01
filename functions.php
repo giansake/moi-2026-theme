@@ -218,8 +218,9 @@ function moi_attivazione() {
 add_action( 'after_switch_theme', 'moi_attivazione' );
 
 // Elenchi di workshop (archivio, tipo, tema): tutti in una pagina, in ordine alfabetico.
+// La ricerca no: lì l'ordine lo decide WordPress (prima i titoli che contengono le parole cercate).
 function moi_tutti_i_workshop( $query ) {
-	if ( is_admin() || ! $query->is_main_query() ) {
+	if ( is_admin() || ! $query->is_main_query() || $query->is_search() ) {
 		return;
 	}
 	if ( $query->is_post_type_archive( 'workshop' ) || $query->is_tax( array( 'tipo', 'tema' ) ) ) {
@@ -229,6 +230,49 @@ function moi_tutti_i_workshop( $query ) {
 	}
 }
 add_action( 'pre_get_posts', 'moi_tutti_i_workshop' );
+
+// RICERCA NEI RACCONTI: oltre a titolo e testo, trova anche i nomi dei docenti
+// (ripetitore "docenti", campo "nome") e i nomi di temi e tipi.
+// Ogni parola cercata deve comparire in almeno uno di questi posti (come la ricerca normale).
+function moi_cerca_docenti_e_temi( $search, $query ) {
+	global $wpdb;
+	// Vale per la lista dei risultati e anche per i conteggi dei filtri (che fanno query a parte)
+	if ( is_admin() || ! $query->is_search() || '' === $search ) {
+		return $search;
+	}
+	if ( 'workshop' !== $query->get( 'post_type' ) ) {
+		return $search;
+	}
+	$parole = (array) $query->get( 'search_terms' );
+	if ( empty( $parole ) ) {
+		return $search;
+	}
+	$chiave = $wpdb->esc_like( 'docenti_' ) . '%' . $wpdb->esc_like( '_nome' );
+	$condizioni = array();
+	foreach ( $parole as $parola ) {
+		$simile       = '%' . $wpdb->esc_like( $parola ) . '%';
+		$condizioni[] = $wpdb->prepare(
+			"({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_excerpt LIKE %s OR {$wpdb->posts}.post_content LIKE %s
+			OR {$wpdb->posts}.ID IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND meta_value LIKE %s )
+			OR {$wpdb->posts}.ID IN ( SELECT tr.object_id FROM {$wpdb->term_relationships} tr
+				INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
+				INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
+				WHERE tt.taxonomy IN ( 'tema', 'tipo' ) AND t.name LIKE %s ))",
+			$simile,
+			$simile,
+			$simile,
+			$chiave,
+			$simile,
+			$simile
+		);
+	}
+	$search = ' AND (' . implode( ' AND ', $condizioni ) . ')';
+	if ( ! is_user_logged_in() ) {
+		$search .= " AND ({$wpdb->posts}.post_password = '')";
+	}
+	return $search;
+}
+add_filter( 'posts_search', 'moi_cerca_docenti_e_temi', 10, 2 );
 
 // Le pagine di un tipo o di un tema usano lo stesso template dell'archivio workshop.
 function moi_template_tipo( $template ) {
