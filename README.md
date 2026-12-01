@@ -1,0 +1,183 @@
+# MOI 2026 · Tema del sito
+
+Il tema WordPress del sito Matter of Identity 2026 di NABA, costruito durante la settimana dei workshop (30 novembre - 4 dicembre 2026).
+
+È un **tema figlio di [Understrap](https://understrap.com/)**, che porta con sé [Bootstrap 5](https://getbootstrap.com/docs/5.2/). Le regole del progetto sono in [CLAUDE.md](CLAUDE.md): valgono per noi e per qualsiasi strumento AI.
+
+---
+
+## 1. Come funziona un tema
+
+Un tema WordPress è una cartella di file PHP, CSS e JS dentro `wp-content/themes/`. WordPress prende i **contenuti** dal database (titoli, testi, immagini scritti in bacheca) e il tema decide **come mostrarli**.
+
+Noi usiamo due temi insieme:
+
+| | Cartella | Cosa fa | Si modifica? |
+|---|---|---|---|
+| **Tema padre** | `themes/understrap` | Header, menu, footer, Bootstrap, tutti i template di base | **No**, mai. Si aggiorna da solo |
+| **Tema figlio** | `themes/moi-child` | Le nostre modifiche | **Sì**, è questo repository |
+
+La regola d'oro: **se nel figlio c'è un file con lo stesso nome di uno del padre, vince quello del figlio**. Tutto quello che il figlio non ha, WordPress lo prende dal padre.
+
+---
+
+## 2. Quale file disegna quale pagina
+
+Quando apri un indirizzo, WordPress cerca il template più specifico che esiste, prima nel figlio e poi nel padre. Si chiama **gerarchia dei template**.
+
+| Indirizzo | Cosa mostra | File (il primo che esiste) |
+|---|---|---|
+| `/workshop/talking-objects/` | un workshop | `single-workshop.php` → `single.php` → `index.php` |
+| `/workshop/` | tutti i workshop | `archive-workshop.php` → `archive.php` → `index.php` |
+| `/citta/milano/` | i workshop di Milano | `archive-workshop.php` (lo decide `functions.php`) |
+| `/chi-siamo/` | una pagina | il **template scelto nell'editor** → `page.php` → `index.php` |
+| un articolo | un post | il **template scelto nell'editor** → `single.php` → `index.php` |
+
+`single-workshop.php` e `archive-workshop.php` sono nel nostro tema, gli altri arrivano da Understrap.
+
+Ogni template ha la stessa forma:
+
+```php
+<?php get_header(); ?>    // la parte alta: logo e menu (header.php di Understrap)
+
+   ... il contenuto della pagina ...
+
+<?php get_footer(); ?>    // la parte bassa: footer e script (footer.php di Understrap)
+```
+
+---
+
+## 3. Il Loop
+
+Il **Loop** è il pezzo di codice che stampa i contenuti. Lo trovi in ogni template:
+
+```php
+<?php while ( have_posts() ) : ?>        // finché c'è un contenuto da mostrare...
+    <?php the_post(); ?>                  // ...preparalo
+
+    <h1><?php the_title(); ?></h1>        // il titolo
+    <?php the_post_thumbnail(); ?>        // l'immagine in evidenza
+    <?php the_content(); ?>               // il testo scritto nell'editor
+    <a href="<?php the_permalink(); ?>">  // l'indirizzo del contenuto
+
+<?php endwhile; ?>                        // fine del giro, si ricomincia dal prossimo
+```
+
+- Su **una pagina o un articolo** il giro si fa una volta sola.
+- Su **un archivio** (`/workshop/`) si fa una volta per ogni workshop: per questo lì il Loop stampa una card a ogni giro.
+- Dentro il Loop, `the_title()`, `the_content()` ecc. parlano sempre del contenuto "preparato" da `the_post()`.
+
+### I workshop usano i campi ACF
+
+I workshop non hanno il testo dell'editor: le loro informazioni sono campi (docente, date, copertina...). Dentro il Loop si leggono così:
+
+```php
+<?php the_field( 'docente' ); ?>          // stampa il campo
+
+<?php $copertina = get_field( 'copertina' ); ?>   // prende il campo senza stamparlo
+<img src="<?php echo esc_url( $copertina['url'] ); ?>" alt="">
+```
+
+| Campo | Nome nel codice |
+|---|---|
+| Sottotitolo inglese | `sottotitolo_en` |
+| Docente / Bio docente | `docente` / `bio_docente` |
+| Immagine di copertina | `copertina` (immagine: `['url']`, `['sizes']['card']`, `['sizes']['large']`) |
+| Descrizione | `descrizione` |
+| Luogo e aula / Date | `luogo` / `date` |
+| Galleria 1 ... 6 | `galleria_1` ... `galleria_6` (vedi `snippets/galleria-workshop.php`) |
+| Video (file MP4) | `video` (è l'indirizzo del file) |
+| Crediti redazione | `crediti` |
+
+---
+
+## 4. I template personalizzati
+
+Nella cartella `page-templates/` ci sono due template che si possono scegliere **per qualsiasi pagina o articolo**:
+
+| File | Nome nell'editor | Cosa fa |
+|---|---|---|
+| `template-copertina.php` | MOI Copertina | immagine in evidenza grande, testo in una colonna al centro |
+| `template-due-colonne.php` | MOI Due colonne | testo a sinistra, immagine e info a destra |
+
+**Come si usano.** In bacheca apri una pagina o un articolo. Nel pannello a destra, sotto **Template**, scegli "MOI Copertina" o "MOI Due colonne". Aggiorna e guarda il sito.
+
+**Perché compaiono lì.** Per via di queste righe in cima al file:
+
+```php
+/**
+ * Template Name: MOI Copertina          ← il nome nel menu a tendina
+ * Template Post Type: post, page        ← dove si può scegliere: articoli e pagine
+ */
+```
+
+**Per crearne uno nuovo.** Copia uno dei due file dentro `page-templates/`, dagli un nome nuovo (`template-mio.php`), cambia la riga `Template Name:` e modifica l'HTML. Appare subito nel menu a tendina.
+
+---
+
+## 5. Dove si scrive
+
+| Cosa | File |
+|---|---|
+| HTML e PHP | i template (`page-templates/`, `single-workshop.php`, `archive-workshop.php`) |
+| CSS | **`css/custom.css`** |
+| JavaScript | **`js/custom.js`** |
+
+`custom.css` e `custom.js` sono divisi in sezioni, una per coppia (cerca "COPPIA"): **scrivi solo nella tua**, così su Git non ci sono conflitti. Non si toccano `child-theme.min.css` e `child-theme.min.js`: sono Bootstrap, già pronto.
+
+### Bootstrap in 5 righe
+
+Prima di scrivere CSS, guarda se Bootstrap ha già una classe che lo fa.
+
+```html
+<div class="container">              <!-- colonna centrata con margini ai lati -->
+  <div class="row">                  <!-- una riga, divisa in 12 parti -->
+    <div class="col-md-8">...</div>  <!-- 8 parti su 12, dal tablet in su -->
+    <div class="col-md-4">...</div>  <!-- 4 parti su 12: 8 + 4 = 12 -->
+  </div>                             <!-- sul telefono le colonne vanno una sotto l'altra -->
+</div>
+```
+
+Altre classi utili: `mt-3` (margine sopra), `py-5` (spazio sopra e sotto), `d-flex` (flexbox), `text-center`, `img-fluid` (immagine che non esce dalla colonna). Tutto qui: [getbootstrap.com/docs/5.2](https://getbootstrap.com/docs/5.2/getting-started/introduction/).
+
+---
+
+## 6. Partire
+
+Serve: [Local](https://localwp.com/) 10 o successivo, [GitHub Desktop](https://desktop.github.com/), un editor come [Visual Studio Code](https://code.visualstudio.com/).
+
+1. **Importa il sito in Local.** Trascina `moi-2026.zip` (link dal docente) dentro la finestra di Local, nome `moi-2026`, poi "Open site". Bacheca: pulsante "WP Admin", utente `admin`, password `admin`.
+2. **Collega il tema a GitHub.** In Local, "Site folder" apre la cartella del sito. Dentro `app/public/wp-content/themes/` cancella la cartella `moi-child`, poi in GitHub Desktop: File > Clone repository, indirizzo `INDIRIZZO-DEL-REPOSITORY`, cartella di destinazione `wp-content/themes/moi-child`. Ricarica il sito: deve essere identico a prima.
+3. **Crea il ramo della tua coppia**: `coppia-1` ... `coppia-5`.
+4. **Lavora**: salva, ricarica il browser, guarda il risultato.
+5. **Commit piccoli e frequenti**, con un messaggio che dice cosa è cambiato. Push a fine mattina e a fine giornata. La sera il docente unisce i rami.
+
+| Coppia | Lavora su |
+|---|---|
+| 1 | header, menu, footer (solo CSS e JS: i file sono di Understrap) |
+| 2 | `page-templates/template-copertina.php` |
+| 3 | `page-templates/template-due-colonne.php` |
+| 4 | `archive-workshop.php`, `snippets/card-workshop.php` |
+| 5 | `single-workshop.php` |
+
+Solo il docente tocca `functions.php`, `snippets/` (tranne la card), `acf-json/` e `wpml-config.xml`.
+
+---
+
+## 7. Se qualcosa non va
+
+- **Pagina bianca o errore dopo una modifica.** Quasi sempre è un errore di PHP nell'ultimo file salvato (un `;` o un `?>` mancante). Il messaggio dice file e riga: correggi lì, oppure annulla l'ultima modifica.
+- **Il CSS non cambia.** Hai salvato `css/custom.css`? Ricarica con Cmd+Shift+R (Mac) o Ctrl+F5 (Windows). Se Bootstrap vince ancora, il tuo selettore è meno specifico: aggiungi la classe del template davanti (`.template-copertina .mia-classe`).
+- **Il JS non parte.** Tasto destro > Ispeziona > Console: deve comparire "MOI 2026: custom.js caricato", e gli errori sono in rosso.
+- **"Pagina non trovata" su /workshop/.** In bacheca, Impostazioni > Permalink, premi "Salva le modifiche" senza cambiare nulla.
+- **Il template non compare nel menu a tendina.** Controlla la riga `Template Name:` in cima al file e che il file sia dentro `page-templates/`.
+
+---
+
+## Tre lingue
+
+Il sito avrà italiano, inglese e cinese. Quindi:
+
+- i testi fissi scritti nei template vanno in italiano dentro `esc_html_e( 'Testo', 'moi' )` (vedi `snippets/testo-fisso.php`)
+- niente Google Fonts, YouTube o Vimeo (in Cina non funzionano): font nel tema, video come file MP4
+- niente testo dentro le immagini, perché non si traduce

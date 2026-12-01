@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Istruzioni per WPML (solo docente).
+  Dice a WPML che workshop, città e tipo si traducono.
+  Le preferenze dei singoli campi sono in acf-json/group_workshop.json (wpml_cf_preferences).
+  Finché WPML non è installato questo file non fa nulla.
+-->
+<wpml-config>
+    <custom-types>
+        <custom-type translate="1">workshop</custom-type>
+    </custom-types>
+    <taxonomies>
+        <taxonomy translate="1">citta</taxonomy>
+        <taxonomy translate="1">tipo</taxonomy>
+    </taxonomies>
+</wpml-config>

@@ -1,0 +1,101 @@
+/* ==========================================================================
+   MOI 2026 · custom.css
+   Il NOSTRO CSS. Viene caricato DOPO Bootstrap, quindi a parità di
+   selettore vince sempre questo file.
+
+   Regole:
+   - Ognuno scrive solo nella sezione della sua coppia (cerca "COPPIA").
+   - Un commento in italiano sopra ogni blocco: cosa succede visivamente.
+   - Prima di scrivere CSS nuovo, guarda se c'è già una classe Bootstrap
+     che fa la stessa cosa (mt-3, d-flex, text-center...).
+   - child-theme.min.css (Bootstrap) NON si modifica.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   GENERALE · solo docente
+   -------------------------------------------------------------------------- */
+
+/* Il testo del sito: colore e interlinea un po' più ariosa di Bootstrap */
+body {
+  color: #111;
+  line-height: 1.6;
+}
+
+
+/* --------------------------------------------------------------------------
+   COPPIA 1 · Header, menu, footer
+   -------------------------------------------------------------------------- */
+
+
+
+/* --------------------------------------------------------------------------
+   COPPIA 2 · Template Copertina (page-templates/template-copertina.php)
+   -------------------------------------------------------------------------- */
+
+/* L'immagine di copertina: alta al massimo metà schermo, ritagliata al centro */
+.copertina-immagine img {
+  height: 50vh;
+  object-fit: cover;
+}
+
+
+/* --------------------------------------------------------------------------
+   COPPIA 3 · Template Due colonne (page-templates/template-due-colonne.php)
+   -------------------------------------------------------------------------- */
+
+/* Le informazioni a destra: testo piccolo e grigio */
+.due-colonne-info {
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+
+/* --------------------------------------------------------------------------
+   COPPIA 4 · Archivio workshop e card (archive-workshop.php, snippets/card-workshop.php)
+   -------------------------------------------------------------------------- */
+
+/* Card workshop: l'etichetta "Workshop" piccola, sopra il titolo */
+.card-etichetta {
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Card workshop: al passaggio del mouse la card si alza un poco */
+.card-workshop {
+  transition: transform 0.2s;
+}
+.card-workshop:hover {
+  transform: translateY(-4px);
+}
+
+
+/* --------------------------------------------------------------------------
+   COPPIA 5 · Singolo workshop (single-workshop.php)
+   -------------------------------------------------------------------------- */
+
+/* Le etichette "Docente" e "Redazione": piccole e grigie */
+.workshop-etichetta {
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+
+/* --------------------------------------------------------------------------
+   CINESE · solo docente
+   Quando la pagina è in cinese (<html lang="zh-...">) usiamo i font
+   di sistema cinesi: un font cinese da scaricare peserebbe troppo.
+   -------------------------------------------------------------------------- */
+
+/* Font e interlinea per il cinese */
+html:lang(zh) body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  line-height: 1.75;
+}
+
+/* In cinese niente corsivo, niente maiuscolo forzato, niente lettere strette */
+html:lang(zh) * {
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+}

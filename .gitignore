@@ -1,0 +1,14 @@
+# File di sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.code-workspace
+
+# Dipendenze e pacchetti
+node_modules/
+*.zip
+*.log

@@ -1,0 +1,196 @@
+<?php
+/**
+ * MOI 2026: funzioni del tema figlio.
+ *
+ * QUESTO FILE LO GESTISCE SOLO IL DOCENTE.
+ * Qui si decide quali file CSS e JS vengono caricati
+ * e quali contenuti esistono (workshop, città, tipo).
+ * Se serve una modifica, chiedila al docente.
+ *
+ * Indice
+ * 1. CSS e JS: Understrap (Bootstrap) + i nostri custom.css e custom.js
+ * 2. Impostazioni di base del tema
+ * 3. Contenuti: workshop, città, tipo
+ * 4. Protezione se il plugin ACF è spento
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+
+/* -------------------------------------------------------------------------
+ * 1. CSS e JS
+ *
+ * Ordine di caricamento in ogni pagina:
+ *   css/child-theme.min.css   Bootstrap 5 + Understrap, già pronto, NON si modifica
+ *   css/custom.css            il NOSTRO CSS, vince sul precedente
+ *   js/child-theme.min.js     JS di Bootstrap (menu a tendina, ecc.), NON si modifica
+ *   js/custom.js              il NOSTRO JS
+ * ---------------------------------------------------------------------- */
+
+// Understrap carica i suoi file del tema padre: li togliamo, usiamo quelli del figlio.
+function moi_togli_file_padre() {
+	wp_dequeue_style( 'understrap-styles' );
+	wp_deregister_style( 'understrap-styles' );
+	wp_dequeue_script( 'understrap-scripts' );
+	wp_deregister_script( 'understrap-scripts' );
+}
+add_action( 'wp_enqueue_scripts', 'moi_togli_file_padre', 20 );
+
+// Versione di un file = data dell'ultima modifica,
+// così il browser prende sempre l'ultima versione salvata.
+function moi_versione( $file ) {
+	return filemtime( get_stylesheet_directory() . $file );
+}
+
+function moi_file() {
+	$cartella = get_stylesheet_directory_uri();
+
+	wp_enqueue_style( 'child-understrap-styles', $cartella . '/css/child-theme.min.css', array(), moi_versione( '/css/child-theme.min.css' ) );
+	wp_enqueue_style( 'moi-custom', $cartella . '/css/custom.css', array( 'child-understrap-styles' ), moi_versione( '/css/custom.css' ) );
+
+	wp_enqueue_script( 'child-understrap-scripts', $cartella . '/js/child-theme.min.js', array(), moi_versione( '/js/child-theme.min.js' ), true );
+	wp_enqueue_script( 'moi-custom', $cartella . '/js/custom.js', array( 'child-understrap-scripts' ), moi_versione( '/js/custom.js' ), true );
+}
+add_action( 'wp_enqueue_scripts', 'moi_file' );
+
+// Understrap: usare Bootstrap 5 (non il 4).
+function moi_bootstrap_5() {
+	return 'bootstrap5';
+}
+add_filter( 'theme_mod_understrap_bootstrap_version', 'moi_bootstrap_5', 20 );
+
+
+/* -------------------------------------------------------------------------
+ * 2. Impostazioni di base del tema
+ * ---------------------------------------------------------------------- */
+
+function moi_setup() {
+	// Dimensione "card": larga al massimo 900px, proporzioni originali.
+	// Si usa così: $copertina['sizes']['card']
+	add_image_size( 'card', 900, 900, false );
+}
+add_action( 'after_setup_theme', 'moi_setup' );
+
+
+/* -------------------------------------------------------------------------
+ * 3. Contenuti: workshop, città, tipo
+ * ---------------------------------------------------------------------- */
+
+function moi_contenuti() {
+	// Il tipo di contenuto "workshop". Indirizzi: /workshop/ e /workshop/nome-del-workshop/
+	register_post_type(
+		'workshop',
+		array(
+			'labels'        => array(
+				'name'          => 'Workshop',
+				'singular_name' => 'Workshop',
+				'add_new'       => 'Aggiungi workshop',
+				'add_new_item'  => 'Aggiungi workshop',
+				'edit_item'     => 'Modifica workshop',
+				'all_items'     => 'Tutti i workshop',
+				'search_items'  => 'Cerca workshop',
+				'not_found'     => 'Nessun workshop trovato',
+			),
+			'public'        => true,
+			'has_archive'   => true,
+			'menu_position' => 5,
+			'menu_icon'     => 'dashicons-art',
+			'show_in_rest'  => true,
+			// Solo il titolo: tutto il resto sono campi ACF (gruppo "Workshop").
+			'supports'      => array( 'title', 'revisions' ),
+			'rewrite'       => array( 'slug' => 'workshop' ),
+		)
+	);
+
+	// Città: Milano, Roma. Indirizzo: /citta/milano/
+	register_taxonomy(
+		'citta',
+		'workshop',
+		array(
+			'labels'            => array(
+				'name'          => 'Città',
+				'singular_name' => 'Città',
+				'all_items'     => 'Tutte le città',
+				'edit_item'     => 'Modifica città',
+				'add_new_item'  => 'Aggiungi città',
+			),
+			'public'            => true,
+			'hierarchical'      => true,
+			'show_in_rest'      => true,
+			'show_admin_column' => true,
+			'rewrite'           => array( 'slug' => 'citta' ),
+		)
+	);
+
+	// Tipo: da definire con il tema dell'anno. Indirizzo: /tipo/nome-del-tipo/
+	register_taxonomy(
+		'tipo',
+		'workshop',
+		array(
+			'labels'            => array(
+				'name'          => 'Tipi',
+				'singular_name' => 'Tipo',
+				'all_items'     => 'Tutti i tipi',
+				'edit_item'     => 'Modifica tipo',
+				'add_new_item'  => 'Aggiungi tipo',
+			),
+			'public'            => true,
+			'hierarchical'      => true,
+			'show_in_rest'      => true,
+			'show_admin_column' => true,
+			'rewrite'           => array( 'slug' => 'tipo' ),
+		)
+	);
+}
+add_action( 'init', 'moi_contenuti' );
+
+// Quando il tema viene attivato, WordPress ricalcola gli indirizzi.
+function moi_attivazione() {
+	moi_contenuti();
+	flush_rewrite_rules();
+}
+add_action( 'after_switch_theme', 'moi_attivazione' );
+
+// Elenchi di workshop (archivio, città, tipo): tutti in una pagina, in ordine alfabetico.
+function moi_tutti_i_workshop( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+	if ( $query->is_post_type_archive( 'workshop' ) || $query->is_tax( array( 'citta', 'tipo' ) ) ) {
+		$query->set( 'posts_per_page', -1 );
+		$query->set( 'orderby', 'title' );
+		$query->set( 'order', 'ASC' );
+	}
+}
+add_action( 'pre_get_posts', 'moi_tutti_i_workshop' );
+
+// Le pagine di una città o di un tipo usano lo stesso template dell'archivio workshop.
+function moi_template_citta_tipo( $template ) {
+	if ( is_tax( array( 'citta', 'tipo' ) ) ) {
+		return get_stylesheet_directory() . '/archive-workshop.php';
+	}
+	return $template;
+}
+add_filter( 'template_include', 'moi_template_citta_tipo' );
+
+
+/* -------------------------------------------------------------------------
+ * 4. Protezione se il plugin ACF è spento
+ *
+ * Senza ACF le funzioni get_field e the_field non esistono e i template
+ * dei workshop darebbero un errore. Così invece compare un messaggio chiaro.
+ * ---------------------------------------------------------------------- */
+
+function moi_avviso_acf() {
+	if ( ! function_exists( 'get_field' ) ) {
+		echo '<div class="notice notice-error"><p>Il tema MOI 2026 ha bisogno del plugin Advanced Custom Fields: attivalo da Plugin.</p></div>';
+	}
+}
+add_action( 'admin_notices', 'moi_avviso_acf' );
+
+function moi_blocco_senza_acf() {
+	if ( ! function_exists( 'get_field' ) ) {
+		wp_die( 'Il tema MOI 2026 ha bisogno del plugin Advanced Custom Fields. Attivalo in bacheca, da Plugin.' );
+	}
+}
+add_action( 'template_redirect', 'moi_blocco_senza_acf' );
