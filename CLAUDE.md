@@ -13,7 +13,7 @@ Tema figlio di Understrap (Bootstrap 5.2) per il sito Matter of Identity 2026 di
 ## WordPress
 - Il tema padre (themes/understrap) non si modifica mai
 - I template personalizzati stanno in page-templates/ e iniziano con Template Name e Template Post Type
-- I campi dei workshop si leggono solo con get_field e the_field
+- I campi dei workshop (plugin Secure Custom Fields) si leggono solo con get_field e the_field; il ripetitore docenti con have_rows, the_row e the_sub_field
 - Usare gli snippet in snippets/ come base, non inventare nuove query
 - Non modificare functions.php, non installare plugin
 

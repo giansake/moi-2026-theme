@@ -16,6 +16,12 @@ $copertina = get_field( 'copertina' );
 		<span class="card-etichetta d-block"><?php esc_html_e( 'Workshop', 'moi' ); ?></span>
 		<span class="card-title h5 d-block"><?php the_title(); ?></span>
 		<span class="card-sottotitolo d-block"><?php the_field( 'sottotitolo_en' ); ?></span>
-		<span class="card-docente d-block"><?php the_field( 'docente' ); ?></span>
+		<?php // I docenti: un giro del ripetitore per ogni nome ?>
+		<span class="card-docente d-block">
+			<?php while ( have_rows( 'docenti' ) ) : ?>
+				<?php the_row(); ?>
+				<span class="card-docente-nome"><?php the_sub_field( 'nome' ); ?></span>
+			<?php endwhile; ?>
+		</span>
 	</div>
 </a>

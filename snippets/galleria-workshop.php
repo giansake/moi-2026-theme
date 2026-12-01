@@ -1,17 +1,20 @@
 <?php
 /**
- * GALLERIA DEL WORKSHOP: i campi galleria_1 ... galleria_6
- * Si usa in single-workshop.php. Le immagini non caricate vengono saltate.
+ * GALLERIA DEL WORKSHOP: il campo "galleria" (tipo Galleria di SCF).
+ * Si usa in single-workshop.php.
+ * get_field( 'galleria' ) restituisce un elenco di immagini, nell'ordine
+ * scelto in bacheca trascinandole. Ogni immagine ha url, alt e sizes.
  * CSS: css/custom.css, sezione "Singolo workshop"
  */
+
+$galleria = get_field( 'galleria' );
 ?>
-<div class="galleria row row-cols-2 g-3 mt-4">
-	<?php for ( $numero = 1; $numero <= 6; $numero++ ) : ?>
-		<?php $immagine = get_field( 'galleria_' . $numero ); ?>
-		<?php if ( $immagine ) : ?>
+<?php if ( $galleria ) : ?>
+	<div class="galleria row row-cols-2 g-3 mt-4">
+		<?php foreach ( $galleria as $immagine ) : ?>
 			<div class="col galleria-immagine">
 				<img class="img-fluid" src="<?php echo esc_url( $immagine['sizes']['large'] ); ?>" alt="<?php echo esc_attr( $immagine['alt'] ); ?>">
 			</div>
-		<?php endif; ?>
-	<?php endfor; ?>
-</div>
+		<?php endforeach; ?>
+	</div>
+<?php endif; ?>

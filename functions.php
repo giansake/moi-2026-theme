@@ -11,7 +11,7 @@
  * 1. CSS e JS: Understrap (Bootstrap) + i nostri custom.css e custom.js
  * 2. Impostazioni di base del tema
  * 3. Contenuti: workshop, tipo
- * 4. Protezione se il plugin ACF è spento
+ * 4. Protezione se il plugin dei campi manca
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -99,7 +99,7 @@ function moi_contenuti() {
 			'menu_position' => 5,
 			'menu_icon'     => 'dashicons-art',
 			'show_in_rest'  => true,
-			// Solo il titolo: tutto il resto sono campi ACF (gruppo "Workshop").
+			// Solo il titolo: tutto il resto sono campi SCF (gruppo "Workshop").
 			'supports'      => array( 'title', 'revisions' ),
 			'rewrite'       => array( 'slug' => 'workshop' ),
 		)
@@ -158,22 +158,26 @@ add_filter( 'template_include', 'moi_template_tipo' );
 
 
 /* -------------------------------------------------------------------------
- * 4. Protezione se il plugin ACF è spento
+ * 4. Protezione se il plugin dei campi manca
  *
- * Senza ACF le funzioni get_field e the_field non esistono e i template
- * dei workshop darebbero un errore. Così invece compare un messaggio chiaro.
+ * I campi dei workshop li gestisce il plugin Secure Custom Fields (SCF).
+ * Senza un plugin dei campi, get_field e the_field non esistono e i template
+ * darebbero un errore: così invece compare un messaggio chiaro.
+ * Con ACF free i campi ci sono, ma mancano Ripetitore e Galleria.
  * ---------------------------------------------------------------------- */
 
-function moi_avviso_acf() {
+function moi_avviso_campi() {
 	if ( ! function_exists( 'get_field' ) ) {
-		echo '<div class="notice notice-error"><p>Il tema MOI 2026 ha bisogno del plugin Advanced Custom Fields: attivalo da Plugin.</p></div>';
+		echo '<div class="notice notice-error"><p>Il tema MOI 2026 ha bisogno del plugin <strong>Secure Custom Fields</strong>: installalo e attivalo da Plugin &gt; Aggiungi nuovo plugin.</p></div>';
+	} elseif ( ! acf_get_field_type( 'repeater' ) ) {
+		echo '<div class="notice notice-error"><p>Il tema MOI 2026 usa i campi Ripetitore e Galleria, che ACF free non ha: installa e attiva il plugin <strong>Secure Custom Fields</strong> (ACF si spegne da solo).</p></div>';
 	}
 }
-add_action( 'admin_notices', 'moi_avviso_acf' );
+add_action( 'admin_notices', 'moi_avviso_campi' );
 
-function moi_blocco_senza_acf() {
+function moi_blocco_senza_campi() {
 	if ( ! function_exists( 'get_field' ) ) {
-		wp_die( 'Il tema MOI 2026 ha bisogno del plugin Advanced Custom Fields. Attivalo in bacheca, da Plugin.' );
+		wp_die( 'Il tema MOI 2026 ha bisogno del plugin Secure Custom Fields. Installalo e attivalo in bacheca, da Plugin.' );
 	}
 }
-add_action( 'template_redirect', 'moi_blocco_senza_acf' );
+add_action( 'template_redirect', 'moi_blocco_senza_campi' );

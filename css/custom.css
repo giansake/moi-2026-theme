@@ -61,6 +61,11 @@ body {
   margin-bottom: 0.25rem;
 }
 
+/* Card workshop: tra un docente e l'altro compare una virgola */
+.card-docente-nome + .card-docente-nome::before {
+  content: ", ";
+}
+
 /* Card workshop: al passaggio del mouse la card si alza un poco */
 .card-workshop {
   transition: transform 0.2s;

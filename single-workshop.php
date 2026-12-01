@@ -46,9 +46,23 @@ get_header();
 				<?php // Colonna piccola: docente, luogo, date, tipo, crediti ?>
 				<div class="col-lg-4">
 					<div class="workshop-info">
-						<span class="workshop-etichetta d-block"><?php esc_html_e( 'Docente', 'moi' ); ?></span>
-						<span class="workshop-docente d-block"><?php the_field( 'docente' ); ?></span>
-						<div class="workshop-bio mb-3"><?php the_field( 'bio_docente' ); ?></div>
+						<span class="workshop-etichetta d-block"><?php esc_html_e( 'Docenti', 'moi' ); ?></span>
+
+						<?php
+						/*
+						 * IL RIPETITORE "docenti": un piccolo Loop dentro il Loop.
+						 * have_rows( 'docenti' )  "c'è ancora un docente?"
+						 * the_row()               "prepara il prossimo": da qui the_sub_field() parla di lui
+						 * the_sub_field( 'nome' ) stampa un campo della riga
+						 */
+						?>
+						<?php while ( have_rows( 'docenti' ) ) : ?>
+							<?php the_row(); ?>
+							<div class="workshop-docente mb-3">
+								<span class="workshop-docente-nome d-block fw-semibold"><?php the_sub_field( 'nome' ); ?></span>
+								<span class="workshop-docente-bio d-block"><?php the_sub_field( 'bio' ); ?></span>
+							</div>
+						<?php endwhile; ?>
 
 						<span class="workshop-luogo d-block"><?php the_field( 'luogo' ); ?></span>
 						<span class="workshop-date d-block mb-3"><?php the_field( 'date' ); ?></span>
