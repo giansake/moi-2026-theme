@@ -14,9 +14,9 @@
  * Solo link, niente filtri: la pagina si capisce senza leggere (anno grande, freccia dritta = questo sito,
  * freccia obliqua = sito esterno, quadrato giallo = in corso).
  *
- * DA COMPLETARE: tema e indirizzo del sito di ogni edizione passata non li abbiamo ancora.
- * Si scrivono qui sotto in $edizioni ('tema' e 'url'): finché sono vuoti la pagina mostra
- * "Tema da inserire" e "Sito da inserire" (senza link), come nel prototipo Figma.
+ * I siti delle edizioni passate sono quelli elencati su https://workshop.naba.it/.
+ * DA COMPLETARE: il tema di ogni edizione passata ('tema' in $edizioni): finché è vuoto
+ * la pagina mostra "Tema da inserire", come nel prototipo Figma.
  *
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
  * CSS: css/custom.css, sezione "PAGINE · Archivio delle edizioni" (classi archivio-...).
@@ -40,17 +40,17 @@ $edizioni = array(
 		'mese' => '',
 		'tema' => '',
 		'siti' => array(
-			array( 'citta' => __( 'Milano', 'moi' ), 'colore' => 'arancio', 'url' => '' ),
-			array( 'citta' => __( 'Roma', 'moi' ), 'colore' => 'verde-acqua', 'url' => '' ),
+			array( 'citta' => __( 'Milano', 'moi' ), 'colore' => 'arancio', 'url' => 'https://workshop.naba.it/milano/' ),
+			array( 'citta' => __( 'Roma', 'moi' ), 'colore' => 'verde-acqua', 'url' => 'https://workshop.naba.it/roma/' ),
 		),
 	),
-	array( 'anno' => '2024', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => '' ) ) ),
-	array( 'anno' => '2023', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => '' ) ) ),
-	array( 'anno' => '2022', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => '' ) ) ),
-	array( 'anno' => '2021', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => '' ) ) ),
-	array( 'anno' => '2020', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => '' ) ) ),
-	array( 'anno' => '2019', 'mese' => __( 'luglio 2019', 'moi' ), 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => '' ) ) ),
-	array( 'anno' => '2018', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => '' ) ) ),
+	array( 'anno' => '2024', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2024/' ) ) ),
+	array( 'anno' => '2023', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2023/' ) ) ),
+	array( 'anno' => '2022', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2022/' ) ) ),
+	array( 'anno' => '2021', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2021/' ) ) ),
+	array( 'anno' => '2020', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2020/' ) ) ),
+	array( 'anno' => '2019', 'mese' => __( 'luglio 2019', 'moi' ), 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/luglio2019/' ) ) ),
+	array( 'anno' => '2018', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2018/' ) ) ),
 );
 
 // L'edizione in corso porta alla pagina Il progetto (se non c'è, alla Home)
