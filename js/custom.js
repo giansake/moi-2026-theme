@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
      ------------------------------------------------------------------------ */
 
   // MENU DESKTOP CHE SI COLORA: al click su una voce, quella voce prende la classe
-  // "testata-voce-scelta" (il blocco giallo sale) e il menu "testata-voci-scelta"
+  // "testata-voce-scelta" (il blocco giallo si riempie da sinistra) e il menu "testata-voci-scelta"
   // (la pagina attuale si svuota), mentre il browser apre la nuova pagina.
   // Tornando indietro con il browser (pagina dalla cache) le classi si tolgono.
   var vociMenu = document.querySelector('.testata-voci');
@@ -74,16 +74,57 @@ document.addEventListener('DOMContentLoaded', function () {
     var voceSorvolata = null;
     var voceFocus = null;
     var voceAttuale = null;
+    // La pagina in cui ci si trova: il suo giallo diventa la scia (un solo blocco colorato)
+    var paginaAttiva = vociMenu.querySelector('[aria-current="page"]');
+    var ritornoScia = null;
+    // Ultima posizione orizzontale del mouse: decide da che lato la scia si apre e si chiude
+    var ultimoX = null;
+    var latoScia = function () {
+      var box = scia.getBoundingClientRect();
+      var centro = box.width ? box.left + box.width / 2 : null;
+      if (ultimoX === null || centro === null) return 'left';
+      return ultimoX < centro ? 'left' : 'right';
+    };
+
+    // Mette la scia sopra una voce all'istante, senza viaggio né salita
+    var piazzaScia = function (voce) {
+      var menuBox = vociMenu.getBoundingClientRect();
+      var voceBox = voce.getBoundingClientRect();
+      scia.classList.add('testata-voci-scia-subito');
+      scia.classList.remove('testata-voci-scia-destra', 'testata-voci-scia-sinistra');
+      scia.style.setProperty('--scia-sinistra', (voceBox.left - menuBox.left) + 'px');
+      scia.style.setProperty('--scia-destra', (menuBox.right - voceBox.right) + 'px');
+      ultimaSinistra = voceBox.left - menuBox.left;
+      void scia.offsetWidth; // il browser registra la posizione prima del viaggio
+      scia.classList.remove('testata-voci-scia-subito');
+    };
 
     // Posiziona la scia: durante la chiusura conserva il viaggio orizzontale.
     var portaScia = function (voce, senzaViaggio) {
       window.clearTimeout(chiusuraScia);
       chiusuraScia = null;
+      window.clearTimeout(ritornoScia);
+      ritornoScia = null;
+      scia.classList.remove('testata-voci-scia-ritorno');
+      // Prima entrata con una pagina attiva: il giallo si stacca dalla sua voce
+      // e parte da lì verso la voce sorvolata (il colore passa da una all'altra)
+      if (!sciaVisibile && paginaAttiva && !senzaViaggio) {
+        piazzaScia(paginaAttiva);
+        scia.classList.add('testata-voci-scia-visibile');
+        vociMenu.classList.add('testata-voci-in-viaggio');
+        sciaVisibile = true;
+      }
       voceAttuale = voce;
       var menuBox = vociMenu.getBoundingClientRect();
       var voceBox = voce.getBoundingClientRect();
       var sinistra = voceBox.left - menuBox.left;
       var destra = menuBox.right - voceBox.right;
+      if (!sciaVisibile && !senzaViaggio) {
+        // Entrata senza pagina attiva: si apre dal lato da cui arriva il mouse
+        var centroVoce = voce.getBoundingClientRect();
+        centroVoce = centroVoce.left + centroVoce.width / 2;
+        scia.style.setProperty('--scia-origine', ultimoX !== null && ultimoX > centroVoce ? 'right' : 'left');
+      }
       if (!sciaVisibile || senzaViaggio) {
         // Prima entrata e resize: aggiorna i bordi senza viaggio, mantenendo la salita.
         scia.classList.remove('testata-voci-scia-destra', 'testata-voci-scia-sinistra');
@@ -103,7 +144,29 @@ document.addEventListener('DOMContentLoaded', function () {
     // La scia è nascosta solo quando sono trascorsi i 250 ms della discesa.
     var nascondiScia = function () {
       voceAttuale = null;
-      if (!sciaVisibile || chiusuraScia !== null) return;
+      if (!sciaVisibile || chiusuraScia !== null || ritornoScia !== null) return;
+      // Con una pagina attiva la scia torna sulla sua voce, ridiventa gialla
+      // e lascia il posto al giallo fisso della voce
+      if (paginaAttiva) {
+        portaScia(paginaAttiva);
+        voceAttuale = null;
+        scia.classList.add('testata-voci-scia-ritorno');
+        ritornoScia = window.setTimeout(function () {
+          ritornoScia = null;
+          sciaVisibile = false;
+          scia.classList.add('testata-voci-scia-subito');
+          scia.classList.remove('testata-voci-scia-visibile', 'testata-voci-scia-ritorno');
+          // Consegna: il giallo fisso riappare pieno all'istante, senza risalire
+          vociMenu.classList.add('testata-voci-consegna');
+          vociMenu.classList.remove('testata-voci-in-viaggio');
+          void scia.offsetWidth;
+          scia.classList.remove('testata-voci-scia-subito');
+          vociMenu.classList.remove('testata-voci-consegna');
+        }, 450);
+        return;
+      }
+      // Uscita senza pagina attiva: si richiude verso il lato da cui esce il mouse
+      scia.style.setProperty('--scia-origine', latoScia());
       scia.classList.remove('testata-voci-scia-visibile');
       chiusuraScia = window.setTimeout(function () {
         sciaVisibile = false;
@@ -120,11 +183,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Il mouse segue le singole voci, compresi gli spazi vuoti tra loro.
     vociMenu.addEventListener('mouseover', function (evento) {
+      ultimoX = evento.clientX;
       voceSorvolata = evento.target.closest('a');
       aggiornaScia(voceSorvolata);
     });
     // Uscendo da una voce conserva l'eventuale destinazione del mouse o il focus.
     vociMenu.addEventListener('mouseout', function (evento) {
+      ultimoX = evento.clientX;
       var destinazione = evento.relatedTarget;
       voceSorvolata = destinazione && vociMenu.contains(destinazione)
         ? destinazione.closest('a') : null;
@@ -321,6 +386,285 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       aggiornaBottone();
     });
+  }
+
+  // PATTERN IN MOVIMENTO e TITOLO STAMPATO: il linguaggio della splash, non uno slider.
+  // Vedi css/custom.css "PATTERN IN MOVIMENTO" per i 12 principi usati.
+  // - Fasce (.separatore-moduli, .piede-fascia): JS scarica l'SVG dello sfondo una volta,
+  //   lo mette in linea come piastrelle e avvolge ogni modulo in un gruppo animabile.
+  //   I moduli crescono a scalini, a chiazze (ordine dato da "chiazza", come patchAt della
+  //   splash), quando la fascia arriva sullo schermo. A riposo, ogni 2,4 s, una piccola
+  //   chiazza respira oppure un modulo fa il gesto dell'hover (come i moduli del ledwall).
+  // - Campi a immagine: caselle del colore del fondo li coprono e si ritirano a chiazze.
+  // - Titolo e date della copertina: un'onda di simboli dei temi "stampa" ogni riga.
+  // Tutto aspetta che l'apertura (splash) sia chiusa. Con "movimento fermo" non succede niente.
+  if (!radice.classList.contains('movimento-fermo') && 'IntersectionObserver' in window) {
+    var cacheSvg = {};
+    var scaricaSvg = function (indirizzo) {
+      if (!cacheSvg[indirizzo]) {
+        cacheSvg[indirizzo] = fetch(indirizzo).then(function (risposta) { return risposta.text(); })
+          .then(function (testo) { return new DOMParser().parseFromString(testo, 'image/svg+xml').documentElement; });
+      }
+      return cacheSvg[indirizzo];
+    };
+
+    // Colore del fondo dietro un elemento: il primo antenato con un colore pieno
+    var coloreFondo = function (elemento) {
+      for (var nodo = elemento.parentElement; nodo; nodo = nodo.parentElement) {
+        var colore = getComputedStyle(nodo).backgroundColor;
+        if (colore && colore !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(colore)) return colore;
+      }
+      return '#ffffff';
+    };
+
+    // Rumore a chiazze (0–1) per una casella in colonna i e riga j: la stessa formula della splash
+    var seme = Math.random() * 10;
+    var chiazza = function (i, j) {
+      return (Math.sin(i * 0.37 + seme) * 0.5 + Math.cos(j * 0.53 - i * 0.11) * 0.5) * 0.5 + 0.5;
+    };
+
+    // Ritardi a chiazze: posizione in caselle di lato "lato", poi rumore + un piccolo scarto
+    var daiRitardi = function (elementi, lato, passo) {
+      var massimo = 0;
+      elementi.forEach(function (el) {
+        var scatola = el.getBoundingClientRect();
+        var base = el.closest('.pattern-vivo, .pattern-velo').getBoundingClientRect();
+        var i = Math.round((scatola.left - base.left) / lato);
+        var j = Math.round((scatola.top - base.top) / lato);
+        var ritardo = chiazza(i, j) * passo + Math.random() * 0.1;
+        massimo = Math.max(massimo, ritardo);
+        el.style.setProperty('--ritardo', ritardo.toFixed(3) + 's');
+      });
+      return massimo;
+    };
+
+    // L'apertura è chiusa (o non c'è): si può partire
+    var paginaPronta = function () {
+      return !radice.classList.contains('apertura-in-arrivo') && !radice.classList.contains('apertura-aperta');
+    };
+    var inAttesaApertura = [];
+    var quandoPronta = function (fai) {
+      if (paginaPronta()) fai();
+      else inAttesaApertura.push(fai);
+    };
+    new MutationObserver(function () {
+      if (!paginaPronta()) return;
+      inAttesaApertura.splice(0).forEach(function (fai) { fai(); });
+    }).observe(radice, { attributes: true, attributeFilter: ['class'] });
+
+    // FASCE
+    var osservaFasce = new IntersectionObserver(function (voci) {
+      voci.forEach(function (voce) {
+        var fascia = voce.target;
+        var indice = fasceVisibili.indexOf(fascia);
+        if (voce.isIntersecting) {
+          if (indice < 0) fasceVisibili.push(fascia);
+          if (fascia.classList.contains('pattern-entrato')) return;
+          quandoPronta(function () {
+            fascia.classList.add('pattern-entrato');
+            // Finita l'entrata i moduli restano fermi: solo respiro e gesto li muovono
+            window.setTimeout(function () { fascia.classList.add('pattern-riposo'); }, (fascia.ritardoMassimo + 1) * 1000);
+          });
+        } else if (indice >= 0) {
+          fasceVisibili.splice(indice, 1);
+        }
+      });
+    });
+
+    var costruisciFascia = function (fascia) {
+      var stile = getComputedStyle(fascia);
+      var url = /url\(["']?([^"')]+)["']?\)/.exec(stile.backgroundImage);
+      if (!url) return;
+      scaricaSvg(url[1]).then(function (origine) {
+        var vb = origine.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+        // Misura della piastrella come nello sfondo: "larghezza altezza", "auto altezza" o "auto"
+        var misure = stile.backgroundSize.split(' ');
+        var alta = vb[3];
+        if (misure[0] === 'auto' && misure[1] && misure[1] !== 'auto') alta = parseFloat(misure[1]);
+        else if (misure[0] !== 'auto') alta = misure[1] && misure[1] !== 'auto' ? parseFloat(misure[1]) : parseFloat(misure[0]) * vb[3] / vb[2];
+        var larga = alta * vb[2] / vb[3];
+        var posizione = stile.backgroundPosition.split(' ');
+        fascia.style.setProperty('--pattern-x', posizione[0] === '0%' || posizione[0] === '0px' ? 'flex-start' : 'center');
+        fascia.style.setProperty('--pattern-y', posizione[1] === '0%' || posizione[1] === '0px' ? 'flex-start' : 'center');
+        // Una piastrella con ogni modulo avvolto in <g class="pattern-modulo">
+        var piastrella = document.importNode(origine, true);
+        piastrella.setAttribute('width', larga);
+        piastrella.setAttribute('height', alta);
+        piastrella.setAttribute('aria-hidden', 'true');
+        Array.prototype.slice.call(piastrella.children).forEach(function (figlio) {
+          var nome = figlio.localName;
+          if (nome !== 'svg' && nome !== 'use') return;
+          var gruppo = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          gruppo.setAttribute('class', 'pattern-modulo');
+          piastrella.insertBefore(gruppo, figlio);
+          gruppo.appendChild(figlio);
+        });
+        var contenitore = document.createElement('div');
+        contenitore.className = 'pattern-piastrelle';
+        contenitore.setAttribute('aria-hidden', 'true');
+        var copie = Math.ceil(fascia.clientWidth / larga) + 2;
+        for (var c = 0; c < copie; c++) {
+          var copia = piastrella.cloneNode(true);
+          // Gli id dei simboli (<symbol id>) restano solo nella prima copia
+          if (c > 0) Array.prototype.forEach.call(copia.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+          contenitore.appendChild(copia);
+        }
+        fascia.appendChild(contenitore);
+        fascia.classList.add('pattern-vivo');
+        var moduli = Array.prototype.slice.call(contenitore.querySelectorAll('.pattern-modulo'));
+        // Lato di un modulo: il più piccolo che c'è (le fasce mescolano moduli grandi e piccoli)
+        var lato = Math.max(8, Math.min.apply(null, moduli.map(function (m) { return m.getBoundingClientRect().height || alta; })));
+        fascia.ritardoMassimo = daiRitardi(moduli, lato * 2, 1.1);
+        fascia.latoModulo = lato;
+        osservaFasce.observe(fascia);
+      }).catch(function () {
+        // Se l'SVG non arriva resta lo sfondo statico
+      });
+    };
+
+    // Azione secondaria (ledwall): ogni 2,4 s, in una fascia visibile e già a riposo,
+    // una piccola chiazza respira (il modulo scelto e i vicini, con un'onda dal centro);
+    // una volta su tre, invece, un solo modulo fa il gesto dell'hover
+    var fasceVisibili = [];
+    window.setInterval(function () {
+      if (radice.classList.contains('movimento-fermo') || document.hidden) return;
+      var aRiposo = fasceVisibili.filter(function (f) { return f.classList.contains('pattern-riposo'); });
+      if (!aRiposo.length) return;
+      var fascia = aRiposo[Math.floor(Math.random() * aRiposo.length)];
+      var moduli = Array.prototype.slice.call(fascia.querySelectorAll('.pattern-modulo'));
+      var centro = moduli[Math.floor(Math.random() * moduli.length)];
+      if (!centro) return;
+      if (Math.random() < 0.34) {
+        centro.classList.add('pattern-gira');
+        window.setTimeout(function () { centro.classList.remove('pattern-gira'); }, 1150);
+        return;
+      }
+      var c = centro.getBoundingClientRect();
+      var raggio = fascia.latoModulo * 1.6;
+      moduli.forEach(function (modulo) {
+        var s = modulo.getBoundingClientRect();
+        var distanza = Math.hypot(s.left + s.width / 2 - c.left - c.width / 2, s.top + s.height / 2 - c.top - c.height / 2);
+        if (distanza > raggio) return;
+        modulo.style.setProperty('--ritardo-respiro', (distanza / raggio * 0.3).toFixed(3) + 's');
+        modulo.classList.add('pattern-respira');
+        window.setTimeout(function () { modulo.classList.remove('pattern-respira'); }, 2100);
+      });
+    }, 2400);
+    document.querySelectorAll('.separatore-moduli, .piede-fascia').forEach(costruisciFascia);
+
+    // CAMPI: velo di caselle sopra l'immagine
+    var veliInAttesa = [];
+    var copriCampo = function (campo) {
+      var lato = campo.offsetHeight > 200 ? 48 : 24;
+      var colonne = Math.ceil(campo.offsetWidth / lato);
+      var righe = Math.ceil(campo.offsetHeight / lato);
+      if (!colonne || !righe) return;
+      var velo = document.createElement('div');
+      velo.className = 'pattern-velo';
+      velo.setAttribute('aria-hidden', 'true');
+      velo.style.left = campo.offsetLeft + 'px';
+      velo.style.top = campo.offsetTop + 'px';
+      velo.style.width = campo.offsetWidth + 'px';
+      velo.style.height = campo.offsetHeight + 'px';
+      velo.style.gridTemplateColumns = 'repeat(' + colonne + ', ' + lato + 'px)';
+      velo.style.gridAutoRows = lato + 'px';
+      velo.style.setProperty('--pattern-fondo', coloreFondo(campo));
+      for (var k = 0; k < colonne * righe; k++) velo.appendChild(document.createElement('span'));
+      campo.parentNode.insertBefore(velo, campo.nextSibling);
+      veliInAttesa.push({ campo: campo, velo: velo, lato: lato });
+    };
+    document.querySelectorAll('.home-copertina-campo, .pagina-intestazione-campo, .team-pattern img, .team-metodo-macchia')
+      .forEach(function (campo) {
+        if (campo.complete) copriCampo(campo);
+        else campo.addEventListener('load', function () { copriCampo(campo); chiediControllo(); }, { once: true });
+      });
+
+    // Svela i campi che arrivano all'85% dello schermo o sono già stati superati
+    var controlloCampi = false;
+    var svelaCampi = function () {
+      controlloCampi = false;
+      if (!paginaPronta()) return;
+      veliInAttesa = veliInAttesa.filter(function (voce) {
+        if (voce.campo.getBoundingClientRect().top > window.innerHeight * 0.85) return true;
+        var massimo = daiRitardi(Array.prototype.slice.call(voce.velo.children), voce.lato * 2, 0.9);
+        voce.velo.classList.add('pattern-velo-via');
+        window.setTimeout(function () { voce.velo.remove(); }, (massimo + 0.9) * 1000);
+        return false;
+      });
+    };
+    var chiediControllo = function () {
+      if (controlloCampi) return;
+      controlloCampi = true;
+      window.requestAnimationFrame(svelaCampi);
+    };
+    window.addEventListener('scroll', chiediControllo, { passive: true });
+    window.addEventListener('resize', chiediControllo);
+    quandoPronta(chiediControllo);
+
+    // TITOLO STAMPATO: titolo (3 righe nel disegno), "Intensive workshop", date.
+    // Il contenuto va in .stampa-testo; accanto, .stampa-campo è una griglia di simboli dei
+    // temi: ogni casella cresce a scalini e si ritira, da sinistra a destra con un po' di
+    // rumore, riga dopo riga (0,32 s tra una riga e l'altra, 0,9 s per riga, come la splash).
+    var simboli = [];
+    var cartellaImg = (document.querySelector('.home-copertina-titolo img') || {}).src;
+    if (cartellaImg) {
+      cartellaImg = cartellaImg.replace(/[^/]*$/, '');
+      for (var n = 1; n <= 10; n++) simboli.push('url("' + cartellaImg + 'tema-' + (n < 10 ? '0' : '') + n + '.svg")');
+    }
+    var daStampare = [];
+    [['.home-copertina-titolo', 3], ['.home-copertina-workshop', 0], ['.home-copertina-periodo', 0]].forEach(function (voce) {
+      var elemento = document.querySelector(voce[0]);
+      if (!elemento || !simboli.length) return;
+      var riga = document.createElement('span');
+      riga.className = 'stampa-riga';
+      var testo = document.createElement('span');
+      testo.className = 'stampa-testo';
+      while (elemento.firstChild) testo.appendChild(elemento.firstChild);
+      riga.appendChild(testo);
+      elemento.appendChild(riga);
+      elemento.classList.add('stampa', 'stampa-attesa');
+      daStampare.push({ elemento: elemento, riga: riga, testo: testo, righe: voce[1] });
+    });
+    var stampa = function () {
+      var inizio = 0;
+      daStampare.forEach(function (voce) {
+        var alto = voce.riga.offsetHeight;
+        var largo = voce.riga.offsetWidth;
+        // Righe di testo: quelle del disegno, o altezza / interlinea
+        var righe = voce.righe || Math.max(1, Math.round(alto / parseFloat(getComputedStyle(voce.elemento).fontSize)));
+        var lato = alto / righe / 2; // due caselle per riga, come la griglia della splash
+        var colonne = Math.ceil(largo / lato);
+        var campo = document.createElement('span');
+        campo.className = 'stampa-campo';
+        campo.setAttribute('aria-hidden', 'true');
+        campo.style.gridTemplateColumns = 'repeat(' + colonne + ', ' + lato + 'px)';
+        campo.style.gridAutoRows = lato + 'px';
+        var fine = 0;
+        for (var j = 0; j < righe * 2; j++) {
+          var partenzaRiga = inizio + Math.floor(j / 2) * 0.32;
+          for (var i = 0; i < colonne; i++) {
+            var casella = document.createElement('span');
+            casella.style.backgroundImage = simboli[Math.floor(chiazza(i, j) * 9.99)];
+            var ritardo = partenzaRiga + i / colonne * 0.9 + chiazza(i, j) * 0.2;
+            fine = Math.max(fine, ritardo);
+            casella.style.setProperty('--ritardo', ritardo.toFixed(3) + 's');
+            campo.appendChild(casella);
+          }
+        }
+        voce.riga.appendChild(campo);
+        // Le lettere compaiono quando la prima casella della riga è intera (0,4 s)
+        voce.testo.style.setProperty('--ritardo-testo', (inizio + 0.4).toFixed(3) + 's');
+        voce.testo.style.setProperty('--durata-testo', (0.9 + (righe - 1) * 0.32).toFixed(3) + 's');
+        voce.elemento.classList.add('stampa-via');
+        voce.elemento.classList.remove('stampa-attesa');
+        window.setTimeout(function () {
+          campo.remove();
+          voce.elemento.classList.remove('stampa-via');
+        }, (fine + 1.2) * 1000);
+        inizio += righe * 0.32;
+      });
+    };
+    if (daStampare.length) quandoPronta(function () { window.requestAnimationFrame(stampa); });
   }
 
 

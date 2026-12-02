@@ -403,7 +403,9 @@ $disegna_forme = function ( $forme, $animate ) {
 		?>
 		<svg class="team-definizioni" aria-hidden="true" focusable="false">
 			<symbol id="team-forme" viewBox="0 0 96 96">
-				<?php $disegna_forme( $gruppo['forme'], false ); ?>
+				<?php foreach ( $gruppo['moduli'] as $i => $modulo ) : ?>
+                    <image href="<?php echo esc_url( $cartella_img . '/' . $modulo . '.svg' ); ?>" x="<?php echo (int) ( $i * 26 ); ?>" y="<?php echo (int) ( 12 + $i * 14 ); ?>" width="48" height="48"/>
+                <?php endforeach; ?>
 			</symbol>
 		</svg>
 	<?php endif; ?>
@@ -436,12 +438,15 @@ $disegna_forme = function ( $forme, $animate ) {
 								<span aria-hidden="true"> · </span><?php echo esc_html( sprintf( /* translators: 1: numero del team, 2: quanti team */ __( 'Team %1$d di %2$d', 'moi' ), $posizione, count( $team ) ) ); ?>
 							<?php endif; ?>
 						</p>
-						<h1 class="team-titolo" id="team-titolo"><?php echo $gruppo ? esc_html( $gruppo['nome'] ) : esc_html( get_the_title() ); ?></h1>
+						<h1 class="team-titolo" id="team-titolo"><span class="team-titolo-prefisso"><?php esc_html_e( 'Team', 'moi' ); ?></span> <span class="team-titolo-nome"><?php echo esc_html( preg_replace( '/^Team\s+/u', '', $gruppo ? $gruppo['nome'] : get_the_title() ) ); ?></span></h1>
 						<?php if ( $gruppo ) : ?>
 							<p class="team-missione"><?php echo esc_html( $gruppo['missione'] ); ?></p>
 						<?php endif; ?>
 					</div>
 
+                    <?php if ( $gruppo && ! $con_video ) : ?>
+                        <picture class="team-pattern" aria-hidden="true"><source media="(max-width: 999px)" srcset="<?php echo esc_url( $cartella_img . '/footer-fascia.svg' ); ?>"><img src="<?php echo esc_url( $cartella_img . '/intestazione-campo.png' ); ?>" alt="" width="480" height="320"></picture>
+                    <?php endif; ?>
 					<?php if ( $gruppo ) : ?>
 						<?php // I DATI DEL TEAM: persone (dall'elenco "persone" della pagina), strumenti, cosa esce ?>
 						<dl class="team-dati mb-0">
@@ -499,30 +504,12 @@ $disegna_forme = function ( $forme, $animate ) {
 				</figure>
 
 			<?php elseif ( $gruppo ) : ?>
-				<?php
-				/*
-				 * LA COMPOSIZIONE (solo decorazione: aria-hidden). Campo nel colore del team,
-				 * l'icona ridisegnata su 96 × 96 e, a destra, tre simboli dei temi in colonna.
-				 * Le forme entrano una dopo l'altra (transform e opacity, var(--moi-curva)), una volta sola;
-				 * con "Ferma movimento" o "riduci movimento" sono già al loro posto.
-				 */
-				?>
-				<div class="team-campo col-lg-6" aria-hidden="true">
-					<svg class="team-arte team-gesto-<?php echo esc_attr( $gruppo['gesto'] ); ?>" viewBox="8 4 116 88" focusable="false">
-						<?php $disegna_forme( $gruppo['forme'], true ); ?>
-						<?php foreach ( $gruppo['moduli'] as $i => $modulo ) : ?>
-							<image class="team-forma team-modulo" href="<?php echo esc_url( $cartella_img . '/' . $modulo . '.svg' ); ?>"
-								x="104" y="<?php echo (int) ( 8 + $i * 24 ); ?>" width="16" height="16"
-								style="--i:<?php echo (int) ( count( $gruppo['forme'] ) + $i ); ?>"/>
-						<?php endforeach; ?>
-						<?php // Due quadratini sotto i moduli, come i punti del campo del poster ?>
-						<rect class="team-forma team-forma-testo" x="104" y="80" width="4" height="4" style="--i:<?php echo (int) ( count( $gruppo['forme'] ) + 3 ); ?>"/>
-						<rect class="team-forma team-forma-testo" x="116" y="80" width="4" height="4" style="--i:<?php echo (int) ( count( $gruppo['forme'] ) + 4 ); ?>"/>
-					</svg>
-				</div>
+
 			<?php endif; ?>
 		</div>
 	</section>
+
+
 
 	<?php if ( $gruppo ) : ?>
 
@@ -691,8 +678,13 @@ $disegna_forme = function ( $forme, $animate ) {
 		 */
 		?>
 		<section class="team-banda team-sezione" aria-labelledby="metodo-titolo">
-			<h2 class="home-sezione-titolo" id="metodo-titolo"><?php esc_html_e( 'Come lavoriamo', 'moi' ); ?></h2>
-			<p class="pagina-intro"><?php esc_html_e( 'Dal workshop al materiale pubblicato, in quattro passi.', 'moi' ); ?></p>
+			<div class="team-metodo-apertura">
+				<div>
+					<h2 class="home-sezione-titolo" id="metodo-titolo"><?php esc_html_e( 'Come lavoriamo', 'moi' ); ?></h2>
+					<p class="pagina-intro"><?php esc_html_e( 'Dal workshop al materiale pubblicato, in quattro passi.', 'moi' ); ?></p>
+				</div>
+				<img class="team-metodo-macchia" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/illustrazione-macchia.svg' ); ?>" width="640" height="320" alt="" aria-hidden="true" loading="lazy">
+			</div>
 			<ol class="team-passi row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 list-unstyled mb-0">
 				<?php foreach ( $gruppo['passi'] as $numero => $passo ) : ?>
 					<li class="col team-passo">

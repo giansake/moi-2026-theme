@@ -287,7 +287,8 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 				(function (archivio) {
 					var scelta = null;
 					try { scelta = window.localStorage.getItem('moi-filtri'); } catch (errore) {}
-					var aperto = scelta ? scelta === 'aperto' : window.matchMedia('(min-width: 1200px)').matches;
+					var desktop = window.matchMedia('(min-width: 1200px)').matches;
+					var aperto = desktop && (scelta ? scelta === 'aperto' : true);
 					archivio.dataset.filtri = aperto ? 'aperto' : 'chiuso';
 				}(document.getElementById('archivio')));
 			</script>

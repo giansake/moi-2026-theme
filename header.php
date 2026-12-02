@@ -72,7 +72,7 @@ $lingue = function ( $classe ) {
 			var fermo = scelta ? scelta === 'fermo' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			if (fermo) { radice.classList.add('movimento-fermo'); }
 			<?php if ( is_front_page() ) : ?>
-			// Home, prima visita (o ?apertura=1): fondo bordeaux subito, così la Home non lampeggia
+			// Home, prima visita (o ?apertura=1): fondo bianco subito (come l'apertura chiara), così la Home non lampeggia
 			// prima dell'apertura. Se l'apertura non parte (niente WebGL, risparmio dati) custom.js toglie la classe.
 			var vista = null;
 			try { vista = window.localStorage.getItem('moi-apertura'); } catch (errore) {}
@@ -147,11 +147,13 @@ $lingue = function ( $classe ) {
 		</div>
 
 		<?php // Menu mobile: pannello che si apre sopra la pagina (telefono e tablet) ?>
-		<div class="menu-mobile-velo" hidden></div>
-		<nav class="menu-mobile" id="menu-mobile" aria-label="<?php esc_attr_e( 'Menu principale', 'moi' ); ?>" hidden>
+		<div class="menu-mobile-velo" aria-hidden="true" hidden></div>
+		<div class="menu-mobile" id="menu-mobile" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Menu principale', 'moi' ); ?>" hidden>
 			<button class="menu-mobile-chiudi" type="button"><?php esc_html_e( 'Chiudi', 'moi' ); ?> <span aria-hidden="true">×</span></button>
+			<nav aria-label="<?php esc_attr_e( 'Navigazione principale', 'moi' ); ?>">
 			<?php $menu_principale( 'menu-mobile-voci' ); ?>
 			<?php $lingue( 'menu-mobile-lingue' ); ?>
-		</nav>
+			</nav>
+		</div>
 
 	</header>

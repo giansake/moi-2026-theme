@@ -5,9 +5,10 @@
    parete di fondo il lockup del poster: MATTER OF IDENTITY 2026 /
    INTENSIVE WORKSHOP / 30 NOV – 4 DEC. Dal prototipo del Team Web
    (splash-poster.html, variante A "Stanza", 30 nov 2026), in due modi:
-   - chiaro: fondo bianco, lockup bordeaux (sistema in modalità chiara)
-   - scuro: fondo bordeaux, lockup #f9f1f2 (sistema in modalità scura)
-   Per provarli: ?apertura=1&chiaro oppure ?apertura=1&scuro.
+   - chiaro: fondo bianco, lockup bordeaux. È QUELLO DEL SITO: l'interfaccia
+     del sito è solo chiara, quindi l'apertura è sempre chiara
+   - scuro: fondo bordeaux, lockup #f9f1f2, solo per le prove
+   Per provarli: ?apertura=1 (chiaro) oppure ?apertura=1&scuro.
 
    Chi la apre: js/custom.js, sezione APERTURA, con un import dinamico.
    Così questo file e three.js (js/vendor/) si scaricano SOLO quando
@@ -78,8 +79,9 @@ export function apriApertura(testiDalTemplate) {
     (matchMedia('(prefers-reduced-motion: reduce)').matches && sceltaSalvata !== 'libero');
   const parametri = new URLSearchParams(location.search);
   const ripeti = parametri.get('loop') !== '0';
-  // Modo: scuro se il sistema è in modalità scura, altrimenti chiaro; &scuro o &chiaro lo forzano (prove)
-  const scuro = parametri.has('scuro') ? true : parametri.has('chiaro') ? false : matchMedia('(prefers-color-scheme: dark)').matches;
+  // Modo: sempre chiaro, come l'interfaccia del sito (che non ha un modo scuro);
+  // la modalità scura del sistema non conta. Solo &scuro lo forza, per le prove
+  const scuro = parametri.has('scuro');
 
   // Il livello: dialogo modale che riceve lui il focus (tabindex -1), con tela 3D, sfumatura dei bordi,
   // caricamento e un solo bottone, "Entra nel sito", nascosto finché non lo raggiunge il tasto Tab

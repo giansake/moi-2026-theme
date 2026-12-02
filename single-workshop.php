@@ -277,7 +277,8 @@ $ordine_temi = array(
 						<video class="articolo-video-file d-block w-100" controls playsinline preload="metadata"
 							<?php echo $copertina ? 'poster="' . esc_url( $copertina['sizes']['large'] ) . '"' : ''; ?>
 							aria-label="<?php echo esc_attr( sprintf( /* translators: %s: titolo del workshop */ __( 'Video del workshop %s', 'moi' ), get_the_title() ) ); ?>">
-							<source src="<?php echo esc_url( $video ); ?>" type="video/mp4">
+							<?php // Il campo "video" può restituire l'indirizzo oppure un array con ['url'], secondo l'impostazione del campo: vanno bene tutti e due ?>
+							<source src="<?php echo esc_url( is_array( $video ) ? $video['url'] : $video ); ?>" type="video/mp4">
 						</video>
 					</figure>
 				<?php endif; ?>

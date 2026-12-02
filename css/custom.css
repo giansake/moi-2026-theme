@@ -532,7 +532,7 @@ textarea {
     align-items: center;
     min-height: 40px; /* 2.5rem */
     padding: 8px 12px; /* 0.5rem 0.75rem */
-    overflow: hidden; /* il blocco che sale resta dentro gli angoli */
+    overflow: hidden; /* il blocco che si riempie resta dentro gli angoli */
     border-radius: 4px;
     color: var(--moi-bordeaux); /* bordeaux su bianco 14,0:1, su arancio 5,3:1, su giallo 7,8:1 */
     font-size: 14px; /* 0.875rem */
@@ -543,8 +543,8 @@ textarea {
   }
 
   /* MENU CHE SI COLORA (Figma "Navigazione", header desktop v4 di Alain e Giada, parti 7–8):
-     al posto della riga che scorre, dietro la voce scelta sale un blocco giallo,
-     come un quadrato MOI che si riempie dal basso in 0.3s. È solo decorativo:
+     al posto della riga che scorre, dietro la voce scelta scorre un blocco giallo,
+     che si riempie da sinistra a destra in 0.3s (solo movimento laterale). È solo decorativo:
      lo stato vero è aria-current="page". Con "movimento fermo" (o riduci movimento
      nel sistema) la transizione è spenta da GENERALE: resta solo il cambio di colore. */
   .testata-voci a::before {
@@ -553,8 +553,8 @@ textarea {
     inset: 0; /* copre tutta la voce */
     z-index: -1; /* dietro al testo */
     background-color: var(--moi-giallo);
-    transform: scaleY(0); /* a riposo il blocco è schiacciato sul fondo */
-    transform-origin: bottom; /* cresce dal basso verso l'alto */
+    transform: scaleX(0); /* a riposo il blocco è chiuso sul lato sinistro */
+    transform-origin: left; /* si allarga da sinistra verso destra */
     transition: transform 0.3s var(--moi-curva);
   }
 
@@ -564,16 +564,16 @@ textarea {
     background-color: var(--moi-arancio);
   }
 
-  /* Voce premuta, voce appena cliccata e pagina in cui ci si trova: il blocco giallo sale pieno */
+  /* Voce premuta, voce appena cliccata e pagina in cui ci si trova: il blocco giallo è pieno */
   .testata-voci a:active::before,
   .testata-voci .testata-voce-scelta::before,
   .testata-voci [aria-current="page"]::before {
-    transform: scaleY(1);
+    transform: scaleX(1);
   }
 
   /* Al click su un'altra voce la pagina attuale si svuota, mentre si riempie quella scelta */
   .testata-voci-scelta [aria-current="page"]:not(.testata-voce-scelta)::before {
-    transform: scaleY(0);
+    transform: scaleX(0);
   }
 
   /* SCIA ARANCIO TRA LE VOCI (12 principi dell'animazione): un solo blocco arancio
@@ -582,7 +582,7 @@ textarea {
      - squash & stretch + follow through: il bordo davanti parte subito (0.22s),
        la coda arriva dopo (0.38s, 0.04s di ritardo), così il blocco si allunga
        in viaggio e si ricompatta all'arrivo
-     - anticipazione: all'entrata nel menu il blocco sale dal basso come il giallo
+     - anticipazione: all'entrata nel menu il blocco si apre di lato, dal bordo da cui arriva il mouse
      - timing: tempi brevi, il menu resta rapido da usare */
   .testata-voci {
     position: relative; /* riferimento per la scia */
@@ -597,26 +597,44 @@ textarea {
     z-index: -1; /* dietro al testo e al giallo della pagina attuale */
     border-radius: 4px;
     background-color: var(--moi-arancio);
-    transform: scaleY(0);
-    transform-origin: bottom;
+    transform: scaleX(0);
+    transform-origin: var(--scia-origine, left); /* lato da cui entra o esce il mouse (js/custom.js) */
     pointer-events: none;
-    transition: transform 0.25s var(--moi-curva);
+    transition: transform 0.25s var(--moi-curva), background-color 0.3s var(--moi-curva);
   }
-  /* Visibile: sale pieno (all'uscita dal menu torna giù) */
+  /* Visibile: aperta piena (all'uscita si richiude verso il lato da cui esce il mouse) */
   .testata-voci-scia-visibile {
-    transform: scaleY(1);
+    transform: scaleX(1);
   }
   /* In viaggio verso destra: il bordo destro guida, il sinistro segue */
   .testata-voci-scia-destra {
-    transition: transform 0.25s var(--moi-curva),
+    transition: transform 0.25s var(--moi-curva), background-color 0.3s var(--moi-curva),
       right 0.22s var(--moi-curva),
       left 0.38s var(--moi-curva) 0.04s;
   }
   /* In viaggio verso sinistra: il bordo sinistro guida, il destro segue */
   .testata-voci-scia-sinistra {
-    transition: transform 0.25s var(--moi-curva),
+    transition: transform 0.25s var(--moi-curva), background-color 0.3s var(--moi-curva),
       left 0.22s var(--moi-curva),
       right 0.38s var(--moi-curva) 0.04s;
+  }
+  /* UN SOLO BLOCCO COLORATO: mentre la scia viaggia, il giallo fisso della pagina
+     attuale si spegne subito, perché è la scia stessa ad esserne partita */
+  .testata-voci-in-viaggio [aria-current="page"]::before {
+    transform: scaleX(0);
+    transition: none;
+  }
+  /* Consegna dalla scia al giallo fisso: nessuna transizione, il passaggio non si vede */
+  .testata-voci-consegna [aria-current="page"]::before {
+    transition: none;
+  }
+  /* Ritorno: la scia rientra sulla pagina attuale e si colora di giallo prima di lasciarle il posto */
+  .testata-voci-scia.testata-voci-scia-ritorno {
+    background-color: var(--moi-giallo);
+  }
+  /* Piazzamento istantaneo (partenza dal giallo, fine del ritorno): nessuna transizione */
+  .testata-voci-scia.testata-voci-scia-subito {
+    transition: none;
   }
   /* Con la scia attiva le voci non hanno più l'arancio proprio: lo porta la scia */
   .testata-voci-con-scia a:hover,
@@ -2310,12 +2328,12 @@ a.filtro-chip:focus-visible {
   transition: transform 0.4s var(--moi-curva);
 }
 
-/* Mouse sopra o tastiera: il modulo si rimpicciolisce a metà mentre gira di un quarto
+/* Mouse sopra o tastiera: il modulo si rimpicciolisce al 70% mentre gira di un quarto
    (molti moduli sono simmetrici: la sola rotazione non si vedeva); togliendo il mouse
    torna grande con la stessa curva. Premuto: torna intero per mostrare i colori premuti */
 .card-racconto:hover .card-racconto-simbolo,
 .card-racconto:focus-visible .card-racconto-simbolo {
-  transform: scale(0.5) rotate(90deg);
+  transform: scale(0.7) rotate(90deg);
 }
 .card-racconto:active .card-racconto-simbolo {
   transform: scale(1.03);
@@ -2384,7 +2402,7 @@ a.filtro-chip:focus-visible {
   background-color: var(--moi-bianco);
 }
 
-/* Il simbolo del tema: quadrato di 32px che gira di un quarto al passaggio del mouse */
+/* Il simbolo del tema: quadrato di 32px che al passaggio del mouse si rimpicciolisce al 70% e gira di un quarto */
 .card-tema-simbolo {
   width: 32px;
   height: 32px;
@@ -2392,7 +2410,7 @@ a.filtro-chip:focus-visible {
 }
 .card-tema:hover .card-tema-simbolo,
 .card-tema:focus-visible .card-tema-simbolo {
-  transform: scale(0.5) rotate(90deg);
+  transform: scale(0.7) rotate(90deg);
 }
 .card-tema:active .card-tema-simbolo {
   transform: none;
@@ -2424,15 +2442,15 @@ a.filtro-chip:focus-visible {
   }
 }
 
-/* Desktop: simbolo accanto al nome, nome 18/24 allineato in alto con il simbolo */
+/* Desktop: simbolo accanto al nome, nome 18/24 centrato in altezza sul simbolo */
 @media (min-width: 1200px) {
   .card-tema {
-    align-items: flex-start;
+    align-items: center; /* le maiuscole stanno a metà del quadratino */
     gap: 16px;
     padding: 24px 16px;
   }
-  /* La parte alta delle maiuscole tocca il bordo alto del quadratino, anche con 2 righe:
-     text-box toglie lo spazio sopra le maiuscole (nei browser vecchi resta qualche px) */
+  /* text-box toglie lo spazio sopra le maiuscole e sotto la riga di base: si centra solo
+     il corpo delle lettere, così il nome cade esattamente a metà del quadratino */
   .card-tema-nome {
     font-size: 18px;
     text-box: trim-both cap alphabetic;
@@ -3024,14 +3042,9 @@ a.filtro-chip:focus-visible {
    -------------------------------------------------------------------------- */
 
 /* Mentre arriva splash.js (pochi istanti): pagina nascosta, così la Home non lampeggia;
-   fondo bianco (modo chiaro) o bordeaux (sistema in modalità scura), come l'apertura che sta arrivando */
+   fondo bianco come l'apertura chiara che sta arrivando (l'interfaccia del sito è solo chiara) */
 .apertura-in-arrivo body {
   background-color: var(--moi-bianco);
-}
-@media (prefers-color-scheme: dark) {
-  .apertura-in-arrivo body {
-    background-color: var(--moi-bordeaux);
-  }
 }
 .apertura-in-arrivo #page {
   visibility: hidden;
@@ -4340,6 +4353,179 @@ hr, .wp-block-separator { border: 0; height: 48px; opacity: 1;
 @media (max-width: 767px) {
   .template-team > .separatore-moduli { height: 72px; background-size: auto 64px; }
 }
+
+/* PATTERN IN MOVIMENTO · il linguaggio della splash (e del ledwall), non uno slider.
+   I moduli non viaggiano mai: restano nella loro casella e cambiano solo misura e
+   rotazione, con gli SCALINI DEL POSTER (10 → 26 → 55 → 100 %), come il campo che
+   "stampa" il titolo nella splash. 12 principi:
+   - staging: tutto parte solo quando la fascia o il campo è sullo schermo
+   - timing / spacing: scalini netti (step-end), non una scala morbida: è il ritmo del poster
+   - overlapping action: l'ordine non va da sinistra a destra ma segue un "rumore" a chiazze
+     (come patchAt in js/splash.js): gruppi vicini si accendono insieme, il resto dopo
+   - anticipazione: prima dell'arrivo il modulo gira un ottavo all'indietro
+   - squash & stretch + follow through: supera la misura (1.08, -6°) e si assesta
+   - azione secondaria: a riposo una piccola chiazza "respira" (100 → 55 → 26 → 100 %)
+     e ogni tanto un modulo fa il gesto dell'hover (0.7 e un quarto di giro), come il ledwall
+   - appeal / coerenza: stessi moduli, stessa curva var(--moi-curva), stessi scalini del sito
+   JS: js/custom.js, "PATTERN IN MOVIMENTO". Con .movimento-fermo tutto resta fermo e intero. */
+
+/* Fascia con i moduli veri: lo sfondo a immagine lascia il posto alle piastrelle in linea */
+.pattern-vivo {
+  position: relative;
+  overflow: hidden;
+  background-image: none !important; /* vince sulle varianti di sfondo delle fasce (telefono, team) */
+}
+.pattern-piastrelle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: var(--pattern-x, center);
+  align-items: var(--pattern-y, center);
+  pointer-events: none;
+}
+.pattern-piastrelle svg {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+/* Ogni modulo cambia misura e gira attorno al proprio centro */
+.pattern-modulo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pattern-vivo:not(.pattern-entrato) .pattern-modulo {
+  transform: scale(0);
+}
+/* Entrata: scalini del poster, poi un ottavo all'indietro e l'assestamento */
+.pattern-entrato .pattern-modulo {
+  animation: modulo-entra 0.9s both;
+  animation-delay: var(--ritardo, 0s);
+}
+@keyframes modulo-entra {
+  0% { transform: scale(0); animation-timing-function: step-end; }
+  12% { transform: scale(0.1); animation-timing-function: step-end; }
+  26% { transform: scale(0.26); animation-timing-function: step-end; }
+  42% { transform: scale(0.55) rotate(-45deg); animation-timing-function: var(--moi-curva); } /* anticipazione */
+  78% { transform: scale(1.08) rotate(6deg); animation-timing-function: var(--moi-curva); } /* sovraslancio */
+  100% { transform: none; }
+}
+/* A riposo (entrata finita) i moduli stanno fermi: si muovono solo con respiro e gesto */
+.pattern-riposo .pattern-modulo {
+  animation: none;
+}
+/* Respiro (azione secondaria): la chiazza scende a scalini e torna */
+.pattern-entrato .pattern-modulo.pattern-respira {
+  animation: modulo-respira 1.6s step-end both;
+  animation-delay: var(--ritardo-respiro, 0s);
+}
+@keyframes modulo-respira {
+  0% { transform: none; }
+  25% { transform: scale(0.55); }
+  45% { transform: scale(0.26); }
+  65% { transform: scale(0.55); }
+  85%, 100% { transform: none; }
+}
+/* Gesto dell'hover: 0.7 e un quarto di giro, pausa, ritorno */
+.pattern-entrato .pattern-modulo.pattern-gira {
+  animation: modulo-gira 1.1s var(--moi-curva) both;
+}
+@keyframes modulo-gira {
+  0% { transform: none; }
+  12% { transform: scale(1.06) rotate(-8deg); } /* anticipazione */
+  45%, 60% { transform: scale(0.7) rotate(90deg); } /* arrivo e pausa */
+  88% { transform: scale(1.04) rotate(-4deg); } /* follow through */
+  100% { transform: none; }
+}
+
+/* Campi a immagine (copertina, intestazioni, pattern dei team, macchia): caselle del colore
+   del fondo coprono il campo e si ritirano a scalini (100 → 55 → 26 → 10 → 0 %) girando di
+   un quarto, a chiazze: i moduli sotto compaiono come quando la splash stampa il titolo */
+.pattern-velo {
+  position: absolute;
+  display: grid;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0; /* sopra l'immagine, sotto i testi (che hanno z-index 1) */
+}
+.pattern-velo span {
+  background-color: var(--pattern-fondo, var(--moi-bianco));
+  box-shadow: 0 0 0 1px var(--pattern-fondo, var(--moi-bianco)); /* niente fessure tra le caselle */
+  transform-origin: center;
+}
+.pattern-velo-via span {
+  animation: casella-esce 0.8s both;
+  animation-delay: var(--ritardo, 0s);
+}
+@keyframes casella-esce {
+  0% { transform: none; animation-timing-function: var(--moi-curva); }
+  18% { transform: scale(1.06) rotate(-8deg); animation-timing-function: step-end; } /* anticipazione */
+  40% { transform: scale(0.55) rotate(45deg); animation-timing-function: step-end; }
+  60% { transform: scale(0.26) rotate(90deg); animation-timing-function: step-end; }
+  80% { transform: scale(0.1) rotate(90deg); animation-timing-function: step-end; }
+  100% { transform: scale(0); }
+}
+
+/* TITOLO STAMPATO (copertina della Home): come nella splash, sopra ogni riga passa un'onda di
+   moduli veri (i simboli dei temi) che crescono a scalini e si ritirano, mentre sotto compaiono
+   le lettere. Riga dopo riga: titolo, "Intensive workshop", date. Il testo resta sempre nel
+   codice (alt e testo veri): l'effetto è solo uno strato decorativo aria-hidden. */
+/* La riga contiene il testo e il campo dei simboli: il campo copre solo il testo */
+.stampa-riga {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+.home-copertina-titolo .stampa-riga {
+  display: block; /* il disegno del titolo occupa tutta la colonna */
+}
+.stampa-attesa .stampa-testo {
+  opacity: 0;
+}
+/* Le lettere si scoprono da sinistra seguendo l'onda (maschera morbida, mai una tendina netta) */
+.stampa-via .stampa-testo {
+  display: block;
+  animation: stampa-lettere var(--durata-testo, 0.9s) var(--moi-curva) both;
+  animation-delay: var(--ritardo-testo, 0s);
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+}
+@keyframes stampa-lettere {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+.stampa-campo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.stampa-campo span {
+  background: center / 100% 100% no-repeat;
+  transform: scale(0);
+}
+.stampa-via .stampa-campo span {
+  animation: stampa-casella 1.1s step-end both;
+  animation-delay: var(--ritardo, 0s);
+}
+@keyframes stampa-casella {
+  0% { transform: scale(0); }
+  8% { transform: scale(0.1); }
+  16% { transform: scale(0.26); }
+  26% { transform: scale(0.55); }
+  36%, 56% { transform: scale(1); }
+  64% { transform: scale(0.55); }
+  72% { transform: scale(0.26); }
+  80% { transform: scale(0.1); }
+  88%, 100% { transform: scale(0); }
+}
+/* Movimento fermo (anche premuto a metà): testo intero, niente strati */
+.movimento-fermo .stampa-attesa .stampa-testo { opacity: 1; }
+.movimento-fermo .stampa-campo,
+.movimento-fermo .pattern-velo { display: none; }
+.movimento-fermo .pattern-modulo { transform: none !important; }
 
 /* In parole nostre: rosa chiaro dell’identità, testo bordeaux. */
 .template-team [aria-labelledby="parole-titolo"] {

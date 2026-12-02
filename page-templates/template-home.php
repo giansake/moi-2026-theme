@@ -117,11 +117,8 @@ $testi_apertura = array(
 
 	<?php
 	/*
-	 * GIORNO PER GIORNO: cinque card, una per giorno del workshop.
-	 * Telefono e tablet: le card scorrono in orizzontale con il dito.
-	 * Desktop (da 1200px): le cinque card stanno affiancate.
-	 * Ogni card dice il giorno e la data; non è un link: non c'è ancora un elenco per giorno,
-	 * e cinque link uguali verso lo stesso archivio sarebbero una promessa falsa.
+	 * Calendario compatto: i giorni sono informativi finché non esiste una
+	 * classificazione dei racconti per giornata. Nessun collegamento fittizio.
 	 */
 	$giorni = array(
 		__( 'Lunedì', 'moi' )    => __( '30 nov', 'moi' ),
@@ -131,20 +128,13 @@ $testi_apertura = array(
 		__( 'Venerdì', 'moi' )   => __( '4 dic', 'moi' ),
 	);
 	?>
-	<section class="home-sezione home-giorni">
-		<h2 class="visually-hidden"><?php esc_html_e( 'Giorno per giorno', 'moi' ); ?></h2>
+	<section class="home-sezione home-giorni home-giorni-compatta" aria-labelledby="home-giorni-titolo">
+		<h2 class="home-sezione-titolo" id="home-giorni-titolo"><?php esc_html_e( 'Cinque giorni di workshop', 'moi' ); ?></h2>
 
-		<ul class="home-giorni-lista list-unstyled d-flex">
-			<?php $numero = 0; ?>
+		<ul class="home-giorni-lista list-unstyled">
 			<?php foreach ( $giorni as $giorno => $data ) : ?>
-				<?php $numero++; ?>
 				<li class="home-giorni-voce flex-shrink-0">
 					<div class="card-giorno d-block position-relative overflow-hidden">
-
-						<?php // Il pattern del giorno: giorno-1.svg ... giorno-5.svg, solo decorazione ?>
-						<img class="card-giorno-pattern position-absolute top-0 start-0"
-							src="<?php echo esc_url( $cartella_img . '/giorno-' . $numero . '.svg' ); ?>"
-							alt="" width="248" height="288" loading="lazy">
 
 						<h3 class="card-giorno-nome d-block position-relative m-0"><?php echo esc_html( $giorno ); ?></h3>
 						<p class="card-giorno-data d-block position-relative mb-0"><?php echo esc_html( $data ); ?></p>
@@ -154,6 +144,8 @@ $testi_apertura = array(
 			<?php endforeach; ?>
 		</ul>
 	</section>
+
+	<div class="separatore-moduli" aria-hidden="true"></div>
 
 	<?php
 	/*
