@@ -1641,12 +1641,8 @@ a.filtro-chip:focus-visible {
     padding: 0 48px 64px;
   }
 
-  /* Pannello chiuso o pagina del tema: quattro card per riga invece di tre */
-  .archivio[data-filtri="chiuso"] .archivio-griglia > *,
-  .archivio[data-filtri="nessuno"] .archivio-griglia > * {
-    flex: 0 0 auto;
-    width: 25%;
-  }
+  /* Pannello chiuso o pagina del tema: la griglia (auto-fill, in fondo al file) mette da sola
+     più card per riga; la larghezza la decide la colonna, non un 25% (che le stringeva) */
 
   /* Fascia del tema: 12 righe, 288px come in Figma */
   .tema-testata {
@@ -6454,10 +6450,16 @@ html[data-tema="scuro"] .campo-ricerca-testo::-webkit-search-cancel-button {
  .card-team-simbolo { width: 88px; height: 88px; }
 }
 
-/* TEMA SCURO · PANNELLO FILTRI: nel chiaro è una superficie neutra (grigio su bianco) che si stacca
-   senza prevalere; in scuro il bordeaux su bordeaux si perdeva. Stesso principio in colori scuri:
-   un arancio bruciato #8a3a12, parente dell'arancio del brand, diverso dal fondo per tinta ma
-   scuro quanto basta per non prevalere sulle card (testo chiaro 7.2:1) */
+/* TEMA SCURO · PANNELLO FILTRI: nel chiaro è un grigio neutro, un gradino sotto il bianco,
+   che si stacca senza prevalere. In scuro lo stesso principio: un gradino sotto il fondo,
+   il bordeaux profondo #3d0d10 (l'incavo del tema scuro), sia nel pannello sia nella colonna
+   che lo accompagna fino in fondo. Niente arancio: prevaleva sulle card */
 html[data-tema="scuro"] .archivio-filtri {
-  background-color: #8a3a12;
+  background-color: var(--moi-bordeaux-profondo);
+}
+@media (min-width: 1200px) {
+  html[data-tema="scuro"] .archivio[data-filtri="auto"],
+  html[data-tema="scuro"] .archivio[data-filtri="aperto"] {
+    background: linear-gradient(to right, var(--moi-bordeaux-profondo) 456px, transparent 456px);
+  }
 }
