@@ -902,3 +902,5 @@ Il contenuto esteso della pagina WordPress è conservato anche in `docs/testi/il
 ## 35. Il progetto: icone fatte apposta per le tre idee (2 dicembre 2026)
 
 Al posto dei collage di moduli, tre icone su misura con lo stesso linguaggio di quelle dei team (quadrato 96px, griglia 8×8 da 12px, colori del brand): `idea-icona-osservare` verde acqua, una lente che ingrandisce un dettaglio giallo · `idea-icona-immaginare` rosa, una nuvola con un'idea magenta al centro · `idea-icona-forma` corallo, pezzi giallo, bordeaux, arancio e verde acqua che si incastrano in un blocco.
+
+**Il progetto (2 dicembre 2026):** tolto l'indice della pagina (Il tema · Il «come se» · Dieci temi · Racconti) sotto l'apertura: la pagina è corta e si legge scorrendo.

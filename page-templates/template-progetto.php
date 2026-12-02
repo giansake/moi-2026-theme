@@ -7,7 +7,7 @@
  * (mobile, tablet, desktop, chiaro e DARK BORDEAUX). Dall'alto:
  *   1. Apertura bordeaux: occhiello, titolo del tema dell'edizione (H1), frase, quattro etichette,
  *      MOI fatto di moduli (decorazione: striscia su telefono e tablet, a destra su desktop)
- *   2. Indice della pagina: link alle sezioni
+ *   (indice della pagina tolto il 2 dicembre 2026)
  *   3. Il tema in breve (bianco): tre idee in tre riquadri verde acqua
  *   4. Il «come se» (rosa): titolo, citazione con attribuzione, scena introduttiva e
  *      "Esplora il «come se»", che apre il testo completo della pagina (the_content) senza JavaScript (<details>)
@@ -83,16 +83,6 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 				alt="" width="390" height="72">
 		</picture>
 	</section>
-
-	<?php // 2. INDICE DELLA PAGINA: link alle sezioni con un id (ancore) ?>
-	<nav class="pagina-indice" aria-label="<?php esc_attr_e( 'In questa pagina', 'moi' ); ?>">
-		<ul class="pagina-indice-voci list-unstyled d-flex flex-wrap mb-0">
-			<li><a href="#tema"><?php esc_html_e( 'Il tema', 'moi' ); ?></a></li>
-			<li><a href="#testo"><?php esc_html_e( 'Il «come se»', 'moi' ); ?></a></li>
-			<li><a href="#temi"><?php esc_html_e( 'Dieci temi', 'moi' ); ?></a></li>
-			<li><a href="#racconti"><?php esc_html_e( 'Racconti', 'moi' ); ?></a></li>
-		</ul>
-	</nav>
 
 	<?php // 3. IL TEMA IN BREVE: tre riquadri verde acqua (uno sotto l'altro, da desktop tre colonne) ?>
 	<section class="pagina-sezione" id="tema" aria-labelledby="tema-titolo">
