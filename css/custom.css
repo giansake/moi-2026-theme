@@ -1274,6 +1274,62 @@ a.filtro-chip:focus-visible {
 }
 
 
+/* ---- PAGINAZIONE (the_posts_pagination di WordPress) ---- */
+
+/* Riga di caselle quadrate come i moduli del poster, 8px tra loro, allineata a sinistra come la griglia, 48px sopra */
+.pagination .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 48px;
+}
+/* Ogni numero: casella 44×44 (facile da toccare), bordo bordeaux 1px, angoli 8px, 16/24 grassetto */
+.pagination .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--moi-bordeaux);
+  border-radius: 8px;
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-decoration: none;
+}
+/* Pagina in cui sei: casella piena bordeaux, numero bianco */
+.pagination .page-numbers.current {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+/* I puntini non sono un link: niente bordo */
+.pagination .page-numbers.dots {
+  min-width: 24px;
+  padding: 0;
+  border-color: transparent;
+  background-color: transparent;
+}
+/* Mouse sopra: solo sottolineato, il colore resta bordeaux (mai il blu di Bootstrap) */
+.pagination a.page-numbers:hover {
+  color: var(--moi-bordeaux);
+  text-decoration: underline;
+}
+/* Premuto: giallo, testo bordeaux vero (anche in scuro) */
+.pagination a.page-numbers:active {
+  border-color: var(--moi-giallo);
+  background-color: var(--moi-giallo);
+  color: #561317;
+}
+/* Tastiera: contorno bordeaux di 3px, staccato di 2px */
+.pagination a.page-numbers:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+
 /* ---- "TOGLI I FILTRI" ---- */
 
 /* Link 14/20 grassetto, sempre sottolineato e scuro, alto 44px (facile da toccare);
