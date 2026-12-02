@@ -1274,6 +1274,31 @@ a.filtro-chip:focus-visible {
 }
 
 
+/* ---- "VAI AL CONTENUTO" (primo link, per chi usa la tastiera) ---- */
+
+/* Nascosto finché non arriva il focus; poi compare SOPRA l'header (non lo spinge giù),
+   in alto a sinistra, come un bottone MOI: giallo, testo bordeaux vero, 44px, angoli 8 */
+.skip-link.visually-hidden-focusable:focus {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background-color: var(--moi-giallo);
+  color: #561317;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  outline: 3px solid #561317;
+  outline-offset: 2px;
+}
+
+
 /* ---- PAGINAZIONE (the_posts_pagination di WordPress) ---- */
 
 /* Riga di caselle quadrate come i moduli del poster, 8px tra loro, allineata a sinistra come la griglia, 48px sopra */
@@ -1770,6 +1795,67 @@ a.filtro-chip:focus-visible {
 .articolo-testo a {
   color: var(--moi-bordeaux);
   text-decoration: underline;
+}
+
+/* L'ATTACCO: il primo paragrafo un gradino più grande (20/30 sul telefono, 24/36 da tablet),
+   la prima frase in grassetto 700: l'occhio ha subito un punto da cui partire */
+.articolo-testo .articolo-attacco {
+  font-size: 20px;
+  line-height: 30px;
+}
+/* Grassetto nel testo (attacco e parole messe in evidenza dalla redazione): 700, bordeaux */
+.articolo-testo strong {
+  font-weight: 700;
+  color: var(--moi-bordeaux);
+}
+
+/* COPPIA DI FOTO nel testo: due colonne uguali anche sul telefono (8px tra loro, 16px da tablet),
+   32px sopra e sotto; foto 4:5 ritagliate al centro, angoli 8px come le card */
+.articolo-coppia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+.articolo-coppia-immagine {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Testa della pellicola: etichetta 14/20 grassetto maiuscola, con un modulo giallo
+   di 12px davanti (come i moduli del poster), 16px sotto */
+.articolo-slider-testa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.articolo-slider-testa::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--moi-giallo);
+}
+
+/* Da tablet: attacco 24/36, coppia di foto più staccata (16px tra loro, 48px sopra e sotto) */
+@media (min-width: 768px) {
+  .articolo-testo .articolo-attacco {
+    font-size: 24px;
+    line-height: 36px;
+  }
+  .articolo-coppia {
+    gap: 16px;
+    margin-top: 48px;
+    margin-bottom: 48px;
+  }
 }
 
 /* Elenchi puntati e numerati: rientro di 24px, 20px sotto */
@@ -2533,17 +2619,22 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   scroll-snap-align: start;
 }
 
-/* La card del giorno: bianca, alta 288px, testi a 24px dal bordo */
+/* La card del giorno: riquadro rosa tenue con angoli 8px (si stacca dal fondo bianco),
+   alta 288px, testi a 24px dal bordo */
 .card-giorno {
   height: 288px;
   padding: 24px;
-  background-color: var(--moi-bianco);
+  border-radius: 8px;
+  background-color: var(--moi-tenue);
 }
 
-/* Il pattern riempie la card dietro ai testi (la card non è un link: niente animazione) */
+/* Il pattern occupa la metà bassa della card, sotto i testi, appoggiato al fondo
+   (la card non è un link: niente animazione) */
 .card-giorno-pattern {
   width: 100%;
-  height: 100%;
+  height: 55%;
+  object-fit: cover;
+  object-position: left bottom;
 }
 
 /* Il nome del giorno: 36px, grassetto */
@@ -2580,10 +2671,6 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   .home-giorni-voce {
     width: auto;
     flex: 1 1 0;
-  }
-  .card-giorno-pattern {
-    object-fit: cover;
-    object-position: left top;
   }
 }
 
@@ -3670,17 +3757,13 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tema e mese accanto all'anno: tema 18/24, mese 18/24 grassetto */
+/* Il tema accanto all'anno: 18/24 */
 .archivio-edizione-testi {
   flex: 1 1 auto;
 }
-.archivio-tema,
-.archivio-mese {
+.archivio-tema {
   font-size: 18px;
   line-height: 24px;
-}
-.archivio-mese {
-  font-weight: 700;
 }
 
 /* L'edizione in corso: riquadro bordeaux con testo chiaro, angoli di 8px, 24px dentro.
@@ -3920,9 +4003,8 @@ html[data-tema="scuro"] .archivio-racconti-bottone:active {
     font-size: 40px;
     line-height: 48px;
   }
-  /* Tema e mese 22/32 */
-  .archivio-tema,
-  .archivio-mese {
+  /* Il tema 22/32 */
+  .archivio-tema {
     font-size: 22px;
     line-height: 32px;
   }

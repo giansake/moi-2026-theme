@@ -775,3 +775,19 @@ Nella ricerca (`archive-workshop.php`, `the_posts_pagination()`) i numeri di pag
 | Tastiera | contorno bordeaux 3px, staccato 2px |
 
 Riga allineata a sinistra come la griglia delle card, 8px tra le caselle, 48px sopra. In scuro i colori si invertono da soli con le variabili.
+
+## 25. Articolo più ricco, Date, «Vai al contenuto» (2 dicembre 2026)
+
+**Articolo** (`single-workshop.php`), in ordine: lettura · **attacco** · paragrafo · fascia di moduli · paragrafo · foto 16:9 · paragrafo · **coppia di foto** · paragrafi · **pellicola** · ultimo paragrafo · video · docenti · crediti.
+- **Attacco:** primo paragrafo 20/30 (24/36 da tablet), prima frase in grassetto 700 bordeaux; se il paragrafo è una frase sola, grassetto fino alla prima virgola.
+- **Grassetto nel testo** (`strong`): 700 bordeaux, per le parole che la redazione vuole far risaltare.
+- **Coppia di foto:** con 4 foto o più, le prime due escono dalla pellicola e stanno affiancate nel testo (4:5, angoli 8, 8px tra loro sul telefono, 16px da tablet, 32/48px sopra e sotto).
+- **Pellicola:** non chiude più la pagina; ha la testa «DAL WORKSHOP · N FOTO» (14/20 maiuscolo, modulo giallo 12px davanti) e dopo di lei l'ultimo paragrafo chiude il racconto.
+
+**Home · Giorno per giorno:** card in riquadro `--moi-tenue` con angoli 8px; il pattern del giorno occupa il 55% basso della card, appoggiato al fondo.
+
+**Archivio:** tolto «luglio 2019» (e il campo mese): ogni edizione ha solo anno, tema e link.
+
+**«Vai al contenuto»:** nascosto finché non arriva il focus da tastiera, poi compare fisso in alto a sinistra sopra l'header (non lo spinge giù): giallo, testo `#561317`, 44px, angoli 8, contorno 3px.
+
+**Regola:** ogni elemento che WordPress o l'accessibilità aggiungono (paginazione, skip link, focus, stati vuoti) si disegna nello stile MOI in tutti gli stati, chiaro e scuro, e va anche nei prototipi, nel DS e UI kit Figma e nel deck.

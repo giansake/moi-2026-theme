@@ -104,6 +104,33 @@ $ordine_temi = array(
 		$prima   = array_slice( $blocchi, 0, 2 );
 		$mezzo   = array_slice( $blocchi, 2, 1 );
 		$dopo    = array_slice( $blocchi, 3 );
+
+		// L'ATTACCO: il primo paragrafo è più grande e la sua prima frase in grassetto,
+		// come nelle riviste (un appiglio per l'occhio: si capisce subito di cosa parla)
+		if ( $prima && 0 === strpos( $prima[0], '<p>' ) ) {
+			$prima[0] = preg_replace( '/^<p>(.+?[.!?»])(\s)/u', '<p class="articolo-attacco"><strong>$1</strong>$2', $prima[0], 1, $fatto );
+			// Paragrafo di una frase sola: in grassetto fino alla prima virgola (se arriva presto)
+			if ( ! $fatto ) {
+				$prima[0] = preg_replace( '/^<p>([^,<]{8,60},)/u', '<p class="articolo-attacco"><strong>$1</strong>', $prima[0], 1, $fatto );
+			}
+			if ( ! $fatto ) {
+				$prima[0] = preg_replace( '/^<p>/', '<p class="articolo-attacco">', $prima[0] );
+			}
+		}
+
+		// FOTO NEL TESTO: con 4 foto o più, le prime due escono dalla pellicola e stanno
+		// affiancate dentro il racconto; la pellicola tiene le altre
+		$coppia = ( is_array( $galleria ) && count( $galleria ) >= 4 ) ? array_slice( $galleria, 0, 2 ) : array();
+		if ( $coppia ) {
+			$galleria = array_slice( $galleria, 2 );
+		}
+
+		// Il resto del testo in tre parti: un blocco, la coppia di foto, i blocchi centrali,
+		// la pellicola, l'ultimo blocco (il racconto si chiude dopo le foto)
+		$dopo_a = array_slice( $dopo, 0, 1 );
+		$resto  = array_slice( $dopo, 1 );
+		$ultimo = $resto ? array_slice( $resto, -1 ) : array();
+		$dopo_b = $ultimo ? array_slice( $resto, 0, -1 ) : $resto;
 		?>
 
 		<article class="articolo-pagina">
@@ -217,8 +244,26 @@ $ordine_temi = array(
 					</figure>
 				<?php endif; ?>
 
-				<?php if ( $dopo ) : ?>
-					<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( implode( "\n", $dopo ) ); ?></div>
+				<?php if ( $dopo_a ) : ?>
+					<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( implode( "\n", $dopo_a ) ); ?></div>
+				<?php endif; ?>
+
+				<?php // COPPIA DI FOTO: due foto affiancate dentro il testo (una sotto l'altra sul telefono), ognuna con la sua didascalia ?>
+				<?php if ( $coppia ) : ?>
+					<div class="articolo-coppia articolo-larga">
+						<?php foreach ( $coppia as $immagine ) : ?>
+							<figure class="articolo-coppia-foto m-0">
+								<?php echo wp_get_attachment_image( $immagine['ID'], 'large', false, array( 'class' => 'articolo-coppia-immagine d-block w-100', 'sizes' => '(min-width: 768px) 420px, 100vw', 'loading' => 'lazy' ) ); ?>
+								<?php if ( $immagine['caption'] ) : ?>
+									<figcaption class="articolo-didascalia"><?php echo esc_html( $immagine['caption'] ); ?></figcaption>
+								<?php endif; ?>
+							</figure>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( $dopo_b ) : ?>
+					<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( implode( "\n", $dopo_b ) ); ?></div>
 				<?php endif; ?>
 
 				<?php
@@ -250,6 +295,11 @@ $ordine_temi = array(
 					<section class="articolo-slider articolo-larga" style="<?php echo esc_attr( $proporzioni ); ?>"
 						aria-roledescription="<?php esc_attr_e( 'carosello', 'moi' ); ?>"
 						aria-label="<?php echo esc_attr( sprintf( /* translators: %d: numero di foto */ _n( 'Foto del workshop, %d immagine', 'Foto del workshop, %d immagini', $quante, 'moi' ), $quante ) ); ?>">
+
+						<?php // Testa della pellicola: un'etichetta con quante foto, allineata alla colonna del testo ?>
+						<p class="articolo-slider-testa articolo-colonna" aria-hidden="true">
+							<?php echo esc_html( sprintf( /* translators: %d: numero di foto */ __( 'Dal workshop · %d foto', 'moi' ), $quante ) ); ?>
+						</p>
 
 						<ul class="articolo-slider-pista list-unstyled d-flex m-0">
 							<?php foreach ( $galleria as $numero => $immagine ) : ?>
@@ -298,6 +348,11 @@ $ordine_temi = array(
 							<?php esc_html_e( 'Scorri le foto · seleziona una foto per ingrandirla', 'moi' ); ?>
 						</p>
 					</section>
+				<?php endif; ?>
+
+				<?php // L'ultimo blocco chiude il racconto dopo la pellicola ?>
+				<?php if ( $ultimo ) : ?>
+					<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( implode( "\n", $ultimo ) ); ?></div>
 				<?php endif; ?>
 
 				<?php

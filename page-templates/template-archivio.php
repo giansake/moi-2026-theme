@@ -7,7 +7,7 @@
  * «05 · ARCHIVIO · desktop» e «06 · Archivio delle edizioni» (chiaro e DARK BORDEAUX). Dall'alto:
  *   1. Apertura bordeaux: occhiello, titolo H1 "Archivio" e la legenda delle icone
  *   2. Edizione in corso (riquadro bordeaux): anno, tema, date e "Vai all'edizione" (pagina Il progetto)
- *   3. Le edizioni passate, dalla più recente: anno, tema (e mese, se serve) e il link al sito di quell'anno
+ *   3. Le edizioni passate, dalla più recente: anno, tema e il link al sito di quell'anno
  *      (il 2025 ha due siti, Milano e Roma)
  *   4. Fascia rosa: "I racconti di quest'anno sono nella pagina Racconti" con il bottone
  * Tema scuro: l'elenco resta su un pannello bianco, apertura e fascia sono bordeaux.
@@ -34,25 +34,24 @@ $icona_interno = file_get_contents( $cartella_img . '/icona-link-interno.svg' );
 $icona_corso   = file_get_contents( $cartella_img . '/icona-in-corso.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 $bollino       = file_get_contents( $cartella_img . '/bollino-citta.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 
-// Le edizioni passate, dalla più recente. 'mese' solo se l'edizione non era a fine anno.
+// Le edizioni passate, dalla più recente.
 // 'siti': uno per città; 'citta' vuota = un solo sito ("Apri il sito")
 $edizioni = array(
 	array(
 		'anno' => '2025',
-		'mese' => '',
 		'tema' => 'Between what is and what could be',
 		'siti' => array(
 			array( 'citta' => __( 'Milano', 'moi' ), 'colore' => 'arancio', 'url' => 'https://workshop.naba.it/milano/' ),
 			array( 'citta' => __( 'Roma', 'moi' ), 'colore' => 'verde-acqua', 'url' => 'https://workshop.naba.it/roma/' ),
 		),
 	),
-	array( 'anno' => '2024', 'mese' => '', 'tema' => __( 'Le intelligenze multiple', 'moi' ), 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2024/' ) ) ),
-	array( 'anno' => '2023', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2023/' ) ) ),
-	array( 'anno' => '2022', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2022/' ) ) ),
-	array( 'anno' => '2021', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2021/' ) ) ),
-	array( 'anno' => '2020', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2020/' ) ) ),
-	array( 'anno' => '2019', 'mese' => __( 'luglio 2019', 'moi' ), 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/luglio2019/' ) ) ),
-	array( 'anno' => '2018', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2018/' ) ) ),
+	array( 'anno' => '2024', 'tema' => __( 'Le intelligenze multiple', 'moi' ), 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2024/' ) ) ),
+	array( 'anno' => '2023', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2023/' ) ) ),
+	array( 'anno' => '2022', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2022/' ) ) ),
+	array( 'anno' => '2021', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2021/' ) ) ),
+	array( 'anno' => '2020', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2020/' ) ) ),
+	array( 'anno' => '2019', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/luglio2019/' ) ) ),
+	array( 'anno' => '2018', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2018/' ) ) ),
 );
 
 // L'edizione in corso porta alla pagina Il progetto (se non c'è, alla Home)
@@ -105,9 +104,6 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 				<li class="archivio-edizione d-flex flex-column flex-md-row align-items-md-center">
 					<p class="archivio-anno mb-0"><?php echo esc_html( $edizione['anno'] ); ?></p>
 					<div class="archivio-edizione-testi">
-						<?php if ( $edizione['mese'] ) : ?>
-							<p class="archivio-mese mb-0"><?php echo esc_html( $edizione['mese'] ); ?></p>
-						<?php endif; ?>
 						<?php if ( $edizione['tema'] ) : ?>
 							<p class="archivio-tema mb-0"><?php echo esc_html( $edizione['tema'] ); ?></p>
 						<?php endif; ?>

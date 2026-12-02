@@ -143,7 +143,7 @@ $testi_apertura = array(
 					<div class="card-giorno d-block position-relative overflow-hidden">
 
 						<?php // Il pattern del giorno: giorno-1.svg ... giorno-5.svg, solo decorazione ?>
-						<img class="card-giorno-pattern position-absolute top-0 start-0"
+						<img class="card-giorno-pattern position-absolute bottom-0 start-0"
 							src="<?php echo esc_url( $cartella_img . '/giorno-' . $numero . '.svg' ); ?>"
 							alt="" width="248" height="288" loading="lazy">
 
