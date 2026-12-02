@@ -41,7 +41,8 @@
    Non si riscrive ogni componente: si scambiano i colori base. Il fondo (--moi-bianco)
    diventa bordeaux e il testo (--moi-bordeaux, --moi-inchiostro) diventa rosa chiarissimo,
    così tutto ciò che era "bordeaux su bianco" diventa "chiaro su bordeaux".
-   --moi-sabbia diventa un bordeaux più scuro per le sezioni in evidenza.
+   --moi-sabbia diventa il verde acqua profondo: il secondo colore del tema scuro, complementare
+   al bordeaux, per le sezioni in evidenza (testo chiaro 10.9:1).
    color-scheme: dark = barre di scorrimento e campi dei moduli del browser in versione scura. */
 html[data-tema="scuro"] {
   --moi-bordeaux: #f9f1f2;
@@ -49,7 +50,7 @@ html[data-tema="scuro"] {
   --moi-inchiostro-60: #e3cdd0;
   --moi-bianco: #561317;
   --moi-grigio-chiaro: rgba(249, 241, 242, 0.24);
-  --moi-sabbia: var(--moi-bordeaux-profondo);
+  --moi-sabbia: #0e3f3b;
   --bs-body-bg: #561317;
   --bs-body-color: #f9f1f2;
   color-scheme: dark;
@@ -3495,17 +3496,26 @@ a.card-team:is(:hover, :active) {
 
 /* ---- IL PROGETTO: tre idee, testo, temi, racconti ---- */
 
-/* Il riquadro dell'idea: verde acqua, angoli di 8px, 24px dentro; testo bordeaux
-   (#561317 su verde acqua 5.4:1), uguale anche nel tema scuro */
+/* Il riquadro dell'idea: fondo tenue (in scuro una superficie bordeaux), angoli 8px, 24px dentro.
+   Il verde acqua resta solo nel quadratino del numero: un accento, non tre blocchi che gridano */
 .edizione-idea {
   padding: 24px;
   border-radius: 8px;
-  background-color: var(--moi-verde-acqua);
-  color: #561317;
+  background-color: var(--moi-tenue);
+  color: var(--moi-bordeaux);
 }
 
-/* Il numero dell'idea "01": 24/32 extra grassetto, 16px sopra il titolo */
+/* Il numero "01": quadratino verde acqua 48px, angoli 8, 24/32 extra grassetto #561317 (5.4:1),
+   uguale nei due temi; 16px sotto */
 .edizione-idea-numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: var(--moi-verde-acqua);
+  color: #561317;
   font-size: 24px;
   font-weight: 800;
   line-height: 32px;
@@ -3527,13 +3537,13 @@ a.card-team:is(:hover, :active) {
 }
 
 /* Sezione rosa (Figma color/sfondo/editoriale): testo bordeaux 7.4:1;
-   nel tema scuro la sezione prende il bordeaux della pagina (--moi-bianco scambiato) */
+   nel tema scuro diventa il rosa scuro (--moi-rosa #712d46), testo chiaro 8.6:1 */
 .pagina-sezione-rosa {
   background-color: var(--moi-rosa-editoriale);
   color: var(--moi-bordeaux);
 }
 html[data-tema="scuro"] .pagina-sezione-rosa {
-  background-color: var(--moi-bianco);
+  background-color: var(--moi-rosa);
 }
 
 /* La citazione: barra chiara di 4px a sinistra, 20px di rientro, 24px sopra e sotto */
@@ -6325,3 +6335,22 @@ html[data-tema="scuro"] .bottone-pieno {
 
 /* La barra aperta lascia uscire i suggerimenti dal bordo dell’header desktop. */
 .testata-ricerca.testata-ricerca-aperta { overflow: visible; }
+
+/* Reportage integrato nel racconto: allineamento e ritmo condivisi con il testo. */
+.articolo-corpo .articolo-slider {
+  width: 100%;
+  max-width: 680px;
+  margin: 32px auto;
+  --altezza: min(calc((100cqw - 24px) / var(--rapporto-max)), 380px, 55svh);
+}
+.articolo-slider-pista {
+  padding-left: 0;
+  padding-right: max(0px, calc(100cqw - var(--altezza) * var(--ultimo)));
+}
+.articolo-slider-voce { scroll-snap-align: start; }
+.articolo-corpo .articolo-slider > .articolo-colonna { padding-inline: 0; }
+.articolo-corpo .articolo-coppia { margin-block: 32px; align-items: start; }
+.articolo-coppia-immagine { aspect-ratio: auto; height: auto; object-fit: contain; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .articolo-slider-pista { scroll-behavior: auto; }
+}

@@ -826,3 +826,9 @@ La sezione Contatti diceva «scrivici sui canali social» ma non li mostrava, e 
 **Card team:** mai arancio. Mouse sopra: nome sottolineato, simbolo che si rimpicciolisce e gira (`scale(.8) rotate(90deg)`, 0.4s). Premuta: gialla, testo #561317, simbolo fermo. Uguale in chiaro e in scuro.
 
 **Suggerimenti di ricerca:** tolta la barra a sinistra e la riga sotto ogni voce; la voce scelta è un blocco giallo con angoli 8px, 4px tra le voci.
+
+## 31. Tema scuro: il verde acqua profondo al posto della sabbia; Il progetto ricolorato (2 dicembre 2026)
+
+**Secondo colore del tema scuro:** dove nel chiaro c'è la sabbia (`--moi-sabbia`: temi in Home e Il progetto, sezioni in evidenza, riquadri della Redazione, nessun risultato), nel tema scuro ora c'è il **verde acqua profondo #0e3f3b**, non più un bordeaux appena più scuro che non si distingueva. È il verde acqua del brand portato al buio, complementare al bordeaux: testo chiaro #f9f1f2 a 10.9:1, card bordeaux #6b1f24 sopra ben staccate.
+
+**Il progetto:** un solo colore forte per sezione. Le tre idee non sono più blocchi verde acqua pieni: fondo tenue (in scuro superficie bordeaux) con il numero in un quadratino verde acqua 48px. «Il testo» resta rosa; in scuro diventa il rosa scuro #712d46 (prima spariva nel fondo). Temi su sabbia (in scuro verde acqua profondo). Sequenza scura: bordeaux → bordeaux → rosa scuro → verde acqua profondo → bordeaux.
