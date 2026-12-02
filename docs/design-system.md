@@ -836,3 +836,36 @@ La sezione Contatti diceva «scrivici sui canali social» ma non li mostrava, e 
 **Correzione (2 dicembre 2026):** il verde acqua profondo accanto al bordeaux ricordava il Natale. Nel tema scuro la sabbia diventa invece la **sabbia di notte #3f2e2a**: la stessa sabbia portata al buio, un marrone caldo e neutro. Si stacca dal fondo bordeaux per tono e saturazione, senza fargli concorrenza; testo chiaro 12.7:1. Il verde acqua resta solo come accento (quadratini dei numeri di Il progetto). Sequenza scura di Il progetto: bordeaux → rosa scuro → sabbia di notte → bordeaux.
 
 **Scelta definitiva (2 dicembre 2026):** né verde (con il bordeaux faceva Natale) né marrone. Nel tema scuro la sabbia diventa il **corallo #ef5457**, il colore di «Corpi, suoni, spazi»: è nella palette ed è caldo come il bordeaux. Sul corallo il testo è bordeaux profondo #3d0d10 (5.4:1; il chiaro arriverebbe solo a 3.2:1). Le card sopra (temi, racconti, team) restano superfici bordeaux #6b1f24 con testo chiaro. Regola in `custom.css`: «TEMA SCURO · SEZIONI CORALLO».
+
+
+## Revisione del 2 dicembre 2026 · illustrazioni e navigazione
+
+Archivio: la legenda iniziale è sostituita dal campo modulare delle altre aperture, con la stessa animazione e gli stessi controlli per fermare il movimento. Le annate entrano in 900 ms, distanziate di 110 ms; i contenuti interni in 750 ms con un ulteriore ritardo di 80 ms. La riga 2026 è bianca a riposo e si colora di bordeaux al passaggio del mouse o al focus, come le altre annate. Il focus dei link è giallo sulla riga attiva.
+
+Redazione: rimosso l’indice interno. Il progetto e Come lavoriamo: i tre numeri decorativi sono sostituiti da campi quadrati composti con i moduli dell’identità. Le etichette testuali restano presenti e le immagini sono decorative (`alt=""`). I cinque giorni informativi sono rimossi dalla home, raggiunta dalla voce Temi; il resto della home è invariato.
+
+### Linguaggio dei sei campi dei team
+
+| Team | Composizione | Relazione con il lavoro |
+|---|---|---|
+| Copy | Sequenza orizzontale di tre moduli diversi | Collegare parole e passaggi del racconto |
+| Social | Centro e quattro punti periferici | Diffusione e scambio |
+| Media | Quattro cornici attorno a un centro | Selezione e inquadratura |
+| Motion | Ripetizione lungo una diagonale | Ritmo e trasformazione |
+| Web | Moduli connessi su due assi | Relazioni tra contenuti |
+| Supervisori | Quattro gruppi verso un centro comune | Coordinamento dei contributi |
+
+Sorgenti: `img/team-modulo-*.svg`, ottenuti componendo i moduli esistenti, senza simboli letterali di strumenti. Dimensioni: 112 px sulle card desktop, 88 px su mobile; 96 px nelle sezioni di testo.
+
+### Verifiche svolte
+
+Controllate 20 pagine (home, progetto, redazione, archivio, sei team e dieci temi) a 390 px in modalità scura; nessuno sbordamento orizzontale. A 1280 px, controllo dei testi su superfici uniformi: nessun contrasto sotto 4,5:1 per testo ordinario o 3:1 per testo grande tra gli elementi misurabili. Questo controllo non copre testi su immagini o sfondi compositi né certifica l’accessibilità completa. Verificati anche la riga 2026 attiva, il focus dei link e il comando Ferma movimento. Corretta la X del campo ricerca scuro. Sintassi PHP e `git diff --check` verificati.
+
+La palette scura corrente include la modifica concorrente al corallo registrata nel commit f7521af; questa revisione la conserva.
+
+## 32. Archivio: corallo al passaggio, righe raccolte, temi in maiuscolo (2 dicembre 2026)
+
+- Mouse sopra / focus: il blocco che entra da sinistra è **corallo #ef5457** (il bordeaux si confondeva con il fondo), testo bordeaux profondo #3d0d10 (5.4:1). Premuta: arancio, testo #561317.
+- Desktop: le righe sono larghe al massimo 1200px e centrate, 48px tra anno, tema e bottoni: niente vuoto in mezzo.
+- Il tema di ogni edizione è extra grassetto maiuscolo come FANTASIA (18/24, desktop 24/32).
+- Date delle edizioni passate: i siti non le indicano (solo Roma 2025: 24–28 novembre), quindi non sono scritte.

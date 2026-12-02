@@ -3834,15 +3834,15 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
 }
 
 /* ---- ARCHIVIO · MOVIMENTO (12 principi dell'animazione) ----
-   1) COME IL MENU: al passaggio del mouse dietro la riga scorre un blocco bordeaux che si
-      riempie da sinistra a destra in 0.3s (stessa curva del menu); anno e tema diventano chiari.
-      Premuta (clic): il blocco diventa arancio, testo bordeaux vero. L'edizione in corso è già bordeaux. */
+   1) COME IL MENU: al passaggio del mouse dietro la riga scorre un blocco corallo #ef5457 (il bordeaux si confondeva con il fondo) che si
+      riempie da sinistra a destra in 0.3s (stessa curva del menu); testo bordeaux profondo #3d0d10 (5.4:1).
+      Premuta (clic): il blocco diventa arancio, testo bordeaux vero. Anche l'edizione in corso torna bianca quando non è attiva. */
 .archivio-edizione::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: #561317;
+  background-color: #ef5457;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s var(--moi-curva), background-color 0.15s;
@@ -3852,14 +3852,14 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
     transform: scaleX(1);
   }
   .archivio-edizione:hover {
-    color: #fff;
+    color: #3d0d10;
   }
 }
 .archivio-edizione:focus-within::before {
   transform: scaleX(1);
 }
 .archivio-edizione:focus-within {
-  color: #fff;
+  color: #3d0d10;
 }
 .archivio-edizione:active::before {
   transform: scaleX(1);
@@ -3871,7 +3871,7 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
 
 /* 2) ENTRATA DALL'ALTO, A RITROSO NEL TEMPO: le righe scendono una dopo l'altra, dal 2026 al 2018,
    come se il tempo scorresse all'indietro.
-   - Staging e timing: una riga ogni 70ms (--i), così l'occhio legge l'ordine degli anni.
+   - Staging e timing: una riga ogni 110ms (--i), così l'occhio legge l'ordine degli anni.
    - Slow in / slow out e follow-through: scendono di 24px con una curva che supera di poco
      l'arrivo e si assesta (cubic-bezier con valore oltre 1).
    - Overlapping action: l'anno arriva per primo, tema e bottoni lo seguono con 80ms di ritardo.
@@ -3914,13 +3914,15 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
   font-variant-numeric: tabular-nums;
 }
 
-/* Il tema accanto all'anno: 18/24 */
+/* Il tema accanto all'anno: 18/24 extra grassetto maiuscolo, come FANTASIA dell'edizione in corso */
 .archivio-edizione-testi {
   flex: 1 1 auto;
 }
 .archivio-tema {
   font-size: 18px;
+  font-weight: 800;
   line-height: 24px;
+  text-transform: uppercase;
 }
 
 /* L'edizione in corso: riquadro bordeaux con testo chiaro, angoli di 8px, 24px dentro.
@@ -4185,10 +4187,17 @@ html[data-tema="scuro"] .archivio-racconti-bottone:active {
     font-size: 40px;
     line-height: 48px;
   }
-  /* Il tema 22/32 */
+  /* Il tema 24/32 */
   .archivio-tema {
-    font-size: 22px;
+    font-size: 24px;
     line-height: 32px;
+  }
+  /* Righe più raccolte: al massimo 1200px, al centro dell'elenco, 48px tra anno, tema e bottoni,
+     così le tre colonne non restano lontane con un vuoto in mezzo */
+  .archivio-edizione {
+    max-width: 1200px;
+    margin-inline: auto;
+    column-gap: 48px;
   }
 }
 
