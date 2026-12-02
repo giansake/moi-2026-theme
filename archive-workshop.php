@@ -12,6 +12,7 @@ get_header();
 ?>
 <?php get_template_part( 'snippets/card-giorni' ); ?>
 <?php get_template_part( 'snippets/temi' ); ?>
+<?php get_template_part( 'snippets/footer' ); ?>
 
 
 
