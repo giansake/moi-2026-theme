@@ -1,0 +1,185 @@
+/* ==========================================================================
+   MOI 2026 · base.css
+   La PAGINA: font, colori, link, anello della tastiera, movimento fermo.
+   Sono le regole che valgono ovunque. Tutti i valori arrivano da token.css.
+
+   Indice
+   1. Pagina: colori e font
+   2. Bootstrap con i nostri colori
+   3. Testi
+   4. Tastiera: l'anello del focus
+   5. Movimento fermo
+   6. Puntatore del mouse
+   7. Cinese
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. PAGINA
+   -------------------------------------------------------------------------- */
+
+/* Il sito ha un modo chiaro e uno scuro: lo diciamo al browser, così anche
+   barre di scorrimento e campi dei moduli seguono il modo giusto.
+   Qui passiamo a Bootstrap il nostro font e i nostri colori: è lui che li
+   mette su body (font-family, color, background-color). */
+:root {
+  color-scheme: light dark;
+  --bs-body-font-family: var(--moi-font);
+  --bs-body-font-size: 1rem;
+  --bs-body-line-height: 1.5;
+  --bs-body-color: var(--moi-testo);
+  --bs-body-bg: var(--moi-sfondo);
+  --bs-border-color: var(--moi-linea);
+}
+
+/* Quando un link porta a un punto della pagina (per esempio #temi), quel punto
+   non finisce nascosto sotto la barra in alto: la pagina si ferma un po' prima.
+   La seconda misura è la barra di WordPress, che c'è solo per chi ha fatto l'accesso. */
+html {
+  scroll-padding-top: calc(var(--moi-testata-altezza) + var(--wp-admin--admin-bar--height, 0px) + var(--moi-spazio-m));
+}
+
+/* La pagina è alta almeno quanto lo schermo: così, quando il contenuto è
+   corto, il footer resta in fondo e non a metà (vedi css/piede.css, punto 1).
+   "dvh" è l'altezza vera dello schermo del telefono, barre del browser
+   comprese; la riga con "vh" è per i browser che non lo conoscono. */
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
+  min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+}
+
+
+/* --------------------------------------------------------------------------
+   2. BOOTSTRAP CON I NOSTRI COLORI
+   -------------------------------------------------------------------------- */
+
+/* Le card di Bootstrap: bianche con testo bordeaux nei due modi, angoli vivi */
+.card {
+  --bs-card-bg: var(--moi-card-sfondo);
+  --bs-card-color: var(--moi-card-testo);
+  --bs-card-border-color: var(--moi-card-bordo);
+  --bs-card-border-radius: 0;
+  --bs-card-inner-border-radius: 0;
+}
+
+/* Il velo dietro le finestre (modal) e i pannelli (offcanvas): inchiostro trasparente */
+.modal-backdrop {
+  --bs-backdrop-bg: var(--moi-velo);
+  --bs-backdrop-opacity: var(--moi-velo-opacita);
+}
+.offcanvas-backdrop {
+  background-color: var(--moi-velo);
+}
+.offcanvas-backdrop.show {
+  opacity: var(--moi-velo-opacita);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. TESTI
+   -------------------------------------------------------------------------- */
+
+/* I link hanno il colore del testo che li contiene (restano sottolineati) */
+a,
+a:hover {
+  color: inherit;
+}
+
+/* I titoli: grassetto come nel design (Bootstrap li farebbe più leggeri)
+   e righe di lunghezza simile quando vanno a capo */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: var(--moi-peso-grassetto);
+  text-wrap: balance;
+}
+
+/* I paragrafi: niente parola da sola sull'ultima riga */
+p {
+  text-wrap: pretty;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. TASTIERA
+   -------------------------------------------------------------------------- */
+
+/* Chi naviga con il tasto Tab vede sempre dove si trova: anello di 3px,
+   staccato di 2px. Mai outline: none senza un sostituto. */
+:focus-visible {
+  outline: var(--moi-focus-spessore) solid var(--moi-focus);
+  outline-offset: var(--moi-focus-distanza);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. MOVIMENTO FERMO
+   -------------------------------------------------------------------------- */
+
+/* Quando il sistema chiede meno movimento, o si preme "Ferma movimento" nel
+   footer, JS mette la classe "movimento-fermo" su <html> e qui si spengono
+   tutte le animazioni e le transizioni del sito. Qui !important è voluto:
+   deve vincere su qualsiasi regola, anche di Bootstrap, perché è una
+   scelta di accessibilità di chi guarda. */
+.movimento-fermo,
+.movimento-fermo *,
+.movimento-fermo *::before,
+.movimento-fermo *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. PUNTATORE DEL MOUSE
+   -------------------------------------------------------------------------- */
+
+/* Il puntatore è una casella del poster MOI (solo con un mouse vero, non sul
+   touch): di base il modulo "Cornice" bordeaux, su link e bottoni il modulo
+   "Più con angoli" arancio. Nei campi di testo resta il cursore di testo.
+   Se l'immagine manca, compare il puntatore normale. */
+@media (pointer: fine) {
+  body {
+    cursor: url("../img/icone/cursore.svg") 12 12, auto;
+  }
+  a,
+  button,
+  [role="button"],
+  label,
+  summary,
+  select,
+  input[type="submit"],
+  input[type="button"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: url("../img/icone/cursore-link.svg") 16 16, pointer;
+  }
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   7. CINESE
+   Oggi il sito è in italiano e inglese. Se un giorno si aggiunge il cinese
+   (<html lang="zh-...">) si usano i font di sistema cinesi: un font cinese
+   da scaricare peserebbe troppo.
+   -------------------------------------------------------------------------- */
+
+/* Font e interlinea per il cinese */
+html:lang(zh) body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  line-height: 1.75;
+}
+
+/* In cinese niente corsivo, niente maiuscolo forzato, niente lettere spaziate */
+html:lang(zh) * {
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+}

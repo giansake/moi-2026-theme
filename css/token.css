@@ -1,0 +1,378 @@
+/* ==========================================================================
+   MOI 2026 · token.css
+   I TOKEN del design system: colori, testi, spazi, raggi, ombre, movimento.
+   Sono variabili CSS: si scrivono qui UNA volta sola e si usano in tutti
+   gli altri file, così:   color: var(--moi-testo);
+
+   Regole:
+   - Negli altri file non si scrive mai un colore esadecimale: si usa la
+     variabile. Se ne serve una nuova, la si aggiunge qui.
+   - I testi sono sempre in rem (1rem = 16px), mai in px.
+   - I nomi sono quelli delle variabili Figma (pagina 02 · Design system
+     e UI kit). La tabella completa è in docs/design-system.md.
+
+   Indice
+   1. Palette
+   2. Ruoli dei colori: modo chiaro e modo scuro
+   3. Tipografia
+   4. Spazi
+   5. Raggi, bordi, ombre
+   6. Movimento
+   7. Misure dell'interfaccia
+
+   BREAKPOINT (non possono essere variabili, quindi si ricopiano):
+     telefono   nessuna media query, si scrive per primo
+     tablet     @media (min-width: 768px)    = md di Bootstrap
+     copertina  @media (min-width: 1024px)   solo la copertina della Home
+     desktop    @media (min-width: 1200px)   = xl di Bootstrap
+   Sono in px, come quelli di Bootstrap: così le nostre regole cambiano
+   nello stesso punto delle sue classi (col-md-6, d-xl-none...).
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. PALETTE
+   Gli otto colori del sito. Di solito NON si usano direttamente:
+   si usano i ruoli del punto 2, che cambiano da soli nel modo scuro.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --moi-bordeaux: #561317;      /* testo, bordi, link, footer */
+  --moi-inchiostro: #231f20;    /* titoli, testo su sabbia */
+  --moi-inchiostro-60: #6b5e62; /* testo secondario, solo su bianco */
+  --moi-bianco: #fff;           /* sfondo delle card, testo su bordeaux */
+  --moi-sabbia: #dbcdc9;        /* sfondo delle sezioni in evidenza */
+  --moi-arancio: #f38023;       /* stato hover */
+  --moi-giallo: #fab516;        /* stato premuto e aperto */
+  --moi-grigio-chiaro: #eaeaea; /* linee, immagini in arrivo */
+}
+
+/* Gli altri colori dell'identità: sono quelli dei moduli del poster. Nel sito
+   servono solo per dare a ogni tema il suo colore (punto 2, "I colori dei temi") */
+:root {
+  --moi-corallo: #e43a5c;
+  --moi-salmone: #f15f65;
+  --moi-salmone-scuro: #ef5457;
+  --moi-magenta: #eb0f8d;
+  --moi-rosa: #f182b3;
+  --moi-verde-acqua: #1ebaab;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. RUOLI DEI COLORI
+   Un ruolo dice A COSA SERVE un colore (sfondo, testo, bordo...).
+   Nei componenti si usano sempre i ruoli: nel modo scuro cambiano valore
+   qui sotto, e le regole dei componenti restano identiche.
+   -------------------------------------------------------------------------- */
+
+/* Modo chiaro: pagina bianca, testo e bordi bordeaux */
+:root {
+  --moi-sfondo: var(--moi-bianco);                  /* sfondo della pagina */
+  --moi-testo: var(--moi-bordeaux);                 /* testo, link, icone */
+  --moi-titolo: var(--moi-inchiostro);              /* titoli delle sezioni */
+  --moi-testo-secondario: var(--moi-inchiostro-60); /* testo meno importante */
+  --moi-bordo: var(--moi-bordeaux);                 /* bordi di bottoni e campi */
+  --moi-linea: #e8dcdf;                             /* linee sottili che separano */
+  --moi-focus: var(--moi-bordeaux);                 /* anello della tastiera */
+  --moi-sezione-sfondo: var(--moi-sabbia);          /* sezioni in evidenza */
+  --moi-sezione-testo: var(--moi-inchiostro);       /* testo nelle sezioni in evidenza */
+  --moi-pieno-sfondo: var(--moi-inchiostro);        /* i controlli pieni e scuri: la casella "Torna su", il bottone "Mostra" */
+  --moi-pieno-testo: var(--moi-bianco);             /* quello che c'è scritto sopra */
+  --moi-pannello-sfondo: #f5f5f5;                   /* la colonna dei filtri */
+  --moi-chip-scelto-sfondo: var(--moi-bordeaux);    /* un filtro scelto */
+  --moi-chip-scelto-testo: var(--moi-bianco);
+}
+
+/* Modo scuro: pagina bordeaux, testo e bordi sabbia, sezioni inchiostro.
+   Parte da solo quando il computer o il telefono è impostato sul tema scuro. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --moi-sfondo: var(--moi-bordeaux);
+    --moi-testo: var(--moi-sabbia);
+    --moi-titolo: var(--moi-sabbia);
+    --moi-testo-secondario: #c4b2ae;
+    --moi-bordo: var(--moi-sabbia);
+    --moi-linea: #7a3a3f;
+    --moi-focus: var(--moi-sabbia);
+    --moi-sezione-sfondo: var(--moi-inchiostro);
+    --moi-sezione-testo: var(--moi-sabbia);
+    --moi-pieno-sfondo: var(--moi-sabbia);          /* chiari: sul bordeaux e sull'inchiostro un controllo scuro sparirebbe */
+    --moi-pieno-testo: var(--moi-inchiostro);
+    --moi-pannello-sfondo: var(--moi-inchiostro);
+    --moi-chip-scelto-sfondo: var(--moi-giallo);    /* giallo: un filtro bordeaux sulla pagina bordeaux non si vedrebbe */
+    --moi-chip-scelto-testo: var(--moi-bordeaux);
+  }
+}
+
+/* Uguali nei due modi: le card restano bianche, hover arancio, premuto giallo */
+:root {
+  --moi-card-sfondo: var(--moi-bianco);
+  --moi-card-testo: var(--moi-bordeaux);
+  --moi-card-testo-secondario: var(--moi-inchiostro-60);
+  --moi-card-bordo: var(--moi-bordeaux);
+  --moi-segnaposto: var(--moi-grigio-chiaro); /* fondo delle immagini mentre caricano */
+  --moi-velo: var(--moi-inchiostro);          /* il velo scuro dietro finestre e pannelli */
+  --moi-velo-opacita: 0.4;
+  --moi-hover: var(--moi-arancio);            /* fondo al passaggio del mouse */
+  --moi-premuto: var(--moi-giallo);           /* fondo mentre si preme, o se è aperto */
+  --moi-su-colore: var(--moi-bordeaux);       /* testo e icone sopra arancio e giallo */
+  --moi-piede-sfondo: var(--moi-bordeaux);    /* il footer: bordeaux come il poster */
+  --moi-piede-testo: var(--moi-bianco);       /* testo, link, linea e anello della tastiera nel footer */
+  --moi-maniglia: #bdbdbd;                    /* la maniglia in cima al foglio dei filtri */
+}
+
+/* I colori dei temi: il filetto in cima alla pagina di un workshop ha il
+   colore del suo tema (css/articolo.css, punto 1). Uguali nei due modi.
+   03 e 05 sono quelli scelti nel Figma (variabili color/tema/NN/sfondo).
+   Gli altri otto sono una PROPOSTA, da confermare: per ognuno un colore
+   preso dal simbolo del tema (img/temi/tema-NN.svg). Per cambiarne uno basta
+   cambiare la sua riga qui. */
+:root {
+  --moi-tema-01: var(--moi-arancio);       /* Mondi possibili */
+  --moi-tema-02: var(--moi-giallo);        /* Identità in movimento */
+  --moi-tema-03: var(--moi-corallo);       /* La materia cambia forma */
+  --moi-tema-04: var(--moi-magenta);       /* Oltre l’immagine */
+  --moi-tema-05: var(--moi-arancio);       /* Storie da inventare */
+  --moi-tema-06: var(--moi-salmone-scuro); /* Corpi, suoni, spazi */
+  --moi-tema-07: var(--moi-corallo);       /* Nuove nature */
+  --moi-tema-08: var(--moi-rosa);          /* Futuri artificiali */
+  --moi-tema-09: var(--moi-verde-acqua);   /* Progettare l’impossibile */
+  --moi-tema-10: var(--moi-salmone);       /* Cambiare prospettiva */
+}
+
+
+/* --------------------------------------------------------------------------
+   3. TIPOGRAFIA
+   Un solo font: Proxima Nova, in tre pesi (400, 700, 800).
+   Ogni ruolo è scritto come "peso dimensione/interlinea font" e si usa
+   con la proprietà font, in una riga sola:
+     font: var(--moi-tipo-corpo);
+   Le interlinee sono sempre multipli di 4px (0.25rem).
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* "proxima-nova" è il nome che arriva da Adobe Fonts; se manca, font di sistema */
+  --moi-font: "proxima-nova", "Proxima Nova", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --moi-peso-normale: 400;
+  --moi-peso-grassetto: 700;
+  --moi-peso-nero: 800;
+
+  /* Testi di lettura                                              px   */
+  --moi-tipo-corpo: 400 1rem/1.5rem var(--moi-font);            /* 16/24 corpo, campi */
+  --moi-tipo-corpo-forte: 700 1rem/1.5rem var(--moi-font);      /* 16/24 titolo della card, bottoni */
+  --moi-tipo-piccolo: 400 0.875rem/1.25rem var(--moi-font);     /* 14/20 docente nella card, didascalie */
+  --moi-tipo-piccolo-forte: 700 0.875rem/1.25rem var(--moi-font); /* 14/20 voci del menu, link, etichette */
+  --moi-tipo-minimo-forte: 700 0.75rem/1rem var(--moi-font);    /* 12/16 titoli del footer, occhielli */
+
+  /* Titoli e voci grandi */
+  --moi-tipo-titolo-sezione: 800 1.5rem/2rem var(--moi-font);   /* 24/32 poi 28/36 e 32/40 */
+  --moi-tipo-nome-giorno: 800 2.25rem/2.75rem var(--moi-font);  /* 36/44 */
+  --moi-tipo-marchio: 700 1.5rem/2rem var(--moi-font);          /* 24/32 poi 32/40, "MOI 2026" nel footer */
+  --moi-tipo-titolo-piccolo: 700 1.125rem/1.5rem var(--moi-font); /* 18/24 "Matter of Identity" nel footer, titolo di un gruppo di filtri */
+  --moi-tipo-titolo-pannello: 700 1.25rem/1.5rem var(--moi-font); /* 20/24 poi 24/32, "Filtri" */
+  --moi-tipo-voce-mobile: 700 1.5rem/2rem var(--moi-font);      /* 24/32 voce del menu sul telefono */
+  --moi-tipo-logo: 700 1.125rem/1.5rem var(--moi-font);         /* 18/24 poi 22/32 */
+
+  /* Copertina della Home, sul telefono. Da tablet in su la copertina è un
+     poster in scala e i testi crescono con lei: vedi css/home.css, punto 2 */
+  --moi-tipo-poster: 800 1.75rem/1 var(--moi-font);             /* 28/28 "Intensive workshop" */
+  --moi-tipo-poster-date: 800 1.0625rem/1 var(--moi-font);      /* 17/17 "30 nov – 4 dic" */
+
+  /* Pagina del workshop (articolo) */
+  --moi-tipo-titolo-articolo: 700 2rem/2.5rem var(--moi-font);  /* 32/40 poi 40/48 e 48/56 */
+  --moi-tipo-sommario: 400 1rem/1.5rem var(--moi-font);         /* 16/24 poi 20/32, sottotitolo */
+  --moi-tipo-lettura: 400 1rem/1.5rem var(--moi-font);          /* 16/24 poi 18/32, paragrafi dell'articolo */
+  --moi-tipo-citazione: 700 1.5rem/2rem var(--moi-font);        /* 24/32 poi 36/44 e 44/52 */
+  --moi-tipo-titolo-colonna: 700 1.25rem/2rem var(--moi-font);  /* 20/32 "Suggeriti" */
+
+  /* Le scritte piccole in maiuscolo sono un po' più spaziate */
+  --moi-spaziatura-maiuscole: 0.08em;
+
+  /* Le scritte della copertina, tutte maiuscole, appena più larghe */
+  --moi-spaziatura-poster: 0.01em;
+
+  /* I titoli grandi hanno le lettere un po' più strette: -0.5px, poi -1px */
+  --moi-spaziatura-titoli: -0.03125rem;
+}
+
+/* Dal tablet */
+@media (min-width: 768px) {
+  :root {
+    --moi-tipo-marchio: 700 2rem/2.5rem var(--moi-font);
+    --moi-spaziatura-titoli: -0.0625rem;
+    --moi-tipo-titolo-sezione: 800 1.75rem/2.25rem var(--moi-font);
+    --moi-tipo-titolo-articolo: 700 2.5rem/3rem var(--moi-font);
+    --moi-tipo-sommario: 400 1.25rem/2rem var(--moi-font);
+    --moi-tipo-lettura: 400 1.125rem/2rem var(--moi-font);
+    --moi-tipo-citazione: 700 2.25rem/2.75rem var(--moi-font);
+  }
+}
+
+/* Dal desktop */
+@media (min-width: 1200px) {
+  :root {
+    --moi-tipo-titolo-sezione: 800 2rem/2.5rem var(--moi-font);
+    --moi-tipo-titolo-pannello: 700 1.5rem/2rem var(--moi-font);
+    --moi-tipo-logo: 700 1.375rem/2rem var(--moi-font);
+    --moi-tipo-titolo-articolo: 700 3rem/3.5rem var(--moi-font);
+    --moi-tipo-citazione: 700 2.75rem/3.25rem var(--moi-font);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. SPAZI
+   Base 8: tutte le distanze sono multipli di 8px (0.5rem).
+   -------------------------------------------------------------------------- */
+
+:root {
+  --moi-spazio-xs: 0.25rem; /*  4px, solo dentro un componente (tra titolo e docente di una card) */
+  --moi-spazio-s: 0.5rem;   /*  8px = *-2 di Bootstrap */
+  --moi-spazio-m: 1rem;     /* 16px = *-3 */
+  --moi-spazio-l: 1.5rem;   /* 24px = *-4 */
+  --moi-spazio-xl: 2rem;    /* 32px */
+  --moi-spazio-xxl: 3rem;   /* 48px = *-5 */
+  --moi-spazio-3xl: 4rem;   /* 64px */
+
+  /* Le sezioni di una pagina: questi tre cambiano con lo schermo */
+  --moi-sezione-spazio: var(--moi-spazio-xl);  /* sopra e sotto una sezione */
+  --moi-margine: var(--moi-spazio-m);          /* ai lati della pagina */
+  --moi-griglia-spazio: var(--moi-spazio-m);   /* tra una card e l'altra */
+
+  /* Dentro una sezione */
+  --moi-titolo-testo: var(--moi-spazio-m);     /* dal titolo al testo */
+  --moi-testo-contenuto: var(--moi-spazio-l);  /* dal testo al contenuto */
+
+  /* Dentro una card */
+  --moi-card-immagine: 15rem;                  /* 240px, quanto è alta l'immagine */
+  --moi-card-barra: 6rem;                      /* 96px, la barra con titolo e simbolo; è anche il lato del simbolo */
+  --moi-card-rientro: 1.25rem;                 /* 20px, dal bordo della card ai testi della barra */
+  --moi-card-minima: 16.25rem;                 /* 260px, sotto questa larghezza una card dell'elenco va a capo */
+  --moi-card-giorno-larghezza: 15.5rem;        /* 248px, la card di un giorno quando scorrono in fila */
+  --moi-card-giorno-altezza: 18rem;            /* 288px */
+  --moi-simbolo-piccolo: 2rem;                 /* 32px, il simbolo nella tessera di un tema */
+  --moi-simbolo-minimo: 1.25rem;               /* 20px poi 24px, il simbolo nell'occhiello di un articolo */
+  --moi-simbolo-distanza: 0.75rem;             /* 12px, tra il simbolo di un tema e il suo nome (tessera, occhiello) */
+  --moi-tessera-altezza: 8.75rem;              /* 140px, la tessera con il simbolo sopra: c'è posto per un nome su due righe */
+
+  /* Dentro la pagina di un workshop (articolo) */
+  --moi-filetto: 0.5rem;                       /* 8px, il filetto del colore del tema sotto la barra in alto */
+  --moi-apertura-margine: 2rem;                /* 32px poi 40px, sopra e sotto l'apertura (sopra, filetto compreso) */
+  --moi-apertura-distanza: 0.75rem;            /* 12px poi 16px, tra occhiello, titolo, sottotitolo e metadati */
+  --moi-pausa-altezza: 3rem;                   /* 48px, la "pausa": la fascia di moduli in mezzo al testo */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --moi-sezione-spazio: var(--moi-spazio-xxl);
+    --moi-margine: var(--moi-spazio-xl);
+    --moi-griglia-spazio: var(--moi-spazio-l);
+    --moi-simbolo-minimo: 1.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --moi-sezione-spazio: var(--moi-spazio-3xl);
+    --moi-margine: var(--moi-spazio-3xl);
+    --moi-apertura-margine: 2.5rem;
+    --moi-apertura-distanza: 1rem;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. RAGGI, BORDI, OMBRE
+   Card e moduli hanno gli angoli vivi: il raggio c'è solo su bottoni,
+   campi e voci di menu.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --moi-raggio-voce: 0.25rem;      /* 4px, voci di menu */
+  --moi-raggio-controllo: 0.5rem;  /* 8px, bottoni e campi */
+  --moi-raggio-foglio: 1rem;       /* 16px, i due angoli in alto del foglio dei filtri */
+  --moi-raggio-pillola: 62.5rem;   /* più di qualunque altezza: i lati diventano tondi (chip dei filtri) */
+
+  --moi-bordo-sottile: 1px;        /* card, bottoni */
+  --moi-bordo-campo: 2px;          /* campo di ricerca */
+  --moi-barra-attuale: 4px;        /* barra accanto alla voce attuale nel menu del telefono */
+  --moi-opacita-tenue: 0.7;        /* voci e lingue che non sono quella attuale, nel menu del telefono */
+
+  --moi-focus-spessore: 3px;       /* anello della tastiera */
+  --moi-focus-distanza: 2px;       /* quanto è staccato dall'elemento */
+
+  /* Le ombre sono inchiostro trasparente: 35, 31, 32 è #231f20 */
+  --moi-ombra-card: 0 2px 6px rgba(35, 31, 32, 0.08), 0 8px 24px rgba(35, 31, 32, 0.1);
+  --moi-ombra-card-hover: 0 4px 10px rgba(35, 31, 32, 0.1), 0 16px 36px rgba(35, 31, 32, 0.16);
+  --moi-ombra-card-premuto: 0 1px 4px rgba(35, 31, 32, 0.12);
+  --moi-ombra-pannello: 4px 0 16px rgba(35, 31, 32, 0.1); /* la colonna dei filtri, verso i racconti */
+}
+
+
+/* --------------------------------------------------------------------------
+   6. MOVIMENTO
+   Una sola curva, poche durate. Si animano solo transform e opacity.
+   Con "Ferma movimento" tutto si spegne: vedi base.css, .movimento-fermo.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --moi-curva: cubic-bezier(0.66, 0, 0.34, 1);
+  --moi-durata-breve: 200ms;     /* card in hover, cambi di colore */
+  --moi-durata-menu: 300ms;      /* il rettangolo che scorre tra le voci del menu */
+  --moi-durata-media: 400ms;     /* simboli, pattern dei giorni */
+  --moi-durata-lunga: 600ms;     /* torna su */
+  --moi-durata-apertura: 1200ms; /* fascia del tema, una volta sola */
+  --moi-ritardo-passo: 25ms;     /* tra un quadratino e l'altro nella freccia di "Torna su" */
+
+  /* Di quanto si spostano le cose (il segno meno = verso l'alto) */
+  --moi-salita-card: -0.125rem;     /* 2px, la card di un racconto col mouse sopra */
+  --moi-salita-freccia: -0.1875rem; /* 3px, i quadratini di "Torna su" col mouse sopra */
+  --moi-salita-pattern: -0.375rem;  /* 6px, il pattern nella card di un giorno */
+  --moi-salita-volo: -2rem;         /* 32px, i quadratini di "Torna su" al clic */
+}
+
+
+/* --------------------------------------------------------------------------
+   7. MISURE DELL'INTERFACCIA
+   -------------------------------------------------------------------------- */
+
+:root {
+  --moi-bersaglio: 2.75rem;         /* 44px: misura minima di ciò che si tocca */
+  --moi-campo-altezza: 3.5rem;      /* 56px: campo di ricerca e il suo bottone */
+  --moi-casella: 3rem;              /* 48px: la casella "Torna su", i bottoni in fondo al foglio dei filtri */
+
+  --moi-testata-altezza: 3.75rem;   /* 60px: la barra in alto */
+  --moi-testata-margine: 1rem;      /* 16px ai lati della barra */
+  --moi-colonna-stretta: 47.5rem;   /* 760px: la fascia del menu, la finestra di ricerca */
+  --moi-pagina-larghezza: 81rem;    /* 1296px: quanto è largo al massimo il contenuto di un articolo (12 colonne) */
+  --moi-riga-larga: 60rem;          /* 960px: la riga più lunga di un testo grande (sottotitolo dell'articolo) */
+  --moi-colonna-lettura: 40rem;     /* 640px: la colonna del racconto, circa 70 caratteri per riga */
+
+  --moi-fascia-altezza: 4.5rem;     /* 72px: la fascia di moduli (footer, elenco dei racconti), tre righe di caselle da 24px */
+  --moi-pannello-larghezza: 28.5rem; /* 456px: la colonna dei filtri sul desktop */
+  --moi-foglio-margine: 9rem;       /* 144px: quanto si vede della pagina sopra il foglio dei filtri */
+  --moi-maniglia-larghezza: 2.5rem; /* 40px: la maniglia in cima al foglio */
+  --moi-piede-respiro: 2.5rem;      /* 40px: sopra, sotto e tra i blocchi del footer, sul telefono */
+
+  /* Chi sta sopra a chi. Bootstrap: velo dei pannelli 1040, pannelli 1045,
+     velo delle finestre 1050, finestre 1055 */
+  --moi-livello-torna-su: 1020;
+  --moi-livello-testata: 1030;
+  --moi-livello-testata-su-pannello: 1046; /* la barra resta visibile col menu del telefono aperto */
+  --moi-livello-apertura: 1100;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --moi-testata-margine: 2rem;    /* 32px */
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --moi-testata-altezza: 4.5rem;  /* 72px */
+    --moi-testata-margine: 3rem;    /* 48px */
+  }
+}

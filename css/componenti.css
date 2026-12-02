@@ -1,0 +1,848 @@
+/* ==========================================================================
+   MOI 2026 · componenti.css
+   I PEZZI che tornano in più pagine: card, simboli, bottoni, campi.
+   Ogni pezzo ha il suo file in template-parts/ o in snippets/ e qui la
+   sua sezione. Tutti i valori arrivano da token.css.
+
+   Indice
+   1. Card racconto (template-parts/card/racconto.php)
+   2. Icone (moi_icona, inc/tag-template.php)
+   3. Bottone "Chiudi"
+   4. Campo di ricerca (template-parts/testata/cerca.php)
+   5. Immagine e segnaposto (template-parts/componenti/immagine.php)
+   6. Card giorno (template-parts/card/giorno.php)
+   7. Tessera tema (template-parts/card/tema.php)
+   8. Simbolo del tema (template-parts/componenti/simbolo-tema.php)
+   9. Torna su (template-parts/componenti/torna-su.php)
+   10. Chip (i filtri dell'elenco dei racconti)
+   11. Bottoni: pieno e vuoto
+   12. Link d'azione ("Comprimi", "Chiudi", "Azzera tutto")
+   13. Fascia di moduli (template-parts/componenti/fascia.php)
+
+   Le card e le tessere sono link interi e restano uguali nei due modi:
+   bianche con il testo bordeaux, anche quando la pagina è scura.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. CARD RACCONTO
+   -------------------------------------------------------------------------- */
+
+/* La card: bordo bordeaux sottile, angoli vivi, un'ombra sfumata che la
+   stacca dal fondo. Riempie in altezza la colonna in cui sta */
+.card-racconto {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: var(--moi-bordo-sottile) solid var(--moi-card-bordo);
+  background-color: var(--moi-card-sfondo);
+  box-shadow: var(--moi-ombra-card);
+  text-decoration: none;
+  transition:
+    transform var(--moi-durata-breve) var(--moi-curva),
+    box-shadow var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* Il testo resta bordeaux anche nel modo scuro e al passaggio del mouse */
+.card-racconto,
+.card-racconto:hover {
+  color: var(--moi-card-testo);
+}
+
+/* La copertina in cima alla card è il pezzo "Immagine e segnaposto": punto 5 */
+
+/* La barra sotto la copertina: alta sempre 96px, anche con un titolo
+   lunghissimo. A sinistra i testi, a destra il simbolo del tema */
+.card-racconto-barra {
+  display: flex;
+  align-items: center;
+  gap: var(--moi-spazio-m);
+  height: var(--moi-card-barra);
+  padding-left: var(--moi-card-rientro);
+  overflow: hidden;
+  transition: background-color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* I testi prendono lo spazio che resta e possono restringersi: serve per i puntini */
+.card-racconto-testi {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Se la card non ha il simbolo, lo stesso spazio anche a destra */
+.card-racconto-testi:last-child {
+  padding-right: var(--moi-card-rientro);
+}
+
+/* Il titolo: 16/24 grassetto, al massimo due righe, poi i puntini.
+   max-height tiene il titolo su due righe anche nei browser senza puntini */
+.card-racconto-titolo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  max-height: 3rem;
+  margin: 0;
+  overflow: hidden;
+  font: var(--moi-tipo-corpo-forte);
+}
+
+/* I docenti: 14/20, una riga sola, poi i puntini */
+.card-racconto-docenti {
+  margin: var(--moi-spazio-xs) 0 0;
+  overflow: hidden;
+  font: var(--moi-tipo-piccolo);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Col mouse sopra (solo dove c'è un mouse): la card sale di 2px e l'ombra si allarga */
+@media (hover: hover) {
+  .card-racconto:hover {
+    transform: translateY(var(--moi-salita-card));
+    box-shadow: var(--moi-ombra-card-hover);
+  }
+  .card-racconto:hover .card-racconto-titolo {
+    text-decoration: underline;
+  }
+}
+
+/* Con il Tab: il titolo si sottolinea (l'anello arriva da base.css, punto 4) */
+.card-racconto:focus-visible .card-racconto-titolo {
+  text-decoration: underline;
+}
+
+/* Mentre si preme: la card torna giù, l'ombra si stringe, la barra diventa gialla */
+.card-racconto:active {
+  transform: none;
+  box-shadow: var(--moi-ombra-card-premuto);
+}
+.card-racconto:active .card-racconto-barra {
+  background-color: var(--moi-premuto);
+}
+
+/* Con il movimento fermo la card non si alza */
+.movimento-fermo .card-racconto:hover {
+  transform: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. ICONE
+   -------------------------------------------------------------------------- */
+
+/* Un'icona è un quadratino del colore del testo (currentColor), ritagliato
+   con la forma del file SVG (mask). Così prende da sola il colore giusto
+   nel modo chiaro, nel modo scuro e in hover. Misura base 24px. */
+.icona {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+/* Una riga per ogni icona: il suo file in img/icone/ */
+.icona-lente {
+  -webkit-mask-image: url("../img/icone/lente.svg");
+  mask-image: url("../img/icone/lente.svg");
+}
+
+/* I 3 x 3 quadratini del bottone "Menu": 18px */
+.icona-menu {
+  width: 1.125rem;
+  height: 1.125rem;
+  -webkit-mask-image: url("../img/icone/menu.svg");
+  mask-image: url("../img/icone/menu.svg");
+}
+
+/* I tre cursori del bottone "Filtri": 20px. Nel file i pomelli hanno il
+   centro bianco: con il ritaglio semplice diventerebbero tre dischi pieni.
+   Allora il file si usa due volte: la prima prende tutta la forma (alpha),
+   la seconda solo le parti chiare, cioè i centri bianchi (luminance), e
+   "subtract" toglie la seconda dalla prima. Restano le righe e gli anelli.
+   Un browser vecchio che non conosce queste regole mostra i dischi pieni */
+.icona-filtri {
+  width: 1.25rem;
+  height: 1.25rem;
+  -webkit-mask-image: url("../img/icone/filtri.svg");
+  mask-image: url("../img/icone/filtri.svg"), url("../img/icone/filtri.svg");
+  mask-mode: alpha, luminance;
+  mask-composite: subtract;
+}
+
+/* La "x" che toglie un filtro */
+.icona-chiudi {
+  -webkit-mask-image: url("../img/icone/chiudi.svg");
+  mask-image: url("../img/icone/chiudi.svg");
+}
+
+
+/* --------------------------------------------------------------------------
+   3. BOTTONE "CHIUDI"
+   -------------------------------------------------------------------------- */
+
+/* "Chiudi ×": chiude finestre e pannelli. Senza bordo, 14/20 grassetto, alto 44px */
+.bottone-chiudi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: var(--moi-bersaglio);
+  padding: 0 var(--moi-spazio-s);
+  border: 0;
+  border-radius: var(--moi-raggio-voce);
+  background: none;
+  color: var(--moi-testo);
+  font: var(--moi-tipo-piccolo-forte);
+  transition:
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* Arancio col mouse (solo dove c'è un mouse), giallo mentre si preme */
+@media (hover: hover) {
+  .bottone-chiudi:hover {
+    background-color: var(--moi-hover);
+    color: var(--moi-su-colore);
+  }
+}
+.bottone-chiudi:active {
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. CAMPO DI RICERCA
+   -------------------------------------------------------------------------- */
+
+/* Il campo: alto 56px, bordo di 2px, angoli di 8px, la lente a sinistra */
+.campo-ricerca {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--moi-spazio-m);
+  min-width: 0;
+  height: var(--moi-campo-altezza);
+  padding: 0 var(--moi-spazio-m);
+  border: var(--moi-bordo-campo) solid var(--moi-bordo);
+  border-radius: var(--moi-raggio-controllo);
+  background-color: var(--moi-sfondo);
+  color: var(--moi-testo);
+}
+
+/* Col mouse sopra il bordo diventa arancio (solo dove c'è un mouse) */
+@media (hover: hover) {
+  .campo-ricerca:hover {
+    border-color: var(--moi-hover);
+  }
+}
+
+/* Mentre si scrive: l'anello della tastiera gira attorno a tutto il campo */
+.campo-ricerca:focus-within {
+  border-color: var(--moi-bordo);
+  outline: var(--moi-focus-spessore) solid var(--moi-focus);
+  outline-offset: var(--moi-focus-distanza);
+}
+
+/* Dove si scrive: 16/24 (sotto i 16px l'iPhone ingrandisce la pagina), senza bordo suo.
+   L'anello è già attorno al campo intero, qui non va ripetuto. */
+.campo-ricerca-testo {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: var(--moi-tipo-corpo);
+}
+.campo-ricerca-testo:focus-visible {
+  outline: none;
+}
+.campo-ricerca-testo::placeholder {
+  color: var(--moi-testo-secondario);
+  opacity: 1;
+}
+
+/* La "x" che svuota il campo (Chrome e Safari la disegnano a modo loro):
+   la nostra, del colore del testo */
+.campo-ricerca-testo::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentColor;
+  -webkit-mask: url("../img/icone/chiudi.svg") center / contain no-repeat;
+  mask: url("../img/icone/chiudi.svg") center / contain no-repeat;
+}
+
+/* Il bottone "Cerca": pieno, del colore del testo, alto come il campo */
+.campo-ricerca-invia {
+  height: var(--moi-campo-altezza);
+  padding: 0 var(--moi-spazio-l);
+  border: 0;
+  border-radius: var(--moi-raggio-controllo);
+  background-color: var(--moi-testo);
+  color: var(--moi-sfondo);
+  font: var(--moi-tipo-corpo-forte);
+  transition:
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* Arancio col mouse (solo dove c'è un mouse), giallo mentre si preme */
+@media (hover: hover) {
+  .campo-ricerca-invia:hover {
+    background-color: var(--moi-hover);
+    color: var(--moi-su-colore);
+  }
+}
+.campo-ricerca-invia:active {
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. IMMAGINE E SEGNAPOSTO
+   -------------------------------------------------------------------------- */
+
+/* Il riquadro di un'immagine: ha sempre la sua forma e il fondo grigio.
+   Se l'immagine manca, o mentre carica, si vede il grigio: è il segnaposto */
+.immagine {
+  display: block;
+  overflow: hidden;
+  background-color: var(--moi-segnaposto);
+}
+
+/* L'immagine riempie tutto il riquadro, ritagliata al centro */
+.immagine img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* La forma nelle card: alto 240px, largo quanto la card */
+.immagine-card {
+  height: var(--moi-card-immagine);
+}
+
+/* La forma nell'articolo: 16:9, largo quanto la colonna */
+.immagine-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. CARD GIORNO
+   -------------------------------------------------------------------------- */
+
+/* La card: alta 288px, i testi a 24px dal bordo. Dietro ai testi c'è il
+   pattern del giorno, che non esce mai dalla card */
+.card-giorno {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: var(--moi-card-giorno-altezza);
+  padding: var(--moi-spazio-l);
+  overflow: hidden;
+  background-color: var(--moi-card-sfondo);
+  text-decoration: none;
+}
+
+/* Il testo resta bordeaux anche nel modo scuro e al passaggio del mouse */
+.card-giorno,
+.card-giorno:hover {
+  color: var(--moi-card-testo);
+}
+
+/* Il pattern riempie la card partendo dall'angolo in alto a sinistra */
+.card-giorno-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transition: transform var(--moi-durata-media) var(--moi-curva);
+}
+
+/* Il nome del giorno: 36/44, sopra il pattern */
+.card-giorno-nome {
+  position: relative;
+  font: var(--moi-tipo-nome-giorno);
+}
+
+/* "Racconti del giorno →": su fondo bianco, così si legge anche dove sotto passa il pattern */
+.card-giorno-link {
+  position: relative;
+  margin-top: var(--moi-spazio-xs);
+  padding: var(--moi-spazio-s) var(--moi-spazio-s) var(--moi-spazio-s) 0;
+  background-color: var(--moi-card-sfondo);
+  font: var(--moi-tipo-piccolo-forte);
+}
+
+/* Col mouse sopra (solo dove c'è un mouse): il pattern sale di 6px e il link si sottolinea */
+@media (hover: hover) {
+  .card-giorno:hover .card-giorno-pattern {
+    transform: translateY(var(--moi-salita-pattern));
+  }
+  .card-giorno:hover .card-giorno-link {
+    text-decoration: underline;
+  }
+}
+
+/* Lo stesso con il Tab */
+.card-giorno:focus-visible .card-giorno-pattern {
+  transform: translateY(var(--moi-salita-pattern));
+}
+.card-giorno:focus-visible .card-giorno-link {
+  text-decoration: underline;
+}
+
+/* Con il movimento fermo il pattern resta al suo posto */
+.movimento-fermo .card-giorno:hover .card-giorno-pattern,
+.movimento-fermo .card-giorno:focus-visible .card-giorno-pattern {
+  transform: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. TESSERA TEMA
+   -------------------------------------------------------------------------- */
+
+/* Telefono e tablet: angoli di 8px, il simbolo sopra e il nome sotto.
+   Alta almeno 140px, cioè quanto serve a un nome su due righe: così le
+   tessere sono tutte uguali. Se un nome va su tre righe, la tessera cresce
+   e quelle della sua riga la seguono (height: 100%) */
+.card-tema {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--moi-simbolo-distanza);
+  height: 100%;
+  min-height: var(--moi-tessera-altezza);
+  padding: var(--moi-spazio-l) var(--moi-spazio-m);
+  border-radius: var(--moi-raggio-controllo);
+  background-color: var(--moi-card-sfondo);
+  text-decoration: none;
+  transition: background-color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* Il testo resta bordeaux anche nel modo scuro e al passaggio del mouse */
+.card-tema,
+.card-tema:hover {
+  color: var(--moi-card-testo);
+}
+
+/* Il nome del tema: 16/24 grassetto, righe di lunghezza simile se va a capo */
+.card-tema-nome {
+  font: var(--moi-tipo-corpo-forte);
+  text-wrap: balance;
+}
+
+/* Desktop: il simbolo a sinistra e il nome accanto, 18/24. La tessera è
+   alta quanto il suo nome: una riga oppure due */
+@media (min-width: 1200px) {
+  .card-tema {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--moi-spazio-m);
+    height: auto;
+    min-height: 0;
+  }
+  .card-tema-nome {
+    font: var(--moi-tipo-titolo-piccolo);
+  }
+}
+
+/* Col mouse sopra (solo dove c'è un mouse) o con il Tab: il nome si sottolinea */
+@media (hover: hover) {
+  .card-tema:hover .card-tema-nome {
+    text-decoration: underline;
+  }
+}
+.card-tema:focus-visible .card-tema-nome {
+  text-decoration: underline;
+}
+
+/* Mentre si preme: la tessera diventa gialla */
+.card-tema:active {
+  background-color: var(--moi-premuto);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. SIMBOLO DEL TEMA
+   -------------------------------------------------------------------------- */
+
+/* Un quadrato con dentro due immagini: il simbolo a riposo e quello
+   "premuto". Se ne vede una alla volta. Grande è 96px, come la barra della card.
+   Le misure sono tre: grande, piccolo e minimo */
+.simbolo-tema {
+  display: block;
+  flex-shrink: 0;
+  width: var(--moi-card-barra);
+  height: var(--moi-card-barra);
+  transition: transform var(--moi-durata-media) var(--moi-curva);
+}
+
+/* Piccolo: 32px, nella tessera di un tema */
+.simbolo-tema-piccolo {
+  width: var(--moi-simbolo-piccolo);
+  height: var(--moi-simbolo-piccolo);
+}
+
+/* Minimo: 20px sul telefono, poi 24px, nell'occhiello di un articolo */
+.simbolo-tema-minimo {
+  width: var(--moi-simbolo-minimo);
+  height: var(--moi-simbolo-minimo);
+}
+
+/* Le due immagini riempiono il quadrato */
+.simbolo-tema img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A riposo si vede solo il simbolo con i colori del tema: quello "premuto" è nascosto */
+.simbolo-tema .simbolo-premuto {
+  display: none;
+}
+
+/* Col mouse sopra la card o la tessera (solo dove c'è un mouse): il simbolo
+   gira di un quarto, come una casella del poster */
+@media (hover: hover) {
+  .card-racconto:hover .simbolo-tema,
+  .card-tema:hover .simbolo-tema {
+    transform: rotate(90deg);
+  }
+}
+
+/* Lo stesso con il Tab */
+.card-racconto:focus-visible .simbolo-tema,
+.card-tema:focus-visible .simbolo-tema {
+  transform: rotate(90deg);
+}
+
+/* Mentre si preme: al posto del simbolo colorato compare quello "premuto",
+   bordeaux e rosa, senza il suo quadrato di fondo. Sotto si vede il giallo
+   della barra o della tessera */
+.card-racconto:active .simbolo-riposo,
+.card-tema:active .simbolo-riposo {
+  display: none;
+}
+.card-racconto:active .simbolo-premuto,
+.card-tema:active .simbolo-premuto {
+  display: block;
+}
+
+/* Con il movimento fermo il simbolo non gira */
+.movimento-fermo .card-racconto:hover .simbolo-tema,
+.movimento-fermo .card-racconto:focus-visible .simbolo-tema,
+.movimento-fermo .card-tema:hover .simbolo-tema,
+.movimento-fermo .card-tema:focus-visible .simbolo-tema {
+  transform: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. TORNA SU
+   -------------------------------------------------------------------------- */
+
+/* Una casella scura di 48px, come un modulo del poster, ferma in basso a
+   destra: 32px dal fondo, 16px dal lato. Nel modo scuro è sabbia con la
+   freccia inchiostro, così si stacca dalla pagina (token.css, punto 2).
+   All'inizio non si vede: compare in dissolvenza quando js/moi.js le mette
+   la classe "torna-su-visibile" */
+.torna-su {
+  position: fixed;
+  right: var(--moi-spazio-m);
+  bottom: var(--moi-spazio-xl);
+  z-index: var(--moi-livello-torna-su);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--moi-casella);
+  height: var(--moi-casella);
+  background-color: var(--moi-pieno-sfondo);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--moi-durata-breve) var(--moi-curva),
+    visibility var(--moi-durata-breve) var(--moi-curva),
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* La freccia ha il suo colore (bianca nel modo chiaro), anche al passaggio del mouse: base.css darebbe ai link il colore del testo */
+.torna-su,
+.torna-su:hover {
+  color: var(--moi-pieno-testo);
+}
+
+/* Da tablet in su: 32px anche dal lato */
+@media (min-width: 768px) {
+  .torna-su {
+    right: var(--moi-spazio-xl);
+  }
+}
+
+/* Dopo uno schermo di scorrimento la casella si vede */
+.torna-su-visibile {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Col mouse sopra (solo dove c'è un mouse): arancio, e la freccia diventa bordeaux */
+@media (hover: hover) {
+  .torna-su:hover {
+    background-color: var(--moi-hover);
+    color: var(--moi-su-colore);
+  }
+}
+
+/* Mentre si preme: gialla, con la freccia bordeaux */
+.torna-su:active {
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+
+/* Con il Tab: un anello del colore della freccia e, attorno, un contorno del
+   colore della casella. Così si vede sia sui fondi chiari sia su quelli scuri */
+.torna-su:focus-visible {
+  outline: var(--moi-focus-spessore) solid var(--moi-pieno-testo);
+  outline-offset: 0;
+  box-shadow: 0 0 0 calc(var(--moi-focus-spessore) + var(--moi-focus-distanza)) var(--moi-pieno-sfondo);
+}
+
+/* I quadratini della freccia: col mouse sopra, o con il Tab, salgono di 3px
+   uno dopo l'altro. "--i" è il posto del quadratino, dalla punta allo stelo
+   (lo scrive il template): ognuno parte 25ms dopo il precedente */
+.torna-su rect {
+  transition:
+    transform var(--moi-durata-breve) var(--moi-curva),
+    opacity var(--moi-durata-breve) var(--moi-curva);
+  transition-delay: calc(var(--i) * var(--moi-ritardo-passo));
+}
+@media (hover: hover) {
+  .torna-su:hover rect {
+    transform: translateY(var(--moi-salita-freccia));
+  }
+}
+.torna-su:focus-visible rect {
+  transform: translateY(var(--moi-salita-freccia));
+}
+
+/* Al clic (js/moi.js mette "torna-su-parte") i quadratini volano in alto di
+   32px e spariscono, più lenti */
+.torna-su.torna-su-parte rect {
+  transform: translateY(var(--moi-salita-volo));
+  opacity: 0;
+  transition-duration: var(--moi-durata-lunga);
+}
+
+/* Con il movimento fermo i quadratini restano al loro posto */
+.movimento-fermo .torna-su rect {
+  transform: none;
+  opacity: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. CHIP
+   Un filtro dell'elenco dei racconti: una pillola con il nome e, accanto,
+   quanti racconti ha. Ce ne sono di due tipi, con lo stesso aspetto:
+   - l'etichetta di una casella da spuntare (nel pannello dei filtri):
+       <input class="btn-check" type="checkbox" id="x"> <label class="chip" for="x">
+   - un link che toglie un filtro attivo: <a class="chip chip-scelto">
+   Come le card, da non scelto è bianco con il testo bordeaux nei due modi.
+   -------------------------------------------------------------------------- */
+
+/* La pillola: alta 44px (facile da toccare), bordo sottile, lati tondi */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  max-width: 100%;
+  min-height: var(--moi-bersaglio);
+  padding: 0 var(--moi-spazio-m);
+  border: var(--moi-bordo-sottile) solid var(--moi-card-bordo);
+  border-radius: var(--moi-raggio-pillola);
+  background-color: var(--moi-card-sfondo);
+  font: var(--moi-tipo-piccolo-forte);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    border-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* Il testo è bordeaux, anche al passaggio del mouse (base.css darebbe ai link il colore di chi li contiene) */
+.chip,
+.chip:hover {
+  color: var(--moi-card-testo);
+}
+
+/* Il nome sta su una riga: se è più lungo dello schermo finisce con i puntini */
+.chip-nome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Il numero dei racconti: stesso corpo, ma non in grassetto */
+.chip-numero {
+  font-weight: var(--moi-peso-normale);
+}
+
+/* La "x": 12px, si vede solo quando il filtro è scelto */
+.chip .icona-chiudi {
+  display: none;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* Scelto: pieno, bordeaux con il testo bianco (nel modo scuro giallo con il
+   testo bordeaux: token.css, punto 2), e compare la "x" */
+.btn-check:checked + .chip,
+.chip-scelto,
+.chip-scelto:hover {
+  border-color: var(--moi-chip-scelto-sfondo);
+  background-color: var(--moi-chip-scelto-sfondo);
+  color: var(--moi-chip-scelto-testo);
+}
+.btn-check:checked + .chip .icona-chiudi,
+.chip-scelto .icona-chiudi {
+  display: block;
+}
+
+/* Col mouse sopra (solo dove c'è un mouse): arancio con il testo bordeaux */
+@media (hover: hover) {
+  .chip:hover,
+  .btn-check:checked + .chip:hover {
+    border-color: var(--moi-hover);
+    background-color: var(--moi-hover);
+    color: var(--moi-su-colore);
+  }
+}
+
+/* Mentre si preme: giallo */
+.chip:active,
+.btn-check:checked + .chip:active {
+  border-color: var(--moi-premuto);
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+
+/* Con il Tab si arriva sulla casella, che non si vede: l'anello va sul chip */
+.btn-check:focus-visible + .chip {
+  outline: var(--moi-focus-spessore) solid var(--moi-focus);
+  outline-offset: var(--moi-focus-distanza);
+}
+
+
+/* --------------------------------------------------------------------------
+   11. BOTTONI: PIENO E VUOTO
+   I due bottoni in fondo al foglio dei filtri: "Mostra 6 racconti" (pieno,
+   l'azione principale) e "Azzera" (vuoto). Alti 48px, angoli di 8px.
+     <button class="bottone bottone-pieno">   <a class="bottone bottone-vuoto">
+   -------------------------------------------------------------------------- */
+
+/* Quello che hanno in comune */
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--moi-casella);
+  padding: 0 var(--moi-spazio-m);
+  border: var(--moi-bordo-campo) solid var(--moi-pieno-sfondo);
+  border-radius: var(--moi-raggio-controllo);
+  font: var(--moi-tipo-corpo-forte);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    border-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* Pieno: scuro con il testo chiaro (nel modo scuro il contrario) */
+.bottone-pieno,
+.bottone-pieno:hover {
+  background-color: var(--moi-pieno-sfondo);
+  color: var(--moi-pieno-testo);
+}
+
+/* Vuoto: solo il bordo, con il fondo della pagina e il testo dei titoli */
+.bottone-vuoto,
+.bottone-vuoto:hover {
+  background-color: var(--moi-sfondo);
+  color: var(--moi-titolo);
+}
+
+/* Arancio col mouse (solo dove c'è un mouse), giallo mentre si preme */
+@media (hover: hover) {
+  .bottone:hover {
+    border-color: var(--moi-hover);
+    background-color: var(--moi-hover);
+    color: var(--moi-su-colore);
+  }
+}
+.bottone:active {
+  border-color: var(--moi-premuto);
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+
+
+/* --------------------------------------------------------------------------
+   12. LINK D'AZIONE
+   Le piccole azioni scritte: "Comprimi –", "Espandi +", "Chiudi", "Azzera
+   tutto". 14/20 grassetto, sottolineate, del colore dei titoli. Vale per un
+   link, per un bottone e per una scritta dentro un bottone.
+   -------------------------------------------------------------------------- */
+
+.link-azione,
+.link-azione:hover {
+  color: var(--moi-titolo);
+}
+.link-azione {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--moi-tipo-piccolo-forte);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+
+/* --------------------------------------------------------------------------
+   13. FASCIA DI MODULI
+   -------------------------------------------------------------------------- */
+
+/* Alta 72px (tre righe di caselle). L'immagine parte da sinistra e, se lo
+   schermo è più largo di lei, si ripete: le caselle restano sulla griglia */
+.fascia-moduli {
+  height: var(--moi-fascia-altezza);
+  background-image: url("../img/pattern/fascia-moduli-mobile.svg");
+  background-repeat: repeat-x;
+  background-position: left top;
+  background-size: auto 100%;
+}
+
+/* Da tablet in su: la fascia larga, quella del desktop */
+@media (min-width: 768px) {
+  .fascia-moduli {
+    background-image: url("../img/pattern/fascia-moduli.svg");
+  }
+}
