@@ -505,6 +505,20 @@ html:lang(zh) * {
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
 }
 
+/* Di base nasconde l'icona colorata */
+.card.card-workshop .tipo-icona-hover {
+	display: none;
+}
+
+/* Quando schiacci (ACTIVE): nasconde la normale e mostra quella colorata */
+.card.card-workshop:active .tipo-icona-default {
+	display: none;
+}
+
+.card.card-workshop:active .tipo-icona-hover {
+	display: block;
+}
+
 .card-docente-nome {
 	display: block;
 	white-space: nowrap;

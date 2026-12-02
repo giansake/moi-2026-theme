@@ -24,24 +24,37 @@ $copertina = get_field( 'copertina' );
 
 		
 		<?php
-			$elenco_tipi = get_the_terms( get_the_ID(), 'tipo' );
+	$elenco_tipi = get_the_terms( get_the_ID(), 'tipo' );
 
-			if ( $elenco_tipi && ! is_wp_error( $elenco_tipi ) ) {
-					$primo_tipo = $elenco_tipi[0];
-					$file       = '/img/tipi/' . $primo_tipo->slug . '.svg';
+	if ( $elenco_tipi && ! is_wp_error( $elenco_tipi ) ) {
+		$primo_tipo = $elenco_tipi[0];
+		$file       = '/img/tipi/' . $primo_tipo->slug . '.svg';
+		$file_hover = '/img/tipi/' . $primo_tipo->slug . '-hover.svg';
 
-					// Mostriamo l'icona solo se il file esiste davvero nel tema
-					if ( file_exists( get_stylesheet_directory() . $file ) ) {
-							?>
-								<img 
-									class="tipo-icona" 
-									src="<?php echo esc_url( get_stylesheet_directory_uri() . $file ); ?>"
-									alt="" aria-hidden="true"
-								>
-							<?php
-					}
-			}
-		?>
+		$esiste_default = file_exists( get_stylesheet_directory() . $file );
+		$esiste_hover   = file_exists( get_stylesheet_directory() . $file_hover );
+
+		if ( $esiste_default ) {
+			?>
+			<img 
+				class="tipo-icona <?php echo $esiste_hover ? 'tipo-icona-default' : ''; ?>" 
+				src="<?php echo esc_url( get_stylesheet_directory_uri() . $file ); ?>"
+				alt="" aria-hidden="true"
+			>
+			<?php
+		}
+
+		if ( $esiste_hover ) {
+			?>
+			<img 
+				class="tipo-icona tipo-icona-hover" 
+				src="<?php echo esc_url( get_stylesheet_directory_uri() . $file_hover ); ?>"
+				alt="" aria-hidden="true"
+			>
+			<?php
+		}
+	}
+?>
 	</div>
 
 
