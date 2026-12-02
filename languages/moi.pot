@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T14:22:23+00:00\n"
+"POT-Creation-Date: 2026-12-02T21:37:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: moi\n"
@@ -34,10 +34,337 @@ msgstr ""
 msgid "Hapto / NABA"
 msgstr ""
 
-#: archive-workshop.php:22
-#: single-workshop.php:57
-#: snippets/card-workshop.php:16
-msgid "Workshop"
+#: header.php:26
+msgid "Vai al contenuto"
+msgstr ""
+
+#: inc/archivio.php:77
+#: template-parts/articolo/apertura.php:96
+#: template-parts/articolo/scheda.php:108
+msgid "Area"
+msgid_plural "Aree"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/archivio.php:81
+msgid "Giorno"
+msgstr ""
+
+#: inc/archivio.php:85
+msgid "Docente"
+msgstr ""
+
+#: inc/archivio.php:89
+#: template-parts/articolo/scheda.php:96
+msgid "Tema"
+msgstr ""
+
+#: inc/archivio.php:149
+msgid "più recenti"
+msgstr ""
+
+#: inc/archivio.php:150
+msgid "titolo A–Z"
+msgstr ""
+
+#. translators: %s: la parola cercata
+#: inc/archivio.php:378
+#, php-format
+msgid "Cerca: %s"
+msgstr ""
+
+#. translators: %s: quanti racconti
+#: inc/archivio.php:403
+#, php-format
+msgid "%s racconto"
+msgid_plural "%s racconti"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/edizione.php:84
+msgid "Lunedì"
+msgstr ""
+
+#: inc/edizione.php:86
+msgid "novembre"
+msgstr ""
+
+#: inc/edizione.php:87
+msgid "nov"
+msgstr ""
+
+#: inc/edizione.php:90
+msgid "Martedì"
+msgstr ""
+
+#: inc/edizione.php:92
+#: inc/edizione.php:98
+#: inc/edizione.php:104
+#: inc/edizione.php:110
+msgid "dicembre"
+msgstr ""
+
+#: inc/edizione.php:93
+#: inc/edizione.php:99
+#: inc/edizione.php:105
+#: inc/edizione.php:111
+msgid "dic"
+msgstr ""
+
+#: inc/edizione.php:96
+msgid "Mercoledì"
+msgstr ""
+
+#: inc/edizione.php:102
+msgid "Giovedì"
+msgstr ""
+
+#: inc/edizione.php:108
+msgid "Venerdì"
+msgstr ""
+
+#: inc/edizione.php:129
+msgid "Mondi possibili"
+msgstr ""
+
+#: inc/edizione.php:133
+msgid "Identità in movimento"
+msgstr ""
+
+#: inc/edizione.php:137
+msgid "La materia cambia forma"
+msgstr ""
+
+#: inc/edizione.php:141
+msgid "Oltre l’immagine"
+msgstr ""
+
+#: inc/edizione.php:145
+msgid "Storie da inventare"
+msgstr ""
+
+#: inc/edizione.php:149
+msgid "Corpi, suoni, spazi"
+msgstr ""
+
+#: inc/edizione.php:153
+msgid "Nuove nature"
+msgstr ""
+
+#: inc/edizione.php:157
+msgid "Futuri artificiali"
+msgstr ""
+
+#: inc/edizione.php:161
+msgid "Progettare l’impossibile"
+msgstr ""
+
+#: inc/edizione.php:165
+msgid "Cambiare prospettiva"
+msgstr ""
+
+#: inc/edizione.php:181
+msgid "Animazione e motion"
+msgstr ""
+
+#: inc/edizione.php:182
+msgid "Moda e abito"
+msgstr ""
+
+#: inc/edizione.php:183
+msgid "Tessile e materiali"
+msgstr ""
+
+#: inc/edizione.php:184
+msgid "Performance e corpo"
+msgstr ""
+
+#: inc/edizione.php:185
+msgid "Suono e musica"
+msgstr ""
+
+#: inc/edizione.php:186
+msgid "Cinema e video"
+msgstr ""
+
+#: inc/edizione.php:187
+msgid "Illustrazione e fumetto"
+msgstr ""
+
+#: inc/edizione.php:188
+msgid "Tipografia e lettering"
+msgstr ""
+
+#: inc/edizione.php:189
+msgid "Editoria e scrittura"
+msgstr ""
+
+#: inc/edizione.php:190
+msgid "Brand e comunicazione"
+msgstr ""
+
+#: inc/edizione.php:191
+msgid "Design e oggetti"
+msgstr ""
+
+#: inc/edizione.php:192
+msgid "Immagine e fotografia"
+msgstr ""
+
+#: inc/edizione.php:193
+msgid "Ambiente e natura"
+msgstr ""
+
+#: inc/edizione.php:194
+msgid "AI, dati e tecnologia"
+msgstr ""
+
+#: inc/edizione.php:386
+msgid "luglio 2019"
+msgstr ""
+
+#: inc/edizione.php:401
+msgid "Milano"
+msgstr ""
+
+#: inc/edizione.php:402
+msgid "Roma"
+msgstr ""
+
+#: inc/menu.php:40
+msgid "Footer · Esplora"
+msgstr ""
+
+#: inc/menu.php:41
+msgid "Footer · Seguici"
+msgstr ""
+
+#: inc/menu.php:42
+msgid "Footer · Accessibilità"
+msgstr ""
+
+#: inc/menu.php:43
+msgid "Footer · Legale"
+msgstr ""
+
+#: inc/menu.php:101
+msgid "Dichiarazione di accessibilità"
+msgstr ""
+
+#: inc/menu.php:116
+msgid "Privacy"
+msgstr ""
+
+#: inc/menu.php:124
+msgid "Cookie"
+msgstr ""
+
+#: inc/menu.php:125
+msgid "Crediti"
+msgstr ""
+
+#: inc/menu.php:219
+#: template-parts/archivio/intestazione.php:22
+#: template-parts/progetto/indice.php:15
+msgid "Racconti"
+msgstr ""
+
+#: inc/menu.php:224
+msgid "Temi"
+msgstr ""
+
+#: inc/tag-template.php:522
+msgid "una"
+msgstr ""
+
+#: inc/tag-template.php:523
+msgid "due"
+msgstr ""
+
+#: inc/tag-template.php:524
+msgid "tre"
+msgstr ""
+
+#: inc/tag-template.php:525
+msgid "quattro"
+msgstr ""
+
+#: inc/tag-template.php:526
+msgid "cinque"
+msgstr ""
+
+#: inc/tag-template.php:527
+msgid "sei"
+msgstr ""
+
+#: inc/tag-template.php:528
+msgid "sette"
+msgstr ""
+
+#: inc/tag-template.php:529
+msgid "otto"
+msgstr ""
+
+#: inc/tag-template.php:530
+msgid "nove"
+msgstr ""
+
+#: inc/tag-template.php:531
+msgid "dieci"
+msgstr ""
+
+#: inc/tag-template.php:532
+msgid "undici"
+msgstr ""
+
+#: inc/tag-template.php:533
+msgid "dodici"
+msgstr ""
+
+#: inc/tag-template.php:534
+msgid "tredici"
+msgstr ""
+
+#: inc/tag-template.php:535
+msgid "quattordici"
+msgstr ""
+
+#: inc/tag-template.php:536
+msgid "quindici"
+msgstr ""
+
+#: inc/tag-template.php:537
+msgid "sedici"
+msgstr ""
+
+#: inc/tag-template.php:538
+msgid "diciassette"
+msgstr ""
+
+#: inc/tag-template.php:539
+msgid "diciotto"
+msgstr ""
+
+#: inc/tag-template.php:540
+msgid "diciannove"
+msgstr ""
+
+#: inc/tag-template.php:541
+msgid "venti"
+msgstr ""
+
+#. Template Name of the theme
+msgid "MOI Archivio"
+msgstr ""
+
+#. translators: %s: quante edizioni, in lettere ("Nove")
+#: page-templates/template-archivio.php:43
+#, php-format
+msgid "%s edizioni. Scegline una per aprire il suo sito."
+msgstr ""
+
+#: page-templates/template-archivio.php:48
+msgid "Le edizioni"
 msgstr ""
 
 #. Template Name of the theme
@@ -48,33 +375,490 @@ msgstr ""
 msgid "MOI Due colonne"
 msgstr ""
 
-#. translators: 1: minuti di lettura, 2: numero di battute
-#: single-workshop.php:94
-#, php-format
-msgid "Lettura %1$d min · %2$d battute"
+#. Template Name of the theme
+msgid "MOI Progetto"
 msgstr ""
 
-#: single-workshop.php:132
+#. translators: %s: il periodo dei workshop, "30 nov – 4 dic"
+#: page-templates/template-progetto.php:62
+#, php-format
+msgid "%s 2026"
+msgstr ""
+
+#: page-templates/template-progetto.php:63
+msgid "NABA Milano"
+msgstr ""
+
+#. translators: %d: quanti workshop ci sono
+#. translators: %d: quanti workshop ha il tema
+#. translators: %d: quanti workshop
+#: page-templates/template-progetto.php:67
+#: template-parts/tema/apertura.php:34
+#: template-parts/tema/racconti.php:61
+#, php-format
+msgid "%d workshop"
+msgid_plural "%d workshop"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: quanti temi ci sono
+#: page-templates/template-progetto.php:70
+#: template-parts/tema/apertura.php:40
+#, php-format
+msgid "%d tema"
+msgid_plural "%d temi"
+msgstr[0] ""
+msgstr[1] ""
+
+#: page-templates/template-progetto.php:74
+msgid "Percezione"
+msgstr ""
+
+#: page-templates/template-progetto.php:74
+msgid "Guardare non è registrare: quando vediamo, completiamo sempre quello che manca."
+msgstr ""
+
+#: page-templates/template-progetto.php:75
+msgid "Come se"
+msgstr ""
+
+#: page-templates/template-progetto.php:75
+msgid "La fantasia ci fa agire come se una cosa fosse vera: prove del mondo senza conseguenze."
+msgstr ""
+
+#: page-templates/template-progetto.php:76
+msgid "Dispositivo"
+msgstr ""
+
+#: page-templates/template-progetto.php:76
+msgid "Nei workshop la fantasia diventa uno strumento di progetto: genera forme, storie, oggetti."
+msgstr ""
+
+#: page-templates/template-progetto.php:93
+msgid "Matter of Identity · Edizione 2026"
+msgstr ""
+
+#: page-templates/template-progetto.php:94
+#: template-parts/edizioni/tessera.php:28
+msgid "Fantasia"
+msgstr ""
+
+#: page-templates/template-progetto.php:95
+msgid "Che cosa succede quando immaginiamo? Per cinque giorni ottanta workshop provano a rispondere progettando il «come se»."
+msgstr ""
+
+#: page-templates/template-progetto.php:111
+msgid "Tutto possiede il carattere del come-se."
+msgstr ""
+
+#: page-templates/template-progetto.php:113
+msgid "Il testo parte dalle lezioni di Husserl sulla percezione e arriva alla fantasia come capacità di immaginare il possibile: un’illusione consapevole che l’arte e il progetto usano per generare cose nuove."
+msgstr ""
+
+#: page-templates/template-progetto.php:123
+#: template-parts/progetto/indice.php:14
+msgid "Dieci temi"
+msgstr ""
+
+#: page-templates/template-progetto.php:124
+msgid "Ogni workshop sta in un tema"
+msgstr ""
+
+#: page-templates/template-progetto.php:125
+msgid "Tocca un tema per vedere i suoi racconti."
+msgstr ""
+
+#. Template Name of the theme
+msgid "MOI Tema"
+msgstr ""
+
+#: template-parts/archivio/barra.php:26
+#: template-parts/archivio/filtri.php:46
+msgid "Filtri"
+msgstr ""
+
+#: template-parts/archivio/barra.php:27
+msgid "attivo"
+msgid_plural "attivi"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/archivio/filtri-attivi.php:33
+msgid "Togli il filtro"
+msgstr ""
+
+#: template-parts/archivio/filtri-attivi.php:40
+#: template-parts/archivio/griglia.php:35
+msgid "Azzera tutto"
+msgstr ""
+
+#: template-parts/archivio/filtri.php:52
+#: template-parts/testata/cerca.php:33
+#: template-parts/testata/menu-mobile.php:20
+msgid "Chiudi"
+msgstr ""
+
+#: template-parts/archivio/filtri.php:57
+msgid "Nascondi filtri"
+msgstr ""
+
+#: template-parts/archivio/filtri.php:70
+#: template-parts/testata/cerca.php:21
+msgid "Cerca nei racconti"
+msgstr ""
+
+#: template-parts/archivio/filtri.php:71
+msgid "Cerca docente, area, workshop"
+msgstr ""
+
+#: template-parts/archivio/filtri.php:81
+msgid "Azzera"
+msgstr ""
+
+#. translators: %s: quanti racconti
+#: template-parts/archivio/filtri.php:85
+#, php-format
+msgid "Mostra %s racconto"
+msgid_plural "Mostra %s racconti"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/archivio/filtro-gruppo.php:58
+msgid "Comprimi"
+msgstr ""
+
+#: template-parts/archivio/filtro-gruppo.php:59
+msgid "Espandi"
+msgstr ""
+
+#: template-parts/archivio/griglia.php:34
+msgid "Nessun racconto con questi filtri."
+msgstr ""
+
+#: template-parts/archivio/griglia.php:37
+msgid "Qui non ci sono ancora racconti."
+msgstr ""
+
+#: template-parts/archivio/intestazione.php:30
+msgid "Ordina:"
+msgstr ""
+
+#: template-parts/articolo/apertura.php:92
+#: template-parts/articolo/scheda.php:57
 msgid "Docenti"
 msgstr ""
 
-#: single-workshop.php:151
+#: template-parts/articolo/apertura.php:101
+msgid "Date"
+msgstr ""
+
+#. translators: %d: minuti di lettura
+#: template-parts/articolo/corpo.php:37
+#, php-format
+msgid "Lettura %d min"
+msgstr ""
+
+#. translators: %d: numero di battute (caratteri) del testo
+#: template-parts/articolo/corpo.php:43
+#, php-format
+msgid "%d battute"
+msgstr ""
+
+#: template-parts/articolo/corpo.php:52
+msgid "Il racconto di questo workshop non è ancora stato scritto."
+msgstr ""
+
+#: template-parts/articolo/scheda.php:78
 msgid "Dove e quando"
 msgstr ""
 
-#: single-workshop.php:160
+#: template-parts/articolo/scheda.php:121
 msgid "Redazione"
 msgstr ""
 
-#: single-workshop.php:164
-#: snippets/testo-fisso.php:19
-msgid "Tutti i workshop"
+#: template-parts/articolo/scheda.php:125
+#: template-parts/home/racconti.php:40
+msgid "Tutti i racconti"
 msgstr ""
 
-#: snippets/filtro-tipo.php:20
+#: template-parts/articolo/suggeriti.php:42
+msgid "Suggeriti"
+msgstr ""
+
+#: template-parts/card/giorno.php:44
+msgid "Racconti del giorno"
+msgstr ""
+
+#: template-parts/componenti/griglia-temi.php:32
+#: template-parts/home/temi.php:19
+msgid "Esplora per tema"
+msgstr ""
+
+#: template-parts/componenti/torna-su.php:23
+msgid "Torna all’inizio della pagina"
+msgstr ""
+
+#: template-parts/edizioni/tessera.php:40
+msgid "In corso"
+msgstr ""
+
+#: template-parts/edizioni/tessera.php:42
+#: template-parts/edizioni/tessera.php:72
+msgid "Edizione"
+msgstr ""
+
+#: template-parts/edizioni/tessera.php:47
+msgid "Apri l’edizione"
+msgstr ""
+
+#. translators: %d: l'anno dell'edizione
+#: template-parts/edizioni/tessera.php:64
+#, php-format
+msgid "Edizione %d: apri il sito su workshop.naba.it"
+msgstr ""
+
+#: template-parts/edizioni/tessera.php:80
+msgid "Apri il sito"
+msgstr ""
+
+#. translators: 1: la città, 2: l'anno
+#: template-parts/edizioni/tessera.php:87
+#, php-format
+msgid "%1$s, edizione %2$d: apri il sito su workshop.naba.it"
+msgstr ""
+
+#: template-parts/edizioni/tessera.php:94
+msgid "Due siti, uno per città"
+msgstr ""
+
+#: template-parts/home/copertina.php:36
+#: template-parts/splash/splash.php:64
+msgid "Intensive workshop"
+msgstr ""
+
+#: template-parts/home/giorni.php:20
+msgid "Giorno per giorno"
+msgstr ""
+
+#: template-parts/home/racconti.php:39
+msgid "Ultimi racconti"
+msgstr ""
+
+#: template-parts/home/temi.php:20
+msgid "Dieci temi del workshop. Ogni tema ha il suo modulo dell’identità."
+msgstr ""
+
+#: template-parts/piede/colonne.php:20
+msgid "Intensive workshop · 30 nov – 4 dic 2026 · NABA Milano"
+msgstr ""
+
+#: template-parts/piede/colonne.php:25
+msgid "Esplora"
+msgstr ""
+
+#: template-parts/piede/colonne.php:32
+msgid "Seguici"
+msgstr ""
+
+#: template-parts/piede/colonne.php:39
+msgid "Accessibilità"
+msgstr ""
+
+#: template-parts/piede/colonne.php:43
+msgid "Ferma movimento"
+msgstr ""
+
+#: template-parts/piede/colonne.php:49
+#: template-parts/testata/lingue.php:19
+msgid "Lingua"
+msgstr ""
+
+#: template-parts/piede/legale.php:17
+msgid "NABA – Nuova Accademia di Belle Arti"
+msgstr ""
+
+#: template-parts/piede/legale.php:19
+msgid "© 2026 NABA – Nuova Accademia di Belle Arti"
+msgstr ""
+
+#: template-parts/piede/legale.php:25
+msgid "Torna su"
+msgstr ""
+
+#: template-parts/progetto/idee.php:20
+msgid "Il tema in breve"
+msgstr ""
+
+#: template-parts/progetto/idee.php:21
+msgid "Tre idee per entrare nella fantasia"
+msgstr ""
+
+#: template-parts/progetto/idee.php:22
+msgid "Il testo dell’edizione parte dalla filosofia della percezione. Qui lo riassumiamo in tre idee; sotto trovi il testo completo."
+msgstr ""
+
+#. translators: %d: quanti sono i temi
+#: template-parts/progetto/indice.php:12
+#: template-parts/tema/altri.php:32
+msgid "Il tema"
+msgid_plural "I %d temi"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/progetto/indice.php:13
+#: template-parts/progetto/testo.php:26
+msgid "Il testo"
+msgstr ""
+
+#: template-parts/progetto/indice.php:18
+msgid "In questa pagina"
+msgstr ""
+
+#: template-parts/progetto/racconti.php:18
+msgid "Ottanta workshop, ottanta racconti"
+msgstr ""
+
+#: template-parts/progetto/racconti.php:19
+msgid "La fantasia, raccontata giorno per giorno"
+msgstr ""
+
+#: template-parts/progetto/racconti.php:23
+msgid "Leggi i racconti"
+msgstr ""
+
+#: template-parts/progetto/racconti.php:25
+msgid "Sfoglia l’archivio"
+msgstr ""
+
+#: template-parts/progetto/testo.php:27
+msgid "Perché la fantasia"
+msgstr ""
+
+#: template-parts/progetto/testo.php:47
+msgid "Leggi tutto il testo"
+msgstr ""
+
+#: template-parts/progetto/testo.php:48
+msgid "Chiudi il testo"
+msgstr ""
+
+#: template-parts/splash/splash.php:44
+msgid "Apertura di MOI 2026"
+msgstr ""
+
+#: template-parts/splash/splash.php:47
+#: template-parts/splash/splash.php:56
+msgid "Caricamento"
+msgstr ""
+
+#: template-parts/splash/splash.php:48
+msgid "Movimento in pausa"
+msgstr ""
+
+#: template-parts/splash/splash.php:49
+msgid "Movimento ripreso"
+msgstr ""
+
+#: template-parts/splash/splash.php:65
+msgid "Scorri, premi Invio o fai clic per entrare. Spazio ferma il movimento."
+msgstr ""
+
+#: template-parts/splash/splash.php:70
+msgid "Entra nel sito"
+msgstr ""
+
+#. translators: %d: quanti sono gli altri temi
+#: template-parts/tema/altri.php:29
+msgid "L’altro tema"
+msgid_plural "Gli altri %d temi"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/tema/altri.php:40
+msgid "Ogni tema raccoglie i workshop che guardano l’identità dallo stesso punto."
+msgstr ""
+
+#. translators: %s: il numero del tema con due cifre, 07
+#: template-parts/tema/apertura.php:31
+#, php-format
+msgid "Tema %s"
+msgstr ""
+
+#: template-parts/tema/racconti.php:58
 msgid "Tutti"
 msgstr ""
 
-#: snippets/suggeriti-workshop.php:40
-msgid "Suggeriti"
+#: template-parts/tema/racconti.php:64
+msgid "In italiano"
+msgstr ""
+
+#. translators: %d: quanti workshop
+#: template-parts/tema/racconti.php:67
+#, php-format
+msgid "%d workshop in italiano"
+msgid_plural "%d workshop in italiano"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/tema/racconti.php:70
+msgid "In inglese"
+msgstr ""
+
+#. translators: %d: quanti workshop
+#: template-parts/tema/racconti.php:73
+#, php-format
+msgid "%d workshop in inglese"
+msgid_plural "%d workshop in inglese"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/tema/racconti.php:83
+msgid "I workshop del tema"
+msgstr ""
+
+#: template-parts/tema/racconti.php:85
+msgid "Il workshop del tema"
+msgstr ""
+
+#. translators: %d: quanti workshop ha il tema
+#: template-parts/tema/racconti.php:88
+#, php-format
+msgid "I %d workshop del tema"
+msgid_plural "I %d workshop del tema"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/tema/racconti.php:95
+msgid "I racconti di questo tema non sono ancora pubblicati."
+msgstr ""
+
+#: template-parts/tema/racconti.php:100
+msgid "Ogni workshop ha il suo racconto."
+msgstr ""
+
+#: template-parts/tema/racconti.php:102
+msgid "Scegli la lingua per vedere solo quelli."
+msgstr ""
+
+#: template-parts/tema/racconti.php:107
+msgid "Lingua dei workshop"
+msgstr ""
+
+#: template-parts/testata/azioni.php:17
+#: template-parts/testata/cerca.php:28
+msgid "Cerca"
+msgstr ""
+
+#: template-parts/testata/azioni.php:25
+#: template-parts/testata/menu-mobile.php:17
+msgid "Menu"
+msgstr ""
+
+#: template-parts/testata/cerca.php:26
+msgid "Docente, tema, workshop"
+msgstr ""
+
+#: template-parts/testata/menu-mobile.php:23
+#: template-parts/testata/menu.php:14
+msgid "Principale"
 msgstr ""
