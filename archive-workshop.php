@@ -583,6 +583,21 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 		<section class="archivio-risultati" aria-labelledby="archivio-risultati-titolo">
 			<h2 class="visually-hidden" id="archivio-risultati-titolo"><?php esc_html_e( 'Elenco dei racconti', 'moi' ); ?></h2>
 
+			<?php
+			// Prima i workshop già raccontati: con testo e foto, poi solo con testo, poi gli altri.
+			// Dentro ogni gruppo resta l'ordine di WordPress (usort con il punteggio, a parità la posizione).
+			global $wp_query;
+			$punteggio = function ( $racconto ) {
+				return ( get_field( 'descrizione', $racconto->ID ) ? 2 : 0 ) + ( get_field( 'copertina', $racconto->ID, false ) ? 1 : 0 );
+			};
+			$posizioni = array_flip( wp_list_pluck( $wp_query->posts, 'ID' ) );
+			usort(
+				$wp_query->posts,
+				function ( $a, $b ) use ( $punteggio, $posizioni ) {
+					return ( $punteggio( $b ) - $punteggio( $a ) ) ?: ( $posizioni[ $a->ID ] - $posizioni[ $b->ID ] );
+				}
+			);
+			?>
 			<?php if ( have_posts() ) : ?>
 				<ul class="archivio-griglia row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-md-4 list-unstyled">
 					<?php while ( have_posts() ) : ?>
