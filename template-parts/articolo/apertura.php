@@ -8,7 +8,7 @@
  *   l'occhiello     il simbolo, il nome del tema (un link alla pagina del
  *                   tema) e il codice: "Storie da inventare · ITA-28"
  *   il titolo       il nome del workshop
- *   il sottotitolo  il campo "sottotitolo_en", se c'è
+ *   il sottotitolo  il campo "sottotitolo", se c'è
  *   i metadati      docenti, area, date
  *
  * Tutto dipende dal tema del workshop (tassonomia "tipo"): il suo numero dice
@@ -75,8 +75,8 @@ foreach ( moi_termini_del_workshop( 'area' ) as $area ) {
 
 			<h1 class="apertura-titolo"><?php the_title(); ?></h1>
 
-			<?php if ( get_field( 'sottotitolo_en' ) ) : ?>
-				<p class="apertura-sottotitolo"><?php the_field( 'sottotitolo_en' ); ?></p>
+			<?php if ( get_field( 'sottotitolo' ) ) : ?>
+				<p class="apertura-sottotitolo"><?php the_field( 'sottotitolo' ); ?></p>
 			<?php endif; ?>
 
 			<?php

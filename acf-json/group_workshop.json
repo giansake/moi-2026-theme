@@ -3,12 +3,12 @@
     "title": "Workshop",
     "fields": [
         {
-            "key": "field_moi_sottotitolo_en",
-            "label": "Sottotitolo inglese",
-            "name": "sottotitolo_en",
+            "key": "field_moi_sottotitolo",
+            "label": "Sottotitolo",
+            "name": "sottotitolo",
             "aria-label": "",
             "type": "text",
-            "instructions": "Una riga in inglese sotto il titolo.",
+            "instructions": "Una riga sotto il titolo, nella lingua di questa versione (nella copia inglese, in inglese).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -285,5 +285,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1796127412
+    "modified": 1796245198
 }

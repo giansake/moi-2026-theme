@@ -231,7 +231,7 @@ Tre pezzi:
 
 | Campo | Nome nel codice |
 |---|---|
-| Sottotitolo inglese | `sottotitolo_en` |
+| Sottotitolo (nella lingua della versione) | `sottotitolo` |
 | Docenti (ripetitore: una riga per docente) | `docenti`, e in ogni riga `nome` e `bio` (vedi sotto) |
 | Immagine di copertina | `copertina` (immagine: `['url']`, `['sizes']['card']`, `['sizes']['large']`) |
 | Descrizione | `descrizione` |

@@ -30,7 +30,7 @@
         <custom-field action="copy">copertina</custom-field>
         <custom-field action="copy">galleria</custom-field>
         <custom-field action="copy">video</custom-field>
-        <custom-field action="translate">sottotitolo_en</custom-field>
+        <custom-field action="translate">sottotitolo</custom-field>
         <custom-field action="translate">descrizione</custom-field>
         <custom-field action="translate">luogo</custom-field>
         <custom-field action="translate">date</custom-field>
