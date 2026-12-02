@@ -14,6 +14,8 @@
                cambia anche in inglese
     translate  copiato una volta sola, poi ogni lingua ha il suo testo
   I campi non elencati qui (il ripetitore "docenti") si comportano come translate.
+  "tema" è il campo delle pagine con il template "MOI Tema": il tema è lo
+  stesso nelle due lingue.
 -->
 <wpml-config>
     <custom-types>
@@ -33,5 +35,6 @@
         <custom-field action="translate">luogo</custom-field>
         <custom-field action="translate">date</custom-field>
         <custom-field action="translate">crediti</custom-field>
+        <custom-field action="copy">tema</custom-field>
     </custom-fields>
 </wpml-config>

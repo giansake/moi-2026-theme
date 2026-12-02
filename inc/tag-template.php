@@ -15,6 +15,7 @@
  * 3. Il codice, i docenti, le date
  * 4. La settimana dei workshop
  * 5. I workshop suggeriti
+ * 6. Le pagine dei temi
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -284,4 +285,167 @@ function moi_suggeriti( $quanti = 2, $id = 0 ) {
 	}
 
 	return $scelti;
+}
+
+
+/* -------------------------------------------------------------------------
+ * 6. Le pagine dei temi
+ *
+ * Ogni tema ha la sua pagina (template "MOI Tema", page-templates/template-tema.php):
+ * /temi/nuove-nature/, e in inglese /en/themes/new-natures/. Il campo "tema"
+ * della pagina dice quale tema mostra; la pagina "Temi" (/temi/) ha il campo
+ * vuoto e mostra tutti e dieci. Le pagine le crea setup/pagine-dei-temi.php.
+ *
+ * Un link a un tema si scrive sempre con moi_link_tema( 'nuove-nature' ):
+ * porta alla pagina del tema nella lingua in cui si sta leggendo.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Tutte le pagine dei temi: lo slug del tema => la lingua => l'ID della pagina.
+ * La pagina "Temi", che non ha un tema, sta sotto lo slug vuoto ''.
+ * Si cerca una volta sola per pagina aperta (static).
+ */
+function moi_pagine_dei_temi() {
+	static $pagine = null;
+
+	if ( null !== $pagine ) {
+		return $pagine;
+	}
+
+	$pagine  = array();
+	$base    = function_exists( 'pll_default_language' ) ? pll_default_language() : 'it';
+	$trovate = get_posts(
+		array(
+			'post_type'        => 'page',
+			'post_status'      => 'publish',
+			'posts_per_page'   => -1,
+			'fields'           => 'ids',
+			'meta_key'         => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+			'meta_value'       => 'page-templates/template-tema.php', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_value
+			'lang'             => '', // tutte le lingue (Polylang)
+			'orderby'          => 'ID',
+			'order'            => 'ASC',
+			'suppress_filters' => false,
+		)
+	);
+
+	foreach ( $trovate as $id ) {
+		// Il campo "tema" salva il numero del termine
+		$termine = get_term( (int) get_post_meta( $id, 'tema', true ), 'tipo' );
+		$slug    = ( $termine && ! is_wp_error( $termine ) ) ? $termine->slug : '';
+
+		$lingua = function_exists( 'pll_get_post_language' ) ? pll_get_post_language( $id ) : '';
+		$lingua = $lingua ? $lingua : $base;
+
+		// Se per errore ci sono due pagine dello stesso tema, vale la prima
+		if ( ! isset( $pagine[ $slug ][ $lingua ] ) ) {
+			$pagine[ $slug ][ $lingua ] = $id;
+		}
+	}
+
+	return $pagine;
+}
+
+/**
+ * L'ID della pagina di un tema nella lingua in cui si sta leggendo (se in
+ * quella lingua manca, quella in italiano). 0 se la pagina non c'è.
+ *
+ *   moi_pagina_del_tema( 'nuove-nature' )   la pagina del tema
+ *   moi_pagina_del_tema()                   la pagina "Temi"
+ */
+function moi_pagina_del_tema( $slug = '' ) {
+	$pagine = moi_pagine_dei_temi();
+
+	if ( empty( $pagine[ $slug ] ) ) {
+		return 0;
+	}
+
+	$lingua = function_exists( 'pll_current_language' ) ? pll_current_language() : '';
+	$base   = function_exists( 'pll_default_language' ) ? pll_default_language() : 'it';
+
+	if ( $lingua && isset( $pagine[ $slug ][ $lingua ] ) ) {
+		return $pagine[ $slug ][ $lingua ];
+	}
+
+	return isset( $pagine[ $slug ][ $base ] ) ? $pagine[ $slug ][ $base ] : (int) reset( $pagine[ $slug ] );
+}
+
+/**
+ * L'indirizzo della pagina di un tema. Se la pagina non c'è ancora:
+ * l'elenco dei racconti filtrato per quel tema.
+ *
+ *   echo esc_url( moi_link_tema( $tema->slug ) );
+ */
+function moi_link_tema( $slug ) {
+	$id = moi_pagina_del_tema( $slug );
+
+	return $id ? get_permalink( $id ) : moi_link_filtro( 'tipo', $slug );
+}
+
+// L'indirizzo della pagina "Temi". Se non c'è: i temi nella Home.
+function moi_link_temi() {
+	$id = moi_pagina_del_tema();
+
+	return $id ? get_permalink( $id ) : moi_home() . '#temi';
+}
+
+// Il tema della pagina che si sta guardando (il campo "tema"), oppure null.
+function moi_tema_della_pagina( $id = 0 ) {
+	$tema = get_field( 'tema', $id ? $id : get_the_ID() );
+
+	return ( $tema instanceof WP_Term && 'tipo' === $tema->taxonomy ) ? $tema : null;
+}
+
+/**
+ * In che lingua si tiene un workshop: 'it' oppure 'en'. Lo dice il codice
+ * della lista ufficiale: ITA-28 in italiano, ENG-10 in inglese.
+ * Senza codice: '' (il workshop esce solo sotto "Tutti").
+ */
+function moi_lingua_workshop( $id = 0 ) {
+	$prefisso = strtoupper( substr( moi_codice( $id ), 0, 4 ) );
+
+	if ( 'ITA-' === $prefisso ) {
+		return 'it';
+	}
+	if ( 'ENG-' === $prefisso ) {
+		return 'en';
+	}
+
+	return '';
+}
+
+/**
+ * I workshop pubblicati di un tema, nella lingua della pagina, in ordine
+ * di titolo. Restituisce un elenco di post.
+ *
+ *   foreach ( moi_workshop_del_tema( $tema ) as $workshop ) { ... }
+ */
+function moi_workshop_del_tema( $tema ) {
+	if ( ! $tema ) {
+		return array();
+	}
+
+	$richiesta = array(
+		'post_type'      => 'workshop',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'orderby'        => 'title',
+		'order'          => 'ASC',
+		'no_found_rows'  => true,
+		'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_tax_query
+			array(
+				'taxonomy' => 'tipo',
+				'terms'    => $tema->term_id,
+			),
+		),
+	);
+
+	// Con Polylang: solo i workshop scritti nella lingua della pagina
+	if ( function_exists( 'pll_current_language' ) && pll_current_language() ) {
+		$richiesta['lang'] = pll_current_language();
+	}
+
+	$risultato = new WP_Query( $richiesta );
+
+	return $risultato->posts;
 }

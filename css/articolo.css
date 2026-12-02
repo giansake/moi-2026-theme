@@ -125,6 +125,18 @@
   }
 }
 
+/* Il nome del tema nell'occhiello porta alla pagina del tema: stesso colore
+   del testo, sottolineato solo col mouse sopra o con il Tab */
+.apertura-tema,
+.apertura-tema:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.apertura-tema:hover,
+.apertura-tema:focus-visible {
+  text-decoration: underline;
+}
+
 /* Titolo grande: 32px sul telefono, 48px sul desktop. Ha il colore del testo
    (bordeaux), non quello dei titoli delle sezioni */
 .apertura-titolo {

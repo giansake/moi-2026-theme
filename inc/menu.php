@@ -129,6 +129,15 @@ function moi_menu_legale( $classe ) {
 	moi_elenco_link( array_merge( $voci, $altre ), $classe );
 }
 
+// Siamo nella pagina "Temi" ('page') o nella pagina di un tema ('true')? Altrimenti ''.
+function moi_dentro_i_temi() {
+	if ( ! is_page_template( 'page-templates/template-tema.php' ) ) {
+		return '';
+	}
+
+	return moi_tema_della_pagina( get_queried_object_id() ) ? 'true' : 'page';
+}
+
 // Siamo dentro un racconto, o nell'elenco di un tipo? Allora nel menu resta segnata "Racconti".
 function moi_dentro_i_racconti() {
 	return is_singular( 'workshop' ) || is_tax( get_object_taxonomies( 'workshop' ) );
@@ -171,6 +180,13 @@ function moi_voce_attuale( $attributi, $voce, $args ) {
 		$attributi['aria-current'] = 'true';
 	}
 
+	// In una pagina figlia resta segnata la voce della pagina madre: nella
+	// pagina di un tema (/temi/nuove-nature/) la voce "Temi"
+	if ( 'post_type' === $voce->type && 'page' === $voce->object && is_page() && empty( $attributi['aria-current'] )
+		&& in_array( (int) $voce->object_id, get_post_ancestors( get_queried_object_id() ), true ) ) {
+		$attributi['aria-current'] = 'true';
+	}
+
 	return $attributi;
 }
 add_filter( 'nav_menu_link_attributes', 'moi_voce_attuale', 10, 3 );
@@ -206,8 +222,8 @@ function moi_voci_principali() {
 		),
 		array(
 			'testo'     => __( 'Temi', 'moi' ),
-			'indirizzo' => moi_home() . '#temi',
-			'attuale'   => '',
+			'indirizzo' => moi_link_temi(),
+			'attuale'   => moi_dentro_i_temi(),
 		),
 	);
 

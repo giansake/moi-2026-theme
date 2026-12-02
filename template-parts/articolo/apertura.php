@@ -5,7 +5,8 @@
  * Dall'alto in basso:
  *   il filetto      una riga del colore del tema, subito sotto la barra in alto
  *   la fascia       i moduli del poster, con il simbolo del tema che domina
- *   l'occhiello     il simbolo, il nome del tema e il codice: "Storie da inventare · ITA-28"
+ *   l'occhiello     il simbolo, il nome del tema (un link alla pagina del
+ *                   tema) e il codice: "Storie da inventare · ITA-28"
  *   il titolo       il nome del workshop
  *   il sottotitolo  il campo "sottotitolo_en", se c'è
  *   i metadati      docenti, area, date
@@ -30,13 +31,14 @@ if ( ! file_exists( get_stylesheet_directory() . $fascia ) ) {
 	$fascia = '/img/pattern/apertura-05.svg';
 }
 
-// L'occhiello: il nome del tema e il codice ufficiale, quelli che ci sono
+// L'occhiello: il nome del tema (con il link alla sua pagina) e il codice
+// ufficiale, quelli che ci sono. Ogni pezzo è già pronto da stampare
 $occhiello = array();
 if ( $tema ) {
-	$occhiello[] = moi_nome_termine( $tema );
+	$occhiello[] = '<a class="apertura-tema" href="' . esc_url( moi_link_tema( $tema->slug ) ) . '">' . esc_html( moi_nome_termine( $tema ) ) . '</a>';
 }
 if ( moi_codice() ) {
-	$occhiello[] = moi_codice();
+	$occhiello[] = esc_html( moi_codice() );
 }
 
 // I nomi delle aree del workshop: una o due
@@ -67,7 +69,7 @@ foreach ( moi_termini_del_workshop( 'area' ) as $area ) {
 						)
 					);
 					?>
-					<span><?php echo esc_html( implode( ' · ', $occhiello ) ); ?></span>
+					<span><?php echo implode( ' · ', $occhiello ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- i pezzi sono già passati da esc_html ed esc_url ?></span>
 				</p>
 			<?php endif; ?>
 

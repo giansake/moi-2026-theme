@@ -266,15 +266,31 @@ foreach ( $lingue as $lingua ) {
 			'indirizzo' => '',
 			'vecchia'   => 0,
 		),
-		array(
+	);
+
+	// "Temi": la pagina "Temi" (setup/pagine-dei-temi.php), se c'è in questa
+	// lingua; altrimenti i temi nella Home
+	$pagine_temi = moi_pagine_dei_temi();
+	if ( ! empty( $pagine_temi[''][ $lingua ] ) ) {
+		$volute[] = array(
+			'titolo'    => $menu[ $lingua ]['temi'],
+			'tipo'      => 'post_type',
+			'oggetto'   => 'page',
+			'id'        => $pagine_temi[''][ $lingua ],
+			'indirizzo' => '',
+			'vecchia'   => 0,
+			'era_temi'  => true, // riusa la vecchia voce "#temi", se c'è ancora
+		);
+	} else {
+		$volute[] = array(
 			'titolo'    => $menu[ $lingua ]['temi'],
 			'tipo'      => 'custom',
 			'oggetto'   => 'custom',
 			'id'        => 0,
 			'indirizzo' => $home . '#temi',
 			'vecchia'   => 0,
-		),
-	);
+		);
+	}
 
 	foreach ( $pagine as $chiave => $per_lingua ) {
 		if ( empty( $id_pagine[ $chiave ][ $lingua ] ) ) {
@@ -310,7 +326,17 @@ foreach ( $lingue as $lingua ) {
 		$voce_id = 0;
 
 		foreach ( $attuali as $voce ) {
-			if ( in_array( $voce->db_id, $usate, true ) || $voce->type !== $voluta['tipo'] ) {
+			if ( in_array( $voce->db_id, $usate, true ) ) {
+				continue;
+			}
+
+			// La vecchia voce "#temi" diventa la voce della pagina "Temi"
+			if ( ! empty( $voluta['era_temi'] ) && 'custom' === $voce->type && '#temi' === substr( $voce->url, -5 ) ) {
+				$voce_id = $voce->db_id;
+				break;
+			}
+
+			if ( $voce->type !== $voluta['tipo'] ) {
 				continue;
 			}
 

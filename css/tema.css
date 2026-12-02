@@ -1,0 +1,200 @@
+/* ==========================================================================
+   MOI 2026 · tema.css
+   La PAGINA DI UN TEMA (/temi/nuove-nature/) e la pagina "Temi" (/temi/).
+   Template: page-templates/template-tema.php e template-parts/tema/.
+   Si carica solo nelle pagine con il template "MOI Tema" (inc/file.php).
+   Card, chip, righe dei temi e simbolo stanno in css/componenti.css.
+   Tutti i valori arrivano da token.css.
+
+   Indice
+   1. Le sezioni
+   2. Apertura: occhiello, titolo, testo, campo di moduli
+   3. I workshop del tema: chip delle lingue
+   La riga di un tema ("Gli altri 9 temi") è in css/componenti.css, punto 7
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. LE SEZIONI
+   -------------------------------------------------------------------------- */
+
+/* Il contenuto di ogni sezione: i margini ai lati della pagina, che crescono
+   con lo schermo (16, 32, 64px: token.css, punto 4) */
+.tema-contenitore {
+  padding-right: var(--moi-margine);
+  padding-left: var(--moi-margine);
+}
+
+/* Ogni sezione ha lo stesso spazio sopra e sotto: 32, 48, 64px */
+.tema-sezione {
+  padding-top: var(--moi-sezione-spazio);
+  padding-bottom: var(--moi-sezione-spazio);
+  color: var(--moi-testo);
+}
+
+/* Il titolo di una sezione ("I 4 workshop del tema"): 28/36, poi 36/44 e 48/56,
+   con le lettere un po' strette. Ha il colore del testo, come nel design */
+.tema-sezione-titolo {
+  margin: 0 0 var(--moi-titolo-testo);
+  color: inherit;
+  font: var(--moi-tipo-titolo-tema-sezione);
+  letter-spacing: var(--moi-spaziatura-titoli);
+}
+
+/* La riga sotto il titolo */
+.tema-sezione-intro {
+  margin: 0 0 var(--moi-testo-contenuto);
+  font: var(--moi-tipo-corpo);
+}
+
+/* Le due sezioni hanno i loro fondi: rosa appena accennato per i workshop,
+   giallo chiaro per gli altri temi (nel modo scuro bordeaux scuro e inchiostro) */
+.tema-racconti {
+  background-color: var(--moi-tema-elenco-sfondo);
+}
+.tema-altri {
+  background-color: var(--moi-tema-altri-sfondo);
+}
+
+/* La griglia di Bootstrap con lo spazio tra le card del design: 16px, poi 24px */
+.tema-griglia,
+.tema-altri-lista {
+  --bs-gutter-x: var(--moi-griglia-spazio);
+  --bs-gutter-y: var(--moi-griglia-spazio);
+  margin-bottom: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. APERTURA
+   -------------------------------------------------------------------------- */
+
+/* Telefono e tablet: i testi sopra, il campo di moduli sotto */
+.tema-apertura-dentro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--moi-spazio-xl);
+  padding-top: var(--moi-sezione-spazio);
+  padding-bottom: var(--moi-sezione-spazio);
+}
+
+/* "TEMA 07 · 4 WORKSHOP": 12/16 grassetto, maiuscolo, lettere spaziate */
+.tema-occhiello {
+  margin: 0 0 var(--moi-spazio-l);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+/* Il nome del tema: enorme, maiuscolo, del colore del testo (bordeaux).
+   48px sul telefono, 80px sul tablet, 104px sul desktop. Largo al massimo
+   720px: due parole vanno su due righe, come nel design.
+   Una parola lunga va a capo invece di uscire dallo schermo */
+.tema-titolo {
+  max-width: var(--moi-titolo-tema-larghezza);
+  margin: 0;
+  color: inherit;
+  font: var(--moi-tipo-titolo-tema);
+  letter-spacing: var(--moi-spaziatura-titoli);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Il testo sul tema: 16/24, poi 20/32; righe non più lunghe di 640px */
+.tema-testo {
+  max-width: var(--moi-colonna-lettura);
+  margin-top: var(--moi-spazio-xl);
+  font: var(--moi-tipo-sommario);
+}
+.tema-testo > :last-child {
+  margin-bottom: 0;
+}
+
+/* IL CAMPO DI MODULI: 6 caselle per 4 righe, 8px tra l'una e l'altra.
+   Sul telefono le caselle si stringono per stare nello schermo, mai oltre i
+   64px del design (largo al massimo 6 x 64 + 5 x 8 = 424px) */
+.tema-campo {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--moi-campo-spazio);
+  width: 100%;
+  max-width: calc(6 * var(--moi-campo-casella) + 5 * var(--moi-campo-spazio));
+}
+
+/* Una casella: sempre quadrata */
+.tema-casella {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+}
+
+/* La casella "piccola": il simbolo occupa due terzi della casella, al centro */
+.tema-casella-s .simbolo-tema {
+  width: 66.667%;
+  height: 66.667%;
+}
+
+/* Desktop: i testi a sinistra, il campo a destra, centrato in altezza */
+@media (min-width: 1200px) {
+  .tema-apertura-dentro {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--moi-spazio-3xl);
+  }
+  .tema-apertura-testi {
+    flex: 1;
+    min-width: 0;
+  }
+  .tema-campo {
+    flex-shrink: 0;
+    width: calc(6 * var(--moi-campo-casella) + 5 * var(--moi-campo-spazio));
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. I WORKSHOP DEL TEMA
+   -------------------------------------------------------------------------- */
+
+/* I chip delle lingue, in fila, e a capo se non c'è posto */
+.tema-lingue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--moi-spazio-s);
+  margin: 0 0 var(--moi-spazio-xl);
+}
+
+/* I quadratini accanto al nome: uno per workshop, 12px, 4px tra l'uno e l'altro.
+   "Tutti" ha il colore del testo del chip (bordeaux, bianco se scelto),
+   l'italiano arancio, l'inglese verde acqua */
+.lingua-quadratini {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--moi-spazio-xs);
+}
+.lingua-quadratini span {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: currentColor;
+}
+.lingua-quadratini-it span {
+  background-color: var(--moi-lingua-it);
+}
+.lingua-quadratini-en span {
+  background-color: var(--moi-lingua-en);
+}
+
+/* Sul fondo arancio (mouse sopra) o giallo (premuto) i quadratini arancio
+   sparirebbero: lì prendono il colore del testo */
+@media (hover: hover) {
+  .chip:hover .lingua-quadratini-it span {
+    background-color: currentColor;
+  }
+}
+.chip:active .lingua-quadratini-it span {
+  background-color: currentColor;
+}

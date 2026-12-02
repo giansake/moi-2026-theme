@@ -1,0 +1,57 @@
+{
+    "_nota": "I testi delle pagine dei temi (setup/pagine-dei-temi.php). Bozze da rivedere con la redazione: una volta create le pagine, i testi si cambiano in bacheca, non qui. 'titolo' e 'indirizzo' in inglese arrivano dai nomi in languages/en_US.po.",
+    "temi": {
+        "it": {
+            "titolo": "Temi",
+            "indirizzo": "temi",
+            "testo": "Dieci temi raccolgono i workshop di MOI 2026. Ognuno guarda l’identità da un punto diverso e ha il suo modulo: scegline uno per vedere i suoi racconti."
+        },
+        "en": {
+            "titolo": "Themes",
+            "indirizzo": "themes",
+            "testo": "Ten themes gather the workshops of MOI 2026. Each one looks at identity from a different angle and has its own module: pick one to see its stories."
+        }
+    },
+    "pagine": {
+        "mondi-possibili": {
+            "it": "Fantasie, creature mutaforma e mondi del “come se”: si costruisce quello che ancora non esiste, per guardare meglio quello che c’è.",
+            "en": "Fantasies, shape-shifting creatures and “as if” worlds: building what does not exist yet, to see better what already does."
+        },
+        "identita-in-movimento": {
+            "it": "Alter ego, icone, feed e squadre al lavoro: l’identità non è un ritratto fermo, è qualcosa che si recita, si cambia e si racconta.",
+            "en": "Alter egos, icons, feeds and teams at work: identity is not a still portrait, it is something you perform, change and tell."
+        },
+        "la-materia-cambia-forma": {
+            "it": "Corsetti, ricami, feltro, inchiostri e gioielli: le mani trasformano la materia e le danno un senso nuovo.",
+            "en": "Corsets, embroidery, felt, inks and jewellery: hands transform matter and give it new meaning."
+        },
+        "oltre-limmagine": {
+            "it": "Pixel, colore, lettering, cinema e animazione: si entra dentro l’immagine per capire come nasce e che cosa fa.",
+            "en": "Pixels, colour, lettering, cinema and animation: stepping inside the image to see how it is made and what it does."
+        },
+        "storie-da-inventare": {
+            "it": "Fanzine, editoria indipendente, teatro e brand: storie da scrivere, stampare e mettere in scena.",
+            "en": "Fanzines, independent publishing, theatre and brands: stories to write, print and stage."
+        },
+        "corpi-suoni-spazi": {
+            "it": "Partiture, performance, mappe sonore e profumi: il corpo ascolta lo spazio e lo abita.",
+            "en": "Scores, performance, sound maps and scents: the body listens to space and lives in it."
+        },
+        "nuove-nature": {
+            "it": "Animali, piante e biomateriali: si immagina la natura che verrà.",
+            "en": "Animals, plants and biomaterials: imagining the nature still to come."
+        },
+        "futuri-artificiali": {
+            "it": "Macchine che sognano, pedagogie hacker e dati della terra: la tecnologia, quando a guidarla è la fantasia.",
+            "en": "Dreaming machines, hacker pedagogies and earth data: technology, when imagination leads it."
+        },
+        "progettare-limpossibile": {
+            "it": "Negozi immaginari, reazioni a catena e souvenir: il progetto prova a rendere reale il “come se”.",
+            "en": "Imaginary stores, chain reactions and souvenirs: design tries to make the “as if” real."
+        },
+        "cambiare-prospettiva": {
+            "it": "Archivi, rivolte, confini e critica: si guarda il mondo da un altro punto, per leggerlo meglio.",
+            "en": "Archives, riots, borders and criticism: looking at the world from another angle, to read it better."
+        }
+    }
+}

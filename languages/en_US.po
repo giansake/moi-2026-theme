@@ -388,3 +388,97 @@ msgstr "Scroll, press Enter or click to enter. Space pauses the motion."
 #: template-parts/splash/splash.php
 msgid "Entra nel sito"
 msgstr "Enter the site"
+
+#: inc/menu.php
+msgid "Temi"
+msgstr "Themes"
+
+#: template-parts/tema/apertura.php
+#. translators: %s: il numero del tema con due cifre, 07
+msgid "Tema %s"
+msgstr "Theme %s"
+
+#: template-parts/tema/apertura.php template-parts/tema/racconti.php
+#. translators: %d: quanti workshop ha il tema
+msgid "%d workshop"
+msgid_plural "%d workshop"
+msgstr[0] "%d workshop"
+msgstr[1] "%d workshops"
+
+#: template-parts/tema/apertura.php
+#. translators: %d: quanti temi ci sono
+msgid "%d tema"
+msgid_plural "%d temi"
+msgstr[0] "%d theme"
+msgstr[1] "%d themes"
+
+#: template-parts/tema/racconti.php
+msgid "I workshop del tema"
+msgstr "The workshops of this theme"
+
+#: template-parts/tema/racconti.php
+msgid "Il workshop del tema"
+msgstr "The workshop of this theme"
+
+#: template-parts/tema/racconti.php
+#. translators: %d: quanti workshop ha il tema
+msgid "I %d workshop del tema"
+msgid_plural "I %d workshop del tema"
+msgstr[0] "The %d workshop of this theme"
+msgstr[1] "The %d workshops of this theme"
+
+#: template-parts/tema/racconti.php
+msgid "I racconti di questo tema non sono ancora pubblicati."
+msgstr "The stories of this theme have not been published yet."
+
+#: template-parts/tema/racconti.php
+msgid "Ogni workshop ha il suo racconto."
+msgstr "Every workshop has its own story."
+
+#: template-parts/tema/racconti.php
+msgid "Scegli la lingua per vedere solo quelli."
+msgstr "Pick a language to see only those."
+
+#: template-parts/tema/racconti.php
+msgid "Lingua dei workshop"
+msgstr "Workshop language"
+
+#: template-parts/tema/racconti.php
+msgid "In italiano"
+msgstr "In Italian"
+
+#: template-parts/tema/racconti.php
+msgid "In inglese"
+msgstr "In English"
+
+#: template-parts/tema/racconti.php
+#. translators: %d: quanti workshop
+msgid "%d workshop in italiano"
+msgid_plural "%d workshop in italiano"
+msgstr[0] "%d workshop in Italian"
+msgstr[1] "%d workshops in Italian"
+
+#: template-parts/tema/racconti.php
+#. translators: %d: quanti workshop
+msgid "%d workshop in inglese"
+msgid_plural "%d workshop in inglese"
+msgstr[0] "%d workshop in English"
+msgstr[1] "%d workshops in English"
+
+#: template-parts/tema/altri.php
+#. translators: %d: quanti sono gli altri temi
+msgid "L’altro tema"
+msgid_plural "Gli altri %d temi"
+msgstr[0] "The other theme"
+msgstr[1] "The other %d themes"
+
+#: template-parts/tema/altri.php
+#. translators: %d: quanti sono i temi
+msgid "Il tema"
+msgid_plural "I %d temi"
+msgstr[0] "The theme"
+msgstr[1] "The %d themes"
+
+#: template-parts/tema/altri.php
+msgid "Ogni tema raccoglie i workshop che guardano l’identità dallo stesso punto."
+msgstr "Each theme gathers the workshops that look at identity from the same angle."

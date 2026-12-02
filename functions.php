@@ -168,6 +168,23 @@ function moi_template_tassonomie( $template ) {
 }
 add_filter( 'template_include', 'moi_template_tassonomie' );
 
+// Un tema ha la sua pagina (/temi/nuove-nature/, template "MOI Tema"): il
+// vecchio indirizzo /tipo/nuove-nature/ porta lì. Se la pagina non c'è,
+// resta l'elenco dei racconti di quel tema.
+function moi_tipo_alla_pagina_del_tema() {
+	if ( ! is_tax( 'tipo' ) ) {
+		return;
+	}
+
+	$pagina = moi_pagina_del_tema( get_queried_object()->slug );
+
+	if ( $pagina ) {
+		wp_safe_redirect( get_permalink( $pagina ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'moi_tipo_alla_pagina_del_tema', 5 );
+
 
 /* -------------------------------------------------------------------------
  * 4. Protezione se il plugin dei campi manca

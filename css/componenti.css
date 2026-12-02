@@ -179,6 +179,14 @@
   mask-image: url("../img/icone/chiudi.svg");
 }
 
+/* La freccia verso destra: 16px, in fondo alle righe dei temi */
+.icona-freccia {
+  width: 1rem;
+  height: 1rem;
+  -webkit-mask-image: url("../img/icone/freccia.svg");
+  mask-image: url("../img/icone/freccia.svg");
+}
+
 
 /* --------------------------------------------------------------------------
    3. BOTTONE "CHIUDI"
@@ -477,6 +485,43 @@
   background-color: var(--moi-premuto);
 }
 
+/* RIGA ('forma' => 'riga', nella pagina di un tema): a ogni larghezza il
+   simbolo a sinistra, il nome accanto e la freccia in fondo, a destra.
+   Angoli vivi e un bordo sottile, come nel design della pagina di un tema */
+.card-tema-riga,
+.card-tema-riga.card-tema {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--moi-simbolo-distanza);
+  height: 100%;
+  min-height: var(--moi-casella-riga);
+  padding: var(--moi-spazio-m) var(--moi-spazio-l) var(--moi-spazio-m) var(--moi-spazio-m);
+  border: var(--moi-bordo-sottile) solid var(--moi-card-linea);
+  border-radius: 0;
+}
+
+/* Il nome prende lo spazio che resta: così la freccia va in fondo */
+.card-tema-riga .card-tema-nome {
+  flex: 1;
+  font: var(--moi-tipo-titolo-piccolo);
+}
+
+/* Col mouse sopra (solo dove c'è un mouse) o con il Tab la freccia avanza di 4px */
+.card-tema-riga .icona-freccia {
+  transition: transform var(--moi-durata-breve) var(--moi-curva);
+}
+@media (hover: hover) {
+  .card-tema-riga:hover .icona-freccia {
+    transform: translateX(var(--moi-passo-freccia));
+  }
+}
+.card-tema-riga:focus-visible .icona-freccia {
+  transform: translateX(var(--moi-passo-freccia));
+}
+.movimento-fermo .card-tema-riga .icona-freccia {
+  transform: none;
+}
+
 
 /* --------------------------------------------------------------------------
    8. SIMBOLO DEL TEMA
@@ -503,6 +548,17 @@
 .simbolo-tema-minimo {
   width: var(--moi-simbolo-minimo);
   height: var(--moi-simbolo-minimo);
+}
+
+/* Campo: riempie la casella in cui sta (il campo di moduli della pagina di un tema) */
+.simbolo-tema-campo {
+  width: 100%;
+  height: 100%;
+}
+
+/* Premuto fisso: il simbolo "premuto" sul fondo giallo, sempre */
+.simbolo-tema-fisso-premuto {
+  background-color: var(--moi-premuto);
 }
 
 /* Le due immagini riempiono il quadrato */

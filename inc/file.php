@@ -16,11 +16,13 @@
  *   css/splash.css            SOLO nella Home: la splash della prima visita
  *   css/archivio.css          SOLO nell'elenco dei racconti
  *   css/articolo.css          SOLO nella pagina di un workshop
+ *   css/tema.css              SOLO nella pagina di un tema (template "MOI Tema")
  *   css/custom.css            prove e aggiunte: sempre per ultimo
  *
  *   js/child-theme.min.js     JS di Bootstrap (menu, finestre, pannelli), NON si modifica
  *   js/moi.js                 il JS del tema (menu, ricerca, "Ferma movimento", "Torna su")
  *   js/archivio.js            SOLO nell'elenco dei racconti: i filtri
+ *   js/tema.js                SOLO nella pagina di un tema: i chip delle lingue
  *   js/custom.js              il JS per prove e aggiunte
  *
  *   js/splash.js              NON si carica da qui: lo chiede inc/splash.php,
@@ -90,6 +92,10 @@ function moi_file() {
 		$fogli[] = 'articolo';
 	}
 
+	if ( is_page_template( 'page-templates/template-tema.php' ) ) {
+		$fogli[] = 'tema';
+	}
+
 	foreach ( $fogli as $foglio ) {
 		wp_enqueue_style( 'moi-' . $foglio, $cartella . '/css/' . $foglio . '.css', array( 'child-understrap-styles' ), moi_versione( '/css/' . $foglio . '.css' ) );
 	}
@@ -104,6 +110,11 @@ function moi_file() {
 	// Solo nell'elenco dei racconti: i filtri che aggiornano la pagina da soli
 	if ( moi_e_elenco() ) {
 		wp_enqueue_script( 'moi-archivio', $cartella . '/js/archivio.js', array( 'child-understrap-scripts', 'moi' ), moi_versione( '/js/archivio.js' ), true );
+	}
+
+	// Solo nella pagina di un tema: i chip delle lingue
+	if ( is_page_template( 'page-templates/template-tema.php' ) ) {
+		wp_enqueue_script( 'moi-tema', $cartella . '/js/tema.js', array( 'moi' ), moi_versione( '/js/tema.js' ), true );
 	}
 
 	wp_enqueue_script( 'moi-custom', $cartella . '/js/custom.js', array( 'child-understrap-scripts', 'moi' ), moi_versione( '/js/custom.js' ), true );

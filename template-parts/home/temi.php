@@ -3,7 +3,9 @@
  * HOME · ESPLORA PER TEMA: le dieci tessere dei temi, sulla sezione in
  * evidenza (sabbia nel modo chiaro, inchiostro nel modo scuro).
  *
- * La voce "Temi" del menu porta qui: per questo la sezione ha id="temi".
+ * Ogni tessera porta alla pagina del suo tema (/temi/nuove-nature/). La
+ * sezione ha id="temi": la voce "Temi" del menu porta qui finché non c'è
+ * la pagina "Temi" (setup/pagine-dei-temi.php).
  * I temi arrivano da inc/edizione.php, punto 3: qui si fa solo il giro.
  *
  * Quante tessere per riga (classi di Bootstrap): 2 sul telefono, 5 da tablet in su.

@@ -87,15 +87,16 @@ $aree      = moi_termini_del_workshop( 'area' );
 	<?php
 	/*
 	 * IL TEMA E LE AREE sono "chip", gli stessi dei filtri (css/componenti.css,
-	 * punto 10). moi_link_filtro() scrive l'indirizzo dell'elenco dei racconti
-	 * con quel filtro già scelto (inc/archivio.php).
+	 * punto 10). Il tema porta alla sua pagina (moi_link_tema, inc/tag-template.php);
+	 * un'area all'elenco dei racconti con quel filtro già scelto: moi_link_filtro()
+	 * (inc/archivio.php).
 	 */
 	?>
 	<?php if ( $tema ) : ?>
 		<h2 class="scheda-etichetta"><?php esc_html_e( 'Tema', 'moi' ); ?></h2>
 		<ul class="scheda-voci list-unstyled">
 			<li>
-				<a class="chip" href="<?php echo esc_url( moi_link_filtro( 'tipo', $tema->slug ) ); ?>">
+				<a class="chip" href="<?php echo esc_url( moi_link_tema( $tema->slug ) ); ?>">
 					<span class="chip-nome"><?php echo esc_html( moi_nome_termine( $tema ) ); ?></span>
 				</a>
 			</li>
