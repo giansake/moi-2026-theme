@@ -3898,10 +3898,7 @@ html[data-tema="scuro"] .archivio-edizione::before {
 .archivio-edizione:active {
   color: #561317;
 }
-/* L'edizione in corso ha già il suo riquadro: niente blocco al passaggio del mouse */
-.archivio-in-corso::before {
-  content: none;
-}
+/* Anche l'edizione in corso (riquadro bianco) si colora come le altre: blocco bordeaux, testo bianco */
 
 /* 2) ENTRATA DALL'ALTO, A RITROSO NEL TEMPO: le righe scendono una dopo l'altra, dal 2026 al 2018,
    come se il tempo scorresse all'indietro.
