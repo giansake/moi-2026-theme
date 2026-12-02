@@ -767,80 +767,124 @@ document.addEventListener('DOMContentLoaded', function () {
      COPPIA 5 · Singolo workshop
      ------------------------------------------------------------------------ */
 
-  /* ---- ARTICOLO · "Come vuoi leggerlo?" (single-workshop.php) ----
-     Schede con role="tab": un clic (o Invio/Spazio) mostra il pannello della scheda
-     e nasconde gli altri. Con la tastiera: frecce sinistra/destra per passare alla
-     scheda vicina, Home e Fine per la prima e l'ultima (focus "a giro": solo la
-     scheda scelta ha tabindex 0). Senza JavaScript il selettore resta nascosto
-     e si legge il racconto completo. */
-  var selettore = document.querySelector('.articolo-selettore');
-  if (selettore) {
-    var schede = Array.prototype.slice.call(selettore.querySelectorAll('[role="tab"]'));
+  /* ---- ARTICOLO · Slider delle foto (pellicola) ----
+     La pista scorre già da sola col dito e si ferma con una foto al centro (scroll-snap in custom.css).
+     Qui: si mostrano i comandi, le frecce e i moduli portano una foto al centro, il contatore "03 / 12"
+     e il modulo giallo seguono la foto al centro, le frecce della tastiera scorrono quando il focus
+     è dentro lo slider. Non parte mai da solo. */
+  document.querySelectorAll('.articolo-slider').forEach(function (slider) {
+    var pista = slider.querySelector('.articolo-slider-pista');
+    var voci = Array.prototype.slice.call(slider.querySelectorAll('.articolo-slider-voce'));
+    var comandi = slider.querySelector('.articolo-slider-comandi');
+    if (!pista || voci.length < 2 || !comandi) {
+      return;
+    }
+    comandi.hidden = false;
+    var adesso = slider.querySelector('.articolo-slider-adesso');
+    var moduli = Array.prototype.slice.call(slider.querySelectorAll('.articolo-slider-modulo'));
+    var attuale = 0;
 
-    // I pannelli diventano tabpanel solo qui (senza JS non ci sono schede che li controllano):
-    // role, nome dalla scheda e tabindex 0 solo se dentro non c'è niente che prende già il focus
-    var elementiFocus = 'a[href], button, input, select, textarea, video[controls], audio[controls], [tabindex]:not([tabindex="-1"])';
-    schede.forEach(function (scheda) {
-      var pannello = document.getElementById(scheda.getAttribute('aria-controls'));
-      pannello.setAttribute('role', 'tabpanel');
-      pannello.setAttribute('aria-labelledby', scheda.id);
-      if (!pannello.querySelector(elementiFocus)) {
-        pannello.tabIndex = 0;
-      }
-    });
+    // Il centro di un elemento sullo schermo, in orizzontale
+    var centro = function (elemento) {
+      var riquadro = elemento.getBoundingClientRect();
+      return riquadro.left + riquadro.width / 2;
+    };
 
-    // Sceglie una scheda: aria-selected, tabindex e pannello visibile
-    var scegliScheda = function (scelta, spostaFocus) {
-      schede.forEach(function (scheda) {
-        var attiva = scheda === scelta;
-        scheda.setAttribute('aria-selected', attiva ? 'true' : 'false');
-        scheda.tabIndex = attiva ? 0 : -1;
-        document.getElementById(scheda.getAttribute('aria-controls')).hidden = !attiva;
+    // Porta al centro della pista la foto numero "indice" (dopo l'ultima si torna alla prima)
+    var vaiA = function (indice) {
+      indice = (indice + voci.length) % voci.length;
+      verso = indice;
+      mostra(indice);
+      // Distanza tra il centro della foto e il centro della pista, misurata sullo schermo
+      pista.scrollTo({ left: pista.scrollLeft + centro(voci[indice]) - centro(pista), top: 0 });
+    };
+
+    // Quale foto si vede: quella con il centro più vicino al centro della pista
+    var aggiorna = function () {
+      var vicina = 0;
+      var distanza = Infinity;
+      var mezzo = centro(pista);
+      voci.forEach(function (voce, indice) {
+        var d = Math.abs(centro(voce) - mezzo);
+        if (d < distanza) {
+          distanza = d;
+          vicina = indice;
+        }
       });
-      if (spostaFocus) {
-        scelta.focus();
+      if (vicina !== attuale) {
+        mostra(vicina);
       }
     };
 
-    selettore.hidden = false;
-
-    schede.forEach(function (scheda, posizione) {
-      scheda.addEventListener('click', function () {
-        scegliScheda(scheda, false);
+    // Segna come attuale la foto "indice": contatore "03" e modulo giallo
+    var mostra = function (indice) {
+      attuale = indice;
+      adesso.textContent = String(attuale + 1).padStart(2, '0');
+      moduli.forEach(function (modulo, numero) {
+        if (numero === attuale) {
+          modulo.setAttribute('aria-current', 'true');
+        } else {
+          modulo.removeAttribute('aria-current');
+        }
       });
-      scheda.addEventListener('keydown', function (evento) {
-        var nuova = null;
-        if (evento.key === 'ArrowRight') {
-          nuova = schede[(posizione + 1) % schede.length];
-        } else if (evento.key === 'ArrowLeft') {
-          nuova = schede[(posizione - 1 + schede.length) % schede.length];
-        } else if (evento.key === 'Home') {
-          nuova = schede[0];
-        } else if (evento.key === 'End') {
-          nuova = schede[schede.length - 1];
-        }
-        if (nuova) {
-          evento.preventDefault();
-          scegliScheda(nuova, true);
-        }
+    };
+
+    // Lo scorrimento chiede l'aggiornamento al massimo una volta per fotogramma.
+    // Se lo scorrimento l'ha chiesto un comando (freccia, modulo), contatore e modulo mostrano
+    // subito la foto d'arrivo e non le foto attraversate; si ricontrolla quando la pista si ferma
+    var inAttesa = false;
+    var verso = null;
+    var fermo = null;
+    var finito = function () {
+      verso = null;
+      aggiorna();
+    };
+    // "scrollend" arriva quando la pista si è fermata davvero; dove non esiste, si aspetta
+    // mezzo secondo senza scorrimento
+    var conScrollend = 'onscrollend' in window;
+    if (conScrollend) {
+      pista.addEventListener('scrollend', finito);
+    }
+    pista.addEventListener('scroll', function () {
+      if (!conScrollend) {
+        window.clearTimeout(fermo);
+        fermo = window.setTimeout(finito, 500);
+      }
+      if (verso === null && !inAttesa) {
+        inAttesa = true;
+        window.requestAnimationFrame(function () {
+          inAttesa = false;
+          aggiorna();
+        });
+      }
+    }, { passive: true });
+
+    slider.querySelectorAll('.articolo-slider-passo').forEach(function (bottone) {
+      bottone.addEventListener('click', function () {
+        vaiA(attuale + Number(bottone.dataset.passo));
+      });
+    });
+    moduli.forEach(function (modulo) {
+      modulo.addEventListener('click', function () {
+        vaiA(Number(modulo.dataset.foto));
       });
     });
 
-    // "Leggi il racconto completo": sceglie la scheda del racconto completo e ci porta il focus
-    var leggiTutto = document.querySelector('.articolo-leggi-tutto');
-    if (leggiTutto) {
-      leggiTutto.addEventListener('click', function () {
-        scegliScheda(document.getElementById('articolo-scheda-' + leggiTutto.dataset.scheda), true);
-      });
-    }
-  }
+    // Frecce della tastiera quando il focus è su una foto o su un comando dello slider
+    slider.addEventListener('keydown', function (evento) {
+      if (evento.key === 'ArrowRight' || evento.key === 'ArrowLeft') {
+        evento.preventDefault();
+        vaiA(attuale + (evento.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+  });
 
   /* ---- ARTICOLO · Visore della galleria ----
-     Ogni foto della galleria è un link all'immagine grande. Con JavaScript il clic apre
+     Ogni foto dello slider è un link all'immagine grande. Con JavaScript il clic apre
      il visore (<dialog>, che tiene il focus dentro e si chiude con Esc): frecce
      o bottoni per scorrere, alla chiusura il focus torna alla foto di partenza. */
   var visore = document.querySelector('.articolo-visore');
-  var fotoGalleria = Array.prototype.slice.call(document.querySelectorAll('.articolo-galleria-foto'));
+  var fotoGalleria = Array.prototype.slice.call(document.querySelectorAll('.articolo-slider-foto'));
   if (visore && fotoGalleria.length && typeof visore.showModal === 'function') {
     var didascaliaVisore = visore.querySelector('.articolo-visore-didascalia');
     var fotoAperta = 0;

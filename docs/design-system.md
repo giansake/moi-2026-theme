@@ -175,6 +175,47 @@ Il sito ha due temi, **chiaro** e **scuro** ("Dark bordeaux", Figma pagina *03d 
 | Linee (`--moi-grigio-chiaro`) | `#eaeaea` | `#f9f1f2` al 24% | — |
 | Arancio, giallo, colori dei temi e dei team | uguali nei due modi (testo bordeaux vero sopra: 5.3 : 1 su arancio) | | |
 
+#### Piani nel tema scuro (2 dic 2026)
+
+Sul bordeaux le cose stanno su tre piani, come in un'interfaccia scura: più un elemento è in primo piano, più è chiaro.
+
+| Piano | Colore | Dove | Testo chiaro sopra |
+|---|---|---|---|
+| Incavo | `#3d0d10` | copertine delle card ancora vuote, sezioni invertite | 15 : 1 |
+| Fondo pagina | `#561317` | la pagina | 12.6 : 1 |
+| Superficie | `#6b1f24` | card dei racconti e dei temi, pannello Filtri, segnaposto (`--moi-grigio-chiaro`) | 10.2 : 1 |
+
+- **Card:** superficie + filo chiaro al 14% + ombra nera (`0 8px 24px` al 35%): il bordo si vede anche senza ombra.
+- **Foto:** filo chiaro al 16% sul bordo, così foto chiare e scure si staccano allo stesso modo dal fondo.
+- **Su giallo e arancio** (voce attiva del menu, hover, premuto, chip scelto) il testo torna bordeaux vero `#561317`: 7.8 : 1 su giallo, 5.3 : 1 su arancio. Il chiaro su giallo sarebbe 1.7 : 1.
+- **Visore a schermo intero e video:** fondo inchiostro `#231f20` in tutti e due i temi.
+
+#### Pagina articolo · layout F4 A1 (2 dic 2026)
+
+`single-workshop.php` segue il frame Figma **F4 · Articolo solo testo A1 (chiaro e scuro)**, dall'alto:
+
+1. **Apertura** (`.articolo-apertura`, alta il 70% dello schermo sul telefono): in alto il **campo di moduli del tema** (`img/campo-tema-01.svg` … `-10.svg`, 1296 × 288, una finestra alta 240px sul telefono e 288px da tablet), in basso occhiello (simbolo 20px, TEMA · CODICE), titolo 32/40 → 40/48 → 56/64, sottotitolo, firma 13/24 grassetto «Docenti · Tipo · Date · Luogo».
+2. **Corpo** in colonna 680px, 20px tra i blocchi: «LETTURA N MIN» (12/16 maiuscolo), testo 16/24 → 18/28 → 20/32, citazione 24/32 rientrata di 32px, **fascia di moduli** alta 48px, **foto 16:9** (la copertina) con didascalia e crediti 12/16, slider, video, chi insegna.
+3. **Suggeriti** (20/32): tre card dello stesso tema (due su telefono e tablet).
+
+I campi di moduli sono generati dal componente Figma «3 Organismi/Header tema/05 Storie da inventare» (stesse 584 posizioni), con il simbolo del tema al posto del modulo 05. Le schede «Come vuoi leggerlo?» e «Solo immagini» sono state tolte: A1 non le prevede e lo slider mostra già tutte le foto.
+
+#### Slider delle foto · pellicola (`.articolo-slider`, 2 dic 2026)
+
+- **Tutte le foto alla stessa altezza, ognuna larga quanto le sue proporzioni**: la cornice ha la forma esatta della foto, quindi **niente bande** ai lati delle verticali e **niente ritagli**. Orizzontali e verticali stanno insieme come fotogrammi di una pellicola.
+- Il template scrive le proporzioni: `--rapporto` su ogni foto, `--rapporto-max` (la più larga), `--primo` e `--ultimo` (per centrare anche la prima e l'ultima). Lo slider è un contenitore (`container-type: inline-size`).
+- Altezza: telefono `min((100cqw − 48px) / rapporto-max, 70svh)`, a tutta larghezza dello schermo; tablet `(100cqw − 160px) / rapporto-max`, al massimo 480px; desktop dentro gli 880px, al massimo 560px. La foto più larga lascia 24px (telefono) o 80px per parte, dove si vedono le vicine.
+- `scroll-snap` **al centro**: la foto attuale è sempre al centro; JS sceglie come attuale quella col centro più vicino al centro della pista.
+- Comandi: frecce quadrate 44px come i bottoni dell'header, contatore `03 / 12` (`aria-live`), una fila di **moduli** quadrati, uno per foto: quello attivo è giallo con bordo bordeaux e più grande.
+- Non parte mai da solo; frecce della tastiera quando il focus è dentro; clic sulla foto → visore a schermo intero. Senza JavaScript i comandi restano nascosti e la fila scorre lo stesso.
+- In Figma: componente «Organismo · Slider pellicola (foto articolo)» (pagina 03b, accanto ai frame A1), con un'istanza in A1 chiaro e scuro dopo la foto 16:9.
+
+#### Copertine (2 dic 2026)
+
+- Le copertine sono **foto orizzontali** scelte per composizione e chiarezza: soggetto al centro, gesto del workshop leggibile, niente volti tagliati, niente scritte o loghi in primo piano.
+- La card mostra la copertina sempre in **4:3** (`.card-racconto-immagine { aspect-ratio: 4 / 3 }`, come «Immagine 4:3» in Figma): una foto 3:2 perde solo un po' ai lati, a qualunque larghezza della colonna. Prima l'altezza fissa di 240px la tagliava quasi a quadrato nelle colonne strette.
+- Nell'articolo la stessa copertina è la foto 16:9. Un workshop con sole foto verticali (19) ha una copertina ritagliata a mano in 16:9 sul punto che conta (il disegno sullo sketchbook).
+
 ### Stati dei simboli dei temi
 
 | Stato | Aspetto | File e CSS |
@@ -572,3 +613,65 @@ Si ispira agli asset del Team Motion e alla splash. La curva è sempre `cubic-be
 - **Sezione di sfondo:** 496:53700, «F6 · Varianti pixel (da decidere)».
 - **Design system:** la nuova tavola DS · 12 (496:87349) contiene le regole di motion, data viz e tessere dell'Archivio, con alcuni campioni: pannello pixel, tag «Sei qui», unit chart e tessere.
 - **Deck:** nel deck UX, slide 10, le tessere e i testi sono passati alla rev4. Nel deck DS sono aggiornati la slide 27 e «Cosa è cambiato».
+
+## 19. Pagina Tema F7 (approvata, 2 dic 2026)
+
+Una pagina per ognuno dei 10 temi: raccoglie i workshop del tema. Il template nel codice non c'è ancora; qui ci sono le regole per costruirlo.
+
+### Struttura, dall'alto
+1. **Apertura:** occhiello `TEMA 01 · 10 WORKSHOP` (13 px Bold, maiuscolo), H1 con il nome del tema in maiuscolo, sommario di una riga (22 px), bottone «Il tema in breve».
+2. **Campo di moduli:** il simbolo del tema ripetuto in griglia, decorativo (`alt=""`, `aria-hidden="true"`). Circa una cella su cinque è nello stato **premuto** (fondo giallo `#fab516`), alcune sono al 70%.
+3. **Workshop del tema:** H2 «I 10 workshop del tema», introduzione, filtro lingua, griglia di card.
+4. **Gli altri 9 temi:** tessere con simbolo a 32 px, nome e freccia; fascia `--sun`.
+5. Footer.
+
+### Misure per formato
+| | Desktop 1440 | Tablet 834 | Mobile 390 |
+|---|---|---|---|
+| H1 | 112 px, scende di 4 in 4 finché la parola più lunga sta in 780 px | 72 px | 52 px |
+| Campo di moduli | 4 × 6 celle da 64, spazio 8, accanto al titolo | 2 × 13 celle da 48, sotto il titolo | 2 × 8 celle da 36, spazio 6 |
+| Card workshop | 4 colonne (`col-xl-3`), tutte | 2 colonne (`col-md-6`), le prime 6 | 1 colonna (`col-12`), le prime 4 |
+| Tessere dei temi | 3 colonne (`col-xl-4`) | 2 colonne | 1 colonna, spazio 8 |
+
+Sotto le card che non si vedono c'è il bottone «Mostra gli altri N workshop».
+
+### Filtro lingua che fa anche da grafico
+- Tre chip alti 44 px: **Tutti · N** (moduli bordeaux), **In italiano · N** (arancio `#f38023`), **In inglese · N** (verde acqua `#1ebaab`).
+- Dentro ogni chip c'è un modulo quadrato per workshop (12 px; 8 px sul telefono): il chip è anche un piccolo unit chart.
+- Se una lingua ha 0 workshop il chip non c'è (tema 04: solo italiano).
+- Il numero è sempre scritto: il colore non è l'unico segnale.
+
+### Card workshop
+- Copertina 4:3, barra con padding 16: etichetta `IN ITALIANO · ITA-05` (12 px Bold), titolo 16/24 Bold su massimo 2 righe con puntini, «Docenti» 14/20, simbolo del tema 32 px a destra.
+- Gli ITA vengono prima degli ENG.
+
+### Light e Dark
+- Tutti i colori della pagina vengono dalla collezione F7 «Superfici e testo · light-dark» (`page`, `surface`, `editorial`, `sun`, `text`, `muted`, `accent`). Le card e le tessere restano bianche nei due modi.
+- L'interruttore nell'header dice «Scuro» nel modo chiaro e «Chiaro» nel modo scuro: indica il modo in cui si va.
+
+### Motion
+- Apertura: occhiello, titolo, sommario e bottone salgono di 24 px e compaiono, sfalsati di 120 ms, in 600 ms, curva `cubic-bezier(0.66, 0, 0.34, 1)`.
+- Campo di moduli: ogni cella cresce da 0 a 1 con ease-out-back in 500 ms, in diagonale (70 ms per passo), dopo 600 ms.
+- Con `prefers-reduced-motion` restano solo dissolvenze da 150 ms.
+
+### Testi da far approvare al Team Copy
+I sommari dei temi sono proposte:
+
+| Tema | Sommario |
+|---|---|
+| 01 Mondi possibili | Fantasia e astrazione: si progetta come se un altro mondo fosse vero. |
+| 02 Identità in movimento | Chi siamo e come appariamo: suoni, immagini e racconti di sé. |
+| 03 La materia cambia forma | Tessuti, inchiostri e oggetti: la materia si trasforma con le mani. |
+| 04 Oltre l'immagine | Pixel, colore, lettere e cinema: come nasce e che cosa fa un'immagine. |
+| 05 Storie da inventare | Editoria, teatro e marchi: si inventano storie e modi per raccontarle. |
+| 06 Corpi, suoni, spazi | Performance, suono e spazio: il corpo diventa uno strumento di progetto. |
+| 07 Nuove nature | Animali, piante e biomateriali: si immagina la natura che verrà. |
+| 08 Futuri artificiali | Macchine, dati e intelligenza: la fantasia umana guida la tecnologia. |
+| 09 Progettare l'impossibile | Negozi, marchi e progetti che sembrano impossibili, finché non si fanno. |
+| 10 Cambiare prospettiva | Archivi, critica e confini: si guarda da un altro punto per cambiare idea. |
+
+### Dove sono in Figma
+- 03a «Pagine Tema · Desktop 1440 · Light e Dark affiancati · 10 temi» (584:85113)
+- 03c «Pagine Tema · Tablet 834 · …» (587:57205)
+- 03b «Pagine Tema · Mobile 390 · …» (589:42238)
+- Una riga per tema, Light a sinistra e Dark a destra. Nome dei frame: `Tema NN · Nome · Formato · Light|Dark`.

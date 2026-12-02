@@ -70,6 +70,73 @@ html[data-tema="scuro"] .template-home > .separatore-moduli {
   background-color: #561317;
 }
 
+/* TEMA SCURO · SUPERFICI. Sul fondo bordeaux le cose devono stare su "piani" riconoscibili,
+   come in un'interfaccia scura ben fatta: più un elemento è in primo piano, più è chiaro.
+   - fondo pagina: #561317
+   - superficie (card, pannello filtri, segnaposto): #6b1f24, un gradino più chiara
+   - incavo (dietro le foto, foto che non è ancora arrivata): #3d0d10, un gradino più scuro
+   Il grigio chiaro diventa la superficie piena (prima era un velo al 24%, che dava un malva spento). */
+html[data-tema="scuro"] {
+  --moi-grigio-chiaro: #6b1f24;
+}
+
+/* Le card dei racconti: superficie più chiara del fondo, bordo sottile chiaro (si vede il contorno
+   anche senza ombra), ombra nera più decisa: sul bordeaux l'ombra bordeaux non si vedrebbe */
+html[data-tema="scuro"] .card-racconto,
+html[data-tema="scuro"] .card-tema {
+  background-color: #6b1f24;
+  box-shadow: 0 0 0 1px rgba(249, 241, 242, 0.14), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+/* La copertina della card ancora vuota: incavo scuro, così non sembra un'altra card */
+html[data-tema="scuro"] .card-racconto-immagine {
+  background-color: #3d0d10;
+}
+
+/* Foto (foto 16:9 dell'articolo, slider, foto di gruppo): filo chiaro al 16% sul bordo.
+   Le foto chiare e quelle scure si staccano allo stesso modo dal fondo bordeaux */
+html[data-tema="scuro"] .articolo-foto-immagine,
+html[data-tema="scuro"] .pagina-foto-immagine,
+html[data-tema="scuro"] .articolo-slider-foto {
+  box-shadow: 0 0 0 1px rgba(249, 241, 242, 0.16);
+}
+
+/* Il visore a schermo intero è scuro (inchiostro) in tutti e due i temi: dentro, i colori base
+   tornano quelli del tema chiaro, così fondo, testo e bottoni restano come sono progettati */
+html[data-tema="scuro"] .articolo-visore {
+  --moi-inchiostro: #231f20;
+  --moi-bianco: #fff;
+  --moi-bordeaux: #561317;
+}
+html[data-tema="scuro"] .articolo-visore::backdrop {
+  background-color: #231f20;
+}
+
+/* Il video: le bande ai lati restano quasi nere in tutti e due i temi */
+html[data-tema="scuro"] .articolo-video-file {
+  background-color: #231f20;
+}
+
+/* TEMA SCURO · TESTO SU GIALLO E ARANCIO (hover, premuto, voce del menu attiva, chip scelto):
+   il testo e le icone tornano bordeaux vero (5.3 : 1 su arancio, 7.7 : 1 su giallo).
+   Il chiaro su giallo sarebbe 1.7 : 1, illeggibile */
+html[data-tema="scuro"] :is(.apertura-entra:active, .apertura-entra:hover,
+  .articolo-visore-bottone:active, .articolo-visore-bottone:hover,
+  .articolo-slider-passo:hover, .articolo-slider-passo:active,
+  .card-racconto:active .card-racconto-barra, .card-tema:active, .filtri-interruttore:active, .filtri-interruttore:hover,
+  .menu-mobile-voci a:active, .pagina-indice-voci a:active, .pagina-indice-voci a:hover,
+  .pagina-team-link:active, .pagina-team-link:hover, .team-altro:active, .team-altro:hover,
+  .team-video-bottone:active, .team-video-bottone:hover,
+  .testata-bottone:active, .testata-bottone:hover, .testata-bottone[aria-expanded="true"], .testata-lingue a:hover,
+  .testata-voci a, .torna-su:active, .torna-su:hover, a.filtro-chip:active, a.filtro-chip:hover, .filtro-chip[aria-current="true"]) {
+  --moi-bordeaux: #561317;
+  --moi-inchiostro: #561317;
+}
+/* Le voci del menu senza giallo dietro restano chiare: il bordeaux vero serve solo sul giallo */
+html[data-tema="scuro"] .testata-voci a:not(:hover):not(:focus-visible):not([aria-current="page"]) {
+  --moi-bordeaux: #f9f1f2;
+  --moi-inchiostro: #f9f1f2;
+}
+
 /* Il font del sito: Proxima Nova, in tre pesi (normale, grassetto, extra grassetto).
    Per ora solo local(): il browser usa Proxima Nova se è installato sul computer, altrimenti il font
    di sistema. Quando ci saranno i file .woff2 con la licenza web, si aggiunge per ogni peso
@@ -255,13 +322,6 @@ textarea {
   display: block;
 }
 
-/* TEMA SCURO · su arancio e giallo (hover e premuto) il testo resta bordeaux vero:
-   il rosa chiaro su arancio non si leggerebbe (contrasto sotto 3:1) */
-[data-tema="scuro"] .testata-bottone:hover,
-[data-tema="scuro"] .testata-bottone:active,
-[data-tema="scuro"] .testata-bottone[aria-expanded="true"] {
-  color: #561317;
-}
 
 /* Bottoni: arancio col mouse (solo dove esiste il mouse), giallo quando premuti o aperti,
    anello di 3px con la tastiera */
@@ -1398,14 +1458,15 @@ a.filtro-chip:focus-visible {
    COPPIA 5 · Singolo workshop (single-workshop.php)
    -------------------------------------------------------------------------- */
 
-/* MOBILE FIRST, come la HOME: prima il telefono, poi TABLET (min-width: 768px),
+/* Dal prototipo Figma "F4 · Articolo solo testo A1 (chiaro e scuro)".
+   MOBILE FIRST, come la HOME: prima il telefono, poi TABLET (min-width: 768px),
    poi DESKTOP (min-width: 1200px). Misure in px come in Figma (÷ 16 = rem).
-   Due larghezze: "articolo-larga" 880px (55rem: intestazione, apertura, galleria)
-   e "articolo-colonna" 680px (42.5rem: il testo, 45–75 caratteri per riga), centrate. */
+   Due larghezze: "articolo-larga" 880px (55rem: apertura, slider)
+   e "articolo-colonna" 680px (42.5rem: il testo, 45–75 caratteri per riga), centrate.
+   Chiaro e scuro: solo variabili (--moi-...), il tema scuro le scambia in cima al file. */
 
-/* La pagina: spazi come le sezioni della Home (32/16px telefono), testo inchiostro */
+/* La pagina: testo inchiostro; gli spazi li hanno le tre sezioni */
 .articolo {
-  padding: 32px 16px;
   color: var(--moi-inchiostro);
 }
 
@@ -1422,14 +1483,32 @@ a.filtro-chip:focus-visible {
 }
 
 
-/* ---- INTESTAZIONE: occhiello, titolo, sottotitolo, firma ---- */
+/* ---- 1. APERTURA: campo di moduli del tema, poi titolo e metadati ---- */
 
-/* I quattro pezzi uno sotto l'altro, 16px tra l'uno e l'altro, 32px prima di ciò che segue */
+/* Alta il 70% dello schermo (svh: senza le barre del browser), campo in alto e testi in basso,
+   24px sopra, 16px ai lati, 32px sotto, almeno 32px tra campo e testi */
+.articolo-apertura {
+  min-height: 70svh;
+  gap: 32px;
+  padding: 24px 16px 32px;
+}
+
+/* Il campo di moduli: una finestra alta 240px sul disegno intero (1296 × 288),
+   che parte dall'angolo in alto a sinistra; quello che non entra si taglia */
+.articolo-campo {
+  height: 240px;
+  overflow: hidden;
+}
+/* Il disegno resta sempre alla sua misura vera (i moduli non si deformano) */
+.articolo-campo-immagine {
+  width: 1296px;
+  max-width: none;
+  height: 288px;
+}
+
+/* Occhiello, titolo, sottotitolo e firma uno sotto l'altro, 12px tra l'uno e l'altro */
 .articolo-intestazione {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: 12px;
 }
 
 /* Occhiello: 12/16 grassetto maiuscolo, lettere distanziate di 1px, 8px tra le voci */
@@ -1451,13 +1530,13 @@ a.filtro-chip:focus-visible {
 }
 
 /* Il nome del tema: link bordeaux con il simbolo accanto (8px).
-   Bersaglio alto 44px (min-height e 10px sopra e sotto), ma il margine di -10px
-   gli fa occupare solo 24px nella riga: l'occhiello resta alto come prima */
+   Bersaglio alto 44px (min-height e 12px sopra e sotto), ma il margine di -12px
+   gli fa occupare solo 20px nella riga: l'occhiello resta alto come in Figma */
 .articolo-occhiello-tema {
   gap: 8px;
   min-height: 44px;
-  padding: 10px 0;
-  margin: -10px 0;
+  padding: 12px 0;
+  margin: -12px 0;
   color: var(--moi-bordeaux);
   text-decoration: none;
 }
@@ -1474,20 +1553,20 @@ a.filtro-chip:focus-visible {
   outline-offset: 2px;
 }
 
-/* Il simbolo del tema nell'occhiello: quadrato di 16px */
+/* Il simbolo del tema nell'occhiello: quadrato di 20px */
 .articolo-occhiello-simbolo {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
-/* Il titolo H1: 32/40 extra grassetto, lettere strette, righe bilanciate;
+/* Il titolo H1: 32/40 grassetto, righe bilanciate;
    i titoli ufficiali lunghissimi vanno a capo anche dentro le parole lunghe */
 .articolo-titolo {
   margin: 0;
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 40px;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;
   color: var(--moi-inchiostro);
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -1501,11 +1580,12 @@ a.filtro-chip:focus-visible {
   text-wrap: pretty;
 }
 
-/* La firma: 14/20, docenti in grassetto */
+/* La firma "Docenti · Tipo · Date · Luogo": 13/24 grassetto */
 .articolo-firma {
   margin: 0;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
 }
 
 /* Tra una voce della firma e l'altra " · " (non letto dai lettori di schermo) */
@@ -1515,136 +1595,33 @@ a.filtro-chip:focus-visible {
 }
 
 
-/* ---- FOTO DI APERTURA E DIDASCALIE ---- */
+/* ---- 2. CORPO: lettura, testo, fascia, foto, slider, video, docenti ---- */
 
-/* La foto di apertura: 32px sotto, nessun margine del <figure> */
-.articolo-apertura {
-  margin-bottom: 32px;
+/* Il corpo: 40px sopra, 16px ai lati, 48px sotto; 20px tra un blocco e l'altro */
+.articolo-corpo {
+  padding: 40px 16px 48px;
+}
+.articolo-corpo > * + * {
+  margin-top: 20px;
 }
 
-/* La copertina ritagliata in 16:9, grigio chiaro finché l'immagine non arriva */
-.articolo-apertura-immagine {
-  aspect-ratio: 16 / 9;
-  height: auto;
-  object-fit: cover;
-  background-color: var(--moi-grigio-chiaro);
-}
-
-/* Didascalia e credito sotto foto e galleria: 14/20 grigio inchiostro (6.2:1 su bianco), 8px sopra */
-.articolo-didascalia {
-  margin-top: 8px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--moi-inchiostro-60);
-}
-
-
-/* ---- COME VUOI LEGGERLO? (schede) ---- */
-
-/* Il selettore: 32px sotto, prima del testo */
-.articolo-selettore {
-  margin-bottom: 32px;
-}
-
-/* La domanda sopra le schede: 14/20 grassetto, 8px sotto */
-.articolo-selettore-domanda {
-  margin: 0 0 8px;
-  font-size: 14px;
+/* "LETTURA 6 MIN": 12/16 grassetto maiuscolo, lettere distanziate di 1px */
+.articolo-lettura {
+  margin-bottom: 0;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 20px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-/* Il contenitore delle schede: fondo grigio chiaro, angoli di 8px, 4px intorno e tra le schede */
-.articolo-schede {
-  gap: 4px;
-  padding: 4px;
-  border-radius: 8px;
-  background-color: var(--moi-grigio-chiaro);
-}
-
-/* Una scheda (telefono): alta almeno 44px, si allarga per riempire la riga, testo 14/20 grassetto centrato */
-.articolo-scheda {
-  flex: 1 1 auto;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 8px;
-  background-color: transparent;
-  color: var(--moi-inchiostro);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 20px;
-  text-align: center;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-/* Mouse sopra: fondo arancio, testo bordeaux (il bianco su arancio non basta per il contrasto) */
-@media (hover: hover) {
-  .articolo-scheda:hover {
-    background-color: var(--moi-arancio);
-    color: var(--moi-bordeaux);
-  }
-}
-
-/* Premuta: fondo giallo, testo bordeaux */
-.articolo-scheda:active {
-  background-color: var(--moi-giallo);
-  color: var(--moi-bordeaux);
-}
-
-/* Scheda scelta (aria-selected="true"): fondo bordeaux, testo bianco, anche al passaggio del mouse */
-.articolo-scheda[aria-selected="true"],
-.articolo-scheda[aria-selected="true"]:hover {
-  background-color: var(--moi-bordeaux);
-  color: var(--moi-bianco);
-}
-
-/* Tastiera: contorno bordeaux di 3px staccato di 2px (schede e pannelli) */
-.articolo-scheda:focus-visible,
-.articolo-pannello:focus-visible {
-  outline: 3px solid var(--moi-bordeaux);
-  outline-offset: 2px;
-}
-
-/* "Leggi il racconto completo →": bottone alto 44px con bordo bordeaux e angoli di 8px, 24px sopra */
-.articolo-leggi-tutto {
-  min-height: 44px;
-  margin-top: 24px;
-  padding: 0 16px;
-  border: 1px solid var(--moi-bordeaux);
-  border-radius: 8px;
-  background-color: var(--moi-bianco);
-  color: var(--moi-bordeaux);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 20px;
-  transition: background-color 0.2s;
-}
-
-/* Bottone: mouse sopra arancio, premuto giallo, tastiera contorno di 3px */
-@media (hover: hover) {
-  .articolo-leggi-tutto:hover {
-    background-color: var(--moi-arancio);
-  }
-}
-.articolo-leggi-tutto:active {
-  background-color: var(--moi-giallo);
-}
-.articolo-leggi-tutto:focus-visible {
-  outline: 3px solid var(--moi-bordeaux);
-  outline-offset: 2px;
-}
-
-
-/* ---- CORPO DEL TESTO (campo "descrizione") ---- */
-
-/* Il testo: 16/24 sul telefono, paragrafi senza parola sola in fondo, 24px tra i paragrafi */
+/* Il testo: 16/24 sul telefono, paragrafi senza parola sola in fondo, 20px tra i paragrafi */
 .articolo-testo {
   font-size: 16px;
   line-height: 24px;
 }
 .articolo-testo p {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   text-wrap: pretty;
 }
 .articolo-testo > :last-child {
@@ -1657,10 +1634,10 @@ a.filtro-chip:focus-visible {
   text-decoration: underline;
 }
 
-/* Elenchi puntati e numerati: rientro di 24px, 24px sotto */
+/* Elenchi puntati e numerati: rientro di 24px, 20px sotto */
 .articolo-testo ul,
 .articolo-testo ol {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   padding-left: 24px;
 }
 
@@ -1682,16 +1659,14 @@ a.filtro-chip:focus-visible {
   text-wrap: balance;
 }
 
-/* Citazione in evidenza (<blockquote>): senza filetto, testo 24/32 extra grassetto,
-   24px sopra e sotto il testo, 32px fuori */
+/* Citazione (<blockquote>), Figma "Citazione (rientro 32 px)": 24/32 grassetto,
+   rientrata di 32px a sinistra, 32px sopra e sotto */
 .articolo-testo blockquote {
   margin: 32px 0;
-  padding: 24px 0;
-
+  padding: 0 0 0 32px;
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 32px;
-  letter-spacing: -0.5px;
   text-wrap: balance;
 }
 .articolo-testo blockquote p {
@@ -1710,59 +1685,204 @@ a.filtro-chip:focus-visible {
   text-transform: uppercase;
 }
 
-
-/* ---- GALLERIA, VIDEO, DOCENTI ---- */
-
-/* La galleria: 32px sopra e sotto */
-.articolo-galleria {
-  margin-top: 32px;
-  margin-bottom: 32px;
+/* La fascia di moduli dopo il testo (Figma "Fascia poster"): alta 48px,
+   lo stesso disegno del separatore del sito, che si ripete in orizzontale */
+.articolo-fascia {
+  height: 48px;
+  background: url('../img/separatore-moduli.svg?v=2') left center / auto 48px repeat-x;
 }
 
-/* Ogni foto della galleria: quadrata, angoli di 8px, grigio chiaro finché non arriva */
-.articolo-galleria-foto {
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-radius: 8px;
+/* La foto 16:9 (la copertina): ritagliata al centro, grigio chiaro finché non arriva */
+.articolo-foto {
+  margin-bottom: 0;
+}
+.articolo-foto-immagine {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
   background-color: var(--moi-grigio-chiaro);
 }
 
-/* La foto riempie il quadrato senza deformarsi; mouse sopra o tastiera: si ingrandisce un poco */
-.articolo-galleria-foto img {
-  object-fit: cover;
-  transition: transform 0.4s var(--moi-curva);
-}
-.articolo-galleria-foto:hover img,
-.articolo-galleria-foto:focus-visible img {
-  transform: scale(1.03);
+/* Didascalia e crediti: 12/16 grigio inchiostro (6.2:1 su bianco), 8px sopra */
+.articolo-didascalia {
+  margin: 8px auto 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--moi-inchiostro-60);
 }
 
-/* Foto raggiunta con la tastiera: contorno bordeaux di 3px staccato di 2px */
-.articolo-galleria-foto:focus-visible {
+
+/* ---- SLIDER DELLE FOTO · PELLICOLA ---- */
+
+/* Lo slider: 32px sopra e sotto; sul telefono arriva ai bordi dello schermo (-16px).
+   È un "contenitore" (container-type): 100cqw = la sua larghezza.
+   --altezza è l'altezza di tutte le foto: la foto più larga del gruppo (--rapporto-max)
+   lascia 24px per parte, dove si vedono le vicine; mai più del 70% dello schermo */
+.articolo-slider {
+  container-type: inline-size;
+  margin: 32px -16px;
+  --altezza: min(calc((100cqw - 48px) / var(--rapporto-max)), 70svh);
+}
+
+/* La pista: una fila che scorre in orizzontale e si ferma con la foto al centro (scroll-snap).
+   I margini interni fanno arrivare al centro anche la prima e l'ultima foto.
+   Si scorre col dito, col trackpad o coi comandi; la barra di scorrimento è nascosta */
+.articolo-slider-pista {
+  gap: 8px;
+  padding-left: max(0px, calc(50cqw - var(--altezza) * var(--primo) / 2));
+  padding-right: max(0px, calc(50cqw - var(--altezza) * var(--ultimo) / 2));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.articolo-slider-pista::-webkit-scrollbar {
+  display: none;
+}
+/* Movimento fermo: la pista salta alla foto senza scivolare */
+.movimento-fermo .articolo-slider-pista {
+  scroll-behavior: auto;
+}
+
+/* Ogni foto: alta --altezza, larga quanto le sue proporzioni (--rapporto, scritto nel template):
+   la cornice ha la forma esatta della foto, quindi niente bande e niente ritagli */
+.articolo-slider-voce {
+  height: var(--altezza);
+  width: calc(var(--altezza) * var(--rapporto));
+  scroll-snap-align: center;
+}
+
+/* La cornice: grigio chiaro finché la foto non arriva */
+.articolo-slider-foto {
+  overflow: hidden;
+  background-color: var(--moi-grigio-chiaro);
+}
+
+/* La foto riempie la cornice (stesse proporzioni: cover non taglia niente, copre solo gli arrotondamenti) */
+.articolo-slider-immagine {
+  object-fit: cover;
+}
+
+/* Foto raggiunta con la tastiera: contorno di 3px all'interno (fuori verrebbe tagliato dalla pista) */
+.articolo-slider-foto:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: -3px;
+}
+
+/* Comandi e didascalia dello slider tornano nella colonna: 16px dai bordi sul telefono */
+.articolo-slider > .articolo-colonna {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* I comandi: 16px sotto la pista, 8px fra frecce e contatore; i moduli vanno su una riga sotto */
+.articolo-slider-comandi {
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Le frecce: quadrate 44px (facili da toccare), bordo bordeaux, angoli di 8px, come i bottoni dell'header */
+.articolo-slider-passo {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--moi-bordeaux);
+  border-radius: 8px;
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+/* Arancio col mouse, giallo quando premute, anello di 3px con la tastiera */
+@media (hover: hover) {
+  .articolo-slider-passo:hover {
+    background-color: var(--moi-arancio);
+  }
+}
+.articolo-slider-passo:active {
+  background-color: var(--moi-giallo);
+}
+.articolo-slider-passo:focus-visible,
+.articolo-slider-modulo:focus-visible {
   outline: 3px solid var(--moi-bordeaux);
   outline-offset: 2px;
 }
 
-/* Il video: 32px sopra e sotto, fondo inchiostro, angoli di 8px, sempre 16:9 */
+/* Il contatore "03 / 12": numeri a larghezza fissa (non ballano), largo almeno 64px */
+.articolo-slider-conta {
+  min-width: 64px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* Il numero della foto attuale più grande */
+.articolo-slider-adesso {
+  font-size: 18px;
+}
+
+/* La fila di moduli: tutta la riga sotto le frecce sul telefono */
+.articolo-slider-moduli {
+  flex-basis: 100%;
+  gap: 4px;
+}
+/* Ogni modulo è un bottone da 24px (area da toccare) con dentro un quadrato di 8px bordeaux */
+.articolo-slider-modulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.articolo-slider-modulo::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background-color: var(--moi-bordeaux);
+  opacity: 0.35;
+  transition: width 0.2s var(--moi-curva), height 0.2s var(--moi-curva), opacity 0.2s;
+}
+/* Il modulo della foto attuale: quadrato giallo di 16px con bordo bordeaux, pieno */
+.articolo-slider-modulo[aria-current="true"]::before {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--moi-bordeaux);
+  background-color: var(--moi-giallo);
+  opacity: 1;
+}
+@media (hover: hover) {
+  .articolo-slider-modulo:hover::before {
+    opacity: 1;
+  }
+}
+
+
+/* ---- VIDEO E DOCENTI ---- */
+
+/* Il video: 32px sopra e sotto, fondo inchiostro, sempre 16:9 */
 .articolo-video {
-  margin-top: 32px;
   margin-bottom: 32px;
+}
+.articolo-corpo > .articolo-video {
+  margin-top: 32px;
 }
 .articolo-video-file {
   aspect-ratio: 16 / 9;
-  border-radius: 8px;
   background-color: var(--moi-inchiostro);
 }
 
-/* Chi insegna: 48px sopra, separazione con spazio, poi titolo 24/32 grassetto */
-.articolo-docenti {
+/* Chi insegna: 48px sopra, poi titolo 20/32 grassetto */
+.articolo-corpo > .articolo-docenti {
   margin-top: 48px;
-  padding-top: 32px;
-
 }
 .articolo-docenti-titolo {
   margin: 0 0 16px;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 32px;
 }
@@ -1782,13 +1902,8 @@ a.filtro-chip:focus-visible {
   text-wrap: pretty;
 }
 
-/* Solo immagini: le foto grandi una sotto l'altra, 32px tra l'una e l'altra */
-.articolo-immagine-grande {
-  margin: 0 0 32px;
-}
 
-
-/* ---- VISORE DELLA GALLERIA (<dialog>) ---- */
+/* ---- VISORE DELLE FOTO (<dialog>) ---- */
 
 /* Il visore: tutto lo schermo, fondo inchiostro, testo bianco, 16px dai bordi */
 .articolo-visore {
@@ -1875,79 +1990,103 @@ a.filtro-chip:focus-visible {
 }
 
 
-/* ---- RACCONTI VICINI ---- */
+/* ---- 3. SUGGERITI ---- */
 
-/* La sezione delle card: 48px sopra (il titolo usa .home-sezione-titolo della HOME) */
-.articolo-vicini {
-  margin-top: 48px;
+/* La sezione delle card: 16px ai lati, 48px sotto, larga al massimo 1296px */
+.articolo-suggeriti {
+  max-width: 1296px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
 }
-
-/* Movimento fermo (vedi GENERALE): le foto della galleria restano ferme */
-.movimento-fermo .articolo-galleria-foto:hover img,
-.movimento-fermo .articolo-galleria-foto:focus-visible img {
-  transform: none;
+/* "Suggeriti": 20/32 grassetto, 16px sotto */
+.articolo-suggeriti-titolo {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 32px;
 }
 
 
 /* ---- TABLET (da 768px) ---- */
 @media (min-width: 768px) {
-  /* Pagina: 48px sopra e sotto, 32px ai lati */
-  .articolo {
-    padding: 48px 32px;
+  /* Apertura: 32px ai lati e sopra, 48px sotto; il campo mostra tutta l'altezza del disegno */
+  .articolo-apertura {
+    padding: 32px 32px 48px;
+  }
+  .articolo-campo {
+    height: 288px;
   }
   /* Titolo 40/48 */
   .articolo-titolo {
     font-size: 40px;
     line-height: 48px;
   }
-  /* Le schede non si allargano più: larghe quanto il loro testo, 16px ai lati */
-  .articolo-scheda {
-    flex: 0 0 auto;
-    padding: 0 16px;
+  /* Corpo: 48px sopra, 32px ai lati, 64px sotto */
+  .articolo-corpo {
+    padding: 48px 32px 64px;
   }
-  /* Testo 18/28 (i paragrafi restano a 24px: gli spazi sono multipli di 8) */
+  /* Testo 18/28 (i paragrafi restano a 20px) */
   .articolo-testo {
     font-size: 18px;
     line-height: 28px;
   }
-  /* Galleria e video più staccati dal testo: 48px */
-  .articolo-galleria,
-  .articolo-video {
+  /* Slider e video più staccati dal testo: 48px. Lo slider arriva ai bordi (-32px),
+     la foto più larga lascia 80px per parte e non supera i 480px di altezza */
+  .articolo-slider {
+    margin: 48px -32px;
+    --altezza: min(calc((100cqw - 160px) / var(--rapporto-max)), 480px);
+  }
+  .articolo-slider > .articolo-colonna {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .articolo-corpo > .articolo-video {
     margin-top: 48px;
+  }
+  .articolo-video {
     margin-bottom: 48px;
+  }
+  /* I moduli stanno sulla stessa riga delle frecce, a destra */
+  .articolo-slider-moduli {
+    flex-basis: auto;
+    margin-left: auto;
   }
   /* Il visore ha 32px dai bordi */
   .articolo-visore {
     padding: 32px;
   }
-  .articolo-vicini {
-    margin-top: 64px;
+  /* Suggeriti: 32px ai lati, 64px sotto */
+  .articolo-suggeriti {
+    padding: 0 32px 64px;
   }
 }
 
 
 /* ---- DESKTOP (da 1200px) ---- */
 @media (min-width: 1200px) {
-  /* Pagina: 64px intorno */
-  .articolo {
-    padding: 64px;
+  /* Apertura: 48px sopra, 64px sotto (i lati li dà la larghezza di 880px) */
+  .articolo-apertura {
+    padding: 48px 0 64px;
   }
   /* Titolo 56/64 (Display), sottotitolo 20/32 */
   .articolo-titolo {
     font-size: 56px;
     line-height: 64px;
+    letter-spacing: -1px;
   }
   .articolo-sottotitolo {
     font-size: 20px;
     line-height: 32px;
   }
-  /* Intestazione, apertura e selettore: 48px sotto */
-  .articolo-intestazione,
-  .articolo-apertura,
-  .articolo-selettore {
-    margin-bottom: 48px;
+  /* Firma 14/24 */
+  .articolo-firma {
+    font-size: 14px;
   }
-  /* Testo dell'articolo 20/32, paragrafi a 32px */
+  /* Corpo: 64px sopra, 80px sotto */
+  .articolo-corpo {
+    padding: 64px 64px 80px;
+  }
+  /* Testo dell'articolo 20/32, paragrafi a 24px */
   .articolo-testo {
     font-size: 20px;
     line-height: 32px;
@@ -1955,7 +2094,7 @@ a.filtro-chip:focus-visible {
   .articolo-testo p,
   .articolo-testo ul,
   .articolo-testo ol {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
   /* Citazione 32/40, lettere strette di 1px */
   .articolo-testo blockquote {
@@ -1963,11 +2102,25 @@ a.filtro-chip:focus-visible {
     line-height: 40px;
     letter-spacing: -1px;
   }
+  /* Slider: torna nella larghezza di 880px (niente più bordi dello schermo),
+     foto più larga con 80px per parte, al massimo 560px di altezza */
+  .articolo-slider {
+    margin: 64px auto;
+    --altezza: min(calc((100cqw - 160px) / var(--rapporto-max)), 560px);
+  }
+  .articolo-slider > .articolo-colonna {
+    padding-left: 0;
+    padding-right: 0;
+  }
   /* Risposta e bio dei docenti seguono il corpo: nome e bio 20/32 */
   .articolo-docente-nome,
   .articolo-docente-bio {
     font-size: 20px;
     line-height: 32px;
+  }
+  /* Suggeriti: 64px ai lati, 80px sotto */
+  .articolo-suggeriti {
+    padding: 0 64px 80px;
   }
 }
 
@@ -2312,9 +2465,10 @@ a.filtro-chip:focus-visible {
   transition: box-shadow 0.2s, transform 0.2s;
 }
 
-/* La copertina: alta 240px, grigio chiaro finché l'immagine non arriva */
+/* La copertina: sempre 4:3 come in Figma ("Immagine 4:3"), qualunque sia la larghezza della colonna:
+   le foto 3:2 perdono solo un po' ai lati, mai tagli strani. Grigio chiaro finché l'immagine non arriva */
 .card-racconto-immagine {
-  height: 240px;
+  aspect-ratio: 4 / 3;
   background-color: var(--moi-grigio-chiaro);
 }
 

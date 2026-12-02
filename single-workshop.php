@@ -2,10 +2,13 @@
 /**
  * SINGOLO WORKSHOP (pagina articolo). Indirizzo: /workshop/nome-del-workshop/
  *
- * COSA FA: la pagina di un racconto, ricreata dal prototipo Figma (sezione F4 · Articolo).
- * Dall'alto: occhiello (tema · tipo · codice) → titolo H1 → sottotitolo → firma
- * (docenti, luogo, date, crediti, tempo di lettura) → foto di apertura →
- * "Come vuoi leggerlo?" (schede) → corpo in colonna 680px → racconti vicini (stesso tema).
+ * COSA FA: la pagina di un racconto, dal prototipo Figma "F4 · Articolo solo testo A1 (chiaro e scuro)".
+ * Dall'alto:
+ * 1. APERTURA (alta il 70% dello schermo sul telefono): il campo di moduli del tema,
+ *    poi occhiello (simbolo, tema, codice), titolo H1, sottotitolo, firma (docenti · tipo · date · luogo)
+ * 2. CORPO in colonna 680px: "Lettura N min", testo, fascia di moduli, foto 16:9 con didascalia,
+ *    slider delle foto (pellicola), video, chi insegna
+ * 3. SUGGERITI: tre racconti dello stesso tema
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
  *
  * Il workshop non ha il testo dell'editor: tutto arriva dai campi SCF del gruppo
@@ -13,12 +16,12 @@
  * ogni blocco compare solo se il suo campo è pieno.
  *
  * CSS: css/custom.css, sezione "COPPIA 5 · Singolo workshop" (classi articolo-...)
- * JS:  js/custom.js, sezione "COPPIA 5 · Singolo workshop" (schede e visore della galleria)
+ * JS:  js/custom.js, sezione "COPPIA 5 · Singolo workshop" (slider e visore delle foto)
  */
 
 get_header();
 
-// Cartella del tema: da qui prendiamo i simboli dei temi in img/
+// Cartella del tema: da qui prendiamo i simboli e i campi di moduli dei temi in img/
 $cartella_img = get_stylesheet_directory_uri() . '/img';
 
 // I 10 temi ufficiali nell'ordine ufficiale (lo stesso di template-home.php):
@@ -66,6 +69,9 @@ $ordine_temi = array(
 		$elenco_tipi = get_the_terms( get_the_ID(), 'tipo' );
 		$tipo        = ( $elenco_tipi && ! is_wp_error( $elenco_tipi ) ) ? $elenco_tipi[0] : null;
 
+		// Il campo di moduli dell'apertura: quello del tema (senza tema, quello di "Storie da inventare")
+		$campo = sprintf( '%s/campo-tema-%02d.svg', $cartella_img, false !== $numero_tema ? $numero_tema + 1 : 5 );
+
 		// I docenti in una riga: "Nome Cognome, Nome Cognome"; $ci_sono_bio dice se scrivere il riquadro in fondo
 		$nomi_docenti = array();
 		$ci_sono_bio  = false;
@@ -83,189 +89,185 @@ $ordine_temi = array(
 		$voci_crediti = $crediti ? array_filter( array_map( 'trim', preg_split( '/\R/', $crediti ) ) ) : array();
 
 		// Tempo di lettura: parole della descrizione diviso 200 parole al minuto, almeno 1 minuto
-		$parole  = $descrizione ? count( preg_split( '/\s+/u', trim( wp_strip_all_tags( $descrizione ) ), -1, PREG_SPLIT_NO_EMPTY ) ) : 0;
-		$minuti  = max( 1, (int) round( $parole / 200 ) );
-
-		// "In 1 minuto" = il primo paragrafo della descrizione. Ha senso solo se i paragrafi sono almeno due
-		// (con un paragrafo solo sarebbe uguale al racconto completo).
-		// Contano solo i paragrafi del testo: prima si tolgono le citazioni (<blockquote>),
-		// e la ricerca dei paragrafi non scambia per paragrafi altri tag che iniziano per p (come pre)
-		$paragrafi = array();
-		if ( $descrizione ) {
-			$senza_citazioni = preg_replace( '/<blockquote\b.*?<\/blockquote>/is', '', $descrizione );
-			preg_match_all( '/<p(?:\s[^>]*)?>.*?<\/p>/is', $senza_citazioni, $trovati );
-			$paragrafi = $trovati[0];
-		}
-
-		// Le schede del selettore: compaiono solo quelle che hanno un contenuto.
-		// "Ascolta" non c'è: il workshop non ha un campo audio.
-		$schede = array();
-		if ( count( $paragrafi ) > 1 ) {
-			$schede['minuto'] = __( 'In 1 minuto', 'moi' );
-		}
-		$schede['completo'] = __( 'Racconto completo', 'moi' );
-		if ( $galleria ) {
-			$schede['immagini'] = __( 'Solo immagini', 'moi' );
-		}
-		// Il selettore serve solo se c'è una scelta vera: almeno due schede e un racconto da leggere
-		$con_selettore = count( $schede ) > 1 && ( $descrizione || $video );
-		$scheda_aperta = 'completo';
+		$parole = $descrizione ? count( preg_split( '/\s+/u', trim( wp_strip_all_tags( $descrizione ) ), -1, PREG_SPLIT_NO_EMPTY ) ) : 0;
+		$minuti = max( 1, (int) round( $parole / 200 ) );
 		?>
 
 		<article class="articolo-pagina">
 
-			<?php // INTESTAZIONE: occhiello, titolo, sottotitolo, firma ?>
-			<header class="articolo-intestazione articolo-larga">
-
-				<?php if ( $tema || $tipo || $codice ) : ?>
-					<p class="articolo-occhiello d-flex flex-wrap align-items-center">
-						<?php if ( $tema ) : ?>
-							<a class="articolo-occhiello-tema d-inline-flex align-items-center" href="<?php echo esc_url( get_term_link( $tema ) ); ?>">
-								<?php if ( false !== $numero_tema ) : ?>
-									<?php // Il simbolo del tema: solo decorazione, il nome è scritto accanto ?>
-									<img class="articolo-occhiello-simbolo flex-shrink-0"
-										src="<?php echo esc_url( $cartella_img . '/tema-' . sprintf( '%02d', $numero_tema + 1 ) . '.svg' ); ?>"
-										alt="" width="16" height="16">
-								<?php endif; ?>
-								<?php echo esc_html( $tema->name ); ?>
-							</a>
-						<?php endif; ?>
-						<?php if ( $tipo ) : ?>
-							<span class="articolo-occhiello-voce"><?php echo esc_html( $tipo->name ); ?></span>
-						<?php endif; ?>
-						<?php if ( $codice ) : ?>
-							<span class="articolo-occhiello-voce"><?php echo esc_html( sprintf( __( 'Codice %s', 'moi' ), $codice ) ); ?></span>
-						<?php endif; ?>
-					</p>
-				<?php endif; ?>
-
-				<h1 class="articolo-titolo"><?php the_title(); ?></h1>
-
-				<?php if ( $sottotitolo ) : ?>
-					<?php // Il sottotitolo è sempre in inglese: lang="en" per i lettori di schermo ?>
-					<p class="articolo-sottotitolo" lang="en"><?php echo esc_html( $sottotitolo ); ?></p>
-				<?php endif; ?>
-
-				<?php if ( $nomi_docenti || $luogo || $date || $voci_crediti || $descrizione ) : ?>
-					<?php // La firma: le voci sono separate da " · " (lo aggiunge custom.css) ?>
-					<p class="articolo-firma">
-						<?php if ( $nomi_docenti ) : ?>
-							<span class="articolo-firma-voce"><?php esc_html_e( 'Con', 'moi' ); ?> <strong><?php echo esc_html( implode( ', ', $nomi_docenti ) ); ?></strong></span>
-						<?php endif; ?>
-						<?php if ( $luogo ) : ?>
-							<span class="articolo-firma-voce"><?php echo esc_html( $luogo ); ?></span>
-						<?php endif; ?>
-						<?php if ( $date ) : ?>
-							<span class="articolo-firma-voce"><?php echo esc_html( $date ); ?></span>
-						<?php endif; ?>
-						<?php foreach ( $voci_crediti as $voce ) : ?>
-							<span class="articolo-firma-voce"><?php echo esc_html( $voce ); ?></span>
-						<?php endforeach; ?>
-						<?php if ( $descrizione ) : ?>
-							<span class="articolo-firma-voce">
-								<?php
-								/* translators: %d: minuti di lettura */
-								echo esc_html( sprintf( __( 'lettura %d min', 'moi' ), $minuti ) );
-								?>
-							</span>
-						<?php endif; ?>
-					</p>
-				<?php endif; ?>
-
-			</header>
-
-			<?php // FOTO DI APERTURA: la copertina in 16:9, con didascalia e credito dalla libreria media ?>
-			<?php if ( $copertina ) : ?>
-				<figure class="articolo-apertura articolo-larga">
-					<?php echo wp_get_attachment_image( $copertina['ID'], 'large', false, array( 'class' => 'articolo-apertura-immagine d-block w-100', 'sizes' => '(min-width: 1200px) 880px, 100vw' ) ); ?>
-					<?php if ( $copertina['caption'] ) : ?>
-						<figcaption class="articolo-didascalia"><?php echo esc_html( $copertina['caption'] ); ?></figcaption>
-					<?php endif; ?>
-				</figure>
-			<?php endif; ?>
-
 			<?php
 			/*
-			 * COME VUOI LEGGERLO? Schede (role="tablist"): ogni scheda mostra un pannello.
-			 * Senza JavaScript il selettore resta nascosto (hidden) e si legge il racconto completo.
-			 * js/custom.js toglie hidden, dà ai pannelli role="tabpanel", cambia aria-selected e fa muovere con le frecce.
+			 * 1. APERTURA (Figma: "Sezione · Apertura · 70svh"). In alto il campo di moduli del tema
+			 * (solo decorazione: alt vuoto), in basso titolo e metadati.
 			 */
 			?>
-			<?php if ( $con_selettore ) : ?>
-				<div class="articolo-selettore articolo-colonna" hidden>
-					<p class="articolo-selettore-domanda" id="articolo-selettore-domanda"><?php esc_html_e( 'Come vuoi leggerlo?', 'moi' ); ?></p>
-					<div class="articolo-schede d-flex d-md-inline-flex flex-wrap" role="tablist" aria-labelledby="articolo-selettore-domanda">
-						<?php foreach ( $schede as $chiave => $nome ) : ?>
-							<?php $aperta = ( $chiave === $scheda_aperta ); ?>
-							<button class="articolo-scheda" type="button" role="tab"
-								id="articolo-scheda-<?php echo esc_attr( $chiave ); ?>"
-								aria-controls="articolo-pannello-<?php echo esc_attr( $chiave ); ?>"
-								aria-selected="<?php echo $aperta ? 'true' : 'false'; ?>"
-								tabindex="<?php echo $aperta ? '0' : '-1'; ?>"><?php echo esc_html( $nome ); ?></button>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			<?php endif; ?>
+			<header class="articolo-apertura articolo-larga d-flex flex-column justify-content-between">
 
-			<?php // IN 1 MINUTO: solo il primo paragrafo, poi un bottone per passare al racconto completo ?>
-			<?php if ( $con_selettore && isset( $schede['minuto'] ) ) : ?>
-				<?php // role="tabpanel", aria-labelledby e (se serve) tabindex li aggiunge js/custom.js insieme alle schede ?>
-				<div class="articolo-pannello articolo-colonna" id="articolo-pannello-minuto" hidden>
-					<div class="articolo-testo"><?php echo wp_kses_post( $paragrafi[0] ); ?></div>
-					<button class="articolo-leggi-tutto" type="button" data-scheda="completo">
-						<?php esc_html_e( 'Leggi il racconto completo', 'moi' ); ?> <span aria-hidden="true">→</span>
-					</button>
+				<div class="articolo-campo" aria-hidden="true">
+					<img class="articolo-campo-immagine d-block" src="<?php echo esc_url( $campo ); ?>" alt="" width="1296" height="288">
 				</div>
-			<?php endif; ?>
 
-			<?php // RACCONTO COMPLETO: descrizione, galleria, video, docenti (se il workshop ha solo il titolo, niente) ?>
-			<?php if ( $descrizione || $galleria || $video || $ci_sono_bio ) : ?>
-			<?php // Con il selettore, role="tabpanel" e il resto li aggiunge js/custom.js ?>
-			<div class="articolo-pannello" id="articolo-pannello-completo">
+				<div class="articolo-intestazione d-flex flex-column">
+
+					<?php if ( $tema || $codice ) : ?>
+						<p class="articolo-occhiello d-flex flex-wrap align-items-center">
+							<?php if ( $tema ) : ?>
+								<a class="articolo-occhiello-tema d-inline-flex align-items-center" href="<?php echo esc_url( get_term_link( $tema ) ); ?>">
+									<?php if ( false !== $numero_tema ) : ?>
+										<?php // Il simbolo del tema: solo decorazione, il nome è scritto accanto ?>
+										<img class="articolo-occhiello-simbolo flex-shrink-0"
+											src="<?php echo esc_url( $cartella_img . '/tema-' . sprintf( '%02d', $numero_tema + 1 ) . '.svg' ); ?>"
+											alt="" width="20" height="20">
+									<?php endif; ?>
+									<?php echo esc_html( $tema->name ); ?>
+								</a>
+							<?php endif; ?>
+							<?php if ( $codice ) : ?>
+								<span class="articolo-occhiello-voce"><?php echo esc_html( $codice ); ?></span>
+							<?php endif; ?>
+						</p>
+					<?php endif; ?>
+
+					<h1 class="articolo-titolo"><?php the_title(); ?></h1>
+
+					<?php if ( $sottotitolo ) : ?>
+						<?php // Il sottotitolo è sempre in inglese: lang="en" per i lettori di schermo ?>
+						<p class="articolo-sottotitolo" lang="en"><?php echo esc_html( $sottotitolo ); ?></p>
+					<?php endif; ?>
+
+					<?php if ( $nomi_docenti || $tipo || $date || $luogo ) : ?>
+						<?php // La firma: le voci sono separate da " · " (lo aggiunge custom.css) ?>
+						<p class="articolo-firma">
+							<?php if ( $nomi_docenti ) : ?>
+								<span class="articolo-firma-voce"><?php echo esc_html( implode( ', ', $nomi_docenti ) ); ?></span>
+							<?php endif; ?>
+							<?php if ( $tipo ) : ?>
+								<span class="articolo-firma-voce"><?php echo esc_html( $tipo->name ); ?></span>
+							<?php endif; ?>
+							<?php if ( $date ) : ?>
+								<span class="articolo-firma-voce"><?php echo esc_html( $date ); ?></span>
+							<?php endif; ?>
+							<?php if ( $luogo ) : ?>
+								<span class="articolo-firma-voce"><?php echo esc_html( $luogo ); ?></span>
+							<?php endif; ?>
+						</p>
+					<?php endif; ?>
+
+				</div>
+			</header>
+
+			<?php // 2. CORPO (Figma: "Sezione · Corpo"). Se il workshop ha solo il titolo, niente ?>
+			<?php if ( $descrizione || $copertina || $galleria || $video || $ci_sono_bio ) : ?>
+			<div class="articolo-corpo">
 
 				<?php
-				// La descrizione (editor di SCF): paragrafi, grassetti, elenchi e citazioni (<blockquote>).
-				// Per un'intervista: domanda come titolo H3, risposta nel paragrafo sotto (vedi custom.css).
-				// Il titolo H2 "Il racconto" si sente ma non si vede: così i titoli vanno in ordine H1 → H2 → H3
+				// Il testo (editor di SCF): paragrafi, grassetti, elenchi e citazioni (<blockquote>).
+				// Sopra, il tempo di lettura. Il titolo H2 "Il racconto" si sente ma non si vede:
+				// così i titoli vanno in ordine H1 → H2 → H3. Dopo il testo, la fascia di moduli.
 				?>
 				<?php if ( $descrizione ) : ?>
+					<p class="articolo-lettura articolo-colonna">
+						<?php
+						/* translators: %d: minuti di lettura */
+						echo esc_html( sprintf( __( 'Lettura %d min', 'moi' ), $minuti ) );
+						?>
+					</p>
 					<h2 class="visually-hidden"><?php esc_html_e( 'Il racconto', 'moi' ); ?></h2>
 					<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( $descrizione ); ?></div>
+					<div class="articolo-fascia articolo-colonna" aria-hidden="true"></div>
 				<?php endif; ?>
 
 				<?php
-				// GALLERIA: griglia di foto quadrate (2 colonne telefono, 3 da tablet).
-				// Ogni foto è un link all'immagine grande: con JavaScript si apre nel visore
-				// (frecce per scorrere, Esc per chiudere), senza si apre il file.
+				// FOTO 16:9: la copertina, con didascalia e crediti ("Foto: team Social").
+				// Senza copertina i crediti vanno in fondo al corpo.
+				$didascalia = $copertina ? array_filter( array_merge( array( $copertina['caption'] ), $voci_crediti ) ) : array();
+				?>
+				<?php if ( $copertina ) : ?>
+					<figure class="articolo-foto articolo-colonna">
+						<?php echo wp_get_attachment_image( $copertina['ID'], 'large', false, array( 'class' => 'articolo-foto-immagine d-block w-100', 'sizes' => '(min-width: 768px) 680px, 100vw' ) ); ?>
+						<?php if ( $didascalia ) : ?>
+							<figcaption class="articolo-didascalia"><?php echo esc_html( implode( ' · ', $didascalia ) ); ?></figcaption>
+						<?php endif; ?>
+					</figure>
+				<?php endif; ?>
+
+				<?php
+				/*
+				 * SLIDER DELLE FOTO · PELLICOLA. Tutte le foto hanno la stessa altezza e ognuna la sua
+				 * larghezza (le sue proporzioni): niente bande ai lati e niente ritagli, orizzontali e
+				 * verticali stanno insieme come i fotogrammi di una pellicola. La foto attuale è al centro,
+				 * le vicine si vedono ai lati (dicono che si può scorrere).
+				 * L'altezza la calcola custom.css con le proporzioni scritte qui:
+				 * --rapporto-max (la foto più larga del gruppo), --primo e --ultimo (per centrare anche
+				 * la prima e l'ultima), --rapporto su ogni foto.
+				 * Sotto: frecce, contatore "03 / 12" e una fila di moduli (uno per foto, quello attivo giallo).
+				 * Non parte da solo. Senza JavaScript è una fila che scorre col dito o con la barra.
+				 * Ogni foto è un link all'immagine grande: con JavaScript si apre nel visore a schermo intero.
+				 * Accessibilità: regione "carosello" con nome, ogni foto è un gruppo "3 di 12",
+				 * il contatore è letto a ogni cambio (aria-live), frecce della tastiera quando il focus è dentro.
+				 */
 				?>
 				<?php if ( $galleria ) : ?>
-					<figure class="articolo-galleria articolo-larga">
-						<ul class="articolo-galleria-griglia list-unstyled row row-cols-2 row-cols-md-3 g-2 mb-0">
+					<?php
+					$quante = count( $galleria );
+					// Larghezza diviso altezza di ogni foto (1.5 = orizzontale 3:2, 0.67 = verticale 2:3)
+					$rapporti = array();
+					foreach ( $galleria as $immagine ) {
+						$rapporti[] = ( $immagine['width'] && $immagine['height'] ) ? round( $immagine['width'] / $immagine['height'], 4 ) : 1.5;
+					}
+					$proporzioni = sprintf( '--rapporto-max: %s; --primo: %s; --ultimo: %s;', max( $rapporti ), $rapporti[0], end( $rapporti ) );
+					?>
+					<section class="articolo-slider articolo-larga" style="<?php echo esc_attr( $proporzioni ); ?>"
+						aria-roledescription="<?php esc_attr_e( 'carosello', 'moi' ); ?>"
+						aria-label="<?php echo esc_attr( sprintf( /* translators: %d: numero di foto */ _n( 'Foto del workshop, %d immagine', 'Foto del workshop, %d immagini', $quante, 'moi' ), $quante ) ); ?>">
+
+						<ul class="articolo-slider-pista list-unstyled d-flex m-0">
 							<?php foreach ( $galleria as $numero => $immagine ) : ?>
-								<li class="col">
-									<?php
-									// Il nome del link è l'alt della foto; se in libreria media manca, almeno "Foto 2 di 6"
-									/* translators: 1: numero della foto, 2: numero di foto */
-									$nome_foto = $immagine['alt'] ? '' : sprintf( __( 'Foto %1$d di %2$d', 'moi' ), $numero + 1, count( $galleria ) );
-									?>
+								<?php
+								/* translators: 1: numero della foto, 2: numero di foto */
+								$posizione = sprintf( __( '%1$d di %2$d', 'moi' ), $numero + 1, $quante );
+								?>
+								<li class="articolo-slider-voce flex-shrink-0" style="--rapporto: <?php echo esc_attr( $rapporti[ $numero ] ); ?>;"
+									role="group" aria-roledescription="<?php esc_attr_e( 'foto', 'moi' ); ?>" aria-label="<?php echo esc_attr( $posizione ); ?>">
 									<?php // href: il file originale (senza JS); data-grande: la misura "large" per il visore ?>
-									<a class="articolo-galleria-foto d-block" href="<?php echo esc_url( $immagine['url'] ); ?>"
+									<a class="articolo-slider-foto d-block w-100 h-100" href="<?php echo esc_url( $immagine['url'] ); ?>"
 										data-grande="<?php echo esc_url( $immagine['sizes']['large'] ); ?>"
 										data-didascalia="<?php echo esc_attr( $immagine['caption'] ); ?>"
-										<?php echo $nome_foto ? 'aria-label="' . esc_attr( $nome_foto ) . '"' : ''; ?>>
-										<?php echo wp_get_attachment_image( $immagine['ID'], 'medium_large', false, array( 'class' => 'd-block w-100 h-100', 'sizes' => '(min-width: 1200px) 288px, (min-width: 768px) 33vw, 50vw', 'loading' => 'lazy' ) ); ?>
+										<?php echo $immagine['alt'] ? '' : 'aria-label="' . esc_attr( sprintf( /* translators: %s: "3 di 12" */ __( 'Foto %s, ingrandisci', 'moi' ), $posizione ) ) . '"'; ?>>
+										<?php echo wp_get_attachment_image( $immagine['ID'], 'large', false, array( 'class' => 'articolo-slider-immagine d-block w-100 h-100', 'sizes' => '(min-width: 768px) 840px, 100vw', 'loading' => $numero ? 'lazy' : 'eager' ) ); ?>
 									</a>
 								</li>
 							<?php endforeach; ?>
 						</ul>
-						<figcaption class="articolo-didascalia">
-							<?php
-							/* translators: %d: numero di immagini nella galleria */
-							echo esc_html( sprintf( _n( 'Galleria: %d immagine', 'Galleria: %d immagini', count( $galleria ), 'moi' ), count( $galleria ) ) );
-							?>
-							· <?php esc_html_e( 'seleziona una foto per ingrandirla', 'moi' ); ?>
-						</figcaption>
-					</figure>
+
+						<?php if ( $quante > 1 ) : ?>
+							<?php // I comandi: li rende attivi js/custom.js (senza JS restano nascosti: la fila scorre lo stesso) ?>
+							<div class="articolo-slider-comandi articolo-colonna d-flex flex-wrap align-items-center" hidden>
+								<button class="articolo-slider-passo" type="button" data-passo="-1">
+									<span aria-hidden="true">←</span><span class="visually-hidden"><?php esc_html_e( 'Foto precedente', 'moi' ); ?></span>
+								</button>
+								<p class="articolo-slider-conta m-0" aria-live="polite" aria-atomic="true">
+									<span class="articolo-slider-adesso">01</span> / <?php echo esc_html( sprintf( '%02d', $quante ) ); ?>
+								</p>
+								<button class="articolo-slider-passo" type="button" data-passo="1">
+									<span aria-hidden="true">→</span><span class="visually-hidden"><?php esc_html_e( 'Foto successiva', 'moi' ); ?></span>
+								</button>
+								<ul class="articolo-slider-moduli list-unstyled d-flex flex-wrap align-items-center m-0">
+									<?php for ( $i = 1; $i <= $quante; $i++ ) : ?>
+										<li>
+											<button class="articolo-slider-modulo" type="button" data-foto="<?php echo (int) ( $i - 1 ); ?>"<?php echo 1 === $i ? ' aria-current="true"' : ''; ?>>
+												<span class="visually-hidden"><?php echo esc_html( sprintf( /* translators: %d: numero della foto */ __( 'Vai alla foto %d', 'moi' ), $i ) ); ?></span>
+											</button>
+										</li>
+									<?php endfor; ?>
+								</ul>
+							</div>
+						<?php endif; ?>
+
+						<p class="articolo-didascalia articolo-colonna">
+							<?php esc_html_e( 'Scorri le foto · seleziona una foto per ingrandirla', 'moi' ); ?>
+						</p>
+					</section>
 				<?php endif; ?>
 
 				<?php
@@ -299,29 +301,19 @@ $ordine_temi = array(
 					</section>
 				<?php endif; ?>
 
-			</div>
-			<?php endif; ?>
+				<?php // I crediti, se non sono già nella didascalia della foto ?>
+				<?php if ( $voci_crediti && ! $copertina ) : ?>
+					<p class="articolo-didascalia articolo-colonna"><?php echo esc_html( implode( ' · ', $voci_crediti ) ); ?></p>
+				<?php endif; ?>
 
-			<?php // SOLO IMMAGINI: le foto della galleria grandi, una sotto l'altra, con la loro didascalia ?>
-			<?php if ( $con_selettore && isset( $schede['immagini'] ) ) : ?>
-				<?php // role="tabpanel", aria-labelledby e tabindex li aggiunge js/custom.js insieme alle schede ?>
-				<div class="articolo-pannello articolo-larga" id="articolo-pannello-immagini" hidden>
-					<?php foreach ( $galleria as $immagine ) : ?>
-						<figure class="articolo-immagine-grande">
-							<?php echo wp_get_attachment_image( $immagine['ID'], 'large', false, array( 'class' => 'd-block w-100 h-auto', 'sizes' => '(min-width: 1200px) 880px, 100vw', 'loading' => 'lazy' ) ); ?>
-							<?php if ( $immagine['caption'] ) : ?>
-								<figcaption class="articolo-didascalia"><?php echo esc_html( $immagine['caption'] ); ?></figcaption>
-							<?php endif; ?>
-						</figure>
-					<?php endforeach; ?>
-				</div>
+			</div>
 			<?php endif; ?>
 
 		</article>
 
 		<?php
 		/*
-		 * VISORE DELLA GALLERIA: finestra a schermo intero (<dialog>) che js/custom.js riempie
+		 * VISORE DELLE FOTO: finestra a schermo intero (<dialog>) che js/custom.js riempie
 		 * con la foto scelta (l'<img> la crea JS). Esc chiude, le frecce scorrono, il focus torna alla foto di partenza.
 		 */
 		?>
@@ -340,10 +332,11 @@ $ordine_temi = array(
 
 		<?php
 		/*
-		 * RACCONTI VICINI: tre workshop dello stesso tema (se il tema non c'è o è da solo, tre a caso).
+		 * 3. SUGGERITI (Figma: "Sezione · Suggeriti"): tre workshop dello stesso tema
+		 * (se il tema non c'è o è da solo, tre a caso).
 		 * Stessa domanda di snippets/loop-workshop.php, con 3 workshop e senza quello aperto.
 		 * Le card sono snippets/card-workshop.php (titolo, solo i docenti, simbolo del tema).
-		 * Telefono: tre card una sotto l'altra. Tablet: due. Desktop: tre affiancate.
+		 * Telefono: due card una sotto l'altra. Tablet: due affiancate. Desktop: tre affiancate.
 		 */
 		$domanda_vicini = array(
 			'post_type'      => 'workshop',
@@ -368,13 +361,13 @@ $ordine_temi = array(
 		}
 		?>
 		<?php if ( $vicini->have_posts() ) : ?>
-			<section class="articolo-vicini" aria-labelledby="articolo-vicini-titolo">
-				<h2 class="home-sezione-titolo articolo-vicini-titolo mb-4" id="articolo-vicini-titolo"><?php esc_html_e( 'Racconti vicini', 'moi' ); ?></h2>
+			<section class="articolo-suggeriti" aria-labelledby="articolo-suggeriti-titolo">
+				<h2 class="articolo-suggeriti-titolo" id="articolo-suggeriti-titolo"><?php esc_html_e( 'Suggeriti', 'moi' ); ?></h2>
 				<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-md-4">
 					<?php while ( $vicini->have_posts() ) : ?>
 						<?php $vicini->the_post(); ?>
-						<?php // La terza card non si vede sul tablet (due colonne: resterebbe da sola) ?>
-						<div class="col<?php echo 2 === $vicini->current_post ? ' d-md-none d-xl-block' : ''; ?>">
+						<?php // La terza card si vede solo sul desktop (tre colonne) ?>
+						<div class="col<?php echo 2 === $vicini->current_post ? ' d-none d-xl-block' : ''; ?>">
 							<?php get_template_part( 'snippets/card-workshop' ); ?>
 						</div>
 					<?php endwhile; ?>
