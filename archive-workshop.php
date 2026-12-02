@@ -10,7 +10,9 @@
 
 get_header();
 ?>
+<?php get_template_part( 'snippets/card-giorni' ); ?>
 <?php get_template_part( 'snippets/temi' ); ?>
+
 
 
 <div class="wrapper archivio-workshop">

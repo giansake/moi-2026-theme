@@ -173,4 +173,111 @@ html:lang(zh) * {
   transform: none;
 }
 
+/* card giorni
+
+/* Sezione home: sfondo bianco e padding sopra e sotto (2rem mobile, 3rem tablet, 4rem desktop) */
+.home-sezione {
+  background-color: #ffffff;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Due sezioni bianche di fila: la seconda non ha spazio sopra */
+.home-sezione:not(.home-sezione-sabbia) + .home-sezione:not(.home-sezione-sabbia) {
+  padding-top: 0;
+}
+
+/* Lista giorni: scorrimento orizzontale su telefono con spazio 1rem tra le card */
+.home-sezione .giorni-lista {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.5rem;
+}
+
+/* Card giorno: padding 1.5rem, non cliccabile finché senza elenco */
+.card-giorno {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  min-width: 15.5625rem;
+  scroll-snap-align: start;
+  color: #541d23;
+  pointer-events: none;
+}
+
+/* Nome del giorno: 2.25rem / 2.75rem, peso 800 */
+.card-giorno-nome {
+  font-size: 2.25rem;
+  line-height: 2.75rem;
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+/* Data sotto il nome del giorno */
+.card-giorno-data {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #6c757d;
+}
+
+/* Stato "Racconti del giorno" finché non è attivo un elenco */
+.card-giorno-stato {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  opacity: 65%;
+}
+
+/* Illustrazione: 50px (3.125rem) sotto il testo, dimensione 15.5625rem x 8.375rem (249px x 134px) */
+.card-giorno-illustrazione {
+  display: block;
+  margin-top: 3.125rem;
+  width: 100%;
+  max-width: 15.5625rem;
+  height: 8.375rem;
+  object-fit: cover;
+  object-position: left bottom;
+}
+
+/* Tablet: padding sezione 3rem, spazio tra le card 1.5rem */
+@media (min-width: 48rem) {
+  .home-sezione {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .home-sezione:not(.home-sezione-sabbia) + .home-sezione:not(.home-sezione-sabbia) {
+    padding-top: 0;
+  }
+
+  .home-sezione .giorni-lista {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .card-giorno {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* Desktop: padding sezione 4rem */
+@media (min-width: 75rem) {
+  .home-sezione {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .home-sezione:not(.home-sezione-sabbia) + .home-sezione:not(.home-sezione-sabbia) {
+    padding-top: 0;
+  }
+}
+
 
