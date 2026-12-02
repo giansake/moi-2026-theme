@@ -2073,6 +2073,16 @@ a.filtro-chip:focus-visible {
 }
 
 
+/* Workshop senza racconto: la frase d'attesa 18/28 su un riquadro tenue, angoli di 8px, 24px dentro */
+.articolo-in-arrivo {
+  padding: 24px;
+  border-radius: 8px;
+  background-color: var(--moi-tenue);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+
 /* ---- 3. SUGGERITI ---- */
 
 /* La griglia che tiene insieme corpo e suggeriti: sul telefono e sul tablet

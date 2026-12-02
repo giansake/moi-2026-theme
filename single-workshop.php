@@ -337,6 +337,11 @@ $ordine_temi = array(
 				<?php endif; ?>
 
 			</div>
+			<?php else : ?>
+				<?php // Workshop ancora senza racconto: una riga che lo dice, invece di una pagina vuota ?>
+				<div class="articolo-corpo">
+					<p class="articolo-in-arrivo articolo-colonna mb-0"><?php esc_html_e( 'Il racconto di questo workshop arriva presto: la redazione lo sta scrivendo.', 'moi' ); ?></p>
+				</div>
 			<?php endif; ?>
 
 			<?php
