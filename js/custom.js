@@ -1177,3 +1177,57 @@ document.addEventListener('DOMContentLoaded', function () {
   preference.addEventListener('change', stop);
   document.addEventListener('focusin', function () { running.forEach(function (animation) { animation.cancel(); }); });
 });
+
+
+/* ==========================================================================
+   PAGINE F7 · pagina del Tema (archive-workshop.php in modo "tema")
+   ========================================================================== */
+
+// IL FILTRO LINGUA E "MOSTRA GLI ALTRI" della pagina di un tema.
+// Senza JavaScript si vedono tutte le card e i bottoni restano nascosti (attributo hidden).
+// Con JavaScript: la griglia si chiude (4 card sul telefono, 6 sul tablet, vedi custom.css),
+// compare "Mostra gli altri N workshop" e compaiono i tre bottoni della lingua.
+// Un bottone della lingua nasconde le card dell'altra lingua; aria-pressed dice qual è scelto.
+document.addEventListener('DOMContentLoaded', function () {
+  var griglia = document.querySelector('.tema-griglia');
+  if (!griglia) return;
+  var mostra = document.querySelector('.tema-mostra');
+  var filtro = document.querySelector('.filtro-lingua');
+
+  // Apre tutta la griglia e toglie il bottone "Mostra gli altri"
+  var apri = function () {
+    griglia.classList.remove('tema-griglia-chiusa');
+    if (mostra) mostra.hidden = true;
+  };
+
+  if (mostra) {
+    griglia.classList.add('tema-griglia-chiusa');
+    mostra.hidden = false;
+    mostra.addEventListener('click', function () {
+      // Il focus va alla prima card che prima non si vedeva, così con la tastiera si continua da lì
+      var prima = Array.prototype.find.call(griglia.children, function (voce) {
+        return voce.offsetParent === null && !voce.hidden;
+      });
+      apri();
+      var link = prima && prima.querySelector('a');
+      if (link) link.focus();
+    });
+  }
+
+  if (filtro) {
+    filtro.hidden = false;
+    filtro.addEventListener('click', function (evento) {
+      var bottone = evento.target.closest('.filtro-lingua-chip');
+      if (!bottone) return;
+      var lingua = bottone.dataset.lingua;
+      filtro.querySelectorAll('.filtro-lingua-chip').forEach(function (altro) {
+        altro.setAttribute('aria-pressed', altro === bottone ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(griglia.children, function (voce) {
+        voce.hidden = lingua !== 'tutti' && voce.dataset.lingua !== lingua;
+      });
+      // Con una lingua scelta le card sono poche: si vedono tutte
+      apri();
+    });
+  }
+});

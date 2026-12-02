@@ -4856,3 +4856,509 @@ hr, .wp-block-separator { border: 0; height: 48px; opacity: 1;
   background-position: left center;
   background-repeat: repeat-x;
 }
+
+
+/* ==========================================================================
+   PAGINE F7 · Il progetto, Redazione, Team, pagina del Tema
+   (template-progetto.php, template-redazione.php, template-team.php, archive-workshop.php
+   in modo "tema"). Dal prototipo F7 in Figma: 03b mobile, 03c tablet, 03a desktop,
+   Light e Dark affiancati. Regole: docs/design-system.md, sezioni 19 e 20.
+   MOBILE FIRST: prima il telefono, poi TABLET (min-width: 768px), poi DESKTOP (min-width: 1200px).
+   ========================================================================== */
+
+/* I tre fondi delle fasce F7 (collezione Figma «Superfici e testo · light-dark»):
+   tenue = surface, sole = sun, rosa = editorial */
+:root {
+  --moi-tenue: #f7f1f3;
+  --moi-sole: #fff0bd;
+  --moi-rosa: #f5d6e4;
+}
+/* Tema scuro: gli stessi fondi in versione scura (Dark di Figma); il testo diventa chiaro da solo */
+html[data-tema="scuro"] {
+  --moi-tenue: #681d28;
+  --moi-sole: #3d0d10; /* bordeaux profondo, come l'incavo del tema scuro (docs sezione 19) */
+  --moi-rosa: #712d46;
+}
+
+/* LA FASCIA: un blocco della pagina a tutta larghezza, 24px di margine ai lati (Figma 390) */
+.fascia,
+.fascia-apertura {
+  padding: 40px 24px;
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+}
+/* I fondi delle fasce: un colore per tipo di contenuto, come nel prototipo */
+.fascia-tenue { background-color: var(--moi-tenue); }
+.fascia-sole { background-color: var(--moi-sole); }
+.fascia-rosa { background-color: var(--moi-rosa); }
+/* La fascia bordeaux (apertura dei team): testo bianco, contrasto 14:1 */
+.fascia-bordeaux {
+  background-color: #561317;
+  color: #fff;
+}
+/* Tema scuro: la fascia bordeaux scende di un gradino, così si stacca dal fondo della pagina */
+html[data-tema="scuro"] .fascia-bordeaux {
+  background-color: #3d0d10;
+}
+
+/* L'occhiello: 13px grassetto maiuscolo, lettere un po' larghe (anche le etichette "Docente", "01 · Sul campo") */
+.fascia-occhiello {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+/* Il titolo grande dell'apertura (l'unico H1): 52px sul telefono, maiuscolo, righe strette */
+.fascia-apertura-titolo {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  margin: 0 0 16px;
+}
+
+/* La frase sotto il titolo: 18px, righe comode, niente parola sola in fondo */
+.fascia-sommario {
+  font-size: 18px;
+  line-height: 1.45;
+  max-width: 36ch;
+  text-wrap: pretty;
+  margin: 0 0 24px;
+}
+
+/* Il titolo di ogni fascia (H2): 32px grassetto, righe bilanciate */
+.fascia-titolo {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+  margin: 0 0 24px;
+}
+
+/* Il testo introduttivo e i paragrafi delle fasce: 18px, colonna comoda da leggere */
+.fascia-intro {
+  font-size: 18px;
+  line-height: 1.45;
+  max-width: 60ch;
+  margin-bottom: 24px;
+}
+/* Il testo della pagina dentro una fascia: i link restano sottolineati e dello stesso colore */
+.fascia-intro a {
+  color: inherit;
+}
+
+/* La firma (Perché la fantasia): 16px grassetto */
+.fascia-firma {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* La foto di gruppo della Redazione: 32px sopra, sotto i riquadri dei team */
+.fascia-foto {
+  margin-top: 32px;
+}
+
+/* IL CAMPO DI MODULI (decorativo): telefono 2 righe × 8 celle fino a 36px, 6px tra le celle;
+   sui telefoni più stretti le celle si stringono (quadrate). Le celle in più (fino a 26)
+   servono al tablet e si nascondono qui */
+.campo-moduli {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 36px));
+  gap: 6px;
+}
+.campo-moduli-cella {
+  display: block;
+  aspect-ratio: 1;
+}
+.campo-moduli-cella:nth-child(n + 17) {
+  display: none;
+}
+/* L'immagine riempie la cella */
+.campo-moduli-cella img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Alcune celle più leggere (70%), per dare profondità al campo */
+.campo-moduli-leggero {
+  opacity: 0.7;
+}
+
+/* Entrata del campo: ogni cella cresce da 0 a 1 (ease-out-back, 500ms), in diagonale,
+   70ms tra una cella e l'altra, dopo 600ms. Ferma con "Ferma movimento" (regola MOVIMENTO FERMO) */
+@keyframes campo-cresce {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+.campo-moduli-cella {
+  animation: campo-cresce 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(600ms + var(--i, 0) * 70ms);
+}
+
+/* Entrata dei testi dell'apertura: salgono di 24px e compaiono, sfalsati di 120ms, in 600ms */
+@keyframes apertura-sale {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.fascia-apertura .fascia-occhiello,
+.fascia-apertura .fascia-apertura-titolo,
+.fascia-apertura .fascia-sommario,
+.fascia-apertura .bottone-chiaro {
+  animation: apertura-sale 600ms var(--moi-curva) both;
+}
+.fascia-apertura .fascia-apertura-titolo { animation-delay: 120ms; }
+.fascia-apertura .fascia-sommario { animation-delay: 240ms; }
+.fascia-apertura .bottone-chiaro { animation-delay: 360ms; }
+
+/* Chi chiede meno movimento: solo una dissolvenza di 150ms, niente salti né crescite */
+@media (prefers-reduced-motion: reduce) {
+  .campo-moduli-cella,
+  .fascia-apertura .fascia-occhiello,
+  .fascia-apertura .fascia-apertura-titolo,
+  .fascia-apertura .fascia-sommario,
+  .fascia-apertura .bottone-chiaro {
+    animation: apertura-dissolve 150ms linear both;
+    animation-delay: 0ms;
+  }
+}
+@keyframes apertura-dissolve {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* I BOTTONI F7: alti 56px (bersaglio comodo), testo 16px grassetto, angoli dritti come i moduli.
+   Pieno = bordeaux con testo bianco; chiaro = bianco con bordo bordeaux */
+.bottone-pieno,
+.bottone-chiaro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 24px;
+  border: 2px solid #561317;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 200ms var(--moi-curva), color 200ms var(--moi-curva), border-color 200ms var(--moi-curva);
+}
+.bottone-pieno {
+  background-color: #561317;
+  color: #fff;
+}
+.bottone-chiaro {
+  background-color: #fff;
+  color: #561317;
+  font-family: inherit;
+}
+/* Passandoci sopra: arancio dell'identità (hover), premuto: giallo; testo bordeaux */
+.bottone-pieno:hover,
+.bottone-chiaro:hover {
+  background-color: var(--moi-arancio);
+  border-color: var(--moi-arancio);
+  color: #561317;
+}
+.bottone-pieno:active,
+.bottone-chiaro:active {
+  background-color: var(--moi-giallo);
+  border-color: var(--moi-giallo);
+}
+/* Il focus da tastiera: contorno di 3px ben staccato, visibile su ogni fondo */
+.bottone-pieno:focus-visible,
+.bottone-chiaro:focus-visible,
+.riquadro-link:focus-visible,
+.tessera-tema:focus-visible,
+.filtro-lingua-chip:focus-visible {
+  outline: 3px solid var(--moi-arancio);
+  outline-offset: 3px;
+}
+/* Tema scuro: il bottone pieno diventa chiaro, così si vede sul fondo bordeaux */
+html[data-tema="scuro"] .bottone-pieno {
+  background-color: #f9f1f2;
+  border-color: #f9f1f2;
+  color: #561317;
+}
+
+/* IL RIQUADRO: card bianca dei team, dei passi e dei giorni, 24px dentro.
+   Resta bianco anche nel tema scuro (Figma F7): dentro tornano i colori del tema chiaro */
+.riquadro,
+.tessera-tema,
+.bottone-chiaro {
+  --moi-bordeaux: #561317;
+  --moi-inchiostro: #231f20;
+  --moi-bianco: #fff;
+}
+.riquadro {
+  padding: 24px;
+  background-color: #fff;
+  color: #561317;
+}
+/* Sulla fascia bianca il riquadro ha un bordo tenue di 2px, così il contorno si vede */
+.fascia:not(.fascia-tenue):not(.fascia-sole):not(.fascia-rosa) .riquadro {
+  border: 2px solid #f0e4e8;
+}
+/* Il riquadro rosa (i giorni della settimana) */
+.riquadro-rosa {
+  background-color: #f5d6e4;
+}
+/* L'icona del team (32px), sopra il nome */
+.riquadro-icona {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 16px;
+}
+/* Il numero grande dei riquadri e dei passi (01, 02, 03): 14px grassetto */
+.riquadro-numero {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+/* Il nome nel riquadro: 22px grassetto */
+.riquadro-titolo {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+/* Il titolo dei passi (Osservare, Comporre, Pubblicare): 28px grassetto */
+.passo-titolo {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+/* La frase del riquadro: 16px */
+.riquadro-testo {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 0 0 16px;
+}
+/* La data dei giorni (30 NOV): 24px grassetto maiuscolo */
+.riquadro-data {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+/* Il link del riquadro ("Scopri il team →"): 16px grassetto, sottolineato al passaggio */
+.riquadro-link {
+  align-self: flex-start;
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #561317;
+  text-decoration: none;
+}
+.riquadro-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* LA TESSERA DEI TEMI: riga bianca (o sole) alta almeno 64px, simbolo, nome e freccia */
+.tessera-tema {
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px;
+  background-color: #fff;
+  color: #561317;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 200ms var(--moi-curva);
+}
+.tessera-tema-sole {
+  background-color: #fff0bd;
+  min-height: 76px;
+  font-size: 20px;
+}
+/* Il numero del tema (01 ... 10): 16px grassetto */
+.tessera-tema-numero {
+  font-size: 16px;
+}
+.tessera-tema-simbolo {
+  width: 32px;
+  height: 32px;
+}
+/* Passandoci sopra: arancio dell'identità, come gli altri elementi cliccabili */
+.tessera-tema:hover {
+  background-color: var(--moi-arancio);
+}
+
+/* TEAM · le persone: un nome per riga, 18px; il ruolo più leggero */
+.team-squadra {
+  font-size: 18px;
+  line-height: 1.45;
+  margin-bottom: 24px;
+}
+.team-squadra-ruolo {
+  font-weight: 400;
+  opacity: 0.8;
+}
+/* TEAM · strumenti o cosa realizziamo: etichetta sopra, elenco sotto */
+.team-strumenti dd {
+  font-size: 16px;
+  line-height: 1.45;
+}
+/* TEAM · video e mosaico dei lavori: 32px sopra, staccati dal testo */
+.template-team .fascia .team-video,
+.template-team .fascia .team-mosaico {
+  margin-top: 32px;
+}
+
+/* TEMA · IL FILTRO LINGUA che fa anche da grafico: tre bottoni alti 44px,
+   dentro un quadratino per workshop (8px sul telefono) nel colore della lingua */
+.filtro-lingua {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.filtro-lingua-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 2px solid #561317;
+  background-color: #fff;
+  color: #561317;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+/* La lingua scelta: fondo giallo (stato premuto dell'identità) */
+.filtro-lingua-chip[aria-pressed="true"] {
+  background-color: var(--moi-giallo);
+  border-color: var(--moi-giallo);
+}
+.filtro-lingua-chip:hover {
+  border-color: var(--moi-arancio);
+}
+/* I quadratini: uno per workshop, in fila */
+.filtro-lingua-unita {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.filtro-lingua-unita i {
+  width: 8px;
+  height: 8px;
+  background-color: #561317;
+}
+/* Il colore della lingua: arancio per l'italiano, verde acqua per l'inglese */
+.filtro-lingua-ita .filtro-lingua-unita i { background-color: #f38023; }
+.filtro-lingua-eng .filtro-lingua-unita i { background-color: #1ebaab; }
+
+/* TEMA · le card nascoste dal filtro lingua (js/custom.js) */
+.tema-griglia > [hidden] {
+  display: none;
+}
+/* TEMA · "Mostra gli altri": con la griglia chiusa il telefono vede le prime 4 card */
+.tema-griglia-chiusa > .tema-oltre-4 {
+  display: none;
+}
+/* Il bottone sotto la griglia, 24px sopra; sul telefono dice quante card restano dopo le prime 4 */
+.tema-mostra {
+  margin-top: 24px;
+}
+.tema-mostra-tablet {
+  display: none;
+}
+
+/* TABLET (da 768px): 32px ai lati, titolo 72px, campo di moduli 2 × 13 celle da 48px */
+@media (min-width: 768px) {
+  .fascia,
+  .fascia-apertura {
+    padding: 56px 32px;
+  }
+  .fascia-apertura-titolo {
+    font-size: 72px;
+  }
+  .fascia-titolo {
+    font-size: 36px;
+  }
+  .campo-moduli {
+    grid-template-columns: repeat(13, minmax(0, 48px));
+    gap: 8px;
+  }
+  .campo-moduli-cella:nth-child(n + 17) {
+    display: block;
+  }
+  .filtro-lingua-unita i {
+    width: 12px;
+    height: 12px;
+  }
+  /* Tablet: le prime 6 card; il bottone dice quante restano dopo le prime 6 */
+  .tema-griglia-chiusa > .tema-oltre-4 {
+    display: list-item;
+  }
+  .tema-griglia-chiusa > .tema-oltre-6 {
+    display: none;
+  }
+  .tema-mostra-telefono {
+    display: none;
+  }
+  .tema-mostra-tablet {
+    display: inline;
+  }
+}
+
+/* DESKTOP (da 1200px): 64px ai lati; nell'apertura testi a sinistra e campo 4 × 6 celle da 64px a destra.
+   Tutte le card si vedono: il bottone "Mostra gli altri" non serve */
+@media (min-width: 1200px) {
+  .fascia,
+  .fascia-apertura {
+    padding: 80px 64px;
+  }
+  .fascia-apertura {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+    align-items: start;
+  }
+  .fascia-apertura > :not(.campo-moduli) {
+    grid-column: 1;
+  }
+  .fascia-apertura > .campo-moduli {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+  }
+  .fascia-apertura-titolo {
+    font-size: 112px;
+    letter-spacing: -2px;
+  }
+  .fascia-sommario {
+    font-size: 22px;
+  }
+  .fascia-titolo {
+    font-size: 44px;
+  }
+  .campo-moduli {
+    grid-template-columns: repeat(6, 64px);
+  }
+  .campo-moduli-cella:nth-child(n + 25) {
+    display: none;
+  }
+  .tema-griglia-chiusa > .tema-oltre-6 {
+    display: list-item;
+  }
+  .tema-mostra {
+    display: none;
+  }
+}

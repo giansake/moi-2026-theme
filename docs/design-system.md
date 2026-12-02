@@ -616,7 +616,7 @@ Si ispira agli asset del Team Motion e alla splash. La curva è sempre `cubic-be
 
 ## 19. Pagina Tema F7 (approvata, 2 dic 2026)
 
-Una pagina per ognuno dei 10 temi: raccoglie i workshop del tema. Il template nel codice non c'è ancora; qui ci sono le regole per costruirlo.
+Una pagina per ognuno dei 10 temi: raccoglie i workshop del tema. Nel codice: `archive-workshop.php` in modo `tema` (indirizzo `/tema/slug/`), CSS e JS nella sezione «PAGINE F7» di `custom.css` e `custom.js`. La lingua di ogni workshop viene dal codice ufficiale (`ITA-05`, `ENG-01`) salvato da `setup/workshop-ufficiali.php`; il sommario è la descrizione del tema in bacheca o, se manca, la proposta della tabella qui sotto. Le card restano quelle di `snippets/card-workshop.php`, senza etichetta di lingua.
 
 ### Struttura, dall'alto
 1. **Apertura:** occhiello `TEMA 01 · 10 WORKSHOP` (13 px Bold, maiuscolo), H1 con il nome del tema in maiuscolo, sommario di una riga (22 px), bottone «Il tema in breve».
@@ -641,12 +641,14 @@ Sotto le card che non si vedono c'è il bottone «Mostra gli altri N workshop».
 - Se una lingua ha 0 workshop il chip non c'è (tema 04: solo italiano).
 - Il numero è sempre scritto: il colore non è l'unico segnale.
 
-### Card workshop
-- Copertina 4:3, barra con padding 16: etichetta `IN ITALIANO · ITA-05` (12 px Bold), titolo 16/24 Bold su massimo 2 righe con puntini, «Docenti» 14/20, simbolo del tema 32 px a destra.
+### Card workshop (rivista il 2 dic 2026)
+- È la stessa card di «2 Molecole/Card/Workshop» (`snippets/card-workshop.php`): copertina 4:3, barra alta 96 px con padding sinistro 20, titolo 16/24 Bold, docenti (in WordPress, dal ripetitore), simbolo del tema 96 × 96 a filo del bordo destro, bordo bordeaux 1 px e la stessa ombra.
+- Niente etichetta di lingua e codice (`IN INGLESE · ENG-29`) e niente testo segnaposto: la lingua si sceglie con il filtro sopra la griglia. In `archive-workshop.php` la card si chiama senza `etichetta`.
 - Gli ITA vengono prima degli ENG.
 
 ### Light e Dark
 - Tutti i colori della pagina vengono dalla collezione F7 «Superfici e testo · light-dark» (`page`, `surface`, `editorial`, `sun`, `text`, `muted`, `accent`). Le card e le tessere restano bianche nei due modi.
+- `sun` (fascia «Gli altri temi») nel modo Dark è il bordeaux profondo `#3d0d10`, lo stesso «incavo» del tema scuro di WordPress. Prima era `#634521`, un marrone fuori palette. Con il testo bianco il contrasto è 16 : 1.
 - L'interruttore nell'header dice «Scuro» nel modo chiaro e «Chiaro» nel modo scuro: indica il modo in cui si va.
 
 ### Motion
@@ -675,3 +677,27 @@ I sommari dei temi sono proposte:
 - 03c «Pagine Tema · Tablet 834 · …» (587:57205)
 - 03b «Pagine Tema · Mobile 390 · …» (589:42238)
 - Una riga per tema, Light a sinistra e Dark a destra. Nome dei frame: `Tema NN · Nome · Formato · Light|Dark`.
+
+## 20. Il progetto, Redazione e Team in F7 (nel codice, 2 dic 2026)
+
+Le tre pagine seguono i frame F7 mobile di Figma 03b (`Il progetto · Mobile · Light` 503:849, `Redazione · Mobile · Light` 503:1035, `Team Web · Mobile · Light` 503:1217) e condividono i blocchi della sezione «PAGINE F7» di `custom.css`.
+
+### Blocchi comuni
+| Classe | Cosa fa | Telefono / tablet / desktop |
+|---|---|---|
+| `fascia` | blocco a tutta larghezza, fondo bianco | padding 40·24 / 56·32 / 80·64 |
+| `fascia-tenue`, `fascia-sole`, `fascia-rosa` | fondi `--moi-tenue` #f7f1f3, `--moi-sole` #fff0bd, `--moi-rosa` #f5d6e4 (Dark: #681d28, #3d0d10, #712d46) | |
+| `fascia-bordeaux` | apertura dei team, testo bianco (Dark: #3d0d10) | |
+| `fascia-apertura` + `fascia-apertura-titolo` | apertura con H1 maiuscolo | 52 / 72 / 112 px; da 1200 px testi a sinistra e campo a destra |
+| `fascia-occhiello`, `fascia-sommario`, `fascia-titolo`, `fascia-intro` | 13 px maiuscolo, 18→22 px, H2 32/36/44 px, testo 18 px | |
+| `campo-moduli` | simboli dei temi in griglia, uno su cinque `-premuto.svg`, decorativo | 2×8 da 36 / 2×13 da 48 / 4×6 da 64 |
+| `riquadro`, `riquadro-rosa` | card bianca (o rosa) con numero, titolo 22 px, testo, link; resta chiara nel Dark | 1 / 2 / 3 colonne |
+| `tessera-tema`, `tessera-tema-sole` | riga di un tema (simbolo o numero, nome, freccia) | 1 / 2 / 3 colonne |
+| `bottone-pieno`, `bottone-chiaro` | bottoni alti 56 px, hover arancio, premuto giallo, focus arancio 3 px | |
+
+### Le pagine
+- **Il progetto:** apertura rosa «Fantasia», Cos'è MOI (testo della pagina), Da dove vuoi cominciare (ancore), la settimana (5 giorni, un solo «Vedi i workshop»: i workshop durano tutta la settimana), i 10 temi numerati, Perché la fantasia.
+- **Redazione:** apertura bianca, sei team (`#team`), Come lavoriamo (3 passi), Parliamone (testo della pagina = contatti) con «Tutti i team».
+- **Team:** apertura bordeaux «Redazione · Team X», Il lavoro del team (Web: 3 riquadri con link; gli altri: cosa realizzano, video del ledwall per Motion, mosaico se c'è una galleria), Persone strumenti cura (fascia sole), In parole nostre (fascia rosa), Continua in redazione. Il team Video si mostra come **Team Media** (la pagina resta `redazione/team-video`).
+- Tolte rispetto alla versione precedente: indice della pagina, sezione AI della Redazione, «Cosa facciamo», «Come lavoriamo» e «Racconti del team» nei team, «Gli altri team».
+

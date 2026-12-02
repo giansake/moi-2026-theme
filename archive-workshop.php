@@ -4,7 +4,7 @@
  * Un solo template per tre pagine con la stessa griglia di card:
  *   /workshop/                     tutti i racconti, con i filtri (Tema, Tipo) e il campo di ricerca
  *   /workshop/?tema=mondi-possibili  stessi racconti filtrati (anche /tipo/nome-del-tipo/)
- *   /tema/mondi-possibili/         pagina del tema: header del tema, nome, descrizione, racconti
+ *   /tema/mondi-possibili/         pagina del tema (F7): apertura, workshop con filtro lingua, altri 9 temi
  *   /?s=moda&post_type=workshop    risultati della ricerca (search.php carica questo file)
  * functions.php manda qui le pagine di un tema e di un tipo e mette tutti i racconti
  * in una pagina sola, in ordine alfabetico.
@@ -13,9 +13,10 @@
  * (parametri che WordPress conosce già: la domanda la fa lui). Un solo valore per gruppo.
  * JavaScript (js/custom.js, sezione COPPIA 4 · ARCHIVIO) apre e chiude il pannello.
  * Dal prototipo Figma: "Pagina · Ricerca" desktop e mobile, 1 Atomi/Filtro/Chip,
- * 1 Atomi/Filtro/Interruttore, 3 Organismi/Header tema.
+ * 1 Atomi/Filtro/Interruttore; pagina del tema: F7 «Tema NN · Nome · Mobile 390 · Light».
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
- * CSS: css/custom.css, sezione "COPPIA 4" (classi archivio-..., filtri-..., filtro-chip, tema-testata).
+ * CSS: css/custom.css, sezione "COPPIA 4" (classi archivio-..., filtri-..., filtro-chip);
+ * pagina del tema: sezione "PAGINE F7" (fasce, campo di moduli, filtro-lingua, tessera-tema).
  */
 
 get_header();
@@ -203,73 +204,189 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 
 	<?php
 	/*
-	 * HEADER DEL TEMA (solo nella pagina di un tema): un campo di moduli del simbolo del tema
-	 * su righe e colonne di 24px, come "3 Organismi/Header tema" in Figma.
-	 * I moduli piccoli (3px) sono un motivo che si ripete; quelli più grandi (6, 12, 22px)
-	 * formano macchie che cambiano da tema a tema (sempre uguali per lo stesso tema).
-	 * All'apertura i moduli grandi crescono da sinistra a destra, una volta sola
-	 * (fermi con "riduci movimento" o "Ferma movimento"). Solo decorazione: aria-hidden.
+	 * LA PAGINA DI UN TEMA (prototipo F7, Figma 03b «Tema 01 · Mondi possibili · Mobile 390 · Light»,
+	 * docs/design-system.md sezione 19): apertura con campo di moduli, i workshop del tema
+	 * con il filtro lingua (che è anche un piccolo grafico), le tessere degli altri 9 temi.
 	 */
 	?>
-	<?php if ( $tema_pagina ) : ?>
+	<?php if ( 'tema' === $modo ) : ?>
 		<?php
 		$posizione_tema = array_search( $tema_pagina->slug, $ordine_temi, true );
 		$numero_tema    = ( false === $posizione_tema ) ? 1 : $posizione_tema + 1;
-		$simbolo_tema   = get_stylesheet_directory_uri() . '/img/tema-' . sprintf( '%02d', $numero_tema ) . '.svg';
+		$cartella_img   = get_stylesheet_directory_uri() . '/img';
+		$simbolo_tema   = $cartella_img . '/tema-' . sprintf( '%02d', $numero_tema );
 
-		// Le macchie: centro (colonna, riga) e raggio in caselle, scelti a caso ma sempre uguali per lo stesso tema.
-		// Le prime due stanno nelle prime 14 colonne e 6 righe: così anche il telefono (390 × 144px) ne vede
-		mt_srand( $numero_tema * 101 );
-		$macchie = array();
-		for ( $m = 0; $m < 16; $m++ ) {
-			$macchie[] = ( $m < 2 )
-				? array( mt_rand( 1, 14 ), mt_rand( 1, 5 ), mt_rand( 25, 45 ) / 10 )
-				: array( mt_rand( 0, 79 ), mt_rand( 0, 11 ), mt_rand( 20, 50 ) / 10 );
+		// Il sommario del tema: la descrizione scritta in bacheca (Workshop > Temi); se manca, la proposta F7
+		// (da far approvare al Team Copy, docs/design-system.md sezione 19)
+		$sommari = array(
+			__( 'Fantasia e astrazione: si progetta come se un altro mondo fosse vero.', 'moi' ),
+			__( 'Chi siamo e come appariamo: suoni, immagini e racconti di sé.', 'moi' ),
+			__( 'Tessuti, inchiostri e oggetti: la materia si trasforma con le mani.', 'moi' ),
+			__( 'Pixel, colore, lettere e cinema: come nasce e che cosa fa un’immagine.', 'moi' ),
+			__( 'Editoria, teatro e marchi: si inventano storie e modi per raccontarle.', 'moi' ),
+			__( 'Performance, suono e spazio: il corpo diventa uno strumento di progetto.', 'moi' ),
+			__( 'Animali, piante e biomateriali: si immagina la natura che verrà.', 'moi' ),
+			__( 'Macchine, dati e intelligenza: la fantasia umana guida la tecnologia.', 'moi' ),
+			__( 'Negozi, marchi e progetti che sembrano impossibili, finché non si fanno.', 'moi' ),
+			__( 'Archivi, critica e confini: si guarda da un altro punto per cambiare idea.', 'moi' ),
+		);
+		$sommario = trim( wp_strip_all_tags( term_description( $tema_pagina ) ) );
+		$sommario = $sommario ? $sommario : $sommari[ $numero_tema - 1 ];
+
+		/*
+		 * I workshop del tema con la loro lingua: il codice ufficiale (ITA-05, ENG-01) lo salva
+		 * setup/workshop-ufficiali.php nel dato _moi_ufficiale (non è un campo di Secure Custom Fields).
+		 * Prima gli ITA, poi gli ENG, ognuno in ordine di numero.
+		 */
+		$lavori = array();
+		foreach ( $wp_query->posts as $racconto ) {
+			$codice   = (string) get_post_meta( $racconto->ID, '_moi_ufficiale', true );
+			$lavori[] = array(
+				'post'   => $racconto,
+				'codice' => $codice,
+				'lingua' => ( 0 === strpos( $codice, 'ENG' ) ) ? 'eng' : 'ita',
+			);
 		}
-
-		// Ogni casella (80 colonne × 12 righe = 1920 × 288px): più è vicina al centro di una macchia,
-		// più il modulo è grande. Le caselle lontane tengono solo il modulo piccolo del motivo.
-		$moduli = array();
-		for ( $colonna = 0; $colonna < 80; $colonna++ ) {
-			for ( $riga = 0; $riga < 12; $riga++ ) {
-				$forza = 0;
-				foreach ( $macchie as $macchia ) {
-					$distanza = sqrt( pow( $colonna - $macchia[0], 2 ) + pow( $riga - $macchia[1], 2 ) ) / $macchia[2];
-					$forza    = max( $forza, 1 - $distanza );
-				}
-				$forza += mt_rand( -12, 12 ) / 100;
-				if ( $forza > 0.6 ) {
-					$lato = 22;
-				} elseif ( $forza > 0.35 ) {
-					$lato = 12;
-				} elseif ( $forza > 0.1 ) {
-					$lato = 6;
-				} else {
-					continue;
-				}
-				$moduli[] = array( $colonna, $riga, $lato );
+		usort(
+			$lavori,
+			function ( $a, $b ) {
+				return strcmp( ( 'ita' === $a['lingua'] ? '0' : '1' ) . $a['codice'], ( 'ita' === $b['lingua'] ? '0' : '1' ) . $b['codice'] );
 			}
-		}
-		mt_srand();
+		);
+		$quanti = array(
+			'tutti' => count( $lavori ),
+			'ita'   => count( wp_list_filter( $lavori, array( 'lingua' => 'ita' ) ) ),
+			'eng'   => count( wp_list_filter( $lavori, array( 'lingua' => 'eng' ) ) ),
+		);
+		$nomi_lingua = array(
+			'tutti' => __( 'Tutti', 'moi' ),
+			'ita'   => __( 'In italiano', 'moi' ),
+			'eng'   => __( 'In inglese', 'moi' ),
+		);
 		?>
-		<div class="tema-testata" aria-hidden="true">
-			<svg class="tema-testata-campo" width="1920" height="288" viewBox="0 0 1920 288" focusable="false">
-				<defs>
-					<symbol id="tema-modulo" viewBox="0 0 96 96">
-						<image href="<?php echo esc_url( $simbolo_tema ); ?>" width="96" height="96"/>
-					</symbol>
-					<pattern id="tema-motivo" width="24" height="24" patternUnits="userSpaceOnUse">
-						<use href="#tema-modulo" x="10.5" y="10.5" width="3" height="3"/>
-					</pattern>
-				</defs>
-				<rect width="1920" height="288" fill="url(#tema-motivo)"/>
-				<?php foreach ( $moduli as $modulo ) : ?>
-					<?php $scarto = ( 24 - $modulo[2] ) / 2; ?>
-					<use class="tema-testata-modulo" href="#tema-modulo" x="<?php echo esc_attr( $modulo[0] * 24 + $scarto ); ?>" y="<?php echo esc_attr( $modulo[1] * 24 + $scarto ); ?>" width="<?php echo esc_attr( $modulo[2] ); ?>" height="<?php echo esc_attr( $modulo[2] ); ?>" style="--c:<?php echo esc_attr( $modulo[0] ); ?>"/>
+
+		<?php // 1. APERTURA: occhiello, il nome del tema (H1), sommario, bottone e campo di moduli (decorativo) ?>
+		<section class="fascia-apertura tema-apertura" aria-labelledby="tema-titolo">
+			<div class="tema-apertura-testi">
+				<p class="fascia-occhiello">
+					<?php
+					/* translators: 1: numero del tema (01), 2: quanti workshop */
+					echo esc_html( sprintf( _n( 'Tema %1$s · %2$s workshop', 'Tema %1$s · %2$s workshop', $quanti['tutti'], 'moi' ), sprintf( '%02d', $numero_tema ), number_format_i18n( $quanti['tutti'] ) ) );
+					?>
+				</p>
+				<h1 class="fascia-apertura-titolo" id="tema-titolo"><?php echo esc_html( $tema_pagina->name ); ?></h1>
+				<p class="fascia-sommario"><?php echo esc_html( $sommario ); ?></p>
+				<?php $pagina_progetto = moi_pagina( 'il-progetto' ); ?>
+				<?php if ( $pagina_progetto ) : ?>
+					<a class="bottone-chiaro" href="<?php echo esc_url( $pagina_progetto . '#senso' ); ?>"><?php esc_html_e( 'Il tema in breve', 'moi' ); ?></a>
+				<?php endif; ?>
+			</div>
+			<?php // Il campo: il simbolo del tema ripetuto, uno su cinque "premuto" (fondo giallo), alcuni più leggeri ?>
+			<div class="campo-moduli" aria-hidden="true">
+				<?php for ( $cella = 0; $cella < 26; $cella++ ) : ?>
+					<?php $premuto = ( 0 === ( $cella * 7 + $numero_tema ) % 5 ); ?>
+					<span class="campo-moduli-cella<?php echo ( ! $premuto && 3 === $cella % 4 ) ? ' campo-moduli-leggero' : ''; ?>" style="--i:<?php echo (int) $cella; ?>">
+						<img src="<?php echo esc_url( $simbolo_tema . ( $premuto ? '-premuto' : '' ) . '.svg' ); ?>" alt="" width="48" height="48" loading="lazy">
+					</span>
+				<?php endfor; ?>
+			</div>
+		</section>
+
+		<?php
+		/*
+		 * 2. I WORKSHOP DEL TEMA (fascia tenue). Il filtro lingua: tre bottoni con il numero scritto
+		 * e un quadratino per workshop (il grafico è decorativo, il numero lo dice già).
+		 * Lo mostra js/custom.js (sezione PAGINE F7), che nasconde le card dell'altra lingua;
+		 * una lingua senza workshop non ha il bottone. Senza JavaScript si vedono tutte le card.
+		 * "Mostra gli altri": telefono le prime 4, tablet le prime 6, desktop tutte (custom.css).
+		 */
+		?>
+		<section class="fascia fascia-tenue tema-workshop" id="archivio" aria-labelledby="tema-workshop-titolo">
+			<h2 class="fascia-titolo" id="tema-workshop-titolo">
+				<?php
+				/* translators: %s: quanti workshop */
+				echo esc_html( sprintf( _n( 'Il workshop del tema', 'I %s workshop del tema', $quanti['tutti'], 'moi' ), number_format_i18n( $quanti['tutti'] ) ) );
+				?>
+			</h2>
+
+			<?php if ( $quanti['ita'] && $quanti['eng'] ) : ?>
+				<div class="filtro-lingua" role="group" aria-label="<?php esc_attr_e( 'Lingua dei workshop', 'moi' ); ?>" hidden>
+					<?php foreach ( $quanti as $lingua => $numero ) : ?>
+						<button class="filtro-lingua-chip filtro-lingua-<?php echo esc_attr( $lingua ); ?>" type="button" data-lingua="<?php echo esc_attr( $lingua ); ?>" aria-pressed="<?php echo 'tutti' === $lingua ? 'true' : 'false'; ?>">
+							<span><?php echo esc_html( $nomi_lingua[ $lingua ] . ' · ' . number_format_i18n( $numero ) ); ?></span>
+							<span class="filtro-lingua-unita" aria-hidden="true"><?php echo str_repeat( '<i></i>', (int) $numero ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						</button>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( $lavori ) : ?>
+				<ul class="tema-griglia row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 list-unstyled mb-0">
+					<?php foreach ( $lavori as $indice => $lavoro ) : ?>
+						<?php
+						global $post;
+						$post = $lavoro['post']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+						setup_postdata( $post );
+						$classi = 'col';
+						$classi .= $indice >= 4 ? ' tema-oltre-4' : '';
+						$classi .= $indice >= 6 ? ' tema-oltre-6' : '';
+						?>
+						<li class="<?php echo esc_attr( $classi ); ?>" data-lingua="<?php echo esc_attr( $lavoro['lingua'] ); ?>">
+							<?php // La stessa card dei workshop: copertina, titolo, docenti, simbolo (niente lingua né codice) ?>
+							<?php get_template_part( 'snippets/card-workshop' ); ?>
+						</li>
+					<?php endforeach; ?>
+					<?php wp_reset_postdata(); ?>
+				</ul>
+
+				<?php if ( $quanti['tutti'] > 4 ) : ?>
+					<?php // Il numero cambia con lo schermo: 4 card sul telefono, 6 sul tablet (custom.css mostra quello giusto) ?>
+					<button class="bottone-chiaro tema-mostra" type="button" hidden>
+						<span class="tema-mostra-telefono">
+							<?php
+							/* translators: %s: quanti workshop restano */
+							echo esc_html( sprintf( _n( 'Mostra l’altro workshop', 'Mostra gli altri %s workshop', $quanti['tutti'] - 4, 'moi' ), number_format_i18n( $quanti['tutti'] - 4 ) ) );
+							?>
+						</span>
+						<?php if ( $quanti['tutti'] > 6 ) : ?>
+							<span class="tema-mostra-tablet">
+								<?php
+								/* translators: %s: quanti workshop restano */
+								echo esc_html( sprintf( _n( 'Mostra l’altro workshop', 'Mostra gli altri %s workshop', $quanti['tutti'] - 6, 'moi' ), number_format_i18n( $quanti['tutti'] - 6 ) ) );
+								?>
+							</span>
+						<?php endif; ?>
+					</button>
+				<?php endif; ?>
+			<?php else : ?>
+				<p class="fascia-intro mb-0"><?php esc_html_e( 'Ancora nessun racconto qui', 'moi' ); ?></p>
+			<?php endif; ?>
+		</section>
+
+		<?php // 3. GLI ALTRI 9 TEMI (fascia sole): una tessera per tema, con simbolo, nome e freccia ?>
+		<nav class="fascia fascia-sole" aria-labelledby="altri-temi-titolo">
+			<h2 class="fascia-titolo" id="altri-temi-titolo"><?php esc_html_e( 'Gli altri 9 temi', 'moi' ); ?></h2>
+			<p class="fascia-intro"><?php esc_html_e( 'Ogni tema raccoglie i workshop che guardano l’identità dallo stesso punto.', 'moi' ); ?></p>
+			<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-2 list-unstyled mb-0">
+				<?php foreach ( $ordine_temi as $indice => $slug ) : ?>
+					<?php
+					$altro_tema = ( $slug === $tema_pagina->slug ) ? null : get_term_by( 'slug', $slug, 'tema' );
+					if ( ! $altro_tema ) {
+						continue;
+					}
+					?>
+					<li class="col">
+						<a class="tessera-tema d-flex align-items-center h-100" href="<?php echo esc_url( get_term_link( $altro_tema ) ); ?>">
+							<img class="tessera-tema-simbolo flex-shrink-0" src="<?php echo esc_url( $cartella_img . '/tema-' . sprintf( '%02d', $indice + 1 ) . '.svg' ); ?>" alt="" width="32" height="32" loading="lazy">
+							<span class="tessera-tema-nome flex-grow-1"><?php echo esc_html( $altro_tema->name ); ?></span>
+							<span aria-hidden="true">→</span>
+						</a>
+					</li>
 				<?php endforeach; ?>
-			</svg>
-		</div>
-	<?php endif; ?>
+			</ul>
+		</nav>
+
+	<?php else : ?>
 
 	<?php
 	/*
@@ -508,6 +625,8 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 		</section>
 
 	</div>
+
+	<?php endif; ?>
 </main>
 
 <?php
