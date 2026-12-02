@@ -451,3 +451,69 @@ html:lang(zh) * {
 .wks-card-text span {
   font-size: 0.75rem;
 }
+
+.wks-card-text h2 {
+  display: -webkit-box;
+
+  -webkit-line-clamp: 2;
+
+  line-clamp: 2;
+
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+/* Transizione fluida sulla card e sulla barra */
+.card.card-workshop {
+  position: relative;
+  border-radius: 0;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card.card-workshop .wks-card-header {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* 1. HOVER: si alza di 2px */
+.card.card-workshop:hover {
+  transform: translateY(-2px);
+}
+
+/* 2. TASTIERA (FOCUS): contorno 3px */
+.card.card-workshop:focus-visible {
+  outline: 3px solid #3b1214; /* sostituisci con il colore scuro del tuo tema */
+  outline-offset: 2px;
+}
+
+/* 3. PREMUTO (ACTIVE): barra gialla */
+.card.card-workshop:active .wks-card-header {
+  background-color: #f4b41a; /* sostituisci con il giallo esatto del tuo tema */
+  color: #2b0d0e;
+}
+.card.card-workshop {
+  position: relative;
+  border-radius: 0;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card.card-workshop:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+.card-docente-nome {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wks-card-text {
+  min-width: 0;
+}

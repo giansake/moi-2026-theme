@@ -44,6 +44,4 @@ $copertina = get_field( 'copertina' );
 		?>
 	</div>
 
-
-	
 </a>
