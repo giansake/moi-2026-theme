@@ -800,3 +800,7 @@ Riga allineata a sinistra come la griglia delle card, 8px tra le caselle, 48px s
 ## 27. Il progetto · sezione «Il testo» su due colonne (2 dicembre 2026)
 
 Da 1200px `section.edizione-sezione-testo` è una griglia 1fr | 1fr con 96px tra le colonne: occhiello e titolo in alto su tutta la larghezza; a sinistra la citazione grande (32/40 extra grassetto, barra chiara 6px, etichetta 16px sotto); a destra firme, sintesi e «Leggi tutto il testo», che si apre nella stessa colonna. Telefono e tablet: tutto in colonna come prima. La frase della citazione è ancora un segnaposto da far scegliere al Team Copy.
+
+## 28. Redazione · Contatti con i canali social (2 dicembre 2026)
+
+La sezione Contatti diceva «scrivici sui canali social» ma non li mostrava, e il bottone portava a Il progetto. Ora sotto il testo ci sono tre bottoni `pagina-bottone` (Instagram, YouTube, TikTok, gli stessi indirizzi del footer) in `ul.contatti-social`: 8px tra loro, 24px sopra, icona a linee 20px con `stroke: currentColor` (segue il tema scuro). Sul telefono vanno a capo. Il resto della pagina (team, come lavoriamo, IA) non è cambiato.

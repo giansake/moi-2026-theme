@@ -11,7 +11,7 @@
  *   4. La redazione al lavoro (bianco): la foto di gruppo 16:9 con didascalia
  *   5. Come lavoriamo (bordeaux): tre passi con il numero nel modulo giallo
  *   6. Intelligenza artificiale (bianco): dove la usiamo e dove no
- *   7. Contatti (sabbia): il testo della pagina e il bottone "Il progetto MOI 2026"
+ *   7. Contatti (sabbia): il testo della pagina e i tre canali social
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
  * Contenuti dalla bacheca: la foto di gruppo è l'immagine in evidenza della pagina
  * (alt e didascalia dalla libreria media); i contatti sono il testo della pagina (the_content).
@@ -218,9 +218,8 @@ $passi = array(
 	<?php
 	/*
 	 * 7. CONTATTI: il testo della pagina, scritto in bacheca (cambia senza toccare il template),
-	 * e il bottone verso la pagina Il progetto. Niente email personali: solo canali della redazione.
+	 * e i tre canali social di cui parla (Instagram, YouTube, TikTok). Niente email personali.
 	 */
-	$pagina_progetto = moi_pagina( 'il-progetto' );
 	?>
 	<section class="pagina-sezione pagina-sezione-sabbia" id="contatti" aria-labelledby="contatti-titolo">
 		<h2 class="pagina-titolo mb-3" id="contatti-titolo"><?php esc_html_e( 'Contatti', 'moi' ); ?></h2>
@@ -237,11 +236,12 @@ $passi = array(
 			endwhile;
 			?>
 		</div>
-		<?php if ( $pagina_progetto ) : ?>
-			<a class="pagina-bottone" href="<?php echo esc_url( $pagina_progetto ); ?>">
-				<?php esc_html_e( 'Il progetto MOI 2026', 'moi' ); ?> <span aria-hidden="true">→</span>
-			</a>
-		<?php endif; ?>
+		<?php // I canali di cui parla il testo: gli stessi tre del footer, come bottoni con l'icona ?>
+		<ul class="contatti-social list-unstyled d-flex flex-wrap mb-0" aria-label="<?php esc_attr_e( 'Canali social di MOI 2026', 'moi' ); ?>">
+			<li><a class="pagina-bottone" href="https://www.instagram.com/matterofidentity/" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+			<li><a class="pagina-bottone" href="https://www.youtube.com/@MatterofIdentity" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3Z" fill="currentColor" stroke="none"/></svg>YouTube</a></li>
+			<li><a class="pagina-bottone" href="https://www.tiktok.com/@workshop_naba" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3v12a5 5 0 1 1-5-5v3a2 2 0 1 0 2 2V3h3c.4 3 2 5 6 5v3c-2.5 0-4.5-1-6-2.5"/></svg>TikTok</a></li>
+		</ul>
 	</section>
 
 	<?php

@@ -1299,6 +1299,27 @@ a.filtro-chip:focus-visible {
 }
 
 
+/* ---- CONTATTI · CANALI SOCIAL (Redazione) ---- */
+
+/* I tre bottoni dei social in fila, 8px tra loro, 24px sopra; l'icona 20px a sinistra del nome,
+   disegnata a linee bordeaux (stroke = colore del testo, così segue anche il tema scuro) */
+.contatti-social {
+  gap: 8px;
+  margin-top: 24px;
+}
+.contatti-social .pagina-bottone {
+  gap: 8px;
+}
+.contatti-social svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+
 /* ---- PAGINAZIONE (the_posts_pagination di WordPress) ---- */
 
 /* Riga di caselle quadrate come i moduli del poster, 8px tra loro, allineata a sinistra come la griglia, 48px sopra */
@@ -6214,3 +6235,6 @@ html[data-tema="scuro"] .bottone-pieno {
 .ricerca-suggerimenti-tutti:focus-visible { outline: 3px solid var(--moi-bordeaux); outline-offset: -3px; }
 
 .ricerca-suggerimenti [hidden] { display: none; }
+
+/* La barra aperta lascia uscire i suggerimenti dal bordo dell’header desktop. */
+.testata-ricerca.testata-ricerca-aperta { overflow: visible; }
