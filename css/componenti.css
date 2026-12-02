@@ -387,6 +387,14 @@
   font: var(--moi-tipo-nome-giorno);
 }
 
+/* La data sotto il nome: 16/24, nel colore secondario della card
+   (dalla card dei giorni di Giada e Aldin) */
+.card-giorno-data {
+  position: relative;
+  font: var(--moi-tipo-corpo);
+  color: var(--moi-card-testo-secondario);
+}
+
 /* "Racconti del giorno →": su fondo bianco, così si legge anche dove sotto passa il pattern */
 .card-giorno-link {
   position: relative;
@@ -527,15 +535,15 @@
    8. SIMBOLO DEL TEMA
    -------------------------------------------------------------------------- */
 
-/* Un quadrato con dentro due immagini: il simbolo a riposo e quello
-   "premuto". Se ne vede una alla volta. Grande è 96px, come la barra della card.
-   Le misure sono tre: grande, piccolo e minimo */
+/* Un quadrato con dentro due immagini, una sopra l'altra: il simbolo a
+   riposo e quello "premuto". Se ne vede una alla volta. Grande è 96px, come
+   la barra della card. Le misure sono tre: grande, piccolo e minimo */
 .simbolo-tema {
+  position: relative;
   display: block;
   flex-shrink: 0;
   width: var(--moi-card-barra);
   height: var(--moi-card-barra);
-  transition: transform var(--moi-durata-media) var(--moi-curva);
 }
 
 /* Piccolo: 32px, nella tessera di un tema */
@@ -568,43 +576,86 @@
   height: 100%;
 }
 
-/* A riposo si vede solo il simbolo con i colori del tema: quello "premuto" è nascosto */
+/* Il simbolo "premuto" sta esattamente sopra quello a riposo, ma non si vede */
 .simbolo-tema .simbolo-premuto {
-  display: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 
-/* Col mouse sopra la card o la tessera (solo dove c'è un mouse): il simbolo
-   gira di un quarto, come una casella del poster */
+/* IL SIMBOLO DENTRO UN LINK (card di un racconto, tessera e riga di un tema).
+   Il movimento è di Giada e Aldin (ramo branch_Aladin): col mouse sopra il
+   simbolo si rimpicciolisce a metà mentre gira di un quarto (0.4s), e verso
+   la fine della corsa prende i colori "premuti", bordeaux e rosa.
+   Quando il mouse esce torna com'era, e i colori tornano subito */
+.card-racconto .simbolo-tema img,
+.card-tema .simbolo-tema img {
+  transition:
+    transform var(--moi-durata-media) var(--moi-curva),
+    opacity var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* Col mouse sopra (solo dove c'è un mouse): metà, un quarto di giro, poi i
+   colori "premuti". Il cambio di colore parte dopo 250ms e dura 150ms, così
+   finisce insieme al giro */
 @media (hover: hover) {
-  .card-racconto:hover .simbolo-tema,
-  .card-tema:hover .simbolo-tema {
-    transform: rotate(90deg);
+  .card-racconto:hover .simbolo-tema img,
+  .card-tema:hover .simbolo-tema img {
+    transform: scale(var(--moi-simbolo-scala)) rotate(90deg);
+    transition:
+      transform var(--moi-durata-media) var(--moi-curva),
+      opacity var(--moi-durata-dissolvenza) var(--moi-curva) var(--moi-ritardo-dissolvenza);
+  }
+  .card-racconto:hover .simbolo-riposo,
+  .card-tema:hover .simbolo-riposo {
+    opacity: 0;
+  }
+  .card-racconto:hover .simbolo-premuto,
+  .card-tema:hover .simbolo-premuto {
+    opacity: 1;
   }
 }
 
 /* Lo stesso con il Tab */
-.card-racconto:focus-visible .simbolo-tema,
-.card-tema:focus-visible .simbolo-tema {
-  transform: rotate(90deg);
+.card-racconto:focus-visible .simbolo-tema img,
+.card-tema:focus-visible .simbolo-tema img {
+  transform: scale(var(--moi-simbolo-scala)) rotate(90deg);
+  transition:
+    transform var(--moi-durata-media) var(--moi-curva),
+    opacity var(--moi-durata-dissolvenza) var(--moi-curva) var(--moi-ritardo-dissolvenza);
+}
+.card-racconto:focus-visible .simbolo-riposo,
+.card-tema:focus-visible .simbolo-riposo {
+  opacity: 0;
+}
+.card-racconto:focus-visible .simbolo-premuto,
+.card-tema:focus-visible .simbolo-premuto {
+  opacity: 1;
 }
 
-/* Mentre si preme: al posto del simbolo colorato compare quello "premuto",
-   bordeaux e rosa, senza il suo quadrato di fondo. Sotto si vede il giallo
-   della barra o della tessera */
+/* Mentre si preme: subito il simbolo "premuto", bordeaux e rosa, senza il
+   suo quadrato di fondo. Sotto si vede il giallo della barra o della
+   tessera. Sul touch (niente mouse sopra) resta grande com'è */
+.card-racconto:active .simbolo-tema img,
+.card-tema:active .simbolo-tema img {
+  transition-duration: var(--moi-durata-media), 0s;
+  transition-delay: 0s;
+}
 .card-racconto:active .simbolo-riposo,
 .card-tema:active .simbolo-riposo {
-  display: none;
+  opacity: 0;
 }
 .card-racconto:active .simbolo-premuto,
 .card-tema:active .simbolo-premuto {
-  display: block;
+  opacity: 1;
 }
 
-/* Con il movimento fermo il simbolo non gira */
-.movimento-fermo .card-racconto:hover .simbolo-tema,
-.movimento-fermo .card-racconto:focus-visible .simbolo-tema,
-.movimento-fermo .card-tema:hover .simbolo-tema,
-.movimento-fermo .card-tema:focus-visible .simbolo-tema {
+/* Con il movimento fermo il simbolo non si muove: cambiano solo i colori, di
+   colpo (le transizioni le spegne base.css) */
+.movimento-fermo .card-racconto:hover .simbolo-tema img,
+.movimento-fermo .card-racconto:focus-visible .simbolo-tema img,
+.movimento-fermo .card-tema:hover .simbolo-tema img,
+.movimento-fermo .card-tema:focus-visible .simbolo-tema img {
   transform: none;
 }
 

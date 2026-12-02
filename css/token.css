@@ -347,6 +347,9 @@
   --moi-durata-lunga: 600ms;     /* torna su */
   --moi-durata-apertura: 1200ms; /* fascia del tema, una volta sola */
   --moi-ritardo-passo: 25ms;     /* tra un quadratino e l'altro nella freccia di "Torna su" */
+  --moi-durata-dissolvenza: 150ms;  /* il simbolo che prende i colori "premuti" col mouse sopra */
+  --moi-ritardo-dissolvenza: 250ms; /* ...e parte dopo 250ms, così finisce insieme al giro */
+  --moi-simbolo-scala: 0.5;         /* il simbolo col mouse sopra: metà (il movimento di Giada e Aldin) */
 
   /* Di quanto si spostano le cose (il segno meno = verso l'alto) */
   --moi-salita-card: -0.125rem;     /* 2px, la card di un racconto col mouse sopra */
