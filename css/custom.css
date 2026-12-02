@@ -33,6 +33,43 @@
   --moi-curva: cubic-bezier(0.66, 0, 0.34, 1);
 }
 
+/* TEMA SCURO ("Dark bordeaux" di Figma, pagina 03d · F7): header.php mette data-tema="scuro"
+   su <html> (scelta salvata o sistema), il bottone sole/luna dell'header lo cambia.
+   Non si riscrive ogni componente: si scambiano i colori base. Il fondo (--moi-bianco)
+   diventa bordeaux e il testo (--moi-bordeaux, --moi-inchiostro) diventa rosa chiarissimo,
+   così tutto ciò che era "bordeaux su bianco" diventa "chiaro su bordeaux".
+   --moi-sabbia diventa un bordeaux più scuro per le sezioni in evidenza.
+   color-scheme: dark = barre di scorrimento e campi dei moduli del browser in versione scura. */
+html[data-tema="scuro"] {
+  --moi-bordeaux: #f9f1f2;
+  --moi-inchiostro: #f9f1f2;
+  --moi-inchiostro-60: #e3cdd0;
+  --moi-bianco: #561317;
+  --moi-grigio-chiaro: rgba(249, 241, 242, 0.24);
+  --moi-sabbia: #3d0d10;
+  --bs-body-bg: #561317;
+  --bs-body-color: #f9f1f2;
+  color-scheme: dark;
+}
+
+/* TEMA SCURO · le sezioni "invertite" (fondo bordeaux, testo bianco: footer, fasce a moduli,
+   intestazioni delle pagine, aperture e bande dei team) restano scure come in Figma:
+   al loro interno il fondo diventa il bordeaux profondo e il testo resta chiaro */
+html[data-tema="scuro"] .piede,
+html[data-tema="scuro"] .piede-fascia,
+html[data-tema="scuro"] .separatore-moduli,
+html[data-tema="scuro"] .pagina-intestazione,
+html[data-tema="scuro"] .team-apertura,
+html[data-tema="scuro"] .team-banda,
+html[data-tema="scuro"] .template-team [aria-labelledby="parole-titolo"] {
+  --moi-bordeaux: #3d0d10;
+  --moi-bianco: #f9f1f2;
+}
+/* …tranne la fascia della Home, che sta sul fondo della pagina: nel tema scuro il bordeaux del fondo */
+html[data-tema="scuro"] .template-home > .separatore-moduli {
+  background-color: #561317;
+}
+
 /* Il font del sito: Proxima Nova, in tre pesi (normale, grassetto, extra grassetto).
    Per ora solo local(): il browser usa Proxima Nova se è installato sul computer, altrimenti il font
    di sistema. Quando ci saranno i file .woff2 con la licenza web, si aggiunge per ogni peso
@@ -206,6 +243,24 @@ textarea {
 .testata-apri-menu {
   gap: 8px;
   padding: 0 14px;
+}
+
+/* TEMA SCURO · bottone sole/luna: si vede un'icona alla volta.
+   Tema chiaro → la luna (passa allo scuro); tema scuro → il sole (torna al chiaro) */
+.testata-tema-sole,
+[data-tema="scuro"] .testata-tema-luna {
+  display: none;
+}
+[data-tema="scuro"] .testata-tema-sole {
+  display: block;
+}
+
+/* TEMA SCURO · su arancio e giallo (hover e premuto) il testo resta bordeaux vero:
+   il rosa chiaro su arancio non si leggerebbe (contrasto sotto 3:1) */
+[data-tema="scuro"] .testata-bottone:hover,
+[data-tema="scuro"] .testata-bottone:active,
+[data-tema="scuro"] .testata-bottone[aria-expanded="true"] {
+  color: #561317;
 }
 
 /* Bottoni: arancio col mouse (solo dove esiste il mouse), giallo quando premuti o aperti,
@@ -3059,13 +3114,14 @@ a.filtro-chip:focus-visible {
 /* I due modi (JS mette apertura-chiara o apertura-scura): --apertura-fondo è lo sfondo, --apertura-testo
    il colore di testo e barra, --apertura-traccia il binario della barra (testo al 22%) */
 .apertura-chiara {
-  --apertura-fondo: var(--moi-bianco);
-  --apertura-testo: var(--moi-bordeaux);
+  /* Valori fissi (non var(--moi-...)): nel tema scuro quelle variabili si scambiano */
+  --apertura-fondo: #fff;
+  --apertura-testo: #561317;
   --apertura-traccia: rgba(86, 19, 23, 0.22);
 }
 .apertura-scura {
-  --apertura-fondo: var(--moi-bordeaux);
-  --apertura-testo: var(--moi-bianco);
+  --apertura-fondo: #561317;
+  --apertura-testo: #fff;
   --apertura-traccia: rgba(255, 255, 255, 0.22);
 }
 

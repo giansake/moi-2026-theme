@@ -388,6 +388,34 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // TEMA CHIARO / SCURO (header): header.php mette già data-tema su <html> prima del disegno.
+  // Qui il bottone sole/luna lo cambia e salva la scelta in "moi-tema"; aria-pressed dice
+  // ai lettori di schermo se il tema scuro è attivo. Il colore della barra del browser
+  // (meta theme-color) segue il fondo della pagina.
+  var bottoneTema = document.querySelector('.testata-tema');
+  var metaColore = document.querySelector('meta[name="theme-color"]');
+  var mostraTema = function () {
+    var scuro = radice.dataset.tema === 'scuro';
+    if (bottoneTema) {
+      bottoneTema.setAttribute('aria-pressed', scuro ? 'true' : 'false');
+    }
+    if (metaColore) {
+      metaColore.setAttribute('content', scuro ? '#561317' : '#ffffff');
+    }
+  };
+  mostraTema();
+  if (bottoneTema) {
+    bottoneTema.addEventListener('click', function () {
+      radice.dataset.tema = radice.dataset.tema === 'scuro' ? 'chiaro' : 'scuro';
+      try {
+        window.localStorage.setItem('moi-tema', radice.dataset.tema);
+      } catch (errore) {
+        // Navigazione privata: la scelta vale solo per questa pagina
+      }
+      mostraTema();
+    });
+  }
+
   // PATTERN IN MOVIMENTO e TITOLO STAMPATO: il linguaggio della splash, non uno slider.
   // Vedi css/custom.css "PATTERN IN MOVIMENTO" per i 12 principi usati.
   // - Fasce (.separatore-moduli, .piede-fascia): JS scarica l'SVG dello sfondo una volta,

@@ -8,7 +8,7 @@ Le misure sono in **px** (come in Figma) e in **rem** (1rem = 16px, quindi rem =
 2. [Colori](#2-colori)
 3. [Tipografia](#3-tipografia)
 4. [Spazi, griglia e breakpoint](#4-spazi-griglia-e-breakpoint)
-5. [Ombre, raggi e movimento](#5-ombre-raggi-e-movimento) (con light e dark mode)
+5. [Ombre, raggi e movimento](#5-ombre-raggi-e-movimento) (con tema chiaro e scuro)
 6. [Componenti: dove stanno e come sono fatti](#6-componenti-dove-stanno-e-come-sono-fatti)
 7. [WordPress: file, menu e campi](#7-wordpress-file-menu-e-campi)
 8. [Accessibilità: le regole del sito](#8-accessibilita-le-regole-del-sito)
@@ -157,21 +157,23 @@ Due sezioni bianche di fila: la seconda non ha spazio sopra (lo spazio non si so
 **Movimento**: curva `var(--moi-curva)` = `cubic-bezier(0.66, 0, 0.34, 1)`, durate 200–600 ms.
 Con `prefers-reduced-motion` o il bottone *Ferma movimento* JS mette `.movimento-fermo` su `<html>` e tutte le animazioni si spengono (l'unico `!important` del tema).
 
-### Light e dark mode
+### Light e dark mode (attivo dal 2 dic 2026)
 
-Stessi ruoli, due modi (Figma: collezione **MOI26 Tokens**, modi *Light* e *Dark*). Oggi il sito usa solo Light.
-Il rosa (carta) non si usa mai come sfondo o testo: al suo posto la sabbia. **Aggiornato il 2 dic 2026:** il rosa chiaro `#eca3c8` diventa una superficie per le sezioni di voce e persone, vedi sezione 16.
+Il sito ha due temi, **chiaro** e **scuro** ("Dark bordeaux", Figma pagina *03d · F7 · responsive light-dark*).
+- **Chi sceglie:** al primo accesso il tema del sistema (`prefers-color-scheme`); poi il bottone sole/luna nell'header (`.testata-tema`, `aria-pressed`), che salva la scelta in `localStorage` (`moi-tema`).
+- **Come funziona:** `header.php` mette `data-tema="chiaro|scuro"` su `<html>` prima del disegno (niente lampo bianco). In `css/custom.css` il blocco `html[data-tema="scuro"]` cambia solo i valori delle variabili `--moi-*`, mai le regole dei componenti: il fondo (`--moi-bianco`) diventa bordeaux, il testo (`--moi-bordeaux`, `--moi-inchiostro`) diventa `#f9f1f2`.
+- **Sezioni invertite** (footer, fasce a moduli, intestazioni di pagina, aperture e bande dei team): nel tema scuro restano scure, fondo `#3d0d10` e testo chiaro.
+- **Su arancio e giallo** (hover, premuto) il testo resta sempre il bordeaux vero `#561317`.
+- **Apertura (splash):** segue il tema del sito; `?apertura=1&scuro` o `&chiaro` la forzano per le prove.
 
-| Ruolo | Light (oggi) | Dark | Contrasto |
+| Ruolo | Chiaro | Scuro | Contrasto (scuro) |
 |---|---|---|---|
-| Sfondo pagina | bianco | bordeaux | — |
-| Testo, bordi, anello focus | bordeaux | sabbia | 14 : 1 · 10.7 : 1 |
-| Sezioni in evidenza | sabbia, testo inchiostro | inchiostro, testo sabbia | 10.5 : 1 |
-| Testo secondario | inchiostro 60 (solo su bianco) | `#c4b2ae` | 6.2 : 1 · 8 : 1 |
-| Linee | `#e8dcdf` | `#7a3a3f` | — |
-| Card, hover, premuto, colori dei temi | uguali nei due modi | | |
-
-Quando si attiverà il dark: `@media (prefers-color-scheme: dark)` che cambia solo i valori delle variabili `--moi-*`, mai le regole dei componenti.
+| Sfondo pagina (`--moi-bianco`) | `#fff` | `#561317` bordeaux | — |
+| Testo, bordi, anello focus (`--moi-bordeaux`, `--moi-inchiostro`) | `#561317` · `#231f20` | `#f9f1f2` | 12.6 : 1 |
+| Testo secondario (`--moi-inchiostro-60`) | `#6b5e62` | `#e3cdd0` | 9.3 : 1 |
+| Sezioni in evidenza (`--moi-sabbia`) e sezioni invertite | `#dbcdc9` · bordeaux | `#3d0d10` | 15 : 1 col testo chiaro |
+| Linee (`--moi-grigio-chiaro`) | `#eaeaea` | `#f9f1f2` al 24% | — |
+| Arancio, giallo, colori dei temi e dei team | uguali nei due modi (testo bordeaux vero sopra: 5.3 : 1 su arancio) | | |
 
 ### Stati dei simboli dei temi
 
@@ -321,7 +323,7 @@ Stati dei controlli (uguali ovunque):
 |---|---|
 | Quando | solo Home, solo alla prima visita (`localStorage` `moi-apertura` = `vista`); di nuovo con `?apertura=1` (link “Rivedi l’apertura” nel footer); mai con risparmio dati o senza WebGL 2 |
 | Caricamento | `js/custom.js` (sezione APERTURA) legge `data-apertura` su `<main>` e fa un `import()` di `js/splash.js`, che a sua volta scarica three.js: dalla seconda visita zero byte in più |
-| Aspetto | **sempre chiara, come l’interfaccia del sito** (che è solo in modo chiaro): fondo bianco, lockup bordeaux, anche se il sistema è in modalità scura. La versione scura (fondo bordeaux, lockup `#f9f1f2`) resta solo per le prove: `?apertura=1&scuro`. Stanza dei 13 moduli, lockup `img/lockup-poster.svg` sulla parete (testo anche per i lettori di schermo). **Nessun bottone visibile** |
+| Aspetto | **segue il tema del sito** (`data-tema` su `<html>`): chiara = fondo bianco, lockup bordeaux; scura = fondo bordeaux, lockup `#f9f1f2`. Per le prove: `?apertura=1&scuro` o `&chiaro`. Stanza dei 13 moduli, lockup `img/lockup-poster.svg` sulla parete (testo anche per i lettori di schermo). **Nessun bottone visibile** |
 | Accessibilità | `role="dialog"` + `aria-modal` + descrizione (“Scorri, premi Invio o fai clic per entrare. Spazio mette in pausa.”), il dialogo riceve il focus (`tabindex="-1"`), pagina dietro `inert`; con Tab compare “Entra nel sito” (`visually-hidden-focusable`, 44px, colori invertiti del modo, hover arancio, premuto giallo, anello 3px); scorrimento, Invio, Esc o clic entrano, Spazio mette in pausa (annunciato); uscita in 600 ms con `var(--moi-curva)`, poi focus su “Vai al contenuto” (tastiera) o `<main>` |
 | Movimento fermo | `prefers-reduced-motion` o `.movimento-fermo`: un’immagine ferma, nessuna animazione |
 

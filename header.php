@@ -71,8 +71,14 @@ $lingue = function ( $classe ) {
 			try { scelta = window.localStorage.getItem('moi-movimento'); } catch (errore) {}
 			var fermo = scelta ? scelta === 'fermo' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			if (fermo) { radice.classList.add('movimento-fermo'); }
+			// Tema chiaro o scuro: la scelta salvata ("moi-tema"), altrimenti quello del sistema.
+			// Si mette subito su <html>, così la pagina non lampeggia di bianco prima di diventare scura.
+			var tema = null;
+			try { tema = window.localStorage.getItem('moi-tema'); } catch (errore) {}
+			if (tema !== 'chiaro' && tema !== 'scuro') { tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro'; }
+			radice.dataset.tema = tema;
 			<?php if ( is_front_page() ) : ?>
-			// Home, prima visita (o ?apertura=1): fondo bianco subito (come l'apertura chiara), così la Home non lampeggia
+			// Home, prima visita (o ?apertura=1): fondo del tema subito (bianco o bordeaux, come l'apertura), così la Home non lampeggia
 			// prima dell'apertura. Se l'apertura non parte (niente WebGL, risparmio dati) custom.js toglie la classe.
 			var vista = null;
 			try { vista = window.localStorage.getItem('moi-apertura'); } catch (errore) {}
@@ -123,6 +129,21 @@ $lingue = function ( $classe ) {
 						</div>
 					</form>
 				</div>
+
+				<?php
+				// Tema chiaro / scuro: bottone a due stati (aria-pressed = tema scuro attivo).
+				// Si vede la luna nel tema chiaro e il sole nel tema scuro (css/custom.css, COPPIA 1 · TEMA SCURO)
+				?>
+				<button class="testata-bottone testata-tema" type="button" aria-pressed="false">
+					<svg class="testata-tema-luna" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+						<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+					</svg>
+					<svg class="testata-tema-sole" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+						<circle cx="12" cy="12" r="4.5"/>
+						<path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+					</svg>
+					<span class="visually-hidden"><?php esc_html_e( 'Tema scuro', 'moi' ); ?></span>
+				</button>
 
 				<?php // La lente: apre e chiude la barra di ricerca qui accanto (sul telefono si apre sotto l'header) ?>
 				<button class="testata-bottone testata-cerca" type="button" aria-expanded="false" aria-controls="testata-ricerca">
