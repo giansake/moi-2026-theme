@@ -898,3 +898,7 @@ La pagina racconta direttamente il tema di MOI: osservare, immaginare, dare form
 Desktop: citazione e introduzione affiancate; l’approfondimento si apre sotto entrambe, con testo largo al massimo 68ch. Mobile e tablet: sequenza su una colonna. I titoli interni sono fra 24 e 32 px. Verificati 390, 768 e 1280 px, apertura del details e modalità chiara/scura.
 
 Il contenuto esteso della pagina WordPress è conservato anche in `docs/testi/il-progetto.html`: va inserito nel contenuto di «Il progetto» in fase di trasferimento del sito; il solo aggiornamento del tema non modifica il database.
+
+## 35. Il progetto: icone fatte apposta per le tre idee (2 dicembre 2026)
+
+Al posto dei collage di moduli, tre icone su misura con lo stesso linguaggio di quelle dei team (quadrato 96px, griglia 8×8 da 12px, colori del brand): `idea-icona-osservare` verde acqua, una lente che ingrandisce un dettaglio giallo · `idea-icona-immaginare` rosa, una nuvola con un'idea magenta al centro · `idea-icona-forma` corallo, pezzi giallo, bordeaux, arancio e verde acqua che si incastrano in un blocco.

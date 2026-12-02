@@ -105,7 +105,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 				<li class="col">
 					<div class="edizione-idea h-100">
 						<?php // Il campo astratto richiama percezione, possibilità e connessione; il titolo ne esplicita il significato. ?>
-						<img class="pagina-modulo" src="<?php echo esc_url( $cartella_img . '/team-modulo-' . array( 'video', 'motion', 'web' )[ $numero ] . '.svg' ); ?>" alt="" width="96" height="96">
+						<img class="pagina-modulo" src="<?php echo esc_url( $cartella_img . '/idea-icona-' . array( 'osservare', 'immaginare', 'forma' )[ $numero ] . '.svg' ); ?>" alt="" width="96" height="96">
 						<h3 class="edizione-idea-titolo"><?php echo esc_html( $idea[0] ); ?></h3>
 						<p class="edizione-idea-testo mb-0"><?php echo esc_html( $idea[1] ); ?></p>
 					</div>
