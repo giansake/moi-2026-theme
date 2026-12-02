@@ -64,7 +64,8 @@ $team = array(
 		'uscite'    => __( 'Racconti · Interviste · Revisione dei testi', 'moi' ),
 		'docente'   => 'Sassone',
 		'cura'      => __( 'Diamo parole ai workshop: interviste, racconti e testi del sito, in italiano e in inglese.', 'moi' ),
-		'persone'   => array(),
+		// Le autrici dei racconti (firme dei testi importati il 2 dicembre 2026)
+		'persone'   => array( 'Greta Carrera', 'Elena Modelli', 'Elide Alessia Panzeri', 'Asia Scalone', 'Aurora Soragna' ),
 		'link'      => array(),
 		'moduli'    => array( 'tema-05', 'tema-02', 'tema-09' ),
 		'lavori'    => array(),
