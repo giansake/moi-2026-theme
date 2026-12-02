@@ -34,6 +34,9 @@
   --moi-giallo: #fab516;        /* identita/giallo · stato premuto */
   /* Movimento: curva del team Motion */
   --moi-curva: cubic-bezier(0.66, 0, 0.34, 1);
+  /* Curva delle entrate: supera di poco l'arrivo e si assesta (follow-through), come il "pop"
+     dei moduli nella splash (easeOutBack di js/splash.js) */
+  --moi-curva-rimbalzo: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* TEMA SCURO ("Dark bordeaux" di Figma, pagina 03d · F7): header.php mette data-tema="scuro"
@@ -1193,7 +1196,7 @@ p.piede-lingue,
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva);
 }
 
 /* Senza JavaScript i bottoni restano nascosti (hidden vince su display: inline-flex) */
@@ -1257,7 +1260,7 @@ p.piede-lingue,
   font-weight: 700;
   line-height: 20px;
   text-decoration: none;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva), border-color 0.2s var(--moi-curva);
 }
 .filtro-chip-numero {
   font-weight: 400;
@@ -1544,7 +1547,7 @@ a.filtro-chip:focus-visible {
 .tema-testata-modulo {
   transform-box: fill-box;
   transform-origin: center;
-  animation: tema-cresce 0.4s var(--moi-curva) backwards;
+  animation: tema-cresce 0.5s var(--moi-curva-rimbalzo) backwards;
   animation-delay: calc(var(--c) * 10ms);
 }
 @keyframes tema-cresce {
@@ -2243,7 +2246,7 @@ a.filtro-chip:focus-visible {
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s var(--moi-curva), color 0.2s var(--moi-curva);
 }
 
 /* Mouse sopra arancio e premuto giallo, con testo bordeaux (contrasto); tastiera: anello bianco */
@@ -2747,7 +2750,7 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   border: 0;
   background-color: var(--moi-bianco);
   box-shadow: 0 2px 6px rgba(35, 31, 32, 0.08), 0 8px 24px rgba(35, 31, 32, 0.10);
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition: box-shadow 0.2s var(--moi-curva), transform 0.2s var(--moi-curva);
 }
 
 /* La copertina: sempre 4:3 come in Figma ("Immagine 4:3"), qualunque sia la larghezza della colonna:
@@ -2769,7 +2772,7 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   overflow: hidden;
   gap: 16px;
   padding-left: 20px;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva);
 }
 
 /* I testi della barra: possono restringersi (serve per i puntini) e non escono mai dalla barra;
@@ -2992,7 +2995,7 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   color: var(--moi-bianco);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s, visibility 0.2s, background-color 0.2s;
+  transition: opacity 0.2s var(--moi-curva), visibility 0.2s var(--moi-curva), background-color 0.2s var(--moi-curva);
 }
 
 /* Dopo uno schermo di scorrimento la casella si vede */
@@ -3191,7 +3194,7 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   color: var(--moi-bordeaux);
   text-decoration: underline;
   text-underline-offset: 4px;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva);
 }
 
 /* Mouse sopra: fondo arancio (5.3:1 con il bordeaux), come le voci del menu */
@@ -3279,7 +3282,7 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   color: var(--moi-bordeaux);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva);
 }
 
 /* Su bordeaux: bordo e testo chiari */
@@ -3315,6 +3318,29 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   border-color: var(--moi-giallo);
   background-color: var(--moi-giallo);
   color: var(--moi-bordeaux);
+}
+
+/* Su sabbia (in scuro corallo) il bottone a riposo è pieno bordeaux #561317 con testo chiaro:
+   il solo bordo sottile si perdeva. Così i tre stati si distinguono bene:
+   riposo bordeaux → mouse sopra arancio → premuto giallo, che si schiaccia un poco (squash 0.96) */
+.pagina-sezione-sabbia .pagina-bottone {
+  border-color: #561317;
+  background-color: #561317;
+  color: #f9f1f2;
+  transition: background-color 0.2s var(--moi-curva), border-color 0.2s var(--moi-curva), color 0.2s, transform 0.15s var(--moi-curva);
+}
+@media (hover: hover) {
+  .pagina-sezione-sabbia .pagina-bottone:hover {
+    border-color: var(--moi-arancio);
+    background-color: var(--moi-arancio);
+    color: #561317;
+  }
+}
+.pagina-sezione-sabbia .pagina-bottone:active {
+  border-color: var(--moi-giallo);
+  background-color: var(--moi-giallo);
+  color: #561317;
+  transform: scale(0.96);
 }
 
 /* Tastiera: contorno di 3px staccato di 2px su tutti i link delle due pagine */
@@ -3357,7 +3383,7 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   background-color: var(--moi-bianco);
   color: var(--moi-inchiostro);
   text-decoration: none;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva);
 }
 
 /* Il nome del team: 20/24 extra grassetto bordeaux */
@@ -3868,6 +3894,10 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
 .archivio-edizione:active {
   color: #561317;
 }
+/* L'edizione in corso ha già il suo riquadro: niente blocco al passaggio del mouse */
+.archivio-in-corso::before {
+  content: none;
+}
 
 /* 2) ENTRATA DALL'ALTO, A RITROSO NEL TEMPO: le righe scendono una dopo l'altra, dal 2026 al 2018,
    come se il tempo scorresse all'indietro.
@@ -3889,12 +3919,12 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
 }
 @media (prefers-reduced-motion: no-preference) {
   .archivio-edizione {
-    animation: archivio-scende 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+    animation: archivio-scende 0.9s var(--moi-curva-rimbalzo) both;
     animation-delay: calc(var(--i, 0) * 110ms);
     transform-origin: top;
   }
   .archivio-edizione > :not(.archivio-anno) {
-    animation: archivio-scende 0.75s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+    animation: archivio-scende 0.75s var(--moi-curva-rimbalzo) both;
     animation-delay: calc(var(--i, 0) * 110ms + 80ms);
   }
 }
@@ -3977,7 +4007,7 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
   font-weight: 800;
   line-height: 24px;
   text-decoration: none;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva);
 }
 
 /* Telefono, edizione con un solo sito: griglia a due colonne, anno a sinistra e bottone
@@ -4025,7 +4055,7 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
   font-weight: 800;
   line-height: 24px;
   text-decoration: none;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva), border-color 0.2s var(--moi-curva);
 }
 
 /* La freccia del link: 20px, bordeaux, spinta in fondo a destra */
@@ -4116,7 +4146,7 @@ a.archivio-sito:focus-visible {
   font-weight: 700;
   line-height: 20px;
   text-decoration: none;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s var(--moi-curva);
 }
 html[data-tema="scuro"] .archivio-racconti-bottone,
 html[data-tema="scuro"] .archivio-racconti-bottone:hover {
@@ -4192,11 +4222,13 @@ html[data-tema="scuro"] .archivio-racconti-bottone:active {
     font-size: 24px;
     line-height: 32px;
   }
-  /* Righe più raccolte: al massimo 1200px, al centro dell'elenco, 48px tra anno, tema e bottoni,
-     così le tre colonne non restano lontane con un vuoto in mezzo */
-  .archivio-edizione {
+  /* Righe più raccolte: è il pannello bianco a essere largo al massimo 1200px (al centro),
+     e ogni riga lo occupa tutto, così il blocco del passaggio del mouse arriva ai bordi del bianco;
+     48px tra anno, tema e bottoni */
+  .archivio-edizioni {
     max-width: 1200px;
-    margin-inline: auto;
+  }
+  .archivio-edizione {
     column-gap: 48px;
   }
 }
@@ -4669,7 +4701,7 @@ html[data-tema="scuro"] .archivio-racconti-bottone:active {
 .team-arte .team-forma {
   transform-box: fill-box;
   transform-origin: center;
-  animation: team-entra 0.6s var(--moi-curva) both;
+  animation: team-entra 0.6s var(--moi-curva-rimbalzo) both;
   animation-delay: calc(0.2s + var(--i) * 0.08s);
 }
 @keyframes team-entra {
@@ -5956,7 +5988,7 @@ html[data-tema="scuro"] .fascia-bordeaux {
   to { transform: scale(1); }
 }
 .campo-moduli-cella {
-  animation: campo-cresce 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: campo-cresce 500ms var(--moi-curva-rimbalzo) both;
   animation-delay: calc(600ms + var(--i, 0) * 110ms);
 }
 
@@ -6412,11 +6444,19 @@ html[data-tema="scuro"] .bottone-pieno {
 .archivio-in-corso { background-color: #fff; color: #561317; }
 .archivio-in-corso-tema { color: inherit; text-decoration: none; }
 .archivio-in-corso-etichetta svg { color: inherit; }
-.archivio-edizione:focus-within a.archivio-sito:focus-visible { outline-color: #ffb600; }
+.archivio-edizione:focus-within a.archivio-sito:focus-visible { outline-color: #3d0d10; }
 html[data-tema="scuro"] .campo-ricerca-testo::-webkit-search-cancel-button {
  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' stroke='%23f9f1f2' stroke-width='2'/%3E%3C/svg%3E");
 }
 @media (max-width: 767.98px) {
  .archivio-illustrazione { flex-basis: auto; max-width: 320px; margin-inline: auto; }
  .card-team-simbolo { width: 88px; height: 88px; }
+}
+
+/* TEMA SCURO · PANNELLO FILTRI: nel chiaro è una superficie neutra (grigio su bianco) che si stacca
+   senza prevalere; in scuro il bordeaux su bordeaux si perdeva. Stesso principio in colori scuri:
+   un arancio bruciato #8a3a12, parente dell'arancio del brand, diverso dal fondo per tinta ma
+   scuro quanto basta per non prevalere sulle card (testo chiaro 7.2:1) */
+html[data-tema="scuro"] .archivio-filtri {
+  background-color: #8a3a12;
 }

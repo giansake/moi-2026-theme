@@ -840,7 +840,7 @@ La sezione Contatti diceva «scrivici sui canali social» ma non li mostrava, e 
 
 ## Revisione del 2 dicembre 2026 · illustrazioni e navigazione
 
-Archivio: la legenda iniziale è sostituita dal campo modulare delle altre aperture, con la stessa animazione e gli stessi controlli per fermare il movimento. Le annate entrano in 900 ms, distanziate di 110 ms; i contenuti interni in 750 ms con un ulteriore ritardo di 80 ms. La riga 2026 è bianca a riposo e si colora di bordeaux al passaggio del mouse o al focus, come le altre annate. Il focus dei link è giallo sulla riga attiva.
+Archivio: la legenda iniziale è sostituita dal campo modulare delle altre aperture, con la stessa animazione e gli stessi controlli per fermare il movimento. Le annate entrano in 900 ms, distanziate di 110 ms; i contenuti interni in 750 ms con un ulteriore ritardo di 80 ms. La riga 2026 è bianca a riposo e si colora di corallo al passaggio del mouse o al focus, come le altre annate. Il focus dei link è bordeaux profondo sulla riga attiva.
 
 Redazione: rimosso l’indice interno. Il progetto e Come lavoriamo: i tre numeri decorativi sono sostituiti da campi quadrati composti con i moduli dell’identità. Le etichette testuali restano presenti e le immagini sono decorative (`alt=""`). I cinque giorni informativi sono rimossi dalla home, raggiunta dalla voce Temi; il resto della home è invariato.
 
@@ -861,7 +861,7 @@ Sorgenti: `img/team-modulo-*.svg`, ottenuti componendo i moduli esistenti, senza
 
 Controllate 20 pagine (home, progetto, redazione, archivio, sei team e dieci temi) a 390 px in modalità scura; nessuno sbordamento orizzontale. A 1280 px, controllo dei testi su superfici uniformi: nessun contrasto sotto 4,5:1 per testo ordinario o 3:1 per testo grande tra gli elementi misurabili. Questo controllo non copre testi su immagini o sfondi compositi né certifica l’accessibilità completa. Verificati anche la riga 2026 attiva, il focus dei link e il comando Ferma movimento. Corretta la X del campo ricerca scuro. Sintassi PHP e `git diff --check` verificati.
 
-La palette scura corrente include la modifica concorrente al corallo registrata nel commit f7521af; questa revisione la conserva.
+La palette scura corrente include la modifica concorrente al corallo registrata nei commit f7521af e 62ecd9a; questa revisione la conserva.
 
 ## 32. Archivio: corallo al passaggio, righe raccolte, temi in maiuscolo (2 dicembre 2026)
 
@@ -869,3 +869,12 @@ La palette scura corrente include la modifica concorrente al corallo registrata 
 - Desktop: le righe sono larghe al massimo 1200px e centrate, 48px tra anno, tema e bottoni: niente vuoto in mezzo.
 - Il tema di ogni edizione è extra grassetto maiuscolo come FANTASIA (18/24, desktop 24/32).
 - Date delle edizioni passate: i siti non le indicano (solo Roma 2025: 24–28 novembre), quindi non sono scritte.
+
+## 33. Simboli dei team, Redazione, filtri in scuro, animazioni (2 dicembre 2026)
+
+- **Simboli dei team** (`img/team-modulo-*.svg`): sempre una griglia 3×3 di moduli piena, tutto il quadrato occupato (niente moduli sparsi o caselle vuote). Ogni team ha due moduli dell'identità in una composizione sua: Copy scacchiera (righe di testo), Social un modulo al centro della rete, Video colonne (fotogrammi), Motion diagonale (movimento), Web righe (una pagina), Supervisori cornice (tiene insieme).
+- **Redazione:** tolta la sezione «Intelligenza artificiale».
+- **Bottoni su sabbia / corallo** (Contatti): a riposo pieni bordeaux #561317 con testo chiaro; mouse sopra arancio; premuto giallo che si schiaccia (scale .96). I tre stati si distinguono a colpo d'occhio.
+- **Pannello filtri, tema scuro:** arancio bruciato #8a3a12 (nel chiaro è il grigio neutro su bianco): si stacca dal bordeaux senza prevalere, testo chiaro 7.2:1.
+- **Archivio:** il pannello bianco è largo al massimo 1200px e ogni riga lo occupa tutto, così il blocco corallo arriva ai bordi del bianco. L'edizione in corso non ha il blocco.
+- **Animazioni:** due sole curve, come la splash. `--moi-curva` (ease-in-out) per tutti i passaggi di stato (hover, premuto, menu); `--moi-curva-rimbalzo` (il «pop» easeOutBack dei moduli della splash) per le entrate: righe dell'Archivio, moduli dei temi e dei team, campo dell'intestazione. Tutte le transizioni senza curva ora usano `--moi-curva`. Con «riduci movimento» o «Ferma movimento» nulla si muove.
