@@ -3,7 +3,11 @@
   Istruzioni per Polylang (solo docente). Il nome del file viene da WPML,
   ma Polylang lo legge allo stesso modo.
 
-  custom-types / taxonomies: workshop e tipo hanno una versione per lingua.
+  custom-types: ogni workshop ha una versione per lingua.
+
+  taxonomies: tipo (il tema), area e giorno NON hanno una versione per lingua
+  (translate="0"). I termini sono gli stessi in italiano e in inglese; il nome
+  inglese si scrive in languages/en_US.po (vedi inc/edizione.php).
 
   custom-fields: cosa succede ai campi quando si crea la versione inglese.
     copy       copiato e poi tenuto uguale: si cambia una foto in italiano,
@@ -16,7 +20,9 @@
         <custom-type translate="1">workshop</custom-type>
     </custom-types>
     <taxonomies>
-        <taxonomy translate="1">tipo</taxonomy>
+        <taxonomy translate="0">tipo</taxonomy>
+        <taxonomy translate="0">area</taxonomy>
+        <taxonomy translate="0">giorno</taxonomy>
     </taxonomies>
     <custom-fields>
         <custom-field action="copy">copertina</custom-field>

@@ -3,6 +3,8 @@
  * WORKSHOP DI PROVA (facoltativo).
  *
  * Crea 5 workshop con testi e immagini veri dell'edizione 2025 di Milano.
+ * Ognuno ha anche tema, aree e giorni, così i filtri dell'archivio
+ * hanno qualcosa da mostrare.
  * Testi e immagini sono già qui nel tema, in setup/demo/: non serve internet.
  * Servono per avere contenuto nei template: si cancellano quando arrivano
  * i workshop 2026.
@@ -13,6 +15,9 @@
  *   Cancellare: wp eval-file wp-content/themes/moi-child/setup/contenuti-demo.php cancella
  *
  * Prima vanno attivati il plugin Secure Custom Fields e il tema MOI 2026.
+ *
+ * Se i workshop di prova ci sono già, non li crea di nuovo: riallinea solo
+ * tema, aree e giorni a quelli scritti in setup/demo/workshop.json.
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
@@ -26,6 +31,27 @@ if ( ! function_exists( 'update_field' ) || ! acf_get_field_type( 'repeater' ) )
 require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
+
+$cartella = __DIR__ . '/demo';
+$elenco   = json_decode( file_get_contents( $cartella . '/workshop.json' ), true );
+
+// Assegna a un workshop tema, aree e giorni. Il tema sta nella tassonomia "tipo".
+// $termini arriva da workshop.json: 'tipo' => [ 'mondi-possibili' ], 'giorno' => [ 'lunedi', 'martedi' ]...
+// I termini li ha già creati il tema (inc/edizione.php): qui li cerchiamo per slug.
+function moi_demo_termini( $id_workshop, $termini ) {
+	foreach ( $termini as $tassonomia => $slug_scelti ) {
+		$id_termini = array();
+		foreach ( $slug_scelti as $slug ) {
+			$termine = get_term_by( 'slug', $slug, $tassonomia );
+			if ( $termine ) {
+				$id_termini[] = (int) $termine->term_id;
+			} else {
+				WP_CLI::warning( 'Manca il termine "' . $slug . '" in "' . $tassonomia . '": controlla inc/edizione.php.' );
+			}
+		}
+		wp_set_object_terms( $id_workshop, $id_termini, $tassonomia );
+	}
+}
 
 $gia_presenti = get_posts(
 	array(
@@ -51,15 +77,29 @@ if ( isset( $args[0] ) && 'cancella' === $args[0] ) {
 	return;
 }
 
+/* ---------- Ci sono già: riallineare tema, aree e giorni ---------- */
+
 if ( $gia_presenti ) {
-	WP_CLI::success( 'I workshop di prova ci sono già: non faccio nulla.' );
+	// Il workshop di prova si riconosce dal titolo
+	$termini_per_titolo = array();
+	foreach ( $elenco as $workshop ) {
+		$termini_per_titolo[ $workshop['titolo'] ] = $workshop['termini'];
+	}
+
+	$allineati = 0;
+	foreach ( $gia_presenti as $id ) {
+		$titolo = get_post_field( 'post_title', $id );
+		if ( 'workshop' === get_post_type( $id ) && isset( $termini_per_titolo[ $titolo ] ) ) {
+			moi_demo_termini( $id, $termini_per_titolo[ $titolo ] );
+			$allineati++;
+		}
+	}
+
+	WP_CLI::success( 'I workshop di prova ci sono già: ho riallineato tema, aree e giorni di ' . $allineati . ' workshop.' );
 	return;
 }
 
 /* ---------- Creare ---------- */
-
-$cartella = __DIR__ . '/demo';
-$elenco   = json_decode( file_get_contents( $cartella . '/workshop.json' ), true );
 
 // Copia un'immagine di setup/demo/immagini nella libreria media e restituisce il suo ID.
 function moi_demo_immagine( $cartella, $file, $id_workshop, $titolo ) {
@@ -91,6 +131,9 @@ foreach ( $elenco as $workshop ) {
 		)
 	);
 	update_post_meta( $id, '_moi_demo', 1 );
+
+	// Tema, aree e giorni
+	moi_demo_termini( $id, $workshop['termini'] );
 
 	// I campi di testo: descrizione, luogo, date...
 	foreach ( $workshop['campi'] as $nome => $valore ) {

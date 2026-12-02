@@ -8,6 +8,19 @@
             "date": "30 novembre - 4 dicembre 2026",
             "crediti": "A cura di Victoria Maria Ivaldi"
         },
+        "termini": {
+            "tipo": [
+                "storie-da-inventare"
+            ],
+            "area": [
+                "cinema-e-video",
+                "editoria-e-scrittura"
+            ],
+            "giorno": [
+                "lunedi",
+                "martedi"
+            ]
+        },
         "docenti": [
             {
                 "nome": "Paul Rickwood",
@@ -28,6 +41,19 @@
             "date": "30 novembre - 4 dicembre 2026",
             "crediti": "A cura di Gianluca Caqui"
         },
+        "termini": {
+            "tipo": [
+                "identita-in-movimento"
+            ],
+            "area": [
+                "moda-e-abito",
+                "brand-e-comunicazione"
+            ],
+            "giorno": [
+                "martedi",
+                "mercoledi"
+            ]
+        },
         "docenti": [
             {
                 "nome": "Francesca Tongiorgi",
@@ -47,6 +73,18 @@
             "luogo": "Edificio C, aula 13",
             "date": "30 novembre - 4 dicembre 2026",
             "crediti": "A cura di Alice Serra"
+        },
+        "termini": {
+            "tipo": [
+                "mondi-possibili"
+            ],
+            "area": [
+                "design-e-oggetti"
+            ],
+            "giorno": [
+                "mercoledi",
+                "giovedi"
+            ]
         },
         "docenti": [
             {
@@ -73,6 +111,19 @@
             "date": "30 novembre - 4 dicembre 2026",
             "crediti": "A cura di: Valentina Bustos Picot"
         },
+        "termini": {
+            "tipo": [
+                "oltre-limmagine"
+            ],
+            "area": [
+                "cinema-e-video",
+                "immagine-e-fotografia"
+            ],
+            "giorno": [
+                "giovedi",
+                "venerdi"
+            ]
+        },
         "docenti": [
             {
                 "nome": "Alice Plutino",
@@ -93,6 +144,22 @@
             "luogo": "Edificio C, aula 15",
             "date": "30 novembre - 4 dicembre 2026",
             "crediti": "A cura di Victoria Maria Ivaldi"
+        },
+        "termini": {
+            "tipo": [
+                "futuri-artificiali"
+            ],
+            "area": [
+                "design-e-oggetti",
+                "ai-dati-e-tecnologia"
+            ],
+            "giorno": [
+                "lunedi",
+                "martedi",
+                "mercoledi",
+                "giovedi",
+                "venerdi"
+            ]
         },
         "docenti": [
             {
