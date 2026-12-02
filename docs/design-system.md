@@ -760,3 +760,18 @@ Pagine Privacy, Cookie e Crediti non esistono ancora: finché mancano, i link no
 **Archivio (template-archivio.php, pagina /archivio/).** Dalle tavole 05/06: apertura bordeaux con legenda (città, sito dell'edizione, su questo sito, in corso), riquadro «Edizione in corso 2026 Fantasia» con «Vai all'edizione» giallo, edizioni 2025–2018 su pannello bianco (bianco anche nel tema scuro), bollini città arancio Milano e verde acqua Roma, fascia rosa «Leggi i racconti». Icone a moduli in `img/icona-link-esterno.svg`, `icona-link-interno.svg`, `icona-in-corso.svg`, `bollino-citta.svg`. Siti collegati a workshop.naba.it (2025 Milano e Roma, 2024–2018). Temi letti dai siti: 2025 «Between what is and what could be», 2024 «Le intelligenze multiple»; 2018–2023 senza tema dichiarato, la riga non si scrive. Roma solo nel 2025: nel 2026 MOI è solo a Milano. Footer: niente Privacy e Cookie (non servono), resta Crediti se la pagina esiste. Archivio compare nel menu da solo, ora che la pagina esiste.
 
 **Temi.** La tendina dell'header è tolta (header.php, js/custom.js, css/custom.css): la voce «Temi» porta alle card «Esplora per tema» della Home, ogni card apre la pagina del suo tema (es. /tema/mondi-possibili/).
+
+## 24. Paginazione (2 dicembre 2026)
+
+Nella ricerca (`archive-workshop.php`, `the_posts_pagination()`) i numeri di pagina sono caselle quadrate come i moduli del poster. CSS in `custom.css`, sezione «PAGINAZIONE».
+
+| Stato | Aspetto |
+|---|---|
+| Numero | casella min 44×44, bordo bordeaux 1px, angoli 8px, 16/24 grassetto, fondo bianco |
+| Pagina attuale (`.current`) | fondo bordeaux, numero bianco |
+| Puntini (`.dots`) | senza bordo, non è un link |
+| Mouse sopra | solo sottolineato, resta bordeaux (mai blu Bootstrap, mai arancio) |
+| Premuto | fondo e bordo giallo, testo `#561317` anche in scuro |
+| Tastiera | contorno bordeaux 3px, staccato 2px |
+
+Riga allineata a sinistra come la griglia delle card, 8px tra le caselle, 48px sopra. In scuro i colori si invertono da soli con le variabili.
