@@ -160,7 +160,7 @@ Con `prefers-reduced-motion` o il bottone *Ferma movimento* JS mette `.movimento
 ### Light e dark mode
 
 Stessi ruoli, due modi (Figma: collezione **MOI26 Tokens**, modi *Light* e *Dark*). Oggi il sito usa solo Light.
-Il rosa (carta) non si usa mai come sfondo o testo: al suo posto la sabbia.
+Il rosa (carta) non si usa mai come sfondo o testo: al suo posto la sabbia. **Aggiornato il 2 dic 2026:** il rosa chiaro `#eca3c8` diventa una superficie per le sezioni di voce e persone, vedi sezione 16.
 
 | Ruolo | Light (oggi) | Dark | Contrasto |
 |---|---|---|---|
@@ -178,7 +178,7 @@ Quando si attiverà il dark: `@media (prefers-color-scheme: dark)` che cambia so
 | Stato | Aspetto | File e CSS |
 |---|---|---|
 | Riposo | colori del tema | `img/tema-NN.svg` · `.simbolo-riposo` |
-| Hover e tastiera | si rimpicciolisce al 50% mentre ruota di un quarto, 0.4s, `var(--moi-curva)`; togliendo il mouse torna grande | `transform: scale(0.5) rotate(90deg)` |
+| Hover e tastiera | si rimpicciolisce al 70% mentre ruota di un quarto, 0.4s, `var(--moi-curva)`; togliendo il mouse torna grande | `transform: scale(0.7) rotate(90deg)` |
 | Premuto | fondo giallo; forma principale bordeaux, forme secondarie rosa `#F182B3`; il quadrato di fondo sparisce (09: il quadratino centrale prende il colore del fondo) | `img/tema-NN-premuto.svg` · `.simbolo-premuto` (si vede con `:active`) |
 
 Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: il simbolo è decorativo (`alt=""`) e il nome del tema è sempre scritto accanto.
@@ -190,14 +190,14 @@ Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: 
 | Componente Figma | File | Classi principali | Misure chiave |
 |---|---|---|---|
 | 3 Organismi/Header/Desktop · /Mobile | `header.php` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem) |
-| 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `header.php` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; hover e focus: **scia arancio** che passa da una voce all’altra (`.testata-voci-scia`, bordo davanti 220 ms, coda 380 ms + 40 ms: si allunga e si ricompatta), sale dal basso all’entrata e scende all’uscita; premuto giallo; attuale e voce cliccata: **blocco giallo che sale dal basso** (`::before`, `scaleY` 0 → 1, 300 ms), niente riga; con `.movimento-fermo` solo il cambio di colore |
+| 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `header.php` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; hover e focus: **scia arancio** che passa da una voce all’altra (`.testata-voci-scia`, bordo davanti 220 ms, coda 380 ms + 40 ms: si allunga e si ricompatta), con una pagina attuale la scia **parte dal suo giallo** e all’uscita torna lì ridiventando gialla (un solo blocco colorato alla volta, classi `.testata-voci-in-viaggio`, `-scia-ritorno`); senza pagina attuale si apre di lato dal bordo da cui arriva il mouse e si richiude verso il lato da cui esce (`scaleX`, `--scia-origine`); **mai movimento dal basso, solo laterale**; premuto giallo; attuale e voce cliccata: **blocco giallo che si riempie da sinistra** (`::before`, `scaleX` 0 → 1, origine sinistra, 300 ms), niente riga; con `.movimento-fermo` solo il cambio di colore |
 | 3 Organismi/Navigazione/Menu mobile aperto | `header.php` + `js/custom.js` | `.menu-mobile` `.menu-mobile-velo` `.menu-mobile-chiudi` `.menu-mobile-voci` `.menu-mobile-lingue` | voce 56px (3.5rem), rientro 24px; attuale: barra 4px |
 | 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **allungandosi dalla lente** verso sinistra (0,3 s, curva del brand): il menu resta visibile e al massimo si sposta un po'. Larga 360px (22,5rem) sul tablet e 400px (25rem) su desktop; sul telefono scende sotto l'header a tutta larghezza; campo e bottone 44px (2,75rem); focus 3px staccato di 2px; etichetta `visually-hidden` |
 | 3 Organismi/Footer | `footer.php` | `.piede` `.piede-fascia` `.piede-colonne` `.piede-titolo` `.piede-elenco` `.piede-ferma` `.piede-legale` | fascia 72px (4.5rem); padding 40/16 → 48/32 → 48/64px |
 | 3 Organismi/Evidenza/Copertina | `page-templates/template-home.php` | `.home-copertina` `.home-copertina-titolo` `.home-copertina-workshop` | da 768px poster in scala: `--u: calc(100cqw / 834)` (tablet), `/ 1440` (desktop) |
 | 2 Molecole/Card/Giorno | `template-home.php` | `.card-giorno` `.card-giorno-pattern` `.card-giorno-nome` `.card-giorno-link` | alta 288px (18rem), padding 24px |
 | 2 Molecole/Card/Workshop | `template-home.php`, `snippets/card-workshop.php` | `.card-racconto` `.card-racconto-immagine` `.card-racconto-barra` `.card-racconto-titolo` `.card-racconto-docenti` `.card-racconto-simbolo` | immagine 240px (15rem), barra 96px (6rem), bordo 1px; sotto il titolo **solo i docenti** (2 o più: separati da virgola, una riga con i puntini) |
-| 1 Atomi/Etichetta tema (tessera) | `template-home.php` | `.card-tema` `.card-tema-simbolo` `.card-tema-nome` | simbolo 32px (2rem); mobile nome accanto, tablet su 2 righe, desktop 18px (1.125rem) con le maiuscole allineate al bordo alto del quadratino (`text-box: trim-both cap alphabetic`); premuto: fondo giallo |
+| 1 Atomi/Etichetta tema (tessera) | `template-home.php` | `.card-tema` `.card-tema-simbolo` `.card-tema-nome` | simbolo 32px (2rem); mobile nome accanto, tablet su 2 righe, desktop 18px (1.125rem) con il nome **centrato in altezza sul quadratino** (`align-items: center` + `text-box: trim-both cap alphabetic`: si centra il corpo delle maiuscole); hover: simbolo al 70% mentre ruota di un quarto; premuto: fondo giallo |
 | 1 Atomi/Simbolo tema | `template-home.php` | `.simbolo-riposo` `.simbolo-premuto` | 96px (6rem) nella card, 32px (2rem) nella tessera; 3 stati |
 | 1 Atomi/Navigazione/Torna su | `template-home.php` + `js/custom.js` | `.torna-su` `.torna-su-visibile` `.torna-su-parte` | 48px (3rem), fisso a 32px dal fondo, 16px dal lato |
 | 1 Atomi/Puntatore | `css/custom.css` GENERALE | — | `img/cursore.svg` (12 12), `img/cursore-link.svg` (16 16), solo `pointer: fine` |
@@ -290,9 +290,11 @@ Stati dei controlli (uguali ovunque):
 | Cosa | Regola |
 |---|---|
 | Bottone Menu (burger) | icona 3 × 3 quadratini 18px + parola “Menu”, alto 44px (2.75rem); hover arancio, aperto giallo |
-| Menu desktop che si colora | la voce attuale e quella cliccata si riempiono di giallo dal basso (`.testata-voci a::before`, `scaleY` 0 → 1, 300 ms); al click la voce attuale si svuota (`.testata-voci-scelta`, JS in COPPIA 1); niente riga che scorre; con `.movimento-fermo` solo il colore |
+| Menu desktop che si colora | la voce attuale e quella cliccata si riempiono di giallo da sinistra (`.testata-voci a::before`, `scaleX` 0 → 1, 300 ms); al passaggio una scia arancio scorre solo in orizzontale da una voce all’altra; al click la voce attuale si svuota (`.testata-voci-scelta`, JS in COPPIA 1); niente riga che scorre; con `.movimento-fermo` solo il colore |
 | Favicon | `img/favicon.svg` (modulo “Più con angoli” su bordeaux), `img/favicon-180.png` per iPhone, `theme-color` #561317; niente testo |
-| Hover dei simboli | `scale(0.5) rotate(90deg)`, 400 ms |
+| Hover dei simboli | `scale(0.7) rotate(90deg)`, 400 ms |
+| Pattern in movimento | **il linguaggio della splash e del ledwall, mai uno slider**: i moduli non viaggiano, restano nella loro casella e cambiano solo misura e rotazione, con gli **scalini del poster** (10 → 26 → 55 → 100 %, `step-end`). L’ordine non va da sinistra a destra ma **a chiazze** (rumore `chiazza(i, j)`, stessa formula di `patchAt` nella splash). Fasce (`.separatore-moduli`, `.piede-fascia`): JS mette i moduli veri in linea al posto dello sfondo; quando la fascia arriva sullo schermo (e l’apertura è chiusa) crescono a scalini, poi un ottavo all’indietro (anticipazione) e sovraslancio `scale(1.08) rotate(6deg)` (`modulo-entra`, 900 ms). A riposo (`.pattern-riposo`), ogni 2,4 s in una fascia visibile: due volte su tre una piccola chiazza **respira** (100 → 55 → 26 → 55 → 100 %, onda dal centro, `modulo-respira` 1,6 s), una volta su tre un modulo fa il gesto dell’hover (`modulo-gira`: 0,7 e un quarto di giro). Campi a immagine (copertina, intestazioni, pattern dei team, macchia): caselle del colore del fondo (24 px, 48 px sui campi grandi) si ritirano a chiazze e a scalini girando di un quarto (`casella-esce`), sotto i testi. Principi: staging, timing, overlapping action, anticipazione, squash & stretch, follow through, azione secondaria, appeal. Con `.movimento-fermo` tutto resta fermo e intero |
+| Titolo stampato (copertina Home) | titolo (3 righe del disegno), “Intensive workshop”, date: **come la splash stampa il titolo**. Sopra ogni riga passa un’onda di simboli dei temi (`tema-01…10.svg`, due caselle per riga di testo) che crescono a scalini 10 → 26 → 55 → 100 % e si ritirano (`stampa-casella`, 1,1 s), da sinistra con un po’ di rumore; 0,32 s tra una riga e l’altra, 0,9 s per riga. Sotto, le lettere si scoprono con una maschera morbida (`stampa-lettere`). Parte solo dopo la chiusura dell’apertura. Testo e `alt` restano veri nel codice; lo strato `.stampa-campo` è `aria-hidden` e si toglie alla fine. Con `.movimento-fermo` testo subito intero |
 | Card in hover | `translateY(-2px)` + ombra più larga, 200 ms |
 | Pattern dei giorni | `translateY(-6px)`, 400 ms |
 | Torna su | quadratini che salgono uno dopo l’altro, 600 ms |
@@ -319,7 +321,7 @@ Stati dei controlli (uguali ovunque):
 |---|---|
 | Quando | solo Home, solo alla prima visita (`localStorage` `moi-apertura` = `vista`); di nuovo con `?apertura=1` (link “Rivedi l’apertura” nel footer); mai con risparmio dati o senza WebGL 2 |
 | Caricamento | `js/custom.js` (sezione APERTURA) legge `data-apertura` su `<main>` e fa un `import()` di `js/splash.js`, che a sua volta scarica three.js: dalla seconda visita zero byte in più |
-| Aspetto | due modi secondo `prefers-color-scheme`: chiaro (fondo bianco, lockup bordeaux) e scuro (fondo bordeaux, lockup `#f9f1f2`); per provarli `?apertura=1&chiaro` o `&scuro`. Stanza dei 13 moduli, lockup `img/lockup-poster.svg` sulla parete (testo anche per i lettori di schermo). **Nessun bottone visibile** |
+| Aspetto | **sempre chiara, come l’interfaccia del sito** (che è solo in modo chiaro): fondo bianco, lockup bordeaux, anche se il sistema è in modalità scura. La versione scura (fondo bordeaux, lockup `#f9f1f2`) resta solo per le prove: `?apertura=1&scuro`. Stanza dei 13 moduli, lockup `img/lockup-poster.svg` sulla parete (testo anche per i lettori di schermo). **Nessun bottone visibile** |
 | Accessibilità | `role="dialog"` + `aria-modal` + descrizione (“Scorri, premi Invio o fai clic per entrare. Spazio mette in pausa.”), il dialogo riceve il focus (`tabindex="-1"`), pagina dietro `inert`; con Tab compare “Entra nel sito” (`visually-hidden-focusable`, 44px, colori invertiti del modo, hover arancio, premuto giallo, anello 3px); scorrimento, Invio, Esc o clic entrano, Spazio mette in pausa (annunciato); uscita in 600 ms con `var(--moi-curva)`, poi focus su “Vai al contenuto” (tastiera) o `<main>` |
 | Movimento fermo | `prefers-reduced-motion` o `.movimento-fermo`: un’immagine ferma, nessuna animazione |
 
@@ -342,3 +344,229 @@ Idea: **ogni team è un modulo del poster**. Stessa griglia per tutti, ogni team
 | Segnaposto | persone: righe “Nome Cognome · ruolo” grigie con l’etichetta scritta “Segnaposto”; promemoria in sabbia solo per chi può modificare la pagina |
 | Video | MP4 + WebM brevi (≤ 3 MB), senza audio, partono solo se il movimento è libero e sono sullo schermo; barra sotto con didascalia e bottone Pausa/Riproduci bianco (44px, hover arancio, premuto giallo, anello bianco 3px) |
 | Movimento | le forme dell’apertura entrano una volta sola con il gesto dei simboli dei temi (`scale(0.5) rotate(90deg)` → ferme, 600 ms, una ogni 80 ms; Copy: le righe si scrivono da sinistra); solo transform e opacity, `var(--moi-curva)`, già ferme con `.movimento-fermo` |
+
+## 13. Prototipi F5 · Redazione, Team, Il progetto, Archivio (2 dic 2026)
+
+Prototipi ad alta fedeltà in Figma, sezione **F5** delle pagine 03a (desktop 1440), 03c (tablet 834) e 03b (mobile 390). Ogni frame ha lo stile griglia del suo formato, le variabili MOI26 (colori, spazi, tipografia con il modo Desktop / Tablet / Mobile) e un’annotazione *Development* con template e classi. Header e footer sono quelli del design system (frame clonati, voce attiva cambiata); card workshop, card giorno, icone team, simboli e moduli sono istanze dei componenti della pagina 02.
+
+| Pagina | Template | Desktop | Tablet | Mobile |
+|---|---|---|---|---|
+| Redazione | `page-templates/template-redazione.php` | 447:45710 | 447:74444 | 447:92409 |
+| Team (pagina tipo, esempio Copy) | `page-templates/template-team.php` | 449:47594 | 449:76440 | 449:94854 |
+| L’edizione 2026 · Fantasia (prima «Il progetto») | `page-templates/template-progetto.php` | 450:48474 | 450:81706 | 450:103857 |
+| Archivio | `archive-workshop.php` + `snippets/card-workshop.php` | 451:52875 | 451:87757 | 451:110416 |
+
+Direzione creativa e architettura: tavola 453:54802 (03a, accanto ai frame).
+
+**Direzione creativa.** Ogni pagina è un modulo del poster. Il tema 2026 è **fantasy**, raccontato con il metodo del poster (13 moduli che cambiano scala e girano di un quarto), non con illustrazioni a tema. Intestazione bordeaux con campo di moduli, poi fasce bianche e sabbia alternate (mai rosa come fondo). Colore pieno solo dove c’è un’identità: giallo per «da confermare», colori dei team, edizione in corso.
+
+**Architettura.**
+
+| Pagina | Ordine delle sezioni |
+|---|---|
+| L’edizione | sostituita dalla revisione: vedi sezione 14 |
+| Archivio | intestazione → Le edizioni `#edizioni` (2026 in corso, anni passati segnaposto; ogni card filtra per anno) → I racconti `#racconti`: filtri Anno · Giorno · Tema, risultato, griglia, paginazione |
+| Redazione | intestazione → indice → I team (6 card con icona e barra colore) → Foto di gruppo → Come lavoriamo (3 passi) → Intelligenza artificiale → Contatti |
+| Team | apertura con campo del team → Cosa facciamo → Il lavoro (mosaico) → Come lavoriamo (4 passi) → Le persone → In parole nostre → Racconti del team → Gli altri team. Uguale per i 6 team: cambiano `--team-colore`, icona e testi di `$team` |
+
+**Regole nuove.**
+
+| Cosa | Regola |
+|---|---|
+| Testi da confermare | (superata in parte dalla sezione 14: il rettore diventa il testo del Dean) Le parole del rettore sono **segnaposto** finché il rettore non le conferma: badge giallo «Da confermare · testo segnaposto». «Perché fantasy» è una proposta del team Copy. I badge li vede solo chi può modificare la pagina (`current_user_can( 'edit_page' )`), mai il pubblico |
+| Rettore (superata, vedi sezione 14) | `figure.progetto-rettore` > `blockquote` 24/32 → 32/40 (corsivo 800, inchiostro su sabbia) + `figcaption` con foto 1:1 72px `alt=""`, nome e ruolo. Testo dal blocco Citazione della pagina, IT ed EN con Polylang |
+| Filtri dell’archivio | tre gruppi `fieldset`/`legend`: **Anno**, **Giorno**, **Tema**. Chip = link (`?anno=2026&giorno=lunedi&tema=…`), alti 44px, scelto con `aria-current="true"` e ×, numero = racconti che si vedono scegliendolo, 0 = spento e non link. Da 768px pannello sempre aperto; sul telefono bottone «Filtri · N attivi» che apre il foglio dal basso e chip attivi sotto. `p.archivio-risultato` dice quanti racconti e quali filtri, con «Togli i filtri». Paginazione «Altri racconti», mai scorrimento infinito |
+| Edizioni | `a.card-edizione`: modulo 72px, anno 56/64, tema, date; in corso bordeaux, passate sabbia. Anni e temi delle edizioni passate sono segnaposto. Il filtro **anno** richiede una tassonomia nuova in `functions.php` (solo chi insegna) |
+| Giorni e temi | sempre in griglia (`row-cols-md-3 row-cols-xl-5`, temi `row-cols-md-2 row-cols-xl-5`), mai slider o scorrimento orizzontale. Card giorno alta 160px sul telefono |
+| Invito ai racconti | fascia bordeaux, bottone chiaro (bianco, testo bordeaux; hover arancio, premuto giallo, focus 3px **bianco**) + link testuale all’archivio delle edizioni + 3 card a caso |
+| Movimento | un solo gesto: quarto di giro con cambio di scala. Intestazioni: moduli che entrano una volta (`scale(.5) rotate(90deg)` → fermi, 600 ms, 40–80 ms di scarto). Passi: il modulo del numero fa il gesto entrando nello schermo. Menu: giallo da sinistra e scia arancio laterale. Fermo con `.movimento-fermo` |
+
+**Componenti di pagina F5** (pagina 03a, sezione 445:45705, testo Figtree): `F5/Bottone` (Primario, Secondario, Su bordeaux), `F5/Chip filtro` (Default, Selezionato, Spento), `F5/Badge` (Da confermare, Segnaposto), `F5/Immagine segnaposto`, `F5/Passo`, `F5/Card team`. Servono perché i componenti con testo Proxima Nova non accettano testi nuovi dall’API. **Da fare a mano in Figma:** cambiare il font di questi componenti e dei testi F5 da Figtree a Proxima Nova (seleziona i livelli di testo, per esempio con Seleziona livelli uguali, e cambia la famiglia nel pannello Testo); poi valutare se spostarli nella pagina 02 come componenti del design system.
+
+## 14. Revisione F5 · naming, alberatura, principi (2 dic 2026)
+
+Revisione delle quattro pagine F5 con i materiali dello Starter kit (testo «Matter of Identity · Fantasy» e timetable 2026). Gli stessi 12 frame della sezione 13 sono aggiornati (nome con «F5 rev»).
+
+**Naming.**
+
+| Prima | Dopo (IT · EN) | Perché |
+|---|---|---|
+| Il progetto | L’edizione · The 2026 edition | «progetto» per chi studia è il proprio progetto; «edizione» è la parola delle riviste e dice che ogni anno cambia tema |
+| Fantasy | Fantasia · Fantasy | sito in italiano: il tema in italiano, l’inglese nella versione EN |
+| `/redazione/team-copy/` | `/redazione/copy/` | il genitore dice già «team»; il vecchio indirizzo con reindirizzamento 301 (in WordPress, non nel tema) |
+| Archivio (link esterno) | Archivio · Archive | Racconti = quest’anno, Archivio = tutti gli anni: le due voci non si sovrappongono |
+| Redazione · Racconti · Temi | invariati | parole brevi già testate in F2 |
+
+**Alberatura** (Figma, pagina 00 Alberatura e flussi, frame 455:130). Menu: Racconti · Temi · L’edizione · Redazione · Archivio. L’edizione: slug `/edizione/`, ancore `#tema #testo #giorni #temi #racconti`. Archivio: filtri `?anno= &tema= &giorno=` e ordine `?ordina=`. Profondità massima 2 livelli.
+
+**Cosa cambia nelle pagine.**
+
+| Pagina | Revisione |
+|---|---|
+| L’edizione | apertura bordeaux con H1 «Fantasia», domanda e 4 dati (`dl.edizione-dati`: 30 nov – 4 dic 2026, NABA Milano, 80 workshop, 10 temi) → indice → Il tema in breve (3 idee: percezione, come se, dispositivo) → Il testo (citazione breve da scegliere, firma Guido Tattoni, Dean · Simone Domenico Liscio, Short Programs Course Leader, testo completo in `details`/`summary` dal contenuto della pagina) → Cinque giorni (turni dal timetable: 21 · 11 · 11 · 21, calendari speciali 14, un giorno solo 2; tabella su desktop/tablet, lista su mobile; orari 9.30–18.30, aula sulla pagina workshop, redazione in B1.9) → Dieci temi con numero di workshop (link a `/racconti/?tema=`) → Leggi i racconti (una azione + archivio) |
+| Redazione | ogni card team dice il docente (Copy: Gabriele Sassone · Social: Ada Senelli · Video: Marco Cassini · Motion: Samantha San Felice · Web: Gabriele Ruscelli e Giammarco Gaudenzi); Contatti con aula B1.9, date e orari |
+| Team | occhiello con tema 02 Identità in movimento; riga «Docente» al posto di «Strumenti» (letta da un campo della pagina) |
+| Archivio | edizioni 2026 Fantasia, 2025, 2024 (2023 tolta); ordine «più recenti / meno recenti / A–Z» con `select` nativo; stato vuoto annotato; su mobile bottone «Filtri · N attivi» fisso in basso |
+
+**Principi applicati** (spiegati nel deck UX): leggi di Jakob, Hick, Fitts; chunking; Gestalt; divulgazione progressiva; piramide rovesciata; profumo d’informazione; riconoscimento invece di memoria; picco-fine; von Restorff; estetica-usabilità; euristiche di Nielsen (stato del sistema, controllo, prevenzione degli errori); WCAG 2.2 AA; service design prima / durante / dopo la settimana; gerarchia editoriale (occhiello, titolo, sommario, citazione, firma, tag, racconti vicini).
+
+**Deck Figma Slides.**
+- UX del sito, 16 slide: https://www.figma.com/slides/doTBDhVqsq4qgLc6Bfrgsl
+- Brand manual dell’edizione: https://www.figma.com/slides/HXbMa3CliyAXECtPs4abk3
+
+**Da fare.** Scegliere la citazione del Dean; rinominare voce e slug in WordPress; inserire temi e racconti 2025 e 2024; portare i testi Figtree a Proxima Nova.
+
+**Dove sono le regole.** Figma, pagina 02 · Design system e UI kit, sezione 6: frame **DS · 9 Regole delle pagine F5** (464:43506), con le istanze dei componenti F5. Deck «MOI 2026 · Design system e UI kit»: slide 27 «L’edizione, Redazione, Team, Archivio» e «Cosa è cambiato» del 2 dic nella slide 34 (indice e numeri di pagina aggiornati, ora 34 slide).
+
+## 15. Tono di voce e scrittura (2 dic 2026)
+
+Regole per i testi del sito, dei deck e dei manuali. Valgono per l’italiano; l’inglese segue le stesse scelte di registro.
+
+**Chi scrive e a chi.** Scrive la redazione MOI, cioè studenti e docenti NABA. Si rivolge a persone di lingue diverse, che spesso leggono in una lingua non loro. Per questo ogni frase deve funzionare anche tradotta parola per parola.
+
+**Tono.** Chiaro, preciso, cordiale senza confidenza. Non vende e non esagera: descrive, spiega, motiva.
+
+**Tipi di testo.**
+
+| Dove | Tipo di testo | Come si scrive |
+|---|---|---|
+| Manuali, design system, deck | espositivo e regolativo | che cos’è, a che cosa serve, come si usa; le istruzioni all’infinito («Usare il bordeaux per il testo») o al presente («Il bottone porta alla pagina») |
+| Slide di decisione | argomentativo | tesi nel titolo, motivo nel sottotitolo, conseguenze nel corpo |
+| Pagine del sito | informativo | prima la risposta (che cosa, quando, dove), poi il contesto |
+| Racconti dei workshop | narrativo e descrittivo | cronaca al presente, citazioni dei partecipanti, nessun giudizio di valore non motivato |
+| Interfaccia (bottoni, filtri, messaggi) | microtesto | verbo all’infinito o nome breve; il link dice dove porta |
+
+**Frasi.**
+- Una idea per frase, al massimo 25 parole.
+- Ordine soggetto, verbo, complemento. Verbi attivi, al presente.
+- Gli elementi di un elenco hanno la stessa forma grammaticale (tutti nomi o tutti verbi).
+- Il titolo di una slide è una frase che afferma qualcosa («Le edizioni si riconoscono dall’anno»), non un’etichetta («Edizioni»).
+
+**Da evitare.** Formule generiche e da testo automatico: «non solo… ma anche», «un viaggio», «esperienza immersiva», «fondamentale», «a 360 gradi», terne di aggettivi, domande retoriche, punti esclamativi, metafore che non spiegano nulla. Anglicismi quando esiste la parola italiana d’uso: passaggio del mouse (non hover, salvo nei nomi delle classi), carosello (non slider), scorrimento (non scroll).
+
+**Punteggiatura e forma.**
+- Virgolette basse «» per citazioni ed etichette dell’interfaccia; apostrofo tipografico ’.
+- Il punto mediano · solo nei metadati e nelle righe brevi (date, crediti), mai al posto della punteggiatura in una frase.
+- Trattino medio con spazi per gli intervalli di date (30 nov – 4 dic 2026); senza spazi per gli orari (9.30–18.30).
+- Maiuscola solo a inizio frase e nei nomi propri, anche nei titoli; nessun punto alla fine dei titoli.
+- Numeri in cifre per dati e quantità (80 workshop, 10 temi); in lettere solo uno, due, tre nel testo corrente.
+- Accenti e grafie: è, perché, né, sé, qual è, un’altra, ed/ad eufoniche solo davanti alla stessa vocale.
+
+**Glossario.** workshop, team (invariabili al plurale) · racconto (il testo su un workshop) · redazione · tema (uno dei dieci) · edizione (un anno di MOI) · modulo (uno dei 13 quadrati dell’identità) · docente · partecipante.
+
+
+## 16. Revisione 2 · persone, Archivio, font a moduli, superfici (2 dic 2026)
+
+**Persone dei team (Redazione, sezione `#persone`).**
+- Team Web, docente Giammarco Gaudenzi: Balliu Esmeralda, Carimati Nicolò, Chkih Alaa Eddine, De Salvo Giorgia, Redaelli Loveth, Trezzi Giada.
+- Team Motion, docente Samantha Sanfelice: Aleandri Sofia, Cozzi Giulia, De Noia Anna, Incasa Elena, Pintucci Isabella, Pirri Elena, Soranno Lorenzo Maria.
+- Team Media (prima Video), docente Marco Cassini: Marco Cappai, Desirée Petté, Alessia Pilo, Arianna Pomi, Marta Rizzardi, Alessandro Somaini, Sarah Maria Spadone, Mirea Turillo.
+- Copy, Social e Supervisori: nomi da inserire. Slug e icona del team Media restano `video` finché non si decide il redirect.
+
+**Archivio (revisione 2).** Solo link alle edizioni, senza filtri né racconti. Per ogni anno: anno nel font a moduli, una tessera rosa chiaro con segnaposto per ogni città (2026 Milano; 2025 Milano e Roma; 2024 Milano), freccia dritta per le pagine di questo sito e obliqua per i siti esterni, quadrato giallo che pulsa per l’edizione in corso. Si capisce senza leggere. Mancano gli indirizzi dei siti 2024 e 2025 e tema e date di quegli anni. Attenzione: CLAUDE.md dice «niente Roma»; Roma compare solo come città del 2025, va confermato con chi insegna. Figma: frame 451:52875, 451:87757, 451:110416.
+
+**Font a moduli.** Griglia 5 × 7, modulo 16 px (8 px sotto 576 px), quadrato 12 px, raggio 2 px, una colonna di spazio tra le lettere. Maiuscole A–Z, cifre, trattino, punto, spazio; massimo 10 caratteri per riga. SVG decorativo con `aria-hidden="true"`; il testo vero in un `h1` o `span` con `.visually-hidden`. Classi proposte: `.titolo-moduli`, `.titolo-moduli--colori` (ciclo arancio, giallo, verde acqua, lampone, salmone, rosa). Entrata: un quarto di giro e scala da 50% a 100%, 400 ms, `cubic-bezier(0.66,0,0.34,1)`, 30 ms tra le colonne, una volta sola; fermo con `prefers-reduced-motion` e «Ferma movimento». Figma: DS · 10 (470:43518), componenti «Glifo/…».
+
+**Superfici.**
+
+| Superficie | Token Figma | Uso | Testo |
+|---|---|---|---|
+| Bianco | `color/sfondo/pagina` | fondo, card, elenchi | inchiostro, bordeaux |
+| Sabbia | `color/sfondo/sezione` | informazioni pratiche: orari, aule, filtri, dati | inchiostro |
+| Rosa chiaro | `color/sfondo/editoriale` | voce e persone: citazioni, persone, città delle edizioni | bordeaux 7,1 : 1, inchiostro 8,3 : 1, mai bianco (2 : 1) né inchiostro 60 (3,1 : 1) |
+| Bordeaux | `base/bordeaux` | apertura, footer, edizione in corso | bianco, sabbia 9,1 : 1 |
+
+Sabbia e rosa chiaro non si toccano mai (1,3 : 1); al massimo una fascia rosa chiaro per schermata. In dark: sezioni pratiche inchiostro con testo sabbia (10,5 : 1), rosa chiaro solo per la voce (consigliato). Variante con il rosa al posto della sabbia ovunque: da provare sul telefono, più abbagliante. Proposta CSS (non applicata, `custom.css` è in mano a un’altra sessione): `--moi-rosa-chiaro: #eca3c8` e la classe `.sezione-editoriale`. Figma: DS · 11 (476:43943).
+
+**Deck e file.** Deck DS: nuova slide 28 «Titoli a moduli e superficie rosa chiaro», deck a 35 slide. Deck UX: slide 10 Archivio aggiornata; testi dei due deck riscritti secondo la sezione 15. Mockup Homepage per il team Copy: https://www.figma.com/design/DJgcQMtxU1lWr36hT6xhtx (tabella dei testi T1–T22).
+
+### 16.1 Archivio rev3 · scia bordeaux e città a colori (2 dic 2026)
+
+Sostituisce il paragrafo «Archivio (revisione 2)» qui sopra.
+- **Edizioni:** dal 2026 al 2018, prese da workshop.naba.it. 2025 ha due tessere (milano/, roma/). Il 2019 è «luglio 2019» (slug `luglio2019`). Le città dal 2018 al 2024 sono da confermare: per ora è indicata Milano.
+- **Righe:** sono separate da una linea. Ogni riga contiene l'anno nel font a moduli (12 px, 8 px sul telefono), il tema e le date, e le tessere delle città. Il link è la tessera, non la riga.
+- **Scia bordeaux:** è uno `span.archivio-scia` con `aria-hidden`, che scorre in verticale verso la riga sotto il mouse o con il fuoco (300 ms, `cubic-bezier(0.66,0,0.34,1)`). A riposo sta sul 2026 e ci torna quando il mouse esce. Con il movimento ridotto salta senza viaggio. Sul telefono non si muove.
+- **Colori delle città:** il colore è fisso, così il riconoscimento non dipende dalla lingua. Milano è arancio, con bordeaux a 5,3 : 1; Roma è verde acqua, con bordeaux a 5,8 : 1. Sulla riga con la scia la tessera è piena; sulle altre righe è bianca, con un bollino del colore della città e il testo in inchiostro. Il giallo resta per «in corso» e per lo stato premuto. Il rosa chiaro non si usa più nell'Archivio.
+- **Fuoco:** sulla scia la tessera ha un anello bianco da 3 px.
+- **Figma:** il desktop è 451:52875, gli stati della scia sono in 484:51367, il tablet è 451:87757, il mobile è 451:110416.
+- **Ordine delle tavole:** nelle tre pagine dei prototipi l'ordine segue il menu: L'edizione, Redazione, Team, Archivio. I componenti master sparsi sono stati spostati nella colonna a x −2000 della pagina desktop.
+
+## 17. Varianti pixel delle pagine nuove (F6, 2 dic 2026)
+
+Otto varianti per scegliere la direzione delle pagine L'edizione, Redazione, Team e Archivio. Hanno uno stile da videogioco anni '80, ma usano solo pezzi dell'identità: moduli, font a moduli, bordeaux, colori dei team e delle città, bordo di 4 px e ombra piena di 6 px. Sono nel file Figma, pagina «03a · Prototipo desktop», da y 18000. La tavola di confronto è 487:54586.
+
+| Pagina | Variante A | Variante B | Indicazione |
+|---|---|---|---|
+| L'edizione | Mappa della settimana: 5 caselle, «Sei qui», `aria-current="date"` (485:51367) | Selezione dei temi: statistiche a barre e 10 caselle (485:51685) | A, con i quattro numeri di B |
+| Redazione | Scegli il team: schede con il colore del team, dettaglio sotto (485:52282) | Titoli di coda: elenco statico, scorre solo col bottone (485:52616) | A, con B come ultima sezione |
+| Team | Scheda del team: cosa fa, strumenti, squadra (486:52998) | Diario delle missioni: stato scritto e barra di progresso (486:53211) | A; B solo se il team lo aggiorna |
+| Archivio | Slot di salvataggio: griglia 3 × 3 (486:53359) | Mappa dei mondi: strada dal 2018 al 2026 (486:54322) | Elenco rev3; A in alternativa |
+
+Regole comuni a tutte le varianti:
+- Lo stato è sempre scritto («Concluso», «Oggi», «In corso»), non è indicato solo dal colore.
+- Barre, sentieri e quadrati sono decorativi; il numero è sempre scritto accanto.
+- Le animazioni partono una volta sola e si fermano con «Ferma movimento».
+- L'ombra piena è solo decorativa: lo stato si indica con il riempimento (mouse sopra arancio, premuto giallo, fuoco con l'anello da 3 px).
+
+**Versioni per telefono delle varianti consigliate (390 px, a x 3200 accanto alle desktop):**
+- **L'edizione A, 488:56531:** la mappa diventa una colonna con il sentiero verticale; ogni giorno è una riga intera da toccare. I numeri stanno in una griglia 2 × 2.
+- **Redazione A con i titoli di coda, 488:55431:** le schede dei team diventano una fisarmonica (`button` con `aria-expanded`, una sola aperta). Sotto ci sono i titoli di coda, statici.
+- **Team A, 488:56328:** i riquadri si impilano in quest'ordine: cosa fa, strumenti in griglia 3 × 2, squadra. Gli altri team sono righe intere da toccare.
+- **Archivio:** resta l'elenco rev3, che ha già la versione mobile (451:110416).
+
+## 18. Archivio rev4, data viz e motion nel prototipo (2 dic 2026)
+
+Questa sezione aggiorna le sezioni 16.1 e 17. Dove le regole si contraddicono, vale questa.
+
+### Archivio rev4: la città solo dove serve
+- Fino al 2024 Milano e Roma avevano un sito unico. Ogni edizione ha quindi una sola tessera bianca, «Apri il sito ↗», un link esterno.
+- Solo nel 2025 ogni città ha fatto il suo sito. Il 2025 tiene due tessere: Milano arancio e Roma verde acqua.
+- Nel 2026 Matter of Identity si è fatto solo a Milano. La tessera è gialla e dice «Vai all'edizione →». È un link interno, alla pagina L'edizione.
+- La legenda dice «Milano e Roma (solo 2025)».
+- **Verde acqua per Roma:** il manuale colori di Sara Caldas (pp. 212–214) abbina il bordeaux a verde acqua, turchese chiaro, giallo e oro. Il bordeaux su verde acqua è 5,8 : 1.
+- La palette del Team Motion resta la base: bordeaux principale; lampone, salmone, arancio e giallo secondari; carta per testi e sfondo.
+- **Figma:** desktop 451:52875, tablet 451:87757, mobile 451:110416. Le varianti A e B dell'Archivio sono allineate (2026 «Vai →», poi «Sito ↗»).
+- **Da fare nel codice:** quando i file CSS e JS saranno liberi. Nel template servono la tessera `a.tessera-sito` (bianca), le tessere città solo nel 2025 e la tessera gialla del 2026.
+
+### Data visualization (L'edizione A, da approvare)
+- **Dove:** la sezione «#numeri · I workshop in numeri», su fascia bordeaux, prima dei dati chiave. In Figma è nel desktop 485:51367 e nel mobile 488:56531.
+- **Dati:** sono presi da `setup/workshop-ufficiali.json`. Per tema: 13, 11, 11, 10, 10, 8, 5, 4, 4, 4. Per lingua: 48 ITA e 32 ENG. Per durata: turni 21 · 11 · 11 · 21, poi 14 speciali e 2 da un giorno. La corrispondenza fra turni e giorni è da verificare.
+- **Forma:** unit chart, dove un modulo è un workshop. Si usano barre a moduli per tema, un waffle 10 × 8 per lingua e pile di moduli per durata. I moduli sono di 16 px su desktop e 10 px sul telefono.
+- **Contrasto:** sul bordeaux tutti i colori del brand superano 3 : 1 come grafica, tranne il lampone, che non si usa per i dati. Sul bianco invece arancio, giallo, verde e rosa non arrivano a 3 : 1. Per questo i dati stanno sul bordeaux.
+- **Accessibilità:**
+  - il colore non è mai l'unico segnale: etichetta e numero sono sempre scritti;
+  - nel codice si usa `<figure>` con `<figcaption>` e una `<table>` nascosta visivamente con gli stessi numeri;
+  - i moduli hanno `aria-hidden="true"`.
+- **Reference:** The Pudding, Dear Data (Lupi e Posavec), Federica Fragapane, thonik per la Dutch Design Week. L'elenco completo, con link e motivazioni, è nelle note condivise, nel file `reference-pixel-dataviz.md`.
+
+### Motion nei prototipi (approvato)
+Si ispira agli asset del Team Motion e alla splash. La curva è sempre `cubic-bezier(0.66, 0, 0.34, 1)`.
+
+| Principio | Dove | Valori |
+|---|---|---|
+| Staging | ogni apertura | occhiello a 0 s, poi il titolo a pixel, poi il testo, poi il contenuto |
+| Squash & stretch | moduli del titolo, ritratto del team, tag «Sei qui» | scala 0,5 → 1,12 → 1; caduta 0,9 × 1,15 → 1,2 × 0,8 → 1 |
+| Overlapping action | testo a pixel | ogni modulo ruota da 90° a 0°, colonna dopo colonna ogni 30 ms (25 ms per gli anni dell'Archivio) |
+| Anticipation | scelta (team scelto) | 0,96 → 1,04 → 1 |
+| Follow through | barre e pile | ease-out-back; le pile cadono da −40 px |
+| Timing | entrate | dissolvenza e 12 px dal basso in 350 ms; elenchi sfalsati di 60–90 ms |
+| Straight ahead | waffle, sentiero | quadrati a scatti (HOLD), 12 ms e 70 ms |
+| Secondary action | «in corso» nell'Archivio | due pulsazioni a 1,15 |
+
+- **Tavole animate:**
+  - L'edizione A: 485:51367 (8 s) e 488:56531 (7 s);
+  - Archivio rev3: 451:52875 (9 s);
+  - Redazione A: 485:52282 (7 s) e 488:55431 (20 s, con i titoli di coda);
+  - Team A: 486:52998 e 488:56328 (5 s).
+- **Glifi staccati:** per animarli, i glifi dei titoli a pixel in queste tavole sono stati staccati dal componente (`detachInstance`). Se il font a moduli cambia, vanno rifatti.
+- **Scia bordeaux:** nella tavola è il riempimento della riga 2026, quindi qui non scorre. Il movimento è nella tavola degli stati 484:51367.
+- **Nel codice:**
+  - con `prefers-reduced-motion` restano solo dissolvenze da 150 ms;
+  - il titolo vero è un `h1` di testo, la versione a pixel ha `aria-hidden`;
+  - ogni animazione parte una volta sola, quando entra nella vista.
+
+### Organizzazione del file Figma
+- **F6:** le righe sono state riposizionate senza sovrapposizioni. In ordine: L'edizione (y 18200), Redazione (20961), Team (23829), Archivio (25623).
+- **Sezione di sfondo:** 496:53700, «F6 · Varianti pixel (da decidere)».
+- **Design system:** la nuova tavola DS · 12 (496:87349) contiene le regole di motion, data viz e tessere dell'Archivio, con alcuni campioni: pannello pixel, tag «Sei qui», unit chart e tessere.
+- **Deck:** nel deck UX, slide 10, le tessere e i testi sono passati alla rev4. Nel deck DS sono aggiornati la slide 27 e «Cosa è cambiato».
