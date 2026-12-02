@@ -3524,6 +3524,42 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
   text-transform: uppercase;
 }
 
+/* Desktop (da 1200px): la sezione «Il testo» su due colonne uguali, 96px tra loro.
+   Occhiello e titolo in alto su tutta la larghezza; a sinistra la citazione grande
+   (32/40 extra grassetto, barra 6px); a destra firme, sintesi e «Leggi tutto il testo»,
+   che si apre nella stessa colonna (righe di circa 60 caratteri, comode da leggere) */
+@media (min-width: 1200px) {
+  .edizione-sezione-testo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 96px;
+    align-items: start;
+  }
+  .edizione-sezione-testo > .pagina-occhiello,
+  .edizione-sezione-testo > .pagina-titolo {
+    grid-column: 1 / -1;
+  }
+  .edizione-sezione-testo > .edizione-citazione {
+    grid-column: 1;
+    grid-row: 3 / span 3;
+    margin: 8px 0 0;
+    padding-left: 32px;
+    border-left-width: 6px;
+  }
+  .edizione-sezione-testo .edizione-citazione-frase {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .edizione-sezione-testo .edizione-citazione-etichetta {
+    margin-top: 16px;
+  }
+  .edizione-sezione-testo > .edizione-firme,
+  .edizione-sezione-testo > .pagina-intro,
+  .edizione-sezione-testo > .edizione-testo {
+    grid-column: 2;
+  }
+}
+
 /* Sul rosa (e sul bordeaux scuro) i bottoni sono bianchi con testo bordeaux, come in Figma */
 .pagina-sezione-rosa .pagina-bottone-pieno,
 .pagina-sezione-rosa .edizione-testo summary {
@@ -6163,3 +6199,18 @@ html[data-tema="scuro"] .bottone-pieno {
     display: none;
   }
 }
+
+/* RICERCA IN TEMPO REALE: elenco leggibile anche al buio, con selezione distinta dal colore del testo. */
+.ricerca-con-suggerimenti { position: relative; }
+.ricerca-suggerimenti { position: absolute; top: 100%; left: 0; right: 0; z-index: 1060; margin-top: 8px; padding: 8px; background: var(--moi-bianco); color: var(--moi-inchiostro); border: 2px solid var(--moi-bordeaux); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); max-height: min(60vh, 480px); overflow-y: auto; }
+.ricerca-suggerimenti[hidden] { display: none; }
+.ricerca-suggerimenti-stato { margin: 0; padding: 8px; font-size: 14px; }
+.ricerca-suggerimenti ul { list-style: none; margin: 0; padding: 0; }
+.ricerca-suggerimenti [role="option"] { cursor: pointer; min-height: 48px; padding: 12px; border-bottom: 1px solid var(--moi-grigio-chiaro); overflow-wrap: anywhere; }
+.ricerca-suggerimento-titolo { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; }
+.ricerca-suggerimento-tema { display: block; font-size: 14px; line-height: 1.4; margin-top: 4px; }
+.ricerca-suggerimenti [role="option"]:hover, .ricerca-suggerimenti [aria-selected="true"] { color: #561317; background: #fab516; box-shadow: inset 4px 0 #561317; }
+.ricerca-suggerimenti-tutti { display: block; padding: 12px; min-height: 44px; color: var(--moi-bordeaux); font-weight: 700; }
+.ricerca-suggerimenti-tutti:focus-visible { outline: 3px solid var(--moi-bordeaux); outline-offset: -3px; }
+
+.ricerca-suggerimenti [hidden] { display: none; }

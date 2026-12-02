@@ -796,3 +796,7 @@ Riga allineata a sinistra come la griglia delle card, 8px tra le caselle, 48px s
 
 - **Temi passati:** letti dai siti delle edizioni. Dal 2019 al 2023 il sito non dichiara un tema (solo «Matter of Identity»): la riga resta senza tema, nessun testo inventato. Il 2018 si chiamava «NABA Rivista» e lo mostriamo.
 - **Telefono, un solo sito:** `li.archivio-edizione-una` diventa una griglia 1fr | auto: anno a sinistra, «Apri il sito» a destra sulla stessa riga, il tema sotto. La lista è lunga circa la metà. Con due siti (2025) i bottoni restano in colonna.
+
+## 27. Il progetto · sezione «Il testo» su due colonne (2 dicembre 2026)
+
+Da 1200px `section.edizione-sezione-testo` è una griglia 1fr | 1fr con 96px tra le colonne: occhiello e titolo in alto su tutta la larghezza; a sinistra la citazione grande (32/40 extra grassetto, barra chiara 6px, etichetta 16px sotto); a destra firme, sintesi e «Leggi tutto il testo», che si apre nella stessa colonna. Telefono e tablet: tutto in colonna come prima. La frase della citazione è ancora un segnaposto da far scegliere al Team Copy.

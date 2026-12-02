@@ -121,7 +121,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 	 * il testo completo è il contenuto della pagina, scritto in bacheca.
 	 */
 	?>
-	<section class="pagina-sezione pagina-sezione-rosa" id="testo" aria-labelledby="testo-titolo">
+	<section class="pagina-sezione pagina-sezione-rosa edizione-sezione-testo" id="testo" aria-labelledby="testo-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Il testo', 'moi' ); ?></p>
 		<h2 class="pagina-titolo" id="testo-titolo"><?php esc_html_e( 'Perché la fantasia', 'moi' ); ?></h2>
 		<?php // La citazione: una frase breve del testo, con l'etichetta che dice da dove viene ?>
