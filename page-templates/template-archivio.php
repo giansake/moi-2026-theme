@@ -5,8 +5,8 @@
  *
  * COSA FA: la pagina "Archivio" delle edizioni di Matter of Identity, dalle tavole Figma
  * «05 · ARCHIVIO · desktop» e «06 · Archivio delle edizioni» (chiaro e DARK BORDEAUX). Dall'alto:
- *   1. Apertura bordeaux: occhiello, titolo H1 "Archivio" e la legenda delle icone
- *   2. Edizione in corso (riquadro bordeaux): anno, tema, date e "Vai all'edizione" (pagina Il progetto)
+ *   1. Apertura bordeaux: occhiello, titolo H1 "Archivio" e il campo di moduli animato
+ *   2. Edizione in corso (riquadro bianco): anno, tema, date e "Vai all'edizione" (pagina Il progetto)
  *   3. Le edizioni passate, dalla più recente: anno, tema e il link al sito di quell'anno
  *      (il 2025 ha due siti, Milano e Roma)
  *   4. Fascia rosa: "I racconti di quest'anno sono nella pagina Racconti" con il bottone
@@ -65,19 +65,16 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 ?>
 <main class="wrapper template-archivio p-0" id="content" tabindex="-1">
 
-	<?php // 1. APERTURA: titolo a sinistra, legenda delle icone accanto ?>
+	<?php // 1. APERTURA: titolo a sinistra, campo modulare animato accanto ?>
 	<section class="pagina-intestazione archivio-apertura d-flex flex-column flex-md-row align-items-md-center" aria-labelledby="archivio-titolo">
 		<div class="pagina-intestazione-testi">
 			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'Matter of Identity', 'moi' ); ?></p>
 			<h1 class="pagina-intestazione-titolo archivio-titolo" id="archivio-titolo"><?php esc_html_e( 'Archivio', 'moi' ); ?></h1>
 		</div>
-		<?php // La legenda: cosa vogliono dire i segni della pagina ?>
-		<ul class="archivio-legenda list-unstyled mb-0" aria-label="<?php esc_attr_e( 'Legenda', 'moi' ); ?>">
-			<li><span class="archivio-legenda-citta" aria-hidden="true"></span><?php esc_html_e( 'Milano e Roma (solo 2025)', 'moi' ); ?></li>
-			<li><?php echo $icona_esterno; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG del tema ?><?php esc_html_e( 'Sito dell’edizione', 'moi' ); ?></li>
-			<li><?php echo $icona_interno; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG del tema ?><?php esc_html_e( 'Su questo sito', 'moi' ); ?></li>
-			<li><?php echo $icona_corso; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG del tema ?><?php esc_html_e( 'In corso', 'moi' ); ?></li>
-		</ul>
+		<picture class="archivio-illustrazione" aria-hidden="true">
+			<source media="(min-width: 1200px)" srcset="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/intestazione-campo.png' ); ?>" width="480" height="320">
+			<img class="pagina-intestazione-campo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/intestazione-campo-mobile.png' ); ?>" alt="" width="480" height="320">
+		</picture>
 	</section>
 
 	<?php // 2 e 3. LE EDIZIONI: un elenco, la prima è quella in corso ?>
@@ -136,7 +133,7 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 										<?php echo $icona_esterno; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG del tema ?>
 									<?php else : ?>
 										<?php // Indirizzo non ancora scritto: niente link e niente freccia ?>
-										<span class="archivio-sito-nome"><?php echo esc_html( $sito['citta'] ? $sito['citta'] : __( 'Sito da inserire', 'moi' ) ); ?></span>
+										<span class="archivio-sito-nome"><?php echo esc_html( $sito['citta'] ? $sito['citta'] : __( 'Sito non disponibile', 'moi' ) ); ?></span>
 									<?php endif; ?>
 								<?php if ( $sito['url'] ) : ?>
 									</a>
@@ -155,7 +152,7 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 	<?php // 4. FASCIA ROSA: i racconti di quest'anno ?>
 	<section class="pagina-sezione pagina-sezione-rosa archivio-racconti" aria-label="<?php esc_attr_e( 'Racconti', 'moi' ); ?>">
 		<div class="d-flex flex-column flex-md-row align-items-md-center archivio-racconti-riga">
-			<p class="archivio-racconti-testo mb-0"><?php esc_html_e( 'I racconti di quest’anno sono nella pagina Racconti.', 'moi' ); ?></p>
+			<p class="archivio-racconti-testo mb-0"><?php esc_html_e( 'Ogni edizione apre nuove domande. Torna ai workshop di quest’anno e segui le esperienze di MOI 2026.', 'moi' ); ?></p>
 			<a class="archivio-racconti-bottone" href="<?php echo esc_url( $archivio_workshop ); ?>"><?php esc_html_e( 'Leggi i racconti', 'moi' ); ?></a>
 		</div>
 	</section>

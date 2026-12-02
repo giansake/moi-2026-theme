@@ -270,46 +270,6 @@ $testi_apertura = array(
 	<?php endif; ?>
 
 
-	<?php
-	/*
-	 * GIORNO PER GIORNO (in fondo: è contesto, le card non sono link) (Figma «Pagina · Home», sezione Giorno per giorno): cinque card,
-	 * una per giorno, con nome, data e il pattern di moduli del giorno (giorno-1.svg ... giorno-5.svg).
-	 * Telefono e tablet: le card scorrono in orizzontale con il dito.
-	 * Desktop (da 1200px): le cinque card stanno affiancate.
-	 * Non sono link: non c'è ancora un elenco dei racconti per giorno,
-	 * e cinque link uguali verso lo stesso archivio sarebbero una promessa falsa.
-	 */
-	$giorni = array(
-		__( 'Lunedì', 'moi' )    => __( '30 nov', 'moi' ),
-		__( 'Martedì', 'moi' )   => __( '1 dic', 'moi' ),
-		__( 'Mercoledì', 'moi' ) => __( '2 dic', 'moi' ),
-		__( 'Giovedì', 'moi' )   => __( '3 dic', 'moi' ),
-		__( 'Venerdì', 'moi' )   => __( '4 dic', 'moi' ),
-	);
-	?>
-	<section class="home-sezione home-giorni" aria-labelledby="home-giorni-titolo">
-		<h2 class="visually-hidden" id="home-giorni-titolo"><?php esc_html_e( 'Cinque giorni di workshop', 'moi' ); ?></h2>
-
-		<ul class="home-giorni-lista list-unstyled d-flex">
-			<?php $numero = 0; ?>
-			<?php foreach ( $giorni as $giorno => $data ) : ?>
-				<?php ++$numero; ?>
-				<li class="home-giorni-voce flex-shrink-0">
-					<div class="card-giorno d-block position-relative overflow-hidden">
-
-						<?php // Il pattern del giorno: giorno-1.svg ... giorno-5.svg, solo decorazione ?>
-						<img class="card-giorno-pattern position-absolute bottom-0 start-0"
-							src="<?php echo esc_url( $cartella_img . '/giorno-' . $numero . '.svg' ); ?>"
-							alt="" width="248" height="288" loading="lazy">
-
-						<h3 class="card-giorno-nome d-block position-relative m-0"><?php echo esc_html( $giorno ); ?></h3>
-						<p class="card-giorno-data d-block position-relative mb-0"><?php echo esc_html( $data ); ?></p>
-
-					</div>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-	</section>
 
 
 	<?php

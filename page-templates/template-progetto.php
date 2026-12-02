@@ -10,7 +10,7 @@
  *   2. Indice della pagina: link alle sezioni
  *   3. Il tema in breve (bianco): tre idee in tre riquadri verde acqua
  *   4. Il testo dell'edizione (rosa): titolo, citazione con etichetta, firme, riassunto e
- *      "Leggi tutto il testo", che apre il testo completo della pagina (the_content) senza JavaScript (<details>)
+ *      "Approfondisci il tema", che apre il testo completo della pagina (the_content) senza JavaScript (<details>)
  *   5. Dieci temi (bianco): card bianche, ogni tema porta alla sua pagina
  *   6. Leggi i racconti (rosa): due bottoni, archivio dei workshop e pagina Archivio
  * Tema scuro (Figma DARK BORDEAUX): tutte le sezioni bordeaux, idee verde acqua e card dei temi bianche.
@@ -25,9 +25,9 @@ $cartella_img = get_stylesheet_directory_uri() . '/img';
 
 // Le tre idee del tema in breve: titolo e frase
 $idee = array(
-	array( __( 'Percezione', 'moi' ), __( 'Guardare non è registrare: quando vediamo, completiamo sempre quello che manca.', 'moi' ) ),
-	array( __( 'Come se', 'moi' ), __( 'La fantasia ci fa agire come se una cosa fosse vera: prove del mondo senza conseguenze.', 'moi' ) ),
-	array( __( 'Dispositivo', 'moi' ), __( 'Nei workshop la fantasia diventa uno strumento di progetto: genera forme, storie, oggetti.', 'moi' ) ),
+	array( __( 'Percezione', 'moi' ), __( 'Da ciò che vediamo a come lo viviamo: la percezione è il punto di partenza per incontrare i diversi linguaggi artistici.', 'moi' ) ),
+	array( __( 'Come se', 'moi' ), __( 'A teatro sappiamo che la scena è finzione. Eppure entriamo nella storia: è l’esperienza del «come se».', 'moi' ) ),
+	array( __( 'Dalla fantasia al progetto', 'moi' ), __( 'Dal design al cinema, dalle nuove tecnologie alle pratiche sperimentali: la fantasia apre possibilità da esplorare insieme.', 'moi' ) ),
 );
 
 // I 10 temi, nell'ordine ufficiale (lo stesso della tendina Temi nell'header).
@@ -68,7 +68,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 		<div class="pagina-intestazione-testi">
 			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'Matter of Identity · edizione 2026', 'moi' ); ?></p>
 			<h1 class="pagina-intestazione-titolo" id="progetto-titolo"><?php esc_html_e( 'Fantasia', 'moi' ); ?></h1>
-			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Che cosa succede quando immaginiamo? Per cinque giorni ottanta workshop provano a rispondere progettando il «come se».', 'moi' ); ?></p>
+			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Che cos’è la fantasia? Quanto conta in ciò che creiamo? MOI 2026 parte da queste domande e le porta nei workshop, tra linguaggi artistici, esperienze e possibilità da esplorare.', 'moi' ); ?></p>
 			<ul class="edizione-etichette list-unstyled d-flex flex-wrap mb-0">
 				<?php foreach ( $etichette as $etichetta ) : ?>
 					<li><?php echo esc_html( $etichetta ); ?></li>
@@ -88,7 +88,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 	<nav class="pagina-indice" aria-label="<?php esc_attr_e( 'In questa pagina', 'moi' ); ?>">
 		<ul class="pagina-indice-voci list-unstyled d-flex flex-wrap mb-0">
 			<li><a href="#tema"><?php esc_html_e( 'Il tema', 'moi' ); ?></a></li>
-			<li><a href="#testo"><?php esc_html_e( 'Il testo', 'moi' ); ?></a></li>
+			<li><a href="#testo"><?php esc_html_e( 'Da dove partiamo', 'moi' ); ?></a></li>
 			<li><a href="#temi"><?php esc_html_e( 'Dieci temi', 'moi' ); ?></a></li>
 			<li><a href="#racconti"><?php esc_html_e( 'Racconti', 'moi' ); ?></a></li>
 		</ul>
@@ -97,15 +97,15 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 	<?php // 3. IL TEMA IN BREVE: tre riquadri verde acqua (uno sotto l'altro, da desktop tre colonne) ?>
 	<section class="pagina-sezione" id="tema" aria-labelledby="tema-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Il tema in breve', 'moi' ); ?></p>
-		<h2 class="pagina-titolo" id="tema-titolo"><?php esc_html_e( 'Tre idee per entrare nella fantasia', 'moi' ); ?></h2>
-		<p class="pagina-intro"><?php esc_html_e( 'Il testo dell’edizione parte dalla filosofia della percezione. Qui lo riassumiamo in tre idee; sotto trovi il testo completo.', 'moi' ); ?></p>
+		<h2 class="pagina-titolo" id="tema-titolo"><?php esc_html_e( 'Entrare nel «come se»', 'moi' ); ?></h2>
+		<p class="pagina-intro"><?php esc_html_e( 'Una scena, un personaggio, un mondo che prende forma. Sappiamo che è finzione, ma possiamo farne esperienza. Il tema di questa edizione nasce da qui: dal rapporto tra ciò che percepiamo e ciò che immaginiamo.', 'moi' ); ?></p>
 
 		<ol class="row row-cols-1 row-cols-xl-3 g-3 g-xl-4 list-unstyled mb-0">
 			<?php foreach ( $idee as $numero => $idea ) : ?>
 				<li class="col">
 					<div class="edizione-idea h-100">
-						<?php // Il numero grande sopra il titolo: decorazione (l'elenco numerato lo dice già) ?>
-						<p class="edizione-idea-numero" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $numero + 1 ) ); ?></p>
+						<?php // Il campo astratto richiama percezione, possibilità e connessione; il titolo ne esplicita il significato. ?>
+						<img class="pagina-modulo" src="<?php echo esc_url( $cartella_img . '/team-modulo-' . array( 'video', 'motion', 'web' )[ $numero ] . '.svg' ); ?>" alt="" width="96" height="96">
 						<h3 class="edizione-idea-titolo"><?php echo esc_html( $idea[0] ); ?></h3>
 						<p class="edizione-idea-testo mb-0"><?php echo esc_html( $idea[1] ); ?></p>
 					</div>
@@ -116,23 +116,23 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 
 	<?php
 	/*
-	 * 4. IL TESTO DELL'EDIZIONE: firme, riassunto e "Leggi tutto il testo".
+	 * 4. IL TESTO DELL'EDIZIONE: firme, riassunto e "Approfondisci il tema".
 	 * <details> apre e chiude il testo completo da solo, anche senza JavaScript;
 	 * il testo completo è il contenuto della pagina, scritto in bacheca.
 	 */
 	?>
 	<section class="pagina-sezione pagina-sezione-rosa edizione-sezione-testo" id="testo" aria-labelledby="testo-titolo">
-		<p class="pagina-occhiello"><?php esc_html_e( 'Il testo', 'moi' ); ?></p>
-		<h2 class="pagina-titolo" id="testo-titolo"><?php esc_html_e( 'Perché la fantasia', 'moi' ); ?></h2>
+		<p class="pagina-occhiello"><?php esc_html_e( 'Da dove partiamo', 'moi' ); ?></p>
+		<h2 class="pagina-titolo" id="testo-titolo"><?php esc_html_e( 'La fantasia, a partire dall’esperienza', 'moi' ); ?></h2>
 		<?php // La citazione: una frase breve del testo, con l'etichetta che dice da dove viene ?>
 		<figure class="edizione-citazione">
 			<blockquote class="edizione-citazione-frase mb-0">
-				<p class="mb-0"><?php esc_html_e( '«La fantasia ci fa agire come se una cosa fosse vera.»', 'moi' ); ?></p>
+				<p class="mb-0"><?php esc_html_e( '«tutto possiede il carattere del come-se.»', 'moi' ); ?></p>
 			</blockquote>
-			<figcaption class="edizione-citazione-etichetta"><?php esc_html_e( 'Dal testo dell’edizione', 'moi' ); ?></figcaption>
+			<figcaption class="edizione-citazione-etichetta"><?php esc_html_e( 'Dal documento Matter of Identity – Fantasy', 'moi' ); ?></figcaption>
 		</figure>
-		<p class="edizione-firme"><?php esc_html_e( 'Guido Tattoni, Dean · Simone Domenico Liscio, Short Programs Course Leader', 'moi' ); ?></p>
-		<p class="pagina-intro"><?php esc_html_e( 'Il testo parte dalle lezioni di Husserl sulla percezione e arriva alla fantasia come capacità di immaginare il possibile.', 'moi' ); ?></p>
+		<p class="edizione-firme"><?php esc_html_e( 'Testo di riferimento: Guido Tattoni, Dean · Simone Domenico Liscio, Short Programs Course Leader', 'moi' ); ?></p>
+		<p class="pagina-intro"><?php esc_html_e( 'Nel documento dell’edizione, Guido Tattoni e Simone Domenico Liscio ripartono dalla fenomenologia e dalle lezioni di Edmund Husserl sulla fantasia. Il teatro offre un esempio: chi guarda sa che l’azione non è reale, ma accede comunque a un’esperienza diversa.', 'moi' ); ?></p>
 
 		<?php
 		while ( have_posts() ) :
@@ -140,7 +140,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 			if ( get_the_content() ) :
 				?>
 				<details class="edizione-testo">
-					<summary class="pagina-bottone"><?php esc_html_e( 'Leggi tutto il testo', 'moi' ); ?></summary>
+					<summary class="pagina-bottone"><?php esc_html_e( 'Approfondisci il tema', 'moi' ); ?></summary>
 					<div class="pagina-contenuto"><?php the_content(); ?></div>
 				</details>
 				<?php
@@ -157,8 +157,8 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 	?>
 	<section class="pagina-sezione pagina-sezione-sabbia" id="temi" aria-labelledby="temi-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Dieci temi', 'moi' ); ?></p>
-		<h2 class="pagina-titolo" id="temi-titolo"><?php esc_html_e( 'Ogni workshop sta in un tema', 'moi' ); ?></h2>
-		<p class="pagina-intro"><?php esc_html_e( 'Tocca un tema per vedere i suoi racconti.', 'moi' ); ?></p>
+		<h2 class="pagina-titolo" id="temi-titolo"><?php esc_html_e( 'Dieci temi, nuove prospettive', 'moi' ); ?></h2>
+		<p class="pagina-intro"><?php esc_html_e( 'Ogni tema apre un percorso tra i workshop. Esplora i racconti e scopri come una stessa domanda prende forme diverse.', 'moi' ); ?></p>
 
 		<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-5 g-2 g-md-3 list-unstyled mb-0">
 			<?php $numero = 0; ?>
@@ -190,8 +190,8 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 
 	<?php // 6. LEGGI I RACCONTI: fondo bianco (il rosa resta solo a «Il testo»), bottone pieno e bottone con bordo ?>
 	<section class="pagina-sezione" id="racconti" aria-labelledby="racconti-titolo">
-		<p class="pagina-occhiello"><?php esc_html_e( 'Ottanta workshop, ottanta racconti', 'moi' ); ?></p>
-		<h2 class="pagina-titolo" id="racconti-titolo"><?php esc_html_e( 'La fantasia, raccontata giorno per giorno', 'moi' ); ?></h2>
+		<p class="pagina-occhiello"><?php esc_html_e( 'Dalle domande ai workshop', 'moi' ); ?></p>
+		<h2 class="pagina-titolo" id="racconti-titolo"><?php esc_html_e( 'La fantasia prende forma nei racconti', 'moi' ); ?></h2>
 		<div class="edizione-bottoni d-flex flex-column flex-md-row">
 			<a class="pagina-bottone pagina-bottone-pieno" href="<?php echo esc_url( $archivio_workshop ); ?>"><?php esc_html_e( 'Leggi i racconti', 'moi' ); ?></a>
 			<?php if ( $pagina_archivio ) : ?>

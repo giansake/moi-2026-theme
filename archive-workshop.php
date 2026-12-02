@@ -219,16 +219,16 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 		// Il sommario del tema: la descrizione scritta in bacheca (Workshop > Temi); se manca, la proposta F7
 		// (da far approvare al Team Copy, docs/design-system.md sezione 19)
 		$sommari = array(
-			__( 'Fantasia e astrazione: si progetta come se un altro mondo fosse vero.', 'moi' ),
-			__( 'Chi siamo e come appariamo: suoni, immagini e racconti di sé.', 'moi' ),
-			__( 'Tessuti, inchiostri e oggetti: la materia si trasforma con le mani.', 'moi' ),
-			__( 'Pixel, colore, lettere e cinema: come nasce e che cosa fa un’immagine.', 'moi' ),
-			__( 'Editoria, teatro e marchi: si inventano storie e modi per raccontarle.', 'moi' ),
-			__( 'Performance, suono e spazio: il corpo diventa uno strumento di progetto.', 'moi' ),
-			__( 'Animali, piante e biomateriali: si immagina la natura che verrà.', 'moi' ),
-			__( 'Macchine, dati e intelligenza: la fantasia umana guida la tecnologia.', 'moi' ),
-			__( 'Negozi, marchi e progetti che sembrano impossibili, finché non si fanno.', 'moi' ),
-			__( 'Archivi, critica e confini: si guarda da un altro punto per cambiare idea.', 'moi' ),
+			__( 'Un foglio, una forma, un mondo da immaginare. Qui la fantasia incontra il progetto e mette alla prova ciò che potrebbe esistere.', 'moi' ),
+			__( 'Chi siamo quando ci raccontiamo? Tra corpi, suoni e immagini, i workshop esplorano i modi in cui l’identità prende forma e cambia.', 'moi' ),
+			__( 'Tessuti da riusare, inchiostri da preparare, oggetti da ripensare. La trasformazione comincia dalle mani e passa attraverso la materia.', 'moi' ),
+			__( 'Che cosa può fare un’immagine? Lettere, colori, pixel e cinema diventano occasioni per osservare, sperimentare e cambiare lo sguardo.', 'moi' ),
+			__( 'Una storia può abitare un libro, una scena o un marchio. Qui si esplorano le forme del racconto e i modi per condividerlo.', 'moi' ),
+			__( 'Un gesto cambia lo spazio. Un suono cambia il modo di abitarlo. I workshop mettono in relazione corpi, ascolto e luoghi.', 'moi' ),
+			__( 'Animali, piante, organismi e materiali: guardare la natura significa anche ripensare il nostro posto al suo interno.', 'moi' ),
+			__( 'Dati, macchine e intelligenza artificiale entrano nel processo creativo. Quali possibilità aprono? E quali scelte restano nelle nostre mani?', 'moi' ),
+			__( 'Si parte da un’idea ancora da mettere alla prova. Marchi, oggetti e spazi diventano occasioni per dare forma a possibilità inattese.', 'moi' ),
+			__( 'Un archivio da rileggere, un confine da interrogare, un’immagine da discutere. Cambiare prospettiva comincia dal punto in cui scegliamo di guardare.', 'moi' ),
 		);
 		$sommario = trim( wp_strip_all_tags( term_description( $tema_pagina ) ) );
 		$sommario = $sommario ? $sommario : $sommari[ $numero_tema - 1 ];
@@ -278,7 +278,7 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 				<p class="fascia-sommario"><?php echo esc_html( $sommario ); ?></p>
 				<?php $pagina_progetto = moi_pagina( 'il-progetto' ); ?>
 				<?php if ( $pagina_progetto ) : ?>
-					<a class="bottone-chiaro" href="<?php echo esc_url( $pagina_progetto . '#senso' ); ?>"><?php esc_html_e( 'Il tema in breve', 'moi' ); ?></a>
+					<a class="bottone-chiaro" href="<?php echo esc_url( $pagina_progetto . '#tema' ); ?>"><?php esc_html_e( 'Scopri il tema dell’edizione', 'moi' ); ?></a>
 				<?php endif; ?>
 			</div>
 			<?php // Il campo: il simbolo del tema ripetuto, uno su cinque "premuto" (fondo giallo), alcuni più leggeri ?>
@@ -364,9 +364,9 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 		</section>
 
 		<?php // 3. GLI ALTRI 9 TEMI (fascia sole): una tessera per tema, con simbolo, nome e freccia ?>
-		<nav class="fascia fascia-sole" aria-labelledby="altri-temi-titolo">
-			<h2 class="fascia-titolo" id="altri-temi-titolo"><?php esc_html_e( 'Gli altri 9 temi', 'moi' ); ?></h2>
-			<p class="fascia-intro"><?php esc_html_e( 'Ogni tema raccoglie i workshop che guardano l’identità dallo stesso punto.', 'moi' ); ?></p>
+		<nav class="fascia temi-esplora-sabbia" aria-labelledby="altri-temi-titolo">
+			<h2 class="fascia-titolo" id="altri-temi-titolo"><?php esc_html_e( 'Esplora gli altri temi', 'moi' ); ?></h2>
+			<p class="fascia-intro"><?php esc_html_e( 'Altri nove percorsi, altre prospettive. Scegli un tema e continua tra le esperienze dei workshop.', 'moi' ); ?></p>
 			<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-2 list-unstyled mb-0">
 				<?php foreach ( $ordine_temi as $indice => $slug ) : ?>
 					<?php

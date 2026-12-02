@@ -840,7 +840,7 @@ La sezione Contatti diceva «scrivici sui canali social» ma non li mostrava, e 
 
 ## Revisione del 2 dicembre 2026 · illustrazioni e navigazione
 
-Archivio: la legenda iniziale è sostituita dal campo modulare delle altre aperture, con la stessa animazione e gli stessi controlli per fermare il movimento. Le annate entrano in 900 ms, distanziate di 110 ms; i contenuti interni in 750 ms con un ulteriore ritardo di 80 ms. La riga 2026 è bianca a riposo e si colora di corallo al passaggio del mouse o al focus, come le altre annate. Il focus dei link è bordeaux profondo sulla riga attiva.
+Archivio: la legenda iniziale è sostituita dal campo modulare delle altre aperture, con la stessa animazione e gli stessi controlli per fermare il movimento. Le annate entrano in 900 ms, distanziate di 110 ms; i contenuti interni in 750 ms con un ulteriore ritardo di 80 ms. La riga 2026 resta bianca; le altre annate si colorano di corallo al passaggio del mouse o al focus. Il focus dei link è bordeaux profondo sulla riga attiva.
 
 Redazione: rimosso l’indice interno. Il progetto e Come lavoriamo: i tre numeri decorativi sono sostituiti da campi quadrati composti con i moduli dell’identità. Le etichette testuali restano presenti e le immagini sono decorative (`alt=""`). I cinque giorni informativi sono rimossi dalla home, raggiunta dalla voce Temi; il resto della home è invariato.
 
@@ -848,12 +848,12 @@ Redazione: rimosso l’indice interno. Il progetto e Come lavoriamo: i tre numer
 
 | Team | Composizione | Relazione con il lavoro |
 |---|---|---|
-| Copy | Sequenza orizzontale di tre moduli diversi | Collegare parole e passaggi del racconto |
-| Social | Centro e quattro punti periferici | Diffusione e scambio |
-| Media | Quattro cornici attorno a un centro | Selezione e inquadratura |
-| Motion | Ripetizione lungo una diagonale | Ritmo e trasformazione |
-| Web | Moduli connessi su due assi | Relazioni tra contenuti |
-| Supervisori | Quattro gruppi verso un centro comune | Coordinamento dei contributi |
+| Copy | Alternanza di moduli in una griglia piena 3 × 3 | Collegare parole e passaggi del racconto |
+| Social | Centro e moduli periferici in una griglia piena 3 × 3 | Diffusione e scambio |
+| Media | Cornici laterali e asse centrale | Selezione e inquadratura |
+| Motion | Variazione diagonale in un campo di moduli | Ritmo e trasformazione |
+| Web | Due bande collegate da un asse orizzontale | Relazioni tra contenuti |
+| Supervisori | Campo di moduli con un centro comune | Coordinamento dei contributi |
 
 Sorgenti: `img/team-modulo-*.svg`, ottenuti componendo i moduli esistenti, senza simboli letterali di strumenti. Dimensioni: 112 px sulle card desktop, 88 px su mobile; 96 px nelle sezioni di testo.
 
@@ -878,3 +878,5 @@ La palette scura corrente include la modifica concorrente al corallo registrata 
 - **Pannello filtri, tema scuro:** arancio bruciato #8a3a12 (nel chiaro è il grigio neutro su bianco): si stacca dal bordeaux senza prevalere, testo chiaro 7.2:1.
 - **Archivio:** il pannello bianco è largo al massimo 1200px e ogni riga lo occupa tutto, così il blocco corallo arriva ai bordi del bianco. L'edizione in corso non ha il blocco.
 - **Animazioni:** due sole curve, come la splash. `--moi-curva` (ease-in-out) per tutti i passaggi di stato (hover, premuto, menu); `--moi-curva-rimbalzo` (il «pop» easeOutBack dei moduli della splash) per le entrate: righe dell'Archivio, moduli dei temi e dei team, campo dell'intestazione. Tutte le transizioni senza curva ora usano `--moi-curva`. Con «riduci movimento» o «Ferma movimento» nulla si muove.
+
+Aggiornamento finale: conservate e ricontrollate le modifiche concorrenti del commit f77c928 (campi pieni 3 × 3, rimozione della sezione IA, riga 2026 bianca anche al passaggio, curve del movimento).

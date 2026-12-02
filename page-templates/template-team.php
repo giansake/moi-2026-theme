@@ -9,18 +9,18 @@
  *
  * LA PAGINA (prototipo F7, Figma 03b «Team Web · Mobile · Light»), dall'alto:
  *   1. Apertura (bordeaux): "Redazione · Team Web", il nome in grande (H1), una frase, campo di moduli
- *   2. Il lavoro del team (bianco): link alla Redazione; Team Web tre riquadri con un link,
+ *   2. Come prende forma il racconto (bianco): link alla Redazione; Team Web tre riquadri con un link,
  *      gli altri team cosa realizzano, il video del ledwall (Motion) e il mosaico dei lavori
  *   3. Persone, strumenti, cura (fascia sole): docente, persone, una frase, strumenti
- *   4. In parole nostre (fascia rosa): il testo della pagina scritto dal team
- *   5. Continua in redazione (bianco): bottone "Tutti i team"
+ *   4. Il lavoro, da vicino (fascia rosa): il testo della pagina scritto dal team
+ *   5. Incontra gli altri team (bianco): bottone "Tutti i team"
  * Il team Video in F7 si chiama Media: la pagina resta team-video, cambia solo il nome mostrato.
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
  *
  * COSA SCRIVE IL TEAM IN BACHECA (Pagine > Redazione > Team ...), senza toccare il codice
  * e senza nuovi plugin o campi:
- * - IL TESTO della pagina = "In parole nostre": paragrafi e titoli H3;
- * - LA PRIMA GALLERIA del testo (blocco Galleria) = il mosaico in "Il lavoro del team": la prima
+ * - IL TESTO della pagina = "Il lavoro, da vicino": paragrafi e titoli H3;
+ * - LA PRIMA GALLERIA del testo (blocco Galleria) = il mosaico in "Come prende forma il racconto": la prima
  *   immagine è quella grande, le due dopo quelle piccole, le altre vanno in una fila sotto.
  *   Alt e didascalia di ogni immagine (nella didascalia anche il credito: "Foto: Nome Cognome").
  *   Nel testo la galleria non si ripete. Finché manca, il mosaico non si vede;
@@ -59,7 +59,7 @@ $cartella_img = get_stylesheet_directory_uri() . '/img';
 $team = array(
 	'copy'        => array(
 		'nome'      => __( 'Team Copy', 'moi' ),
-		'missione'  => __( 'I testi e le interviste.', 'moi' ),
+		'missione'  => __( 'Ascoltare i workshop, trovare le parole per raccontarli.', 'moi' ),
 		'strumenti' => __( 'Registratore, taccuino, Google Docs, WordPress', 'moi' ),
 		'uscite'    => __( 'Racconti · Interviste · Revisione dei testi', 'moi' ),
 		'docente'   => 'Sassone',
@@ -72,7 +72,7 @@ $team = array(
 	),
 	'social'      => array(
 		'nome'      => __( 'Team Social', 'moi' ),
-		'missione'  => __( 'Portiamo i racconti sui social.', 'moi' ),
+		'missione'  => __( 'Le esperienze dei workshop, anche fuori dall’aula.', 'moi' ),
 		'strumenti' => __( 'Telefono, app di montaggio, Figma, Instagram, TikTok', 'moi' ),
 		'uscite'    => __( 'Storie · Caroselli · Video verticali', 'moi' ),
 		'docente'   => 'Senelli',
@@ -84,7 +84,7 @@ $team = array(
 	),
 	'video'       => array(
 		'nome'      => __( 'Team Media', 'moi' ),
-		'missione'  => __( 'Riprese e montaggio dei workshop.', 'moi' ),
+		'missione'  => __( 'Seguire i gesti, raccogliere le voci, raccontare per immagini.', 'moi' ),
 		'strumenti' => __( 'Camere leggere, microfoni, software di montaggio', 'moi' ),
 		'uscite'    => __( 'Video · Interviste · Montaggio', 'moi' ),
 		'docente'   => 'Marco Cassini',
@@ -96,7 +96,7 @@ $team = array(
 	),
 	'motion'      => array(
 		'nome'      => __( 'Team Motion', 'moi' ),
-		'missione'  => __( 'Animazioni e ledwall.', 'moi' ),
+		'missione'  => __( 'L’identità di MOI prende movimento.', 'moi' ),
 		'strumenti' => __( 'Illustrator, After Effects', 'moi' ),
 		'uscite'    => __( 'Animazioni · Ledwall · Composizioni in movimento', 'moi' ),
 		'docente'   => 'Samantha Sanfelice',
@@ -140,23 +140,23 @@ $team = array(
 	),
 	'web'         => array(
 		'nome'      => __( 'Team Web', 'moi' ),
-		'missione'  => __( 'Progettiamo e sviluppiamo il sito che stai esplorando.', 'moi' ),
+		'missione'  => __( 'Uno spazio per ritrovare le storie, le immagini e le persone di MOI.', 'moi' ),
 		'strumenti' => __( 'WordPress · Figma · Bootstrap · GitHub · Polylang · VS Code', 'moi' ),
 		'uscite'    => __( 'Il sito · Il design system · I template delle pagine', 'moi' ),
 		'docente'   => 'Giammarco Gaudenzi',
 		'cura'      => __( 'Progettiamo il sito in WordPress, curiamo il design system e l’accessibilità e pubblichiamo i racconti degli altri team.', 'moi' ),
 		'persone'   => array( 'Esmeralda Balliu', 'Nicolò Carimati', 'Alaa Eddine Chkih', 'Giorgia De Salvo', 'Loveth Redaelli', 'Giada Trezzi' ),
 		'link'      => array(
-			array( __( 'Il progetto', 'moi' ), __( 'Un percorso tra giorni, temi e workshop.', 'moi' ), __( 'Esplora l’edizione', 'moi' ), moi_pagina( 'il-progetto' ) ),
-			array( __( 'La redazione', 'moi' ), __( 'Le persone e i contributi dietro MOI.', 'moi' ), __( 'Incontra i team', 'moi' ), moi_pagina( 'redazione' ) ),
-			array( __( 'I racconti', 'moi' ), __( 'Tutti i workshop dell’edizione da ritrovare.', 'moi' ), __( 'Apri l’archivio', 'moi' ), get_post_type_archive_link( 'workshop' ) ),
+			array( __( 'Il progetto', 'moi' ), __( 'Le domande sulla fantasia da cui nasce questa edizione.', 'moi' ), __( 'Esplora l’edizione', 'moi' ), moi_pagina( 'il-progetto' ) ),
+			array( __( 'La redazione', 'moi' ), __( 'Chi raccoglie e racconta le esperienze dei workshop.', 'moi' ), __( 'Incontra i team', 'moi' ), moi_pagina( 'redazione' ) ),
+			array( __( 'I racconti', 'moi' ), __( 'Voci, gesti e progetti dai workshop di MOI 2026.', 'moi' ), __( 'Apri l’archivio', 'moi' ), get_post_type_archive_link( 'workshop' ) ),
 		),
 		'moduli'    => array( 'tema-03', 'tema-09', 'tema-06' ),
 		'lavori'    => array(),
 	),
 	'supervisori' => array(
 		'nome'      => __( 'Team Supervisori', 'moi' ),
-		'missione'  => __( 'Coordiniamo il lavoro dei team.', 'moi' ),
+		'missione'  => __( 'Tenere insieme i contributi, accompagnare il racconto.', 'moi' ),
 		'strumenti' => __( 'Riunioni, revisioni, una lista di controllo', 'moi' ),
 		'uscite'    => __( 'Coordinamento · Revisione · Pubblicazione', 'moi' ),
 		'docente'   => '',
@@ -299,7 +299,7 @@ $nome_breve = preg_replace( '/^Team\s+/u', '', $gruppo ? $gruppo['nome'] : get_t
 			</p>
 
 			<?php if ( $gruppo['link'] ) : ?>
-				<h2 class="fascia-titolo" id="lavoro-titolo"><?php esc_html_e( 'Il nostro lavoro, già tra le tue mani.', 'moi' ); ?></h2>
+				<h2 class="fascia-titolo" id="lavoro-titolo"><?php esc_html_e( 'Il racconto continua, pagina dopo pagina.', 'moi' ); ?></h2>
 				<ol class="row row-cols-1 row-cols-md-3 g-3 list-unstyled mb-0">
 					<?php foreach ( $gruppo['link'] as $numero => $voce ) : ?>
 						<li class="col">
@@ -313,12 +313,12 @@ $nome_breve = preg_replace( '/^Team\s+/u', '', $gruppo ? $gruppo['nome'] : get_t
 					<?php endforeach; ?>
 				</ol>
 			<?php else : ?>
-				<h2 class="fascia-titolo" id="lavoro-titolo"><?php esc_html_e( 'Il lavoro del team', 'moi' ); ?></h2>
+				<h2 class="fascia-titolo" id="lavoro-titolo"><?php esc_html_e( 'Come prende forma il racconto', 'moi' ); ?></h2>
 				<p class="fascia-occhiello"><?php echo esc_html( $gruppo['uscite'] ); ?></p>
 				<p class="fascia-intro">
 					<?php
 					/* translators: %s: nome del team, per esempio Team Copy */
-					echo esc_html( sprintf( __( 'Il racconto dei workshop prende forma attraverso il lavoro del %s.', 'moi' ), $nome_team ) );
+					echo esc_html( sprintf( __( 'Testi, immagini e progetti: scopri il contributo del %s alla settimana di MOI.', 'moi' ), $nome_team ) );
 					?>
 				</p>
 			<?php endif; ?>
@@ -455,7 +455,7 @@ $nome_breve = preg_replace( '/^Team\s+/u', '', $gruppo ? $gruppo['nome'] : get_t
 		$con_foto = has_post_thumbnail();
 		?>
 		<section class="fascia fascia-sole" aria-labelledby="persone-titolo">
-			<h2 class="fascia-titolo" id="persone-titolo"><?php esc_html_e( 'Persone, strumenti, cura.', 'moi' ); ?></h2>
+			<h2 class="fascia-titolo" id="persone-titolo"><?php esc_html_e( 'Le persone e il loro lavoro', 'moi' ); ?></h2>
 			<div class="row g-4">
 				<div class="<?php echo $con_foto ? 'col-lg-5' : 'col-lg-8'; ?>">
 					<p class="fascia-occhiello">
@@ -551,13 +551,13 @@ $nome_breve = preg_replace( '/^Team\s+/u', '', $gruppo ? $gruppo['nome'] : get_t
 		$galleria_saltata = false;
 		?>
 		<section class="fascia fascia-rosa" aria-labelledby="parole-titolo">
-			<h2 class="fascia-titolo" id="parole-titolo"><?php esc_html_e( 'In parole nostre', 'moi' ); ?></h2>
+			<h2 class="fascia-titolo" id="parole-titolo"><?php esc_html_e( 'Il lavoro, da vicino', 'moi' ); ?></h2>
 			<?php if ( $testo_pagina ) : ?>
 				<div class="pagina-contenuto team-contenuto">
 					<?php the_content(); ?>
 				</div>
 			<?php else : ?>
-				<p class="fascia-intro mb-0"><?php esc_html_e( 'Il racconto del team prenderà forma qui, con immagini, appunti e materiali della settimana.', 'moi' ); ?></p>
+				<p class="fascia-intro mb-0"><?php esc_html_e( 'Le esperienze dei workshop si ritrovano nei racconti, nelle immagini e nei materiali raccolti dalla redazione.', 'moi' ); ?></p>
 			<?php endif; ?>
 		</section>
 		<?php remove_filter( 'render_block', $nascondi_blocchi, 10 ); ?>
@@ -565,7 +565,7 @@ $nome_breve = preg_replace( '/^Team\s+/u', '', $gruppo ? $gruppo['nome'] : get_t
 
 	<?php // 5. CONTINUA IN REDAZIONE (bianco): il bottone per tornare a tutti i team ?>
 	<section class="fascia" aria-labelledby="continua-titolo">
-		<h2 class="fascia-titolo" id="continua-titolo"><?php esc_html_e( 'Continua in redazione', 'moi' ); ?></h2>
+		<h2 class="fascia-titolo" id="continua-titolo"><?php esc_html_e( 'Incontra gli altri team', 'moi' ); ?></h2>
 		<a class="bottone-pieno" href="<?php echo esc_url( $link_redazione . '#team' ); ?>"><?php esc_html_e( 'Tutti i team', 'moi' ); ?></a>
 	</section>
 

@@ -463,7 +463,7 @@ $ordine_temi = array(
 			?>
 			<?php if ( $vicini->have_posts() ) : ?>
 				<aside class="articolo-suggeriti" aria-labelledby="articolo-suggeriti-titolo">
-					<h2 class="articolo-suggeriti-titolo" id="articolo-suggeriti-titolo"><?php esc_html_e( 'Suggeriti', 'moi' ); ?></h2>
+					<h2 class="articolo-suggeriti-titolo" id="articolo-suggeriti-titolo"><?php esc_html_e( 'Continua tra i racconti', 'moi' ); ?></h2>
 					<div class="row row-cols-1 row-cols-md-2 row-cols-xl-1 g-3 g-md-4">
 						<?php while ( $vicini->have_posts() ) : ?>
 							<?php $vicini->the_post(); ?>
