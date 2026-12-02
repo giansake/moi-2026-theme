@@ -1,0 +1,295 @@
+/* ==========================================================================
+   MOI 2026 · piede.css
+   Il FOOTER: la fascia di moduli, le colonne di link, la riga legale.
+   Template: footer.php e template-parts/piede/. Tutti i valori arrivano
+   da token.css.
+
+   Indice
+   1. Il footer: colori, link, tastiera
+   2. La fascia di moduli
+   3. Le colonne
+   4. MOI 2026: il marchio
+   5. Titoli ed elenchi di link
+   6. Il bottone "Ferma movimento"
+   7. Le lingue
+   8. La riga legale
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. IL FOOTER
+   -------------------------------------------------------------------------- */
+
+/* Bordeaux con il testo bianco, nel modo chiaro e nel modo scuro.
+   Due misure cambiano con lo schermo e servono a più regole, quindi stanno
+   qui in due variabili:
+   --piede-riga       quanto è alta almeno una riga che si tocca
+                      (sul telefono 44px, così il dito non sbaglia)
+   --piede-distanza   lo spazio tra una riga e l'altra
+   Dentro il footer l'anello della tastiera diventa bianco: sul bordeaux
+   quello della pagina non si vedrebbe. */
+.piede {
+  --piede-riga: var(--moi-bersaglio);
+  --piede-distanza: 0;
+  --moi-focus: var(--moi-piede-testo);
+  margin-top: auto; /* in fondo alla pagina anche quando il contenuto è corto (base.css, punto 1) */
+  background-color: var(--moi-piede-sfondo);
+  color: var(--moi-piede-testo);
+}
+
+/* Da tablet in su le righe sono alte quanto il testo e staccate di 8px */
+@media (min-width: 768px) {
+  .piede {
+    --piede-riga: 0;
+    --piede-distanza: var(--moi-spazio-s);
+  }
+}
+
+/* I link del footer non sono sottolineati... */
+.piede a,
+.piede a:hover {
+  text-decoration: none;
+}
+
+/* ...la sottolineatura arriva con il mouse o con il Tab */
+.piede a:hover,
+.piede a:focus-visible,
+.piede-ferma:hover,
+.piede-ferma:focus-visible {
+  text-decoration: underline;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. LA FASCIA DI MODULI
+   -------------------------------------------------------------------------- */
+
+/* La fascia è la stessa dell'elenco dei racconti: il suo CSS sta in
+   css/componenti.css, punto 13 "Fascia di moduli" (.fascia-moduli) */
+
+
+/* --------------------------------------------------------------------------
+   3. LE COLONNE
+   -------------------------------------------------------------------------- */
+
+/* Telefono: MOI 2026 su tutta la larghezza, poi due coppie affiancate:
+   Esplora | Seguici e Accessibilità | Lingua */
+.piede-colonne {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "moi moi"
+    "esplora seguici"
+    "accessibilita lingua";
+  gap: var(--moi-piede-respiro) var(--moi-spazio-m);
+  padding: var(--moi-piede-respiro) var(--moi-margine);
+}
+
+/* Ogni pezzo va nella sua casella della griglia */
+.piede-moi { grid-area: moi; }
+.piede-esplora { grid-area: esplora; }
+.piede-seguici { grid-area: seguici; }
+.piede-accessibilita { grid-area: accessibilita; }
+.piede-lingua { grid-area: lingua; }
+
+/* Dentro una colonna: titolo, elenco e bottone uno sotto l'altro, a sinistra */
+.piede-colonna {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--piede-distanza);
+}
+
+/* Da tablet in su: quattro colonne uguali, con Lingua sotto Accessibilità.
+   La prima riga è alta quanto Accessibilità, così Lingua le sta subito sotto */
+@media (min-width: 768px) {
+  .piede-colonne {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "moi esplora seguici accessibilita"
+      "moi esplora seguici lingua";
+    gap: var(--moi-spazio-s) var(--moi-spazio-xl);
+    padding: var(--moi-spazio-xxl) var(--moi-margine) var(--moi-spazio-xl);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. MOI 2026: IL MARCHIO
+   -------------------------------------------------------------------------- */
+
+/* Tre righe staccate di 8px */
+.piede-moi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--moi-spazio-s);
+}
+
+/* "MOI 2026": grande, con le lettere un po' strette */
+.piede-marchio {
+  margin: 0;
+  font: var(--moi-tipo-marchio);
+  letter-spacing: var(--moi-spaziatura-titoli);
+}
+
+/* "Matter of Identity" */
+.piede-nome {
+  margin: 0;
+  font: var(--moi-tipo-titolo-piccolo);
+}
+
+/* Quando e dove */
+.piede-info {
+  margin: 0;
+  font: var(--moi-tipo-piccolo);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. TITOLI ED ELENCHI DI LINK
+   -------------------------------------------------------------------------- */
+
+/* Il titolo di una colonna: piccolo, grassetto, maiuscolo, lettere spaziate */
+.piede-titolo {
+  display: flex;
+  align-items: center;
+  min-height: var(--piede-riga);
+  margin: 0;
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+/* L'elenco: senza puntini, un link sotto l'altro */
+.piede-elenco {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--piede-distanza);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--moi-tipo-corpo);
+}
+
+/* Ogni link (e il bottone) è una riga: sul telefono alta 44px */
+.piede-elenco a,
+.piede-ferma,
+.piede-lingue a,
+.piede-legali a,
+.piede-su {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--piede-riga);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. IL BOTTONE "FERMA MOVIMENTO"
+   -------------------------------------------------------------------------- */
+
+/* Un bottone che ha l'aspetto di un link del footer */
+.piede-ferma {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: var(--moi-tipo-corpo);
+  text-align: left;
+}
+
+/* Premuto (aria-pressed="true" lo mette js/moi.js) = il movimento è fermo:
+   giallo e sottolineato, così si riconosce anche senza vedere i colori */
+.piede-ferma[aria-pressed="true"] {
+  color: var(--moi-premuto);
+  text-decoration: underline;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. LE LINGUE
+   -------------------------------------------------------------------------- */
+
+/* IT · EN sulla stessa riga */
+.piede-lingue {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--moi-tipo-corpo);
+}
+
+/* La lingua in cui si sta leggendo è in grassetto */
+.piede-lingue [aria-current] {
+  font-weight: var(--moi-peso-grassetto);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. LA RIGA LEGALE
+   -------------------------------------------------------------------------- */
+
+/* Telefono: una linea bianca sopra, poi logo, diritti, link e "Torna su"
+   uno sotto l'altro */
+.piede-legale {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--moi-spazio-l) var(--moi-margine) var(--moi-piede-respiro);
+  border-top: var(--moi-bordo-sottile) solid var(--moi-piede-testo);
+  font: var(--moi-tipo-piccolo);
+}
+
+/* Il logo NABA: la misura è scritta nel template (172x48), qui solo
+   la regola che non lo fa mai uscire dallo schermo */
+.piede-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* "© 2026 NABA..." */
+.piede-diritti {
+  margin: 0;
+}
+
+/* Privacy · Cookie · Crediti sulla stessa riga */
+.piede-legali {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tra una voce e l'altra un puntino, nei link legali e nelle lingue.
+   La seconda riga dice ai lettori di schermo di non leggerlo: i browser
+   che non la capiscono usano la prima */
+.piede-legali li,
+.piede-lingue li {
+  display: inline-flex;
+  align-items: center;
+}
+.piede-legali li + li::before,
+.piede-lingue li + li::before {
+  content: "\00a0·\00a0";
+  content: "\00a0·\00a0" / "";
+}
+
+/* "Torna su" */
+.piede-su {
+  font: var(--moi-tipo-piccolo-forte);
+}
+
+/* Da tablet in su: tutto su una riga, logo a sinistra e "Torna su" a destra */
+@media (min-width: 768px) {
+  .piede-legale {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--moi-spazio-m);
+    padding: var(--moi-spazio-m) var(--moi-margine) var(--moi-spazio-xl);
+  }
+}

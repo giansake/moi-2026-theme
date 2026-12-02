@@ -1,0 +1,333 @@
+/* ==========================================================================
+   MOI 2026 · moi.js
+   Il JavaScript DEL TEMA. Lo gestisce chi insegna: prove e aggiunte vanno
+   in js/custom.js. JavaScript semplice, niente jQuery.
+   Viene caricato in fondo alla pagina, dopo il JS di Bootstrap.
+
+   Indice
+   1. Menu: il rettangolo che scorre tra le voci
+   2. Ricerca
+   3. Menu del telefono
+   4. Movimento: il bottone "Ferma movimento"
+   5. Torna su
+   ========================================================================== */
+
+// Tutto il codice sta qui dentro: parte quando la pagina è pronta.
+document.addEventListener('DOMContentLoaded', function () {
+
+  // Bootstrap (finestre e pannelli): il tema base lo mette dentro "understrap"
+  var bootstrap = window.understrap || window.bootstrap || {};
+
+  rettangoloDelMenu();
+  ricerca();
+  menuDelTelefono();
+  fermaMovimento();
+  tornaSu();
+
+
+  /* ------------------------------------------------------------------------
+     1. MENU: IL RETTANGOLO CHE SCORRE
+     Dietro le voci del menu c'è un solo rettangolo arancio (CSS:
+     css/testata.css, ".testata-voci::before"). Qui gli diciamo dietro quale
+     voce stare: quella sotto il mouse, o quella raggiunta con il Tab.
+     ------------------------------------------------------------------------ */
+  function rettangoloDelMenu() {
+    var voci = document.querySelector('.testata-voci');
+    if (!voci) {
+      return;
+    }
+
+    // La voce che ha il rettangolo dietro in questo momento (nessuna = nascosto)
+    var accesa = null;
+
+    // Da adesso le voci non si colorano più da sole: ci pensa il rettangolo
+    voci.classList.add('sfondo-scorrevole');
+
+    // Misura la voce accesa e passa al CSS posizione e larghezza del rettangolo
+    function misura() {
+      if (!accesa) {
+        return;
+      }
+      var lista = voci.getBoundingClientRect();
+      var voce = accesa.getBoundingClientRect();
+      voci.style.setProperty('--sfondo-x', (voce.left - lista.left) + 'px');
+      voci.style.setProperty('--sfondo-l', voce.width + 'px');
+    }
+
+    // Porta il rettangolo dietro una voce
+    function accendi(voce) {
+      var eraNascosto = !accesa;
+
+      if (accesa) {
+        accesa.classList.remove('voce-accesa');
+      }
+      accesa = voce;
+      accesa.classList.add('voce-accesa');
+
+      // Se era nascosto compare già al suo posto: per un attimo fermiamo lo
+      // scorrimento, lo spostiamo, e poi lo facciamo ripartire
+      if (eraNascosto) {
+        voci.classList.add('sfondo-fermo');
+      }
+      misura();
+      if (eraNascosto) {
+        voci.getBoundingClientRect(); // il browser applica subito la nuova posizione
+        voci.classList.remove('sfondo-fermo');
+      }
+
+      voci.classList.add('sfondo-visibile');
+    }
+
+    // Nasconde il rettangolo
+    function spegni() {
+      if (!accesa) {
+        return;
+      }
+      accesa.classList.remove('voce-accesa');
+      accesa = null;
+      voci.classList.remove('sfondo-visibile');
+    }
+
+    // Il mouse entra in una voce: il rettangolo la raggiunge (sul touch no)
+    voci.addEventListener('pointerover', function (evento) {
+      var voce = evento.target.closest('a');
+      if (voce && evento.pointerType !== 'touch') {
+        accendi(voce);
+      }
+    });
+
+    // Il mouse esce dal menu: il rettangolo sparisce,
+    // oppure torna sulla voce che ha il focus della tastiera
+    voci.addEventListener('pointerleave', function () {
+      var conTastiera = voci.querySelector('a:focus-visible');
+      if (conTastiera) {
+        accendi(conTastiera);
+      } else {
+        spegni();
+      }
+    });
+
+    // Il Tab arriva su una voce: il rettangolo la raggiunge
+    voci.addEventListener('focusin', function (evento) {
+      if (evento.target.matches('a:focus-visible')) {
+        accendi(evento.target);
+      }
+    });
+
+    // Il Tab esce dal menu: il rettangolo sparisce, oppure torna sotto il mouse.
+    // Se il Tab passa a un'altra voce non facciamo nulla: ci pensa "focusin".
+    voci.addEventListener('focusout', function (evento) {
+      if (evento.relatedTarget && voci.contains(evento.relatedTarget)) {
+        return;
+      }
+      var sottoIlMouse = voci.querySelector('a:hover');
+      if (sottoIlMouse) {
+        accendi(sottoIlMouse);
+      } else {
+        spegni();
+      }
+    });
+
+    // Se le voci cambiano misura (finestra ridimensionata, font appena arrivato) si misura di nuovo
+    window.addEventListener('resize', misura);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(misura);
+    }
+  }
+
+
+  /* ------------------------------------------------------------------------
+     2. RICERCA
+     La finestra la apre e la chiude Bootstrap (data-bs-toggle="modal" sulla
+     lente). Qui solo una cosa: appena è aperta si può già scrivere.
+     ------------------------------------------------------------------------ */
+  function ricerca() {
+    var finestra = document.getElementById('cerca');
+    if (!finestra) {
+      return;
+    }
+
+    var campo = finestra.querySelector('.campo-ricerca-testo');
+
+    // "shown.bs.modal" = la finestra ha finito di aprirsi
+    finestra.addEventListener('shown.bs.modal', function () {
+      campo.focus();
+      campo.select();
+    });
+  }
+
+
+  /* ------------------------------------------------------------------------
+     3. MENU DEL TELEFONO
+     Il pannello lo apre e lo chiude Bootstrap (data-bs-toggle="offcanvas"
+     sul bottone "Menu"). Qui il contorno: dove parte il pannello, il bottone
+     che diventa giallo, il focus su "Chiudi".
+     ------------------------------------------------------------------------ */
+  function menuDelTelefono() {
+    var pannello = document.getElementById('menu-mobile');
+    var bottone = document.querySelector('.testata-apri-menu');
+    var barra = document.querySelector('.testata');
+    if (!pannello || !bottone || !barra) {
+      return;
+    }
+
+    var pagina = document.documentElement;
+
+    // Chiude il pannello, se è aperto
+    function chiudi() {
+      var aperto = bootstrap.Offcanvas && bootstrap.Offcanvas.getInstance(pannello);
+      if (aperto) {
+        aperto.hide();
+      }
+    }
+
+    // Sta per aprirsi: il pannello parte da dove finisce la barra in questo
+    // momento, la barra resta sopra al velo e il bottone "Menu" diventa giallo
+    pannello.addEventListener('show.bs.offcanvas', function () {
+      pagina.style.setProperty('--testata-fondo', barra.getBoundingClientRect().bottom + 'px');
+      pagina.classList.add('menu-aperto');
+      bottone.setAttribute('aria-expanded', 'true');
+    });
+
+    // Si è aperto: il focus va su "Chiudi"
+    pannello.addEventListener('shown.bs.offcanvas', function () {
+      pannello.querySelector('.menu-mobile-chiudi').focus();
+    });
+
+    // Sta per chiudersi: il bottone "Menu" torna normale
+    pannello.addEventListener('hide.bs.offcanvas', function () {
+      bottone.setAttribute('aria-expanded', 'false');
+    });
+
+    // Si è chiuso: la barra torna al suo livello
+    pannello.addEventListener('hidden.bs.offcanvas', function () {
+      pagina.classList.remove('menu-aperto');
+    });
+
+    // Una voce porta a un punto di questa stessa pagina (#temi): il pannello si chiude
+    pannello.addEventListener('click', function (evento) {
+      if (evento.target.closest('a')) {
+        chiudi();
+      }
+    });
+
+    // Si apre la ricerca mentre il pannello è aperto: il pannello si chiude
+    var finestra = document.getElementById('cerca');
+    if (finestra) {
+      finestra.addEventListener('show.bs.modal', chiudi);
+    }
+
+    // La finestra si allarga fino al desktop: lì c'è il menu nella barra, il pannello si chiude
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', function (evento) {
+      if (evento.matches) {
+        chiudi();
+      }
+    });
+  }
+
+
+  /* ------------------------------------------------------------------------
+     4. MOVIMENTO: IL BOTTONE "FERMA MOVIMENTO"
+     Il bottone sta nel footer (template-parts/piede/colonne.php). Quando è
+     premuto, <html> ha la classe "movimento-fermo" e css/base.css spegne
+     animazioni e transizioni. La scelta resta salvata nel browser.
+     All'apertura della pagina la classe la mette già un pezzetto di JS nella
+     <head> (inc/impostazioni.php, punto 3): qui pensiamo solo al bottone.
+     ------------------------------------------------------------------------ */
+  function fermaMovimento() {
+    var bottone = document.querySelector('.piede-ferma');
+    if (!bottone) {
+      return;
+    }
+
+    var pagina = document.documentElement;
+
+    // aria-pressed dice a tutti, anche ai lettori di schermo, se è premuto
+    function aggiorna() {
+      var fermo = pagina.classList.contains('movimento-fermo');
+      bottone.setAttribute('aria-pressed', fermo ? 'true' : 'false');
+    }
+
+    // Nel template il bottone è nascosto: senza JS non farebbe nulla
+    bottone.hidden = false;
+    aggiorna();
+
+    // Clic: ferma, o fa ripartire, il movimento e ricorda la scelta
+    bottone.addEventListener('click', function () {
+      var fermo = pagina.classList.toggle('movimento-fermo');
+      try {
+        window.localStorage.setItem('moi-movimento', fermo ? 'fermo' : 'libero');
+      } catch (errore) {
+        // Navigazione privata: la scelta vale solo per questa pagina
+      }
+      aggiorna();
+    });
+  }
+
+
+  /* ------------------------------------------------------------------------
+     5. TORNA SU
+     Due link riportano all'inizio della pagina: "Torna su" in fondo al
+     footer e la casella con la freccia che resta in basso a destra
+     (template-parts/componenti/torna-su.php, per ora solo nella Home).
+     La pagina risale piano (di colpo se il movimento è fermo) e il focus va
+     sul link "Vai al contenuto", così chi usa la tastiera riparte dall'inizio.
+
+     La casella si vede solo dopo uno schermo di scorrimento, e sparisce
+     quando arriva il footer, che ha già il suo "Torna su".
+     CSS: css/componenti.css, punto 9
+     ------------------------------------------------------------------------ */
+  function tornaSu() {
+    var link = document.querySelectorAll('.piede-su, .torna-su');
+    var casella = document.querySelector('.torna-su');
+    var piede = document.querySelector('.piede');
+
+    // Tutti i link "torna su" fanno la stessa cosa
+    link.forEach(function (uno) {
+      uno.addEventListener('click', function (evento) {
+        evento.preventDefault();
+
+        // La freccia della casella vola in alto (CSS: "torna-su-parte")
+        if (uno === casella) {
+          casella.classList.add('torna-su-parte');
+        }
+
+        var fermo = document.documentElement.classList.contains('movimento-fermo');
+        window.scrollTo({ top: 0, behavior: fermo ? 'auto' : 'smooth' });
+
+        // preventScroll: il focus si sposta senza far saltare la pagina
+        var inizio = document.querySelector('.skip-link');
+        if (inizio) {
+          inizio.focus({ preventScroll: true });
+        }
+      });
+    });
+
+    if (!casella) {
+      return;
+    }
+
+    // La casella si vede se si è scesi di almeno uno schermo e il footer
+    // non è ancora entrato nello schermo
+    function aggiorna() {
+      var sceso = window.scrollY > window.innerHeight;
+      var alPiede = piede && piede.getBoundingClientRect().top < window.innerHeight;
+      casella.classList.toggle('torna-su-visibile', sceso && !alPiede);
+    }
+
+    // Quando la casella ha finito di sparire, la freccia torna al suo posto:
+    // è pronta per la prossima volta
+    casella.addEventListener('transitionend', function (evento) {
+      var sparita = !casella.classList.contains('torna-su-visibile');
+      if (evento.target === casella && evento.propertyName === 'opacity' && sparita) {
+        casella.classList.remove('torna-su-parte');
+      }
+    });
+
+    // passive: diciamo al browser che qui non blocchiamo lo scorrimento, così resta fluido
+    window.addEventListener('scroll', aggiorna, { passive: true });
+    window.addEventListener('resize', aggiorna);
+    aggiorna();
+  }
+
+});
