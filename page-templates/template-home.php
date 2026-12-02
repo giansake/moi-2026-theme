@@ -160,7 +160,8 @@ $testi_apertura = array(
 
 	<?php
 	/*
-	 * ULTIMI RACCONTI: sei workshop presi a caso a ogni visita.
+	 * ULTIMI RACCONTI: sei workshop presi a caso a ogni visita, solo tra quelli già raccontati:
+	 * con il testo (campo "descrizione") e la foto (campo "copertina").
 	 * Stessa domanda di snippets/loop-workshop.php, ma 6 workshop in ordine casuale.
 	 * Telefono: una colonna, i primi 3. Tablet (da 768px): due colonne, i primi 4.
 	 * Desktop (da 1200px): tre colonne, tutti e 6.
@@ -170,6 +171,18 @@ $testi_apertura = array(
 			'post_type'      => 'workshop',
 			'posts_per_page' => 6,
 			'orderby'        => 'rand',
+			'meta_query'     => array(
+				array(
+					'key'     => 'descrizione',
+					'value'   => '',
+					'compare' => '!=',
+				),
+				array(
+					'key'     => 'copertina',
+					'value'   => '',
+					'compare' => '!=',
+				),
+			),
 		)
 	);
 	?>
