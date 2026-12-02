@@ -1,0 +1,306 @@
+# MOI 2026 · Design system per chi sviluppa
+
+Riassunto del design system Figma (pagina **02 · Design system e UI kit**) tradotto in codice per il tema WordPress.
+Le misure sono in **px** (come in Figma) e in **rem** (1rem = 16px, quindi rem = px ÷ 16).
+
+**Indice**
+1. [Come si usa](#1-come-si-usa)
+2. [Colori](#2-colori)
+3. [Tipografia](#3-tipografia)
+4. [Spazi, griglia e breakpoint](#4-spazi-griglia-e-breakpoint)
+5. [Ombre, raggi e movimento](#5-ombre-raggi-e-movimento) (con light e dark mode)
+6. [Componenti: dove stanno e come sono fatti](#6-componenti-dove-stanno-e-come-sono-fatti)
+7. [WordPress: file, menu e campi](#7-wordpress-file-menu-e-campi)
+8. [Accessibilità: le regole del sito](#8-accessibilita-le-regole-del-sito)
+
+---
+
+## 1. Come si usa
+
+| Dove | Cosa trovi |
+|---|---|
+| Figma, sezioni **1 → 6** della pagina 02 | 1 Fondamenta · 2 Identità · 3 Atomi · 4 Molecole e organismi · 5 UI kit · 6 Regole del sito |
+| Figma, **Dev Mode** | Su ogni componente: nota *Development* (file, classi, px/rem, variabili) e nota *Accessibility* |
+| `css/custom.css` | Variabili in `:root` (sezione GENERALE), poi una sezione per coppia |
+| `js/custom.js` | JS semplice, una sezione per coppia |
+| Questo file | Le stesse informazioni in tabelle da copiare |
+| Figma Slides, deck *MOI 2026 · Design system e UI kit* | La versione da presentare a tutto il team, con indice: <https://www.figma.com/slides/qIc6COcsjekZsHjbYJIVKV> |
+
+**Regola di aggiornamento:** codice del tema, file Figma (pagina 02), deck in Figma Slides e questo documento si aggiornano **sempre insieme**, nello stesso giorno.
+
+Regola d'oro: **prima una classe Bootstrap 5.2** (`d-flex`, `gap-3`, `row-cols-md-2`, `mb-4`…), poi una classe nostra in `custom.css`.
+
+---
+
+## 2. Colori
+
+Usare sempre la variabile, mai l'esadecimale: `color: var(--moi-bordeaux);`
+
+| Variabile CSS | Hex | Variabile Figma | Uso |
+|---|---|---|---|
+| `--moi-bordeaux` | `#561317` | base/bordeaux | testo, bordi, link, sfondo footer |
+| `--moi-inchiostro` | `#231f20` | base/inchiostro | titoli di sezione, testo su sabbia, torna su |
+| `--moi-inchiostro-60` | `#6b5e62` | color/ink-60 | testo secondario, segnaposto (**solo su bianco**) |
+| `--moi-bianco` | `#fff` | base/bianco | sfondo card, testo su bordeaux |
+| `--moi-grigio-chiaro` | `#eaeaea` | color/neutro/100 | linee, segnaposto immagini |
+| `--moi-sabbia` | `#dbcdc9` | identita/sabbia · color/sfondo/sezione | sfondo delle sezioni in evidenza |
+| `--moi-arancio` | `#f38023` | identita/arancio | stato **hover** |
+| `--moi-giallo` | `#fab516` | identita/giallo | stato **premuto / aperto** |
+
+Colori dell'identità usati nelle illustrazioni e nei moduli (SVG in `img/`):
+verde acqua `#1ebaab`, lampone `#c63f5d`, corallo `#e43a5c`, rosa `#f182b3`, rosa chiaro `#eca3c8`, magenta `#eb0f8d`, salmone `#f15f65`, salmone scuro `#ef5457`.
+Sei di questi sono anche in `css/token.css` (`--moi-corallo`, `--moi-salmone`, `--moi-salmone-scuro`, `--moi-magenta`, `--moi-rosa`, `--moi-verde-acqua`), ma servono solo a dare a ogni tema il suo colore.
+
+### Colori dei temi
+
+Il filetto in cima alla pagina di un workshop ha il colore del suo tema: `--moi-tema-01` ... `--moi-tema-10` in `css/token.css`, uguali nei due modi. In Figma è `color/tema/NN/sfondo`.
+
+| Tema | Variabile | Colore | Da dove viene |
+|---|---|---|---|
+| 01 Mondi possibili | `--moi-tema-01` | arancio | proposta |
+| 02 Identità in movimento | `--moi-tema-02` | giallo | proposta |
+| 03 La materia cambia forma | `--moi-tema-03` | corallo | **Figma** |
+| 04 Oltre l’immagine | `--moi-tema-04` | magenta | proposta |
+| 05 Storie da inventare | `--moi-tema-05` | arancio | **Figma** |
+| 06 Corpi, suoni, spazi | `--moi-tema-06` | salmone scuro | proposta |
+| 07 Nuove nature | `--moi-tema-07` | corallo | proposta |
+| 08 Futuri artificiali | `--moi-tema-08` | rosa | proposta |
+| 09 Progettare l’impossibile | `--moi-tema-09` | verde acqua | proposta |
+| 10 Cambiare prospettiva | `--moi-tema-10` | salmone | proposta |
+
+Nel Figma copiato si leggono solo i colori dei temi 03 e 05. Gli altri otto sono una **proposta da confermare**: per ognuno un colore del suo simbolo (`img/temi/tema-NN.svg`). Per cambiarne uno basta la sua riga in `css/token.css`.
+
+### Contrasti (WCAG 2.2 AA)
+
+| Coppia | Rapporto | Esito |
+|---|---|---|
+| bordeaux su bianco | 14 : 1 | ✓ testo |
+| bianco su bordeaux | 14 : 1 | ✓ testo |
+| inchiostro su sabbia | 10.5 : 1 | ✓ testo |
+| ink-60 su bianco | 6.2 : 1 | ✓ testo |
+| ink-60 su sabbia | 4 : 1 | ✗ testo piccolo → usare inchiostro |
+| bianco su arancio | 2.7 : 1 | ✗ → su arancio e giallo testo e icone **bordeaux** |
+| bordeaux su arancio / giallo | 5.3 : 1 e 7.8 : 1 | ✓ |
+
+---
+
+## 3. Tipografia
+
+Un solo font: **Proxima Nova** (400 regular, 700 bold, 800 extrabold), file in `fonts/`. Mai Montserrat, niente Google Fonts.
+Interlinee sempre **multipli di 4px**. Titoli con `text-wrap: balance`, paragrafi con `text-wrap: pretty`.
+
+| Ruolo | Classe | Mobile | Tablet (768) | Desktop (1200) | Peso |
+|---|---|---|---|---|---|
+| Titolo di sezione | `.home-sezione-titolo` | 24/32px · 1.5/2rem | 28/36px · 1.75/2.25rem | 32/40px · 2/2.5rem | 800 |
+| Nome del giorno | `.card-giorno-nome` | 36/44px · 2.25/2.75rem | = | = | 800 |
+| Marchio footer | `.piede-marchio` | 24/32px · 1.5/2rem | 32/40px · 2/2.5rem | = | 700 |
+| Nome sotto il marchio | `.piede-nome` | 18/24px · 1.125/1.5rem | = | = | 700 |
+| Voce menu mobile | `.menu-mobile-voci a` | 24/32px · 1.5/2rem | = | - | 700 |
+| Logo header | `.testata-logo` | 18/24px · 1.125/1.5rem | = | 22/32px · 1.375/2rem | 700 |
+| Corpo, campi, bottoni | `body`, `.campo-ricerca-testo` | 16/24px · 1/1.5rem | = | = | 400 / 700 |
+| Titolo card | `.card-racconto-titolo` | 16/24px · 1/1.5rem, max 2 righe | = | = | 700 |
+| Voce menu desktop, link, etichette | `.testata-voci a`, `.testata-etichetta` | 14/20px · 0.875/1.25rem | = | = | 700 |
+| Docente sotto il titolo della card | `.card-racconto-docenti` | 14/20px · 0.875/1.25rem, una riga | = | = | 400 |
+| Titoli footer | `.piede-titolo` | 12/16px · 0.75/1rem | = | = | 700 |
+| Articolo: titolo | `.apertura-titolo` | 32/40px · 2/2.5rem | 40/48px · 2.5/3rem | 48/56px · 3/3.5rem | 700 |
+| Articolo: sottotitolo | `.apertura-sottotitolo` | 16/24px · 1/1.5rem | 20/32px · 1.25/2rem | = | 400 |
+| Articolo: testo del racconto | `.articolo-testo` | 16/24px · 1/1.5rem | 18/32px · 1.125/2rem | = | 400 |
+| Articolo: citazione | `.articolo-testo blockquote` | 24/32px · 1.5/2rem | 36/44px · 2.25/2.75rem | 44/52px · 2.75/3.25rem | 700 |
+| Articolo: "Suggeriti", titoletti nel racconto | `.suggeriti-titolo` | 20/32px · 1.25/2rem | = | = | 700 |
+| Articolo: occhiello, "Lettura 6 min", etichette della scheda | `.apertura-occhiello`, `.articolo-lettura`, `.scheda-etichetta` | 12/16px · 0.75/1rem, maiuscolo | = | = | 700 |
+| Articolo: metadati (docenti, area, date) | `.apertura-metadati` | 14/20px · 0.875/1.25rem | = | = | 700 |
+
+Formato "16/24px" = dimensione / interlinea. I campi di testo non scendono mai sotto 16px (iPhone ingrandisce la pagina).
+
+---
+
+## 4. Spazi, griglia e breakpoint
+
+**Base 8**: tutte le distanze sono multipli di 8px.
+
+| Token Figma | px | rem | Bootstrap |
+|---|---|---|---|
+| spacing/s | 8 | 0.5 | `*-2` |
+| spacing/m | 16 | 1 | `*-3` |
+| spacing/l | 24 | 1.5 | `*-4` |
+| spacing/xl | 32 | 2 | - |
+| spacing/xxl | 48 | 3 | `*-5` |
+| spacing/3xl | 64 | 4 | - |
+
+| Breakpoint | Media query | em | Bootstrap |
+|---|---|---|---|
+| Mobile (Figma 390) | nessuna (si scrive prima) | - | - |
+| Tablet (Figma 834) | `@media (min-width: 768px)` | 48em | `md` |
+| Copertina desktop | `@media (min-width: 1024px)` | 64em | `lg` |
+| Desktop (Figma 1440) | `@media (min-width: 1200px)` | 75em | `xl` |
+
+**Mobile first**: la regola senza media query è il telefono, poi si aggiunge solo ciò che cambia.
+
+### Spazi delle sezioni (`.home-sezione`)
+
+| | Mobile | Tablet | Desktop |
+|---|---|---|---|
+| Padding sezione (sopra-sotto / lati) | 32 / 16px · 2 / 1rem | 48 / 32px · 3 / 2rem | 64px · 4rem |
+| Titolo → testo | 16px · 1rem | = | = |
+| Testo → contenuto | 24px · 1.5rem | = | = |
+| Gap card | 16px (`g-3`) | 24px (`g-md-4`) | 24px |
+
+Due sezioni bianche di fila: la seconda non ha spazio sopra (lo spazio non si somma). La sezione in evidenza (`.home-sezione-evidenza`: sabbia nel modo chiaro, inchiostro nel modo scuro) ha sempre il suo spazio.
+
+---
+
+## 5. Ombre, raggi e movimento
+
+| Stile Figma | CSS |
+|---|---|
+| Elevazione/Card riposo | `box-shadow: 0 2px 6px rgba(35,31,32,.08), 0 8px 24px rgba(35,31,32,.10);` |
+| Elevazione/Card hover | `transform: translateY(-2px); box-shadow: 0 4px 10px rgba(35,31,32,.10), 0 16px 36px rgba(35,31,32,.16);` |
+| Elevazione/Card premuto | `box-shadow: 0 1px 4px rgba(35,31,32,.12);` + barra gialla |
+
+| Raggio | px | rem | Dove |
+|---|---|---|---|
+| radius/none | 0 | 0 | card, moduli, torna su |
+| bottoni e campi | 8 | 0.5 | `.testata-bottone`, `.campo-ricerca` |
+| voci menu | 4 | 0.25 | `.testata-voci a` |
+
+**Movimento**: curva `var(--moi-curva)` = `cubic-bezier(0.66, 0, 0.34, 1)`, durate 200–600 ms.
+Con `prefers-reduced-motion` o il bottone *Ferma movimento* JS mette `.movimento-fermo` su `<html>` e tutte le animazioni si spengono (l'unico `!important` del tema).
+
+### Light e dark mode
+
+Stessi ruoli, due modi (Figma: collezione **MOI26 Tokens**, modi *Light* e *Dark*). Oggi il sito usa solo Light.
+Il rosa (carta) non si usa mai come sfondo o testo: al suo posto la sabbia.
+
+| Ruolo | Light (oggi) | Dark | Contrasto |
+|---|---|---|---|
+| Sfondo pagina | bianco | bordeaux | - |
+| Testo, bordi, anello focus | bordeaux | sabbia | 14 : 1 · 10.7 : 1 |
+| Sezioni in evidenza | sabbia, testo inchiostro | inchiostro, testo sabbia | 10.5 : 1 |
+| Testo secondario | inchiostro 60 (solo su bianco) | `#c4b2ae` | 6.2 : 1 · 8 : 1 |
+| Linee | `#e8dcdf` | `#7a3a3f` | - |
+| Card, hover, premuto, colori dei temi | uguali nei due modi | | |
+
+Quando si attiverà il dark: `@media (prefers-color-scheme: dark)` che cambia solo i valori delle variabili `--moi-*`, mai le regole dei componenti.
+
+### Stati dei simboli dei temi
+
+| Stato | Aspetto | File e CSS |
+|---|---|---|
+| Riposo | colori del tema | `img/temi/tema-NN.svg` · `.simbolo-riposo` |
+| Hover e tastiera | ruota di un quarto, 0.4s (`--moi-durata-media`), `var(--moi-curva)`; fermo con "Ferma movimento" | `transform: rotate(90deg)` su `.simbolo-tema` |
+| Premuto | fondo giallo; forma principale bordeaux, forme secondarie rosa `#F182B3`; il quadrato di fondo sparisce | `img/temi/tema-NN-premuto.svg` · `.simbolo-premuto` (si vede con `:active`) |
+
+Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: il simbolo è decorativo (`alt=""`) e il nome del tema è sempre scritto accanto.
+
+---
+
+## 6. Componenti: dove stanno e come sono fatti
+
+| Componente Figma | File | Classi principali | Misure chiave |
+|---|---|---|---|
+| 3 Organismi/Header/Desktop · /Mobile | `header.php`, `template-parts/testata/` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem) |
+| 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `template-parts/testata/menu.php` + `js/moi.js` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; hover e focus: un solo rettangolo arancio che scorre tra le voci (300 ms); attuale: blocco giallo che sale dal basso (300 ms) |
+| 3 Organismi/Navigazione/Menu mobile aperto | `template-parts/testata/menu-mobile.php` + `js/moi.js` | `.menu-mobile` (offcanvas di Bootstrap) `.bottone-chiudi` `.menu-mobile-voci` `.menu-mobile-lingue` | voce 56px (3.5rem), rientro 24px; attuale: barra 4px |
+| 2 Molecole/Campo di ricerca | `template-parts/testata/cerca.php` + `js/moi.js` | `.cerca` (modal di Bootstrap) `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | campo e bottone 56px (3.5rem), bordo 2px, raggio 8px; la lente apre una finestra che scende dall'alto, con il velo dietro |
+| 3 Organismi/Footer | `footer.php`, `template-parts/piede/` + `js/moi.js` | `.piede` `.fascia-moduli` `.piede-colonne` `.piede-colonna` `.piede-titolo` `.piede-elenco` `.piede-ferma` `.piede-lingue` `.piede-legale` `.piede-legali` `.piede-su` | fascia 72px (4.5rem), un'immagine per il telefono e una da 768px; padding 40/16 → 48/32 → 48/64px; sul telefono ogni riga è alta 44px (2.75rem); "Ferma movimento" premuto (`aria-pressed`): giallo e sottolineato; anello della tastiera bianco |
+| 3 Organismi/Evidenza/Copertina | `template-parts/home/copertina.php`, `css/home.css` | `.home-copertina` `.home-copertina-titolo` `.home-copertina-lettering` `.home-copertina-workshop` `.home-copertina-periodo` `.home-copertina-campo` | telefono: alta almeno 440px (27.5rem), testi in una colonna di 300px, fascia di moduli in fondo; da 768px poster in scala: `--u: calc(100cqw / 834)` (tablet), `/ 1440` (da 1024px); il titolo è `img/titolo-moi-2026.svg` usato come maschera sul colore del testo, così segue chiaro e scuro; le date arrivano da `moi_periodo()` |
+| 2 Molecole/Card/Giorno | `template-parts/card/giorno.php`, in fila in `template-parts/home/giorni.php` | `.card-giorno` `.card-giorno-pattern` `.card-giorno-nome` `.card-giorno-link` · la fila: `.home-giorni-lista` `.home-giorni-voce` | alta 288px (`--moi-card-giorno-altezza`), padding 24px; telefono e tablet: larga 248px (`--moi-card-giorno-larghezza`), la fila scorre in orizzontale e si aggancia (scroll-snap); da 1200px cinque colonne uguali; pattern `img/pattern/giorno-1…5.svg`, in hover e con il Tab sale di 6px (0.4s); il nome del giorno si legge (non è `aria-hidden`), così i cinque link sono diversi; link a `/workshop/?giorni=lunedi` |
+| 2 Molecole/Card/Workshop | `template-parts/card/racconto.php`: una sola card per Home (`template-parts/home/racconti.php`), elenco (`snippets/card-workshop.php`) e Suggeriti (`template-parts/articolo/suggeriti.php`) | `.card-racconto` `.card-racconto-barra` `.card-racconto-testi` `.card-racconto-titolo` `.card-racconto-docenti` · dentro: `.immagine` e `.simbolo-tema` | immagine 240px (15rem), barra 96px (6rem), bordo 1px; titolo al massimo 2 righe, sotto **solo il docente** su una riga (nell'elenco dei racconti anche le date, "Diego Terna · 30 nov – 1 dic"); hover: sale di 2px e l'ombra si allarga (0.2s); premuto: barra gialla; opzioni: `docenti` (false nei Suggeriti), `date` (true nell'elenco), `titolo` (`h2` oppure `h3`) |
+| 1 Atomi/Media/Foto e segnaposto | `template-parts/componenti/immagine.php`, usato da `template-parts/card/racconto.php` e `single-workshop.php` | `.immagine` `.immagine-card` `.immagine-16-9` | il riquadro c'è sempre: grigio (`--moi-segnaposto`) se l'immagine manca o mentre carica; card 240px (`--moi-card-immagine`), articolo 16:9; l'immagine lo riempie ritagliata al centro |
+| 1 Atomi/Etichetta tema (tessera) | `template-parts/card/tema.php`, in griglia in `template-parts/home/temi.php` | `.card-tema` `.card-tema-nome` · dentro: `.simbolo-tema-piccolo` | simbolo 32px (2rem); telefono (2 per riga) e tablet (5 per riga): simbolo sopra, nome sotto 16/24, tessera alta almeno 140px (`--moi-tessera-altezza`); desktop (5 per riga): simbolo accanto, nome 18/24, tessera alta quanto il nome (80 o 96px, come in Figma); hover: nome sottolineato; premuto: fondo giallo; link a `/workshop/?temi=mondi-possibili` |
+| 1 Atomi/Simbolo tema | `template-parts/componenti/simbolo-tema.php` | `.simbolo-tema` `.simbolo-tema-grande` `.simbolo-tema-piccolo` `.simbolo-tema-minimo` `.simbolo-riposo` `.simbolo-premuto` | 96px (6rem) nella card, 32px (2rem) nella tessera, 24px (20px sul telefono) nell'occhiello dell'articolo; 3 stati |
+| 1 Atomi/Navigazione/Torna su | `template-parts/componenti/torna-su.php` + `js/moi.js` (per ora chiamato solo da `front-page.php`) | `.torna-su` `.torna-su-freccia` `.torna-su-visibile` `.torna-su-parte` | 48px (`--moi-casella`), fisso a 32px dal fondo, 16px dal lato (32px da 768px); compare dopo uno schermo di scorrimento e sparisce quando arriva il footer; hover arancio, premuto giallo, freccia bordeaux; i quadratini salgono di 3px uno dopo l'altro (25 ms), al clic volano via di 32px |
+| Pagina · Ricerca (elenco dei racconti) | `archive-workshop.php`, `template-parts/archivio/`, `css/archivio.css`, `js/archivio.js`, `inc/archivio.php` | `.archivio` `.archivio-corpo` `.archivio-pannello` `.archivio-risultati` `.archivio-testa` `.archivio-titolo` `.archivio-contatore` `.ordina` `.archivio-barra` `.archivio-elenco` `.archivio-griglia` `.archivio-vuoto` | desktop: colonna dei filtri 456px (`--moi-pannello-larghezza`) con padding 32px, risultati con padding 32/48px; titolo 32/40, contatore 4px sotto, griglia 24px sotto; card larghe almeno 260px (`--moi-card-minima`): 3 colonne da 280px con i filtri, 4 da 318px senza, 2 sul tablet, 1 sul telefono; il contatore ha `role="status"`; "Ordina" è un `<select>` vero senza il suo aspetto di sistema |
+| 3 Organismi/Filtri/Pannello (colonna e foglio) | `template-parts/archivio/filtri.php`, `filtro-gruppo.php` | `.filtri` (`offcanvas-xl offcanvas-bottom` di Bootstrap) `.filtri-modulo` `.filtri-maniglia` `.filtri-testa` `.filtri-titolo` `.filtri-corpo` `.filtri-cerca` `.filtri-azioni` · `.filtro-gruppo` `.filtro-gruppo-bottone` `.filtro-gruppo-titolo` `.filtro-voci` | un solo codice, due comportamenti. Sotto 1200px: foglio dal basso che lascia 144px di pagina (`--moi-foglio-margine`), angoli 16px, maniglia 40 x 4px (decorativa), "Filtri (2)" 20/24 e "Chiudi", gruppi separati da una linea, in fondo "Azzera" e "Mostra N racconti" (48px); Esc chiude, il Tab resta dentro, alla chiusura la tastiera torna su "Filtri". Da 1200px: colonna grigia (`--moi-pannello-sfondo`) con ombra, "Filtri" 24/32, campo di ricerca, "Nascondi filtri". Gruppi Area, Giorno, Docente, Tema (collapse di Bootstrap): aperti Area e Giorno; da chiuso il titolo dice le voci scelte ("Giorno · 1 dic") |
+| 2 Molecole/Barra filtri · 1 Atomi/Interruttore filtri | `template-parts/archivio/barra.php`, `filtri-attivi.php` | `.archivio-barra` `.interruttore` `.archivio-apri` `.filtri-nascondi` `.interruttore-numero` `.filtri-attivi` `.filtri-attivi-lista` `.filtri-attivi-azzera` | interruttore 44px, raggio 8px, testo 14/20, icona 20px (`img/icone/filtri.svg`), `aria-expanded` e `aria-controls`; il numero (pillola 12/16) dice quanti filtri sono attivi. Telefono e tablet: la barra resta sotto la testata mentre si scorre (sticky) e scorre in orizzontale. Desktop: si vede solo con i filtri nascosti (`html.filtri-chiusi`, ricordato nel browser con `moi-filtri`), con i filtri attivi accanto e "Azzera tutto" |
+| 1 Atomi/Chip filtro | `css/componenti.css`, punto 10 | `.chip` `.chip-nome` `.chip-numero` `.chip-scelto` · `<input class="btn-check">` + `<label class="chip">` | alto 44px, pillola, bordo 1px, 14/20 grassetto, numero non in grassetto; bianco con testo bordeaux nei due modi; scelto: bordeaux con testo bianco e la "x" (modo scuro: giallo con testo bordeaux); hover arancio, premuto giallo; il numero dice quanti racconti restano con gli ALTRI filtri attivi |
+| 1 Atomi/Bottone pieno e vuoto · link d'azione | `css/componenti.css`, punti 11 e 12 | `.bottone` `.bottone-pieno` `.bottone-vuoto` `.link-azione` | bottoni 48px (`--moi-casella`), raggio 8px, 16/24 grassetto, bordo 2px; pieno: inchiostro con testo bianco (modo scuro: sabbia con testo inchiostro); link d'azione ("Comprimi –", "Chiudi", "Azzera tutto"): 14/20 grassetto sottolineato |
+| 2 Molecole/Pattern fascia poster | `template-parts/componenti/fascia.php` | `.fascia-moduli` | 72px (`--moi-fascia-altezza`); `img/pattern/fascia-moduli-mobile.svg` e, da 768px, `fascia-moduli.svg`; in cima al footer e sotto la testata nell'elenco dei racconti |
+| Pagina · Articolo | `single-workshop.php` (solo l'ossatura), `template-parts/articolo/`, `css/articolo.css` | `.articolo` `.tema-01` ... `.tema-10` `.articolo-contenitore` `.articolo-corpo` `.articolo-colonna` | contenuto largo al massimo 1296px (`--moi-pagina-larghezza`), margini 16/32/64px come il resto del sito (72px a 1440); sul desktop griglia di Bootstrap: racconto sulle colonne 2-7 (`col-xl-6 offset-xl-1`), Suggeriti sulle 9-12; su telefono e tablet una colonna sola, righe di 640px al massimo (`--moi-colonna-lettura`); la classe `tema-NN` su `main` porta il colore del tema |
+| Articolo · Apertura | `template-parts/articolo/apertura.php` | `.articolo-apertura` `.apertura-dentro` `.apertura-fascia` `.apertura-testi` `.apertura-occhiello` `.apertura-titolo` `.apertura-sottotitolo` `.apertura-metadati` | alta almeno 70svh, fascia in alto e testi in fondo; filetto di 8px (`--moi-filetto`) del colore del tema; fascia `img/pattern/apertura-NN.svg` (54 colonne per 12 righe): sul telefono se ne vedono 15 per 10, sul tablet 32 per 12, sul desktop tutta, mai un modulo tagliato a metà; occhiello "tema · codice" con il simbolo; metadati: una riga con i puntini su telefono e tablet, in fila a 24px sul desktop; decorativa (`aria-hidden`), l'animazione arriva dopo |
+| Articolo · Corpo | `template-parts/articolo/corpo.php` | `.articolo-lettura` `.articolo-testo` `.articolo-vuoto` | "Lettura 6 min · 1300 battute" (le battute da tablet in su); dall'editor: citazione = `blockquote` (rientro 32px sul telefono, un sesto della colonna da tablet), pausa = `hr` (fascia `img/pattern/pausa.svg`, 48px), foto con didascalia 14/20; se il racconto non c'è ancora, una frase in grigio |
+| Articolo · Scheda | `template-parts/articolo/scheda.php` (+ `snippets/galleria-workshop.php`) | `.articolo-scheda` `.articolo-foto` `.articolo-video` `.scheda-etichetta` `.scheda-docente` `.scheda-docente-nome` `.scheda-docente-bio` `.scheda-riga` `.scheda-voci` `.scheda-tutti` | non è nel mockup "solo testo": copertina 16:9 (grigia se manca), galleria, video, docenti, dove e quando, tema e aree come chip che portano all'elenco filtrato, redazione, "Tutti i racconti"; le etichette sono `h2` |
+| Articolo · Suggeriti | `template-parts/articolo/suggeriti.php`, `moi_suggeriti()` in `inc/tag-template.php` | `.suggeriti` `.suggeriti-titolo` | due card racconto senza docenti, prima quelle dello stesso tema; telefono: in fondo, una sotto l'altra; tablet: affiancate; desktop: colonna di destra, ferma a 24px dalla testata (`position: sticky`) se la finestra è alta almeno 860px |
+| 1 Atomi/Puntatore | `css/custom.css` GENERALE | - | `img/cursore.svg` (12 12), `img/cursore-link.svg` (16 16), solo `pointer: fine` |
+
+Stati dei controlli (uguali ovunque):
+
+| Stato | Aspetto | CSS |
+|---|---|---|
+| Riposo | bordo / testo bordeaux, fondo bianco | - |
+| Hover (solo dove c'è il mouse) | fondo arancio | `@media (hover: hover) { …:hover }` |
+| Premuto / aperto | fondo giallo | `:active`, `[aria-expanded="true"]` |
+| Tastiera | contorno 3px bordeaux, staccato 2px | `:focus-visible { outline: 3px solid var(--moi-bordeaux); outline-offset: 2px; }` |
+| Pagina attuale | linea 3px (desktop) o barra 4px (mobile) | `[aria-current="page"]` |
+
+---
+
+## 7. WordPress: file, menu e campi
+
+| Cosa | Dove |
+|---|---|
+| Header, menu, ricerca | `header.php` (sostituisce quello di Understrap) |
+| Footer | `footer.php` (solo l'ossatura) + `template-parts/piede/` |
+| Home | `front-page.php` (WordPress lo usa per la pagina iniziale) + `template-parts/home/` (copertina, giorni, racconti, temi) + `css/home.css` |
+| Elenco dei racconti (archivio dei workshop), anche per le pagine di un tema, di un'area, di un giorno | `archive-workshop.php` (solo l'ossatura) + `template-parts/archivio/` (intestazione, barra, filtri, filtro-gruppo, filtri-attivi, griglia) + `css/archivio.css` + `js/archivio.js` |
+| Filtri dall'indirizzo: `?aree=`, `?giorni=`, `?docenti=`, `?temi=` (più voci con la virgola), `?cerca=`, `?ordina=titolo` | `inc/archivio.php` (solo chi insegna): sceglie i workshop, conta i numeri dei chip, scrive gli indirizzi. I link si scrivono con `moi_link_filtro()`. La ricerca del sito (`/?s=`) porta qui |
+| Singolo workshop (articolo) | `single-workshop.php` (solo l'ossatura) + `template-parts/articolo/` (apertura, corpo, scheda, suggeriti) + `css/articolo.css` |
+| Tipo di contenuto *workshop* e tassonomie *tipo* (il tema), *area*, *giorno* | `functions.php`, parte 3 (solo chi insegna) |
+| Elenchi dell'anno: giorni, temi, aree | `inc/edizione.php` (solo chi insegna) |
+| Campi workshop (Secure Custom Fields) | `acf-json/`; nel template `get_field`, `the_field`, ripetitore docenti `have_rows` / `the_row` / `the_sub_field` |
+| Workshop della lista ufficiale (80: codice, tema, titolo, docenti, giorni, aula) | `setup/workshop-ufficiali.json` + `setup/workshop-ufficiali.php` (WP-CLI) |
+| Aree dei workshop ufficiali: una prima proposta, una o due aree per workshop | `setup/aree-workshop.json` + `setup/aree-workshop.php` (WP-CLI): scrive solo dove non c'è ancora nessuna area, quindi non tocca quello che la redazione ha già scelto |
+| Fasce di moduli dei dieci temi (`img/pattern/apertura-NN.svg`) | `setup/fasce-dei-temi.php` (WP-CLI): le scrive a partire dalla 05, l'unica disegnata in Figma, scambiando il simbolo del tema |
+
+### Contenuti: come si classifica un workshop
+
+| Tassonomia | Che cosa dice | Termini | Nel design |
+|---|---|---|---|
+| `tipo` | il tema: uno dei 10 ufficiali (la tassonomia si chiama "tipo", ma contiene i temi) | Mondi possibili ... Cambiare prospettiva | simbolo `img/temi/tema-NN.svg`, occhiello, fascia e filetto dell'articolo, card tema, filtro Tema |
+| `area` | di che cosa si occupa | le 14 aree (Animazione e motion ... AI, dati e tecnologia) | metadati dell'articolo, filtro Area |
+| `giorno` | i giorni in cui si tiene | Lunedì ... Venerdì (30 nov - 4 dic) | card giorno della home, filtro Giorno, date dell'articolo |
+
+- Non esistono tipi di racconto (Articolo, Intervista...): la redazione non li usa, quindi il filtro *Tipo* del mockup non si costruisce.
+- La lista ufficiale non dice l'area dei workshop. La prima assegnazione (2 dicembre 2026) è una proposta fatta leggendo titolo e descrizione nei due sillabi: 74 workshop hanno una o due aree, 6 restano senza perché non stanno bene in nessuna delle 14. La redazione la corregge dalla bacheca, nel riquadro "Aree" di ogni workshop.
+- I termini e il loro ordine sono scritti in `inc/edizione.php`. Il tema crea da solo in bacheca quelli che mancano (quando cambia `MOI_EDIZIONE`); non rinomina e non cancella.
+- I termini sono gli stessi in italiano e in inglese (`wpml-config.xml`, `translate="0"`). Il nome inglese sta in `languages/en_US.po`; nei template `moi_nome_termine( $termine )` e, per il tema di un workshop, `moi_tema()`.
+- La versione inglese di un workshop riceve gli stessi termini della versione italiana, e restano uguali quando si cambiano (`functions.php`, parte 5).
+- Le date si scrivono da sole dai giorni spuntati: `moi_date()` dà "30 novembre", "1–2 dicembre", "30 novembre – 1 dicembre". Senza giorni spuntati vale il campo *Date*.
+- Il filtro Docente legge il ripetitore *docenti* (`moi_docenti()`); il codice (ITA-28) è il dato `_moi_ufficiale` della lista ufficiale (`moi_codice()`).
+
+### Menu (Aspetto > Menu)
+
+| Posizione | Dove si vede | Se è vuota |
+|---|---|---|
+| Primary Menu | header (desktop) e menu mobile | `moi_voci_principali()` |
+| Footer · Esplora | footer, colonna Esplora | le voci del Primary Menu |
+| Footer · Seguici | footer, colonna Seguici (social) | la colonna non si vede |
+| Footer · Accessibilità | footer | Dichiarazione di accessibilità, se la pagina esiste |
+| Footer · Legale | riga legale | Privacy, Cookie, Crediti (solo quelli che esistono) |
+
+### Testi e lingue
+
+- Ogni testo fisso: `esc_html_e( 'Testo in italiano', 'moi' );` (attributi: `esc_attr_e`).
+- Italiano e inglese con Polylang: una copia per lingua di ogni pagina e workshop; nei template non si controlla la lingua.
+- Niente testo dentro le immagini, niente YouTube o Vimeo (video nella libreria media).
+
+---
+
+## 8. Accessibilità: le regole del sito
+
+| Regola | Come si fa |
+|---|---|
+| Saltare al contenuto | primo link dell'header `.skip-link` → `#content` |
+| Bersagli tattili | minimo 44 × 44px (2.75rem) |
+| Focus visibile | `:focus-visible` contorno 3px, mai `outline: none` senza sostituto |
+| Card cliccabili | tutta la card è **un solo** `<a>`, niente link annidati |
+| Pagina attuale | `aria-current="page"` (menu), `aria-current="true"` (lingua) |
+| Bottoni che aprono | `aria-expanded` + `aria-controls`; Esc chiude e il focus torna al bottone |
+| Menu mobile | focus su *Chiudi*, Tab resta nel pannello, pagina dietro bloccata |
+| Etichette dei campi | `<label for>` sempre visibile, il segnaposto non basta |
+| Gruppi di link | `<nav aria-label>` o `<nav aria-labelledby>` con titolo `h2` |
+| Immagini | `alt` che descrive; decorazioni con `aria-hidden="true"` o `alt=""` |
+| Icone SVG | `aria-hidden="true" focusable="false"` + testo `visually-hidden` |
+| Movimento | `prefers-reduced-motion` e bottone *Ferma movimento* (`aria-pressed`) |
+| Contrasto | vedi tabella colori: testo ≥ 4.5:1, grafica ≥ 3:1 |
+| Controllo | Chrome **e** Safari, a 390, 834, 1440px, anche con la sola tastiera |

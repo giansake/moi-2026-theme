@@ -10,6 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2026-12-01T12:45:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: moi\n"
 
@@ -34,7 +35,6 @@ msgid "Hapto / NABA"
 msgstr ""
 
 #: archive-workshop.php:22
-#: single-workshop.php:57
 #: snippets/card-workshop.php:16
 msgid "Workshop"
 msgstr "Workshop"
@@ -47,15 +47,15 @@ msgstr ""
 msgid "MOI Due colonne"
 msgstr ""
 
-#: single-workshop.php:132
+#: template-parts/articolo/apertura.php
+#: template-parts/articolo/scheda.php
 msgid "Docenti"
 msgstr "Teachers"
 
-#: single-workshop.php:160
+#: template-parts/articolo/scheda.php
 msgid "Redazione"
 msgstr "Editorial team"
 
-#: single-workshop.php:164
 #: snippets/testo-fisso.php:19
 msgid "Tutti i workshop"
 msgstr "All workshops"
@@ -65,15 +65,302 @@ msgid "Tutti"
 msgstr "All"
 
 #. translators: 1: minuti di lettura, 2: numero di battute
-#: single-workshop.php:94
+#. translators: %d: minuti di lettura
+#: template-parts/articolo/corpo.php
 #, php-format
-msgid "Lettura %1$d min · %2$d battute"
-msgstr "%1$d min read · %2$d characters"
+msgid "Lettura %d min"
+msgstr "%d min read"
 
-#: single-workshop.php:151
+#. translators: %d: numero di battute (caratteri) del testo
+#: template-parts/articolo/corpo.php
+#, php-format
+msgid "%d battute"
+msgstr "%d characters"
+
+#: template-parts/articolo/corpo.php
+msgid "Il racconto di questo workshop non è ancora stato scritto."
+msgstr "The story of this workshop has not been written yet."
+
+#: template-parts/articolo/apertura.php
+msgid "Date"
+msgstr "Dates"
+
+#: template-parts/articolo/scheda.php
 msgid "Dove e quando"
 msgstr "Where and when"
 
-#: snippets/suggeriti-workshop.php:40
+#: template-parts/articolo/suggeriti.php
 msgid "Suggeriti"
 msgstr "Suggested"
+
+#: inc/edizione.php
+msgid "Lunedì"
+msgstr "Monday"
+
+#: inc/edizione.php
+msgid "Martedì"
+msgstr "Tuesday"
+
+#: inc/edizione.php
+msgid "Mercoledì"
+msgstr "Wednesday"
+
+#: inc/edizione.php
+msgid "Giovedì"
+msgstr "Thursday"
+
+#: inc/edizione.php
+msgid "Venerdì"
+msgstr "Friday"
+
+#: inc/edizione.php
+msgid "novembre"
+msgstr "November"
+
+#: inc/edizione.php
+msgid "dicembre"
+msgstr "December"
+
+#: inc/edizione.php
+msgid "nov"
+msgstr "Nov"
+
+#: inc/edizione.php
+msgid "dic"
+msgstr "Dec"
+
+#: inc/edizione.php
+msgid "Mondi possibili"
+msgstr "Possible worlds"
+
+#: inc/edizione.php
+msgid "Identità in movimento"
+msgstr "Identity in motion"
+
+#: inc/edizione.php
+msgid "La materia cambia forma"
+msgstr "Matter changes shape"
+
+#: inc/edizione.php
+msgid "Oltre l’immagine"
+msgstr "Beyond the image"
+
+#: inc/edizione.php
+msgid "Storie da inventare"
+msgstr "Stories to invent"
+
+#: inc/edizione.php
+msgid "Corpi, suoni, spazi"
+msgstr "Bodies, sounds, spaces"
+
+#: inc/edizione.php
+msgid "Nuove nature"
+msgstr "New natures"
+
+#: inc/edizione.php
+msgid "Futuri artificiali"
+msgstr "Artificial futures"
+
+#: inc/edizione.php
+msgid "Progettare l’impossibile"
+msgstr "Designing the impossible"
+
+#: inc/edizione.php
+msgid "Cambiare prospettiva"
+msgstr "Changing perspective"
+
+#: inc/edizione.php
+msgid "Animazione e motion"
+msgstr "Animation and motion"
+
+#: inc/edizione.php
+msgid "Moda e abito"
+msgstr "Fashion and clothing"
+
+#: inc/edizione.php
+msgid "Tessile e materiali"
+msgstr "Textiles and materials"
+
+#: inc/edizione.php
+msgid "Performance e corpo"
+msgstr "Performance and body"
+
+#: inc/edizione.php
+msgid "Suono e musica"
+msgstr "Sound and music"
+
+#: inc/edizione.php
+msgid "Cinema e video"
+msgstr "Film and video"
+
+#: inc/edizione.php
+msgid "Illustrazione e fumetto"
+msgstr "Illustration and comics"
+
+#: inc/edizione.php
+msgid "Tipografia e lettering"
+msgstr "Typography and lettering"
+
+#: inc/edizione.php
+msgid "Editoria e scrittura"
+msgstr "Publishing and writing"
+
+#: inc/edizione.php
+msgid "Brand e comunicazione"
+msgstr "Brand and communication"
+
+#: inc/edizione.php
+msgid "Design e oggetti"
+msgstr "Design and objects"
+
+#: inc/edizione.php
+msgid "Immagine e fotografia"
+msgstr "Image and photography"
+
+#: inc/edizione.php
+msgid "Ambiente e natura"
+msgstr "Environment and nature"
+
+#: inc/edizione.php
+msgid "AI, dati e tecnologia"
+msgstr "AI, data and technology"
+
+#: template-parts/home/copertina.php
+msgid "Intensive workshop"
+msgstr "Intensive workshop"
+
+#: template-parts/home/giorni.php
+msgid "Giorno per giorno"
+msgstr "Day by day"
+
+#: template-parts/card/giorno.php
+msgid "Racconti del giorno"
+msgstr "Stories of the day"
+
+#: template-parts/home/racconti.php
+msgid "Ultimi racconti"
+msgstr "Latest stories"
+
+#: template-parts/home/racconti.php
+msgid "Tutti i racconti"
+msgstr "All stories"
+
+#: template-parts/home/temi.php
+msgid "Esplora per tema"
+msgstr "Explore by theme"
+
+#: template-parts/home/temi.php
+msgid "Dieci temi del workshop. Ogni tema ha il suo modulo dell’identità."
+msgstr "Ten workshop themes. Each theme has its own identity module."
+
+#: template-parts/componenti/torna-su.php
+msgid "Torna all’inizio della pagina"
+msgstr "Back to the top of the page"
+
+#: template-parts/archivio/intestazione.php
+msgid "Racconti"
+msgstr "Stories"
+
+#: template-parts/archivio/intestazione.php
+msgid "Ordina:"
+msgstr "Sort:"
+
+#: inc/archivio.php
+msgid "più recenti"
+msgstr "most recent"
+
+#: inc/archivio.php
+msgid "titolo A–Z"
+msgstr "title A–Z"
+
+#: inc/archivio.php
+#: template-parts/articolo/apertura.php
+#: template-parts/articolo/scheda.php
+msgid "Area"
+msgid_plural "Aree"
+msgstr[0] "Area"
+msgstr[1] "Areas"
+
+#: inc/archivio.php
+msgid "Giorno"
+msgstr "Day"
+
+#: inc/archivio.php
+msgid "Docente"
+msgstr "Teacher"
+
+#: inc/archivio.php
+msgid "Tema"
+msgstr "Theme"
+
+#: inc/archivio.php
+msgid "Cerca: %s"
+msgstr "Search: %s"
+
+#: template-parts/archivio/barra.php
+msgid "Filtri"
+msgstr "Filters"
+
+#: template-parts/archivio/filtri.php
+msgid "Chiudi"
+msgstr "Close"
+
+#: template-parts/archivio/filtri.php
+msgid "Nascondi filtri"
+msgstr "Hide filters"
+
+#: template-parts/archivio/filtri.php
+msgid "Cerca nei racconti"
+msgstr "Search the stories"
+
+#: template-parts/archivio/filtri.php
+msgid "Cerca docente, area, workshop"
+msgstr "Search teacher, area, workshop"
+
+#: template-parts/archivio/filtri.php
+msgid "Azzera"
+msgstr "Clear"
+
+#: template-parts/archivio/filtri-attivi.php
+msgid "Azzera tutto"
+msgstr "Clear all"
+
+#: template-parts/archivio/filtri-attivi.php
+msgid "Togli il filtro"
+msgstr "Remove the filter"
+
+#: template-parts/archivio/filtro-gruppo.php
+msgid "Comprimi"
+msgstr "Collapse"
+
+#: template-parts/archivio/filtro-gruppo.php
+msgid "Espandi"
+msgstr "Expand"
+
+#: template-parts/archivio/griglia.php
+msgid "Nessun racconto con questi filtri."
+msgstr "No stories match these filters."
+
+#: template-parts/archivio/griglia.php
+msgid "Qui non ci sono ancora racconti."
+msgstr "There are no stories here yet."
+
+#. translators: %s: quanti racconti
+#: inc/archivio.php
+msgid "%s racconto"
+msgid_plural "%s racconti"
+msgstr[0] "%s story"
+msgstr[1] "%s stories"
+
+#. translators: %s: quanti racconti
+#: template-parts/archivio/filtri.php
+msgid "Mostra %s racconto"
+msgid_plural "Mostra %s racconti"
+msgstr[0] "Show %s story"
+msgstr[1] "Show %s stories"
+
+#: template-parts/archivio/barra.php
+msgid "attivo"
+msgid_plural "attivi"
+msgstr[0] "active"
+msgstr[1] "active"
