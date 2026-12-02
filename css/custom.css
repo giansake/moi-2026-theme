@@ -6463,3 +6463,18 @@ html[data-tema="scuro"] .archivio-filtri {
     background: linear-gradient(to right, var(--moi-bordeaux-profondo) 456px, transparent 456px);
   }
 }
+
+/* Il progetto: citazione senza filetto, attribuzione semplice e lettura continua. */
+.template-progetto .edizione-citazione { border: 0; padding: 0; margin: 24px 0; }
+.template-progetto .edizione-citazione-frase { font-size: clamp(26px, 3vw, 40px); line-height: 1.18; text-wrap: balance; }
+.template-progetto .edizione-citazione-etichetta { display: block; padding: 0; margin-top: 20px; border: 0; border-radius: 0; background: transparent; color: inherit; font-size: 15px; line-height: 1.5; font-weight: 500; text-transform: none; letter-spacing: normal; }
+.template-progetto .edizione-testo { min-width: 0; margin-top: 24px; }
+.template-progetto .edizione-testo .pagina-contenuto { max-width: 68ch; margin-top: 32px; }
+.template-progetto .edizione-testo h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; margin-block: 36px 16px; }
+.template-progetto .edizione-testo h3:first-child { margin-top: 0; }
+@media (min-width: 1200px) {
+ .template-progetto .edizione-sezione-testo { column-gap: clamp(40px, 6vw, 96px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+ .template-progetto .edizione-sezione-testo > .edizione-citazione { grid-column: 1; grid-row: 3; margin-top: 8px; }
+ .template-progetto .edizione-sezione-testo > .pagina-intro { grid-column: 2; grid-row: 3; margin-top: 8px; }
+ .template-progetto .edizione-sezione-testo > .edizione-testo { grid-column: 1 / -1; grid-row: 4; }
+}

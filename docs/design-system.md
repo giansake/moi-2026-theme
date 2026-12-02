@@ -889,3 +889,12 @@ Aggiornamento finale: conservate e ricontrollate le modifiche concorrenti del co
 - **Archivio, passaggio del mouse:** nel tema chiaro blocco **bordeaux** #561317 con testo bianco (14:1); nel tema scuro blocco **corallo** #ef5457 con testo bianco (3.2:1, valido per anno e tema grandi e in grassetto). Premuto arancio. Correzione della sezione 32.
 
 **Correzione filtri (2 dicembre 2026):** l'arancio bruciato prevaleva sulle card. Nel tema scuro pannello e colonna dei filtri sono il **bordeaux profondo #3d0d10**, un gradino sotto il fondo, come il grigio è un gradino sotto il bianco nel chiaro. Corretto anche un errore: con i filtri chiusi le card si stringevano (restava un `width: 25%` del vecchio layout a righe); ora la larghezza la decide la griglia.
+
+
+## Il progetto · copy per il sito e citazione senza cornice
+
+La pagina racconta direttamente il tema di MOI: osservare, immaginare, dare forma. Eliminati i riferimenti al documento sorgente dal testo pubblico e la bibliografia dell’approfondimento. La citazione conserva le parole originali ed è attribuita a Guido Tattoni e Simone Domenico Liscio, senza badge né filetto. Il titolo della sezione è «Dentro un’altra possibilità».
+
+Desktop: citazione e introduzione affiancate; l’approfondimento si apre sotto entrambe, con testo largo al massimo 68ch. Mobile e tablet: sequenza su una colonna. I titoli interni sono fra 24 e 32 px. Verificati 390, 768 e 1280 px, apertura del details e modalità chiara/scura.
+
+Il contenuto esteso della pagina WordPress è conservato anche in `docs/testi/il-progetto.html`: va inserito nel contenuto di «Il progetto» in fase di trasferimento del sito; il solo aggiornamento del tema non modifica il database.
