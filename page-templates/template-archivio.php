@@ -85,7 +85,8 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 		<h2 class="visually-hidden" id="archivio-elenco-titolo"><?php esc_html_e( 'Le edizioni', 'moi' ); ?></h2>
 		<ol class="archivio-edizioni list-unstyled mb-0">
 
-			<li class="archivio-edizione archivio-in-corso d-flex flex-column flex-md-row align-items-md-center">
+			<?php // --i: posizione nell'elenco, per l'entrata a cascata dall'alto (custom.css, ARCHIVIO · MOVIMENTO) ?>
+			<li class="archivio-edizione archivio-in-corso d-flex flex-column flex-md-row align-items-md-center" style="--i: 0;">
 				<p class="archivio-anno mb-0">2026</p>
 				<div class="archivio-edizione-testi">
 					<p class="archivio-in-corso-etichetta d-flex align-items-center mb-0">
@@ -101,9 +102,9 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 				</a>
 			</li>
 
-			<?php foreach ( $edizioni as $edizione ) : ?>
+			<?php foreach ( $edizioni as $posizione => $edizione ) : ?>
 				<?php // Un solo sito: sul telefono anno e bottone stanno sulla stessa riga (classe archivio-edizione-una) ?>
-				<li class="archivio-edizione d-flex flex-column flex-md-row align-items-md-center<?php echo 1 === count( $edizione['siti'] ) ? ' archivio-edizione-una' : ''; ?>">
+				<li class="archivio-edizione d-flex flex-column flex-md-row align-items-md-center<?php echo 1 === count( $edizione['siti'] ) ? ' archivio-edizione-una' : ''; ?>" style="--i: <?php echo (int) $posizione + 1; ?>;">
 					<p class="archivio-anno mb-0"><?php echo esc_html( $edizione['anno'] ); ?></p>
 					<div class="archivio-edizione-testi">
 						<?php if ( $edizione['tema'] ) : ?>

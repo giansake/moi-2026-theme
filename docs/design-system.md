@@ -814,3 +814,15 @@ La sezione Contatti diceva «scrivici sui canali social» ma non li mostrava, e 
 **Il progetto, colori:** bordeaux (apertura) → bianco con idee verde acqua → rosa solo per «Il testo» → sabbia per i temi (come in Home) → bianco per «Leggi i racconti». Nuovo `pagina-bottone-pieno` su fondo chiaro: bordeaux con testo chiaro (in scuro si inverte da solo).
 
 **Suggerimenti di ricerca:** «SUGGERIMENTI» 12/16 maiuscolo; sotto ogni titolo il tema con il suo quadratino 16px (`img/tema-NN.svg`, ordine ufficiale dei temi in `js/custom.js`); «Vedi tutti i risultati · N →» è un bottone pieno bordeaux alto 48px, angoli 8, mai blu; mouse sopra sottolineato, premuto giallo.
+
+## 30. Archivio come il menu, card team, niente filetti (2 dicembre 2026)
+
+**Archivio, righe:** niente filetti, né orizzontali né verticali, e niente spazio tra le righe (in scuro mostrerebbe il fondo come una riga). Ogni edizione ha angoli 8px. Mouse sopra o focus: un blocco bordeaux #561317 entra da sinistra (`scaleX` 0→1, 0.3s, `var(--moi-curva)`, come il menu) e il testo diventa bianco. Premuta: il blocco è arancio e il testo #561317. L'edizione in corso resta il suo riquadro, con 8px sotto.
+
+**Archivio, entrata (cronologia a ritroso):** le righe scendono dall'alto una dopo l'altra, dalla più recente alla più vecchia (`--i` × 70ms). Principi usati: anticipazione (partono 24px sopra e un po' schiacciate, `scaleY(.96)`), slow in/slow out con un piccolo rimbalzo (`cubic-bezier(.2,.9,.3,1.15)`, 0.6s), follow-through (tema e bottone arrivano 80ms dopo l'anno), staging (una riga alla volta). Con «riduci movimento» o il pulsante pausa non si muove nulla.
+
+**Testata:** la luna (tema scuro) sta prima della lingua: telefono luna · IT · cerca · Menu; desktop ricerca · cerca · luna · IT.
+
+**Card team:** mai arancio. Mouse sopra: nome sottolineato, simbolo che si rimpicciolisce e gira (`scale(.8) rotate(90deg)`, 0.4s). Premuta: gialla, testo #561317, simbolo fermo. Uguale in chiaro e in scuro.
+
+**Suggerimenti di ricerca:** tolta la barra a sinistra e la riga sotto ogni voce; la voce scelta è un blocco giallo con angoli 8px, 4px tra le voci.

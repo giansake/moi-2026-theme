@@ -134,7 +134,7 @@ html[data-tema="scuro"] :is(.apertura-entra:active, .apertura-entra:hover,
   .articolo-slider-passo:hover, .articolo-slider-passo:active,
   .card-racconto:active .card-racconto-barra, .card-tema:active, .filtri-interruttore:active, .filtri-interruttore:hover,
   .menu-mobile-voci a:active, .pagina-indice-voci a:active, .pagina-indice-voci a:hover,
-  a.card-team:active, a.card-team:hover, .pagina-bottone:active, .pagina-bottone:hover,
+  a.card-team:active, .pagina-bottone:active, .pagina-bottone:hover,
   .team-altro:active, .team-altro:hover,
   .team-video-bottone:active, .team-video-bottone:hover,
   .testata-bottone:active, .testata-bottone:hover, .testata-bottone[aria-expanded="true"], .testata-lingue a:hover,
@@ -829,6 +829,10 @@ html[data-tema="scuro"] .header-scorrimento {
   }
   .testata-lingue a:hover {
     background-color: var(--moi-arancio);
+  }
+  /* Luna e lingua vanno insieme in fondo, la luna subito prima della lingua (lente prima di loro) */
+  .testata-tema {
+    order: 1;
   }
 }
 
@@ -3348,24 +3352,35 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   line-height: 24px;
 }
 
-/* Il modulo: 96 × 96 */
+/* Il modulo: 96 × 96; gira e si rimpicciolisce con la stessa curva delle card dei temi */
 .card-team-simbolo {
   width: 96px;
   height: 96px;
+  transition: transform 0.4s var(--moi-curva);
 }
 
-/* Card link: mouse sopra arancio, premuto giallo; testo bordeaux */
-@media (hover: hover) {
-  a.card-team:hover {
-    background-color: var(--moi-arancio);
-  }
+/* Stati come card-tema e card-racconto (design system): mouse sopra e tastiera = nome sottolineato
+   e modulo che si rimpicciolisce all'80% girando di un quarto; premuta = fondo giallo,
+   modulo fermo; testo sempre bordeaux. Niente arancio */
+a.card-team:is(:hover, :focus-visible) .card-team-nome {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+a.card-team:is(:hover, :focus-visible) .card-team-simbolo {
+  transform: scale(0.8) rotate(90deg);
 }
 a.card-team:active {
   background-color: var(--moi-giallo);
 }
+a.card-team:active .card-team-simbolo {
+  transform: none;
+}
 a.card-team:is(:hover, :active) .card-team-nome,
 a.card-team:is(:hover, :active) {
   color: var(--moi-bordeaux);
+}
+.movimento-fermo a.card-team .card-team-simbolo {
+  transform: none;
 }
 
 
@@ -3770,14 +3785,93 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
   color: #561317;
 }
 
-/* Ogni edizione: 16px dentro, 8px tra le parti (telefono: una sotto l'altra), linea rosata sotto */
+/* Ogni edizione: 16px dentro, 8px tra le parti (telefono: una sotto l'altra), angoli 8px.
+   Niente filetti né spazi tra le righe (in scuro lo spazio mostrerebbe il fondo come una riga):
+   le separa il loro margine interno; solo sotto l'edizione in corso 8px */
 .archivio-edizione {
+  position: relative;
+  isolation: isolate; /* il blocco colorato sta dietro ai testi ma dentro la riga */
   gap: 8px 24px;
   padding: 16px;
-  border-bottom: 1px solid #e8dcdf;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: color 0.2s var(--moi-curva);
 }
-.archivio-edizione:last-child {
-  border-bottom: 0;
+.archivio-in-corso {
+  margin-bottom: 8px;
+}
+
+/* ---- ARCHIVIO · MOVIMENTO (12 principi dell'animazione) ----
+   1) COME IL MENU: al passaggio del mouse dietro la riga scorre un blocco bordeaux che si
+      riempie da sinistra a destra in 0.3s (stessa curva del menu); anno e tema diventano chiari.
+      Premuta (clic): il blocco diventa arancio, testo bordeaux vero. L'edizione in corso è già bordeaux. */
+.archivio-edizione:not(.archivio-in-corso)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #561317;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--moi-curva), background-color 0.15s;
+}
+@media (hover: hover) {
+  .archivio-edizione:not(.archivio-in-corso):hover::before {
+    transform: scaleX(1);
+  }
+  .archivio-edizione:not(.archivio-in-corso):hover {
+    color: #fff;
+  }
+}
+.archivio-edizione:not(.archivio-in-corso):focus-within::before {
+  transform: scaleX(1);
+}
+.archivio-edizione:not(.archivio-in-corso):focus-within {
+  color: #fff;
+}
+.archivio-edizione:not(.archivio-in-corso):active::before {
+  transform: scaleX(1);
+  background-color: var(--moi-arancio);
+}
+.archivio-edizione:not(.archivio-in-corso):active {
+  color: #561317;
+}
+
+/* 2) ENTRATA DALL'ALTO, A RITROSO NEL TEMPO: le righe scendono una dopo l'altra, dal 2026 al 2018,
+   come se il tempo scorresse all'indietro.
+   - Staging e timing: una riga ogni 70ms (--i), così l'occhio legge l'ordine degli anni.
+   - Slow in / slow out e follow-through: scendono di 24px con una curva che supera di poco
+     l'arrivo e si assesta (cubic-bezier con valore oltre 1).
+   - Overlapping action: l'anno arriva per primo, tema e bottoni lo seguono con 80ms di ritardo.
+   - Squash & stretch leggero: la riga parte un po' schiacciata in altezza (scaleY .96) e torna piena.
+   Con «riduci movimento» del sistema o «Ferma movimento» le righe sono già al loro posto. */
+@keyframes archivio-scende {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scaleY(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .archivio-edizione {
+    animation: archivio-scende 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+    transform-origin: top;
+  }
+  .archivio-edizione > :not(.archivio-anno) {
+    animation: archivio-scende 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+}
+.movimento-fermo .archivio-edizione,
+.movimento-fermo .archivio-edizione > * {
+  animation: none;
+}
+.movimento-fermo .archivio-edizione::before {
+  transition: none;
 }
 
 /* L'anno: 40/48 grassetto, cifre tutte larghe uguali (gli anni stanno in colonna) */
@@ -6201,12 +6295,14 @@ html[data-tema="scuro"] .bottone-pieno {
 .ricerca-suggerimenti[hidden] { display: none; }
 .ricerca-suggerimenti-stato { margin: 0; padding: 8px; font-size: 14px; }
 .ricerca-suggerimenti ul { list-style: none; margin: 0; padding: 0; }
-.ricerca-suggerimenti [role="option"] { cursor: pointer; min-height: 48px; padding: 12px; border-bottom: 1px solid var(--moi-grigio-chiaro); overflow-wrap: anywhere; }
+/* Ogni suggerimento: alto almeno 48px, separato dagli altri solo dallo spazio (4px), niente righe */
+.ricerca-suggerimenti [role="option"] { cursor: pointer; min-height: 48px; margin-bottom: 4px; padding: 12px; overflow-wrap: anywhere; }
 .ricerca-suggerimento-titolo { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; }
 /* Il tema sotto il titolo, con il suo quadratino da 16px davanti (8px tra i due) */
 .ricerca-suggerimento-tema { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; margin-top: 4px; }
 .ricerca-suggerimento-tema img { flex-shrink: 0; width: 16px; height: 16px; }
-.ricerca-suggerimenti [role="option"]:hover, .ricerca-suggerimenti [aria-selected="true"] { color: #561317; background: #fab516; box-shadow: inset 4px 0 #561317; }
+/* Suggerimento sotto il mouse o scelto con le frecce: fondo giallo, testo bordeaux vero, angoli 8 (niente filetti) */
+.ricerca-suggerimenti [role="option"]:hover, .ricerca-suggerimenti [aria-selected="true"] { color: #561317; background: #fab516; border-radius: 8px; }
 /* "Suggerimenti": etichetta 12/16 maiuscola grassetto, come gli occhielli */
 .ricerca-suggerimenti .ricerca-suggerimenti-stato { font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
 /* "Vedi tutti i risultati · N": bottone pieno bordeaux, alto 48px, angoli 8, 14/20 grassetto bianco,
