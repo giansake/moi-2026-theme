@@ -16,6 +16,7 @@
  * 4. La settimana dei workshop
  * 5. I workshop suggeriti
  * 6. Le pagine dei temi
+ * 7. Le pagine "Il progetto" e "Archivio"
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -448,4 +449,97 @@ function moi_workshop_del_tema( $tema ) {
 	$risultato = new WP_Query( $richiesta );
 
 	return $risultato->posts;
+}
+
+
+/* -------------------------------------------------------------------------
+ * 7. Le pagine "Il progetto" e "Archivio"
+ *
+ * Si riconoscono dal loro template ("MOI Progetto", "MOI Archivio"), non
+ * dall'indirizzo: così i link restano giusti anche se in bacheca si cambia
+ * il titolo o l'indirizzo della pagina.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * L'ID della pagina con un certo template, nella lingua in cui si sta
+ * leggendo (se in quella lingua manca, la prima che c'è). 0 se non c'è.
+ *
+ *   moi_pagina_con_template( 'page-templates/template-progetto.php' )
+ */
+function moi_pagina_con_template( $template ) {
+	static $trovate = array();
+
+	if ( ! isset( $trovate[ $template ] ) ) {
+		$trovate[ $template ] = get_posts(
+			array(
+				'post_type'        => 'page',
+				'post_status'      => 'publish',
+				'posts_per_page'   => -1,
+				'fields'           => 'ids',
+				'meta_key'         => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+				'meta_value'       => $template, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_value
+				'lang'             => '', // tutte le lingue (Polylang)
+				'orderby'          => 'ID',
+				'order'            => 'ASC',
+				'suppress_filters' => false,
+			)
+		);
+	}
+
+	$pagine = $trovate[ $template ];
+	if ( ! $pagine ) {
+		return 0;
+	}
+
+	$lingua = function_exists( 'pll_current_language' ) ? pll_current_language() : '';
+	if ( $lingua && function_exists( 'pll_get_post_language' ) ) {
+		foreach ( $pagine as $id ) {
+			if ( pll_get_post_language( $id ) === $lingua ) {
+				return (int) $id;
+			}
+		}
+	}
+
+	return (int) $pagine[0];
+}
+
+// La pagina "Il progetto" (template "MOI Progetto"), oppure 0
+function moi_pagina_progetto() {
+	return moi_pagina_con_template( 'page-templates/template-progetto.php' );
+}
+
+// La pagina "Archivio" (template "MOI Archivio"), oppure 0
+function moi_pagina_archivio() {
+	return moi_pagina_con_template( 'page-templates/template-archivio.php' );
+}
+
+/**
+ * Un numero da 1 a 20 scritto in lettere ("nove"; in inglese "nine"),
+ * oltre il 20 in cifre. Serve per le frasi come "Nove edizioni".
+ */
+function moi_numero_in_lettere( $numero ) {
+	$lettere = array(
+		1  => __( 'una', 'moi' ),
+		2  => __( 'due', 'moi' ),
+		3  => __( 'tre', 'moi' ),
+		4  => __( 'quattro', 'moi' ),
+		5  => __( 'cinque', 'moi' ),
+		6  => __( 'sei', 'moi' ),
+		7  => __( 'sette', 'moi' ),
+		8  => __( 'otto', 'moi' ),
+		9  => __( 'nove', 'moi' ),
+		10 => __( 'dieci', 'moi' ),
+		11 => __( 'undici', 'moi' ),
+		12 => __( 'dodici', 'moi' ),
+		13 => __( 'tredici', 'moi' ),
+		14 => __( 'quattordici', 'moi' ),
+		15 => __( 'quindici', 'moi' ),
+		16 => __( 'sedici', 'moi' ),
+		17 => __( 'diciassette', 'moi' ),
+		18 => __( 'diciotto', 'moi' ),
+		19 => __( 'diciannove', 'moi' ),
+		20 => __( 'venti', 'moi' ),
+	);
+
+	return isset( $lettere[ $numero ] ) ? $lettere[ $numero ] : (string) $numero;
 }

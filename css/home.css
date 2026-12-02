@@ -10,7 +10,7 @@
    2. La copertina
    3. Giorno per giorno
    4. Ultimi racconti
-   5. Esplora per tema
+   5. Esplora per tema (in css/componenti.css, punto 15)
    ========================================================================== */
 
 
@@ -268,10 +268,6 @@
 
 /* --------------------------------------------------------------------------
    5. ESPLORA PER TEMA
+   La griglia dei temi è un pezzo comune (la usa anche "Il progetto"):
+   il suo CSS è in css/componenti.css, punto 15 "Griglia dei temi".
    -------------------------------------------------------------------------- */
-
-/* La frase sotto il titolo: 16/24, a 16px dal titolo e a 24px dalle tessere */
-.home-temi-intro {
-  margin: var(--moi-titolo-testo) 0 var(--moi-testo-contenuto);
-  font: var(--moi-tipo-corpo);
-}

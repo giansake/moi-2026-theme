@@ -84,6 +84,8 @@
   --moi-chip-scelto-testo: var(--moi-bianco);
   --moi-tema-elenco-sfondo: #f6eff1;                /* pagina di un tema: la sezione dei suoi workshop, rosa appena accennato */
   --moi-tema-altri-sfondo: #fdeebf;                 /* pagina di un tema: "Gli altri 9 temi", giallo chiaro */
+  --moi-apertura-sfondo: var(--moi-bordeaux);       /* l'apertura delle pagine "Il progetto" e "Archivio" */
+  --moi-edizione-attuale-sfondo: var(--moi-bordeaux); /* Archivio: la tessera dell'edizione di quest'anno */
 }
 
 /* Modo scuro: pagina bordeaux, testo e bordi sabbia, sezioni inchiostro.
@@ -106,6 +108,8 @@
     --moi-chip-scelto-testo: var(--moi-bordeaux);
     --moi-tema-elenco-sfondo: #4a1014;              /* un bordeaux più scuro della pagina */
     --moi-tema-altri-sfondo: var(--moi-inchiostro); /* come le sezioni in evidenza */
+    --moi-apertura-sfondo: var(--moi-inchiostro);   /* sul bordeaux della pagina un'apertura bordeaux non si vedrebbe */
+    --moi-edizione-attuale-sfondo: var(--moi-inchiostro);
   }
 }
 
@@ -127,6 +131,16 @@
   --moi-card-linea: #e8dcdf;                  /* il bordo sottile delle righe dei temi */
   --moi-lingua-it: var(--moi-arancio);        /* i quadratini dei workshop in italiano (pagina di un tema) */
   --moi-lingua-en: var(--moi-verde-acqua);    /* i quadratini dei workshop in inglese */
+  --moi-apertura-testo: var(--moi-bianco);    /* titolo e testo dell'apertura ("Il progetto", "Archivio") */
+  --moi-apertura-occhiello: var(--moi-giallo); /* la scritta piccola sopra il titolo dell'apertura */
+  --moi-idea-sfondo: var(--moi-verde-acqua);  /* "Il progetto": le card delle tre idee */
+  --moi-idea-numero: var(--moi-bordeaux);
+  --moi-idea-testo: var(--moi-inchiostro);
+  --moi-edizione-sfondo: var(--moi-sabbia);   /* Archivio: la tessera di un'edizione passata */
+  --moi-edizione-testo: var(--moi-bordeaux);
+  --moi-edizione-nota: var(--moi-inchiostro); /* il tema dell'edizione (inchiostro: il grigio del Figma sulla sabbia non si legge abbastanza) */
+  --moi-citta-milano: var(--moi-arancio);     /* Archivio: il quadratino di Milano */
+  --moi-citta-roma: var(--moi-verde-acqua);   /* ...e quello di Roma */
 }
 
 /* I colori dei temi: il filetto in cima alla pagina di un workshop ha il
@@ -199,6 +213,11 @@
   --moi-tipo-citazione: 700 1.5rem/2rem var(--moi-font);        /* 24/32 poi 36/44 e 44/52 */
   --moi-tipo-titolo-colonna: 700 1.25rem/2rem var(--moi-font);  /* 20/32 "Suggeriti" */
 
+  /* Pagine "Il progetto" e "Archivio" */
+  --moi-tipo-titolo-pagina: 800 2.5rem/3rem var(--moi-font);    /* 40/48 poi 48/56 e 56/64, "FANTASIA", "ARCHIVIO" */
+  --moi-tipo-citazione-breve: 700 1.25rem/1.75rem var(--moi-font); /* 20/28 poi 24/32, la frase scelta dal testo */
+  --moi-tipo-anno: 800 2.5rem/2.75rem var(--moi-font);          /* 40/44 poi 48/52, l'anno di un'edizione */
+
   /* Le scritte piccole in maiuscolo sono un po' più spaziate */
   --moi-spaziatura-maiuscole: 0.08em;
 
@@ -221,6 +240,9 @@
     --moi-tipo-citazione: 700 2.25rem/2.75rem var(--moi-font);
     --moi-tipo-titolo-tema: 800 5rem/5.25rem var(--moi-font);
     --moi-tipo-titolo-tema-sezione: 800 2.25rem/2.75rem var(--moi-font);
+    --moi-tipo-titolo-pagina: 800 3rem/3.5rem var(--moi-font);
+    --moi-tipo-citazione-breve: 700 1.5rem/2rem var(--moi-font);
+    --moi-tipo-anno: 800 3rem/3.25rem var(--moi-font);
   }
 }
 
@@ -234,6 +256,7 @@
     --moi-tipo-citazione: 700 2.75rem/3.25rem var(--moi-font);
     --moi-tipo-titolo-tema: 800 6.5rem/7rem var(--moi-font);
     --moi-tipo-titolo-tema-sezione: 800 3rem/3.5rem var(--moi-font);
+    --moi-tipo-titolo-pagina: 800 3.5rem/4rem var(--moi-font);
   }
 }
 

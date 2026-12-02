@@ -18,6 +18,8 @@
    11. Bottoni: pieno e vuoto
    12. Link d'azione ("Comprimi", "Chiudi", "Azzera tutto")
    13. Fascia di moduli (template-parts/componenti/fascia.php)
+   14. Apertura di una pagina (template-parts/componenti/apertura-pagina.php)
+   15. Griglia dei temi (template-parts/componenti/griglia-temi.php)
 
    Le card e le tessere sono link interi e restano uguali nei due modi:
    bianche con il testo bordeaux, anche quando la pagina è scura.
@@ -952,4 +954,146 @@
   .fascia-moduli {
     background-image: url("../img/pattern/fascia-moduli.svg");
   }
+}
+
+
+/* --------------------------------------------------------------------------
+   14. APERTURA DI UNA PAGINA
+   La fascia bordeaux in cima a "Il progetto" e "Archivio" (Figma: Loveth,
+   "03 · Il progetto / Edizione"; "Archivio · proposta 2"). Occhiello giallo,
+   titolo enorme e maiuscolo, una frase, a volte le pillole con i dati e,
+   a destra, un disegno (MOI fatto di moduli).
+   -------------------------------------------------------------------------- */
+
+.apertura-pagina {
+  padding: var(--moi-sezione-spazio) var(--moi-margine);
+  background-color: var(--moi-apertura-sfondo);
+  color: var(--moi-apertura-testo);
+}
+
+/* Telefono e tablet: i testi sopra, il disegno sotto */
+.apertura-pagina-dentro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--moi-spazio-xl);
+}
+
+.apertura-pagina-testi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--moi-spazio-m);
+  min-width: 0;
+}
+
+.apertura-pagina-occhiello {
+  margin: 0;
+  color: var(--moi-apertura-occhiello);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+.apertura-pagina-titolo {
+  margin: 0;
+  color: inherit;
+  font: var(--moi-tipo-titolo-pagina);
+  letter-spacing: var(--moi-spaziatura-titoli);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.apertura-pagina-testo {
+  max-width: var(--moi-colonna-lettura);
+  margin: 0;
+  font: var(--moi-tipo-sommario);
+}
+
+/* Le pillole: dati da leggere al volo, non sono link */
+.apertura-pagina-pillole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--moi-spazio-s);
+  margin: var(--moi-spazio-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pillola {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--moi-spazio-s) var(--moi-spazio-m);
+  border: 1.5px solid currentColor;
+  border-radius: var(--moi-raggio-pillola);
+  font: var(--moi-tipo-piccolo-forte);
+  white-space: nowrap;
+}
+
+/* Il disegno a destra: non si stringe, e non va oltre lo schermo */
+.apertura-pagina-lato {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+/* Desktop: testi a sinistra, disegno a destra, centrati in verticale */
+@media (min-width: 1200px) {
+  .apertura-pagina-dentro {
+    flex-direction: row;
+    align-items: center;
+  }
+  .apertura-pagina-testi {
+    flex: 1 1 0;
+  }
+  .apertura-pagina-lato {
+    width: 40rem;
+  }
+}
+
+/* MOI fatto di moduli: 48 moduli da 20px su una griglia di 26px (Figma:
+   "2 Molecole/Illustrazione/MOI in moduli"). È un SVG: si allarga e si
+   stringe con la colonna, le proporzioni restano */
+.moi-moduli {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   15. GRIGLIA DEI TEMI
+   Le dieci tessere, sulla sezione in evidenza: nella Home ("Esplora per
+   tema") e nella pagina "Il progetto" ("Dieci temi").
+   -------------------------------------------------------------------------- */
+
+/* Sabbia con il testo inchiostro (nel modo scuro inchiostro con il testo sabbia).
+   Lo spazio sopra e sotto e i margini crescono con lo schermo */
+.griglia-temi {
+  padding: var(--moi-sezione-spazio) var(--moi-margine);
+  background-color: var(--moi-sezione-sfondo);
+  color: var(--moi-sezione-testo);
+}
+
+.griglia-temi-occhiello {
+  margin: 0 0 var(--moi-spazio-s);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+/* Il titolo: 24/32, poi 28/36 e 32/40, con le lettere un po' strette */
+.griglia-temi-titolo {
+  margin: 0;
+  color: inherit;
+  font: var(--moi-tipo-titolo-sezione);
+  letter-spacing: var(--moi-spaziatura-titoli);
+}
+
+/* La frase sotto il titolo: 16/24, a 16px dal titolo e a 24px dalle tessere */
+.griglia-temi-intro {
+  margin: var(--moi-titolo-testo) 0 var(--moi-testo-contenuto);
+  font: var(--moi-tipo-corpo);
+}
+
+/* Senza la frase, le tessere stanno a 24px dal titolo */
+.griglia-temi-titolo + .griglia-temi-lista {
+  margin-top: var(--moi-testo-contenuto);
 }
