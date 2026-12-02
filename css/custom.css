@@ -41,8 +41,8 @@
    Non si riscrive ogni componente: si scambiano i colori base. Il fondo (--moi-bianco)
    diventa bordeaux e il testo (--moi-bordeaux, --moi-inchiostro) diventa rosa chiarissimo,
    così tutto ciò che era "bordeaux su bianco" diventa "chiaro su bordeaux".
-   --moi-sabbia diventa il verde acqua profondo: il secondo colore del tema scuro, complementare
-   al bordeaux, per le sezioni in evidenza (testo chiaro 10.9:1).
+   --moi-sabbia diventa la sabbia di notte #3f2e2a: la stessa sabbia portata al buio, un marrone
+   caldo e neutro che si stacca dal bordeaux senza fargli concorrenza (testo chiaro 12.7:1).
    color-scheme: dark = barre di scorrimento e campi dei moduli del browser in versione scura. */
 html[data-tema="scuro"] {
   --moi-bordeaux: #f9f1f2;
@@ -50,7 +50,7 @@ html[data-tema="scuro"] {
   --moi-inchiostro-60: #e3cdd0;
   --moi-bianco: #561317;
   --moi-grigio-chiaro: rgba(249, 241, 242, 0.24);
-  --moi-sabbia: #0e3f3b;
+  --moi-sabbia: #3f2e2a;
   --bs-body-bg: #561317;
   --bs-body-color: #f9f1f2;
   color-scheme: dark;
