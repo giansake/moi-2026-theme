@@ -17,6 +17,8 @@
  *   css/archivio.css          SOLO nell'elenco dei racconti
  *   css/articolo.css          SOLO nella pagina di un workshop
  *   css/tema.css              SOLO nella pagina di un tema (template "MOI Tema")
+ *   css/progetto.css          SOLO nella pagina "Il progetto" (template "MOI Progetto")
+ *   css/edizioni.css          SOLO nella pagina "Archivio" (template "MOI Archivio")
  *   css/custom.css            prove e aggiunte: sempre per ultimo
  *
  *   js/child-theme.min.js     JS di Bootstrap (menu, finestre, pannelli), NON si modifica
@@ -94,6 +96,14 @@ function moi_file() {
 
 	if ( is_page_template( 'page-templates/template-tema.php' ) ) {
 		$fogli[] = 'tema';
+	}
+
+	if ( is_page_template( 'page-templates/template-progetto.php' ) ) {
+		$fogli[] = 'progetto';
+	}
+
+	if ( is_page_template( 'page-templates/template-archivio.php' ) ) {
+		$fogli[] = 'edizioni';
 	}
 
 	foreach ( $fogli as $foglio ) {

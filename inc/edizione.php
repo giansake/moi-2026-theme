@@ -30,6 +30,7 @@
  * 4. Le aree
  * 5. Creare in bacheca i termini che mancano
  * 6. I termini sempre nello stesso ordine
+ * 7. Le edizioni passate (pagina "Archivio")
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -315,3 +316,89 @@ function moi_caselle_al_loro_posto( $impostazioni ) {
 	return $impostazioni;
 }
 add_filter( 'wp_terms_checklist_args', 'moi_caselle_al_loro_posto' );
+
+
+/* -------------------------------------------------------------------------
+ * 7. Le edizioni passate (pagina "Archivio")
+ *
+ * Una riga per edizione, dalla più recente. Ogni edizione ha il suo sito su
+ * workshop.naba.it (il sito di NABA: qui ci sono solo i link).
+ *   anno    l'anno
+ *   tema    il tema di quell'edizione, se si sa ('' = non si mostra)
+ *   nota    una riga al posto del tema, se serve ("luglio 2019")
+ *   siti    i siti: una città e il suo indirizzo. Con due città la
+ *           tessera mostra le due città, ognuna con il suo link
+ * L'edizione di quest'anno non sta qui: la tessera "In corso" la costruisce
+ * la pagina, da moi_giorni() e dalla pagina "Il progetto".
+ * Nuovo anno: l'edizione appena finita va in cima a questo elenco.
+ * ---------------------------------------------------------------------- */
+
+function moi_edizioni() {
+	return array(
+		array(
+			'anno' => 2025,
+			'tema' => 'Between',
+			'nota' => '',
+			'siti' => array(
+				array(
+					'citta'     => 'milano',
+					'indirizzo' => 'https://workshop.naba.it/milano/',
+				),
+				array(
+					'citta'     => 'roma',
+					'indirizzo' => 'https://workshop.naba.it/roma/',
+				),
+			),
+		),
+		array(
+			'anno' => 2024,
+			'tema' => '',
+			'nota' => '',
+			'siti' => array( array( 'citta' => 'milano', 'indirizzo' => 'https://workshop.naba.it/2024/' ) ),
+		),
+		array(
+			'anno' => 2023,
+			'tema' => '',
+			'nota' => '',
+			'siti' => array( array( 'citta' => 'milano', 'indirizzo' => 'https://workshop.naba.it/2023/' ) ),
+		),
+		array(
+			'anno' => 2022,
+			'tema' => '',
+			'nota' => '',
+			'siti' => array( array( 'citta' => 'milano', 'indirizzo' => 'https://workshop.naba.it/2022/' ) ),
+		),
+		array(
+			'anno' => 2021,
+			'tema' => '',
+			'nota' => '',
+			'siti' => array( array( 'citta' => 'milano', 'indirizzo' => 'https://workshop.naba.it/2021/' ) ),
+		),
+		array(
+			'anno' => 2020,
+			'tema' => '',
+			'nota' => '',
+			'siti' => array( array( 'citta' => 'milano', 'indirizzo' => 'https://workshop.naba.it/2020/' ) ),
+		),
+		array(
+			'anno' => 2019,
+			'tema' => '',
+			'nota' => __( 'luglio 2019', 'moi' ),
+			'siti' => array( array( 'citta' => 'milano', 'indirizzo' => 'https://workshop.naba.it/luglio2019/' ) ),
+		),
+		array(
+			'anno' => 2018,
+			'tema' => '',
+			'nota' => '',
+			'siti' => array( array( 'citta' => 'milano', 'indirizzo' => 'https://workshop.naba.it/2018/' ) ),
+		),
+	);
+}
+
+// I nomi delle città delle edizioni, tradotti
+function moi_citta() {
+	return array(
+		'milano' => __( 'Milano', 'moi' ),
+		'roma'   => __( 'Roma', 'moi' ),
+	);
+}

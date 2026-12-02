@@ -1,0 +1,280 @@
+{
+    "key": "group_progetto",
+    "title": "Pagina del progetto",
+    "fields": [
+        {
+            "key": "field_moi_progetto_occhiello",
+            "label": "Occhiello",
+            "name": "occhiello",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "La riga gialla sopra il titolo. Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_titolo",
+            "label": "Titolo",
+            "name": "titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Il tema dell'edizione, in grande: Fantasia (nella copia inglese: Fantasy). Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_introduzione",
+            "label": "Introduzione",
+            "name": "introduzione",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Una o due frasi sotto il titolo. Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_progetto_idea_1_titolo",
+            "label": "Idea 1: titolo",
+            "name": "idea_1_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Il tema in breve, la card 1. Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_idea_1_testo",
+            "label": "Idea 1: frase",
+            "name": "idea_1_testo",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Una frase. Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_progetto_idea_2_titolo",
+            "label": "Idea 2: titolo",
+            "name": "idea_2_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Il tema in breve, la card 2. Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_idea_2_testo",
+            "label": "Idea 2: frase",
+            "name": "idea_2_testo",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Una frase. Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_progetto_idea_3_titolo",
+            "label": "Idea 3: titolo",
+            "name": "idea_3_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Il tema in breve, la card 3. Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_idea_3_testo",
+            "label": "Idea 3: frase",
+            "name": "idea_3_testo",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Una frase. Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_progetto_citazione",
+            "label": "Frase scelta dal testo",
+            "name": "citazione",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Al massimo quindici parole, senza virgolette: le mette il tema. Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_progetto_autori",
+            "label": "Chi firma il testo",
+            "name": "autori",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Nome e ruolo, separati da un punto in mezzo (·). Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_riassunto",
+            "label": "Riassunto",
+            "name": "riassunto",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Due righe su che cosa dice il testo. Il testo completo è il contenuto della pagina, qui sopra: si apre con \"Leggi tutto il testo\". Se lo lasci vuoto si vede il testo di partenza del tema (in inglese, nella copia inglese).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/template-progetto.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "I testi della pagina \"Il progetto\" (template \"MOI Progetto\"): apertura, tre idee, frase, autori e riassunto.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1796256000
+}

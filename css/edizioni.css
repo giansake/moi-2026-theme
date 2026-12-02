@@ -1,0 +1,202 @@
+/* ==========================================================================
+   MOI 2026 · edizioni.css
+   La pagina "ARCHIVIO": le edizioni di Matter of Identity.
+   (Si chiama edizioni.css perché archivio.css è l'elenco dei racconti.)
+   Template: page-templates/template-archivio.php e template-parts/edizioni/.
+   Si carica solo nelle pagine con il template "MOI Archivio" (inc/file.php).
+   L'apertura bordeaux sta in css/componenti.css, punto 14.
+   Design: "Archivio · proposta 2", approvato in classe il 2 dicembre 2026.
+   Tutti i valori arrivano da token.css.
+
+   Indice
+   1. La sezione e la griglia
+   2. La tessera
+   3. Le città
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. LA SEZIONE E LA GRIGLIA
+   -------------------------------------------------------------------------- */
+
+.edizioni-sezione {
+  padding: var(--moi-sezione-spazio) var(--moi-margine);
+}
+
+/* 16px tra le tessere sul telefono, poi 24px, poi 32px come nel design */
+.edizioni-lista {
+  --bs-gutter-x: var(--moi-griglia-spazio);
+  --bs-gutter-y: var(--moi-griglia-spazio);
+  margin-bottom: 0;
+}
+
+@media (min-width: 1200px) {
+  .edizioni-lista {
+    --bs-gutter-x: var(--moi-spazio-xl);
+    --bs-gutter-y: var(--moi-spazio-xl);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   2. LA TESSERA
+   Sabbia con il testo bordeaux; quella di quest'anno bordeaux con il testo
+   bianco. Angoli vivi, come le card. Alte quanto la più alta della riga.
+   -------------------------------------------------------------------------- */
+
+.edizione {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--moi-spazio-s);
+  height: 100%;
+  padding: var(--moi-card-rientro);
+  background-color: var(--moi-edizione-sfondo);
+  color: var(--moi-edizione-testo);
+  text-decoration: none;
+  transition:
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* base.css dà ai link il colore di chi li contiene: qui lo teniamo noi */
+a.edizione:hover {
+  color: var(--moi-edizione-testo);
+}
+
+/* "Edizione", "In corso": 12/16 maiuscolo */
+.edizione-etichetta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  color: var(--moi-edizione-nota);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+/* L'anno: 40/44, poi 48/52 */
+.edizione-anno {
+  font: var(--moi-tipo-anno);
+  letter-spacing: var(--moi-spaziatura-titoli);
+}
+
+/* Il tema, o la nota ("luglio 2019") */
+.edizione-tema {
+  color: var(--moi-edizione-nota);
+  font: var(--moi-tipo-corpo);
+}
+
+/* "Apri il sito ↗", "Apri l'edizione →": in fondo alla tessera */
+.edizione-azione,
+.edizione-nota-siti {
+  margin-top: auto;
+  font: var(--moi-tipo-piccolo-forte);
+}
+.edizione-nota-siti {
+  color: var(--moi-edizione-nota);
+}
+
+/* L'edizione di quest'anno: bordeaux (nel modo scuro inchiostro), il
+   quadratino e "In corso" gialli, la frase in grassetto */
+.edizione-attuale,
+a.edizione-attuale:hover {
+  background-color: var(--moi-edizione-attuale-sfondo);
+  color: var(--moi-apertura-testo);
+}
+.edizione-attuale .edizione-etichetta,
+.edizione-attuale .edizione-azione {
+  color: var(--moi-apertura-occhiello);
+}
+.edizione-attuale .edizione-tema {
+  color: inherit;
+  font-weight: var(--moi-peso-nero);
+}
+.edizione-segno {
+  width: 0.625rem;
+  height: 0.625rem;
+  background-color: var(--moi-apertura-occhiello);
+}
+
+/* Una tessera che è un link: arancio col mouse (solo dove c'è un mouse),
+   giallo mentre si preme; il testo diventa tutto bordeaux */
+@media (hover: hover) {
+  a.edizione:hover {
+    background-color: var(--moi-hover);
+  }
+  a.edizione:hover,
+  a.edizione:hover .edizione-etichetta,
+  a.edizione:hover .edizione-tema,
+  a.edizione:hover .edizione-azione {
+    color: var(--moi-su-colore);
+  }
+  a.edizione:hover .edizione-segno {
+    background-color: var(--moi-su-colore);
+  }
+}
+a.edizione:active {
+  background-color: var(--moi-premuto);
+}
+a.edizione:active,
+a.edizione:active .edizione-etichetta,
+a.edizione:active .edizione-tema,
+a.edizione:active .edizione-azione {
+  color: var(--moi-su-colore);
+}
+a.edizione:active .edizione-segno {
+  background-color: var(--moi-su-colore);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. LE CITTÀ
+   Quando un'edizione ha due siti (2025: Milano e Roma): una pillola bianca
+   per città, con il quadratino del suo colore. Ognuna è un link.
+   -------------------------------------------------------------------------- */
+
+.edizione-citta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--moi-spazio-s);
+}
+
+.edizione-citta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  min-height: var(--moi-bersaglio);
+  padding: 0 0.75rem;
+  border: var(--moi-bordo-campo) solid var(--moi-card-linea);
+  background-color: var(--moi-card-sfondo);
+  color: var(--moi-idea-testo);
+  font: var(--moi-tipo-piccolo-forte);
+  text-decoration: none;
+  transition:
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    border-color var(--moi-durata-breve) var(--moi-curva);
+}
+.edizione-citta-link:hover {
+  color: var(--moi-idea-testo);
+}
+
+.edizione-citta-segno {
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--moi-citta-milano);
+}
+.edizione-citta-roma .edizione-citta-segno {
+  background-color: var(--moi-citta-roma);
+}
+
+@media (hover: hover) {
+  .edizione-citta-link:hover {
+    border-color: var(--moi-hover);
+    background-color: var(--moi-hover);
+    color: var(--moi-su-colore);
+  }
+}
+.edizione-citta-link:active {
+  border-color: var(--moi-premuto);
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}

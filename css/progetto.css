@@ -1,0 +1,239 @@
+/* ==========================================================================
+   MOI 2026 · progetto.css
+   La pagina "IL PROGETTO": il tema dell'edizione, Fantasia.
+   Template: page-templates/template-progetto.php e template-parts/progetto/.
+   Si carica solo nelle pagine con il template "MOI Progetto" (inc/file.php).
+   L'apertura, la griglia dei temi e i bottoni stanno in css/componenti.css.
+   Design: Loveth, Figma "03 · Il progetto / Edizione · desktop". I due fondi
+   rosa del Figma qui sono il rosa appena accennato e il giallo chiaro delle
+   pagine dei temi: più calmi, e la pagina somiglia alle altre del sito.
+   Tutti i valori arrivano da token.css.
+
+   Indice
+   1. Le sezioni
+   2. Indice
+   3. Il tema in breve: le tre idee
+   4. Il testo
+   5. Racconti
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. LE SEZIONI
+   -------------------------------------------------------------------------- */
+
+/* Spazio sopra e sotto (32, 48, 64px) e i margini ai lati (16, 32, 64px) */
+.progetto-sezione {
+  padding: var(--moi-sezione-spazio) var(--moi-margine);
+  color: var(--moi-titolo);
+}
+
+/* Occhiello, titolo e frase in cima a ogni sezione */
+.progetto-intestazione {
+  display: flex;
+  flex-direction: column;
+  gap: var(--moi-spazio-s);
+  margin-bottom: var(--moi-testo-contenuto);
+}
+
+/* L'occhiello: 12/16 maiuscolo, del colore del testo (bordeaux) */
+.progetto-occhiello {
+  margin: 0;
+  color: var(--moi-testo);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+/* Il titolo: 24/32, poi 28/36 e 32/40, come i titoli delle sezioni della Home */
+.progetto-titolo {
+  margin: 0;
+  color: var(--moi-titolo);
+  font: var(--moi-tipo-titolo-sezione);
+  letter-spacing: var(--moi-spaziatura-titoli);
+}
+
+/* La frase sotto il titolo: 16/24, poi 20/32 */
+.progetto-intro {
+  max-width: var(--moi-colonna-stretta);
+  margin: 0;
+  font: var(--moi-tipo-sommario);
+}
+
+/* I fondi: bianco, rosa appena accennato, sabbia (la griglia), giallo chiaro.
+   Nel modo scuro i loro ruoli cambiano da soli (token.css, punto 2) */
+.progetto-testo {
+  background-color: var(--moi-tema-elenco-sfondo);
+}
+.progetto-racconti {
+  background-color: var(--moi-tema-altri-sfondo);
+}
+
+/* La barra in alto resta sopra la pagina: chi arriva da un link
+   dell'indice vede il titolo della sezione, non lo trova sotto la barra */
+.progetto [id] {
+  scroll-margin-top: calc(var(--moi-testata-altezza) + var(--moi-spazio-m));
+}
+
+
+/* --------------------------------------------------------------------------
+   2. INDICE
+   I link alle sezioni: 14/20 grassetto, una linea sottile sotto.
+   Sul telefono vanno a capo.
+   -------------------------------------------------------------------------- */
+
+.progetto-indice {
+  padding: var(--moi-spazio-s) var(--moi-margine);
+  border-bottom: var(--moi-bordo-sottile) solid var(--moi-linea);
+}
+
+.progetto-indice-lista {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--moi-spazio-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Alto 44px: si tocca bene anche col dito */
+.progetto-indice-voce {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--moi-bersaglio);
+  color: var(--moi-testo);
+  font: var(--moi-tipo-piccolo-forte);
+  text-decoration: none;
+}
+.progetto-indice-voce:hover {
+  color: var(--moi-testo);
+  text-decoration: underline;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. IL TEMA IN BREVE: LE TRE IDEE
+   Tre card verde acqua (uguali nei due modi): il numero bordeaux, il
+   titolo e una frase in inchiostro.
+   -------------------------------------------------------------------------- */
+
+.progetto-idee-lista {
+  --bs-gutter-x: var(--moi-griglia-spazio);
+  --bs-gutter-y: var(--moi-griglia-spazio);
+  margin-bottom: 0;
+}
+
+.card-idea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--moi-spazio-s);
+  height: 100%;
+  padding: var(--moi-spazio-l);
+  border-radius: var(--moi-raggio-controllo);
+  background-color: var(--moi-idea-sfondo);
+  color: var(--moi-idea-testo);
+}
+
+.card-idea-numero {
+  color: var(--moi-idea-numero);
+  font: var(--moi-tipo-marchio);
+}
+
+.card-idea-titolo {
+  margin: 0;
+  color: inherit;
+  font: var(--moi-tipo-titolo-piccolo);
+}
+
+.card-idea-testo {
+  margin: 0;
+  font: var(--moi-tipo-corpo);
+}
+
+@media (min-width: 1200px) {
+  .card-idea {
+    padding: var(--moi-spazio-xl);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. IL TESTO
+   La frase scelta, gli autori, il riassunto e "Leggi tutto il testo".
+   -------------------------------------------------------------------------- */
+
+/* La frase: 20/28 poi 24/32 in grassetto, con una barra a sinistra */
+.progetto-citazione {
+  max-width: var(--moi-riga-larga);
+  margin: 0 0 var(--moi-testo-contenuto);
+  padding-left: var(--moi-spazio-l);
+  border-left: 6px solid var(--moi-testo);
+}
+.progetto-citazione p {
+  margin: 0;
+  color: var(--moi-titolo);
+  font: var(--moi-tipo-citazione-breve);
+}
+
+/* Gli autori: 14/20 grassetto, il colore del testo secondario */
+.progetto-autori {
+  margin: 0 0 var(--moi-spazio-l);
+  color: var(--moi-testo-secondario);
+  font: var(--moi-tipo-piccolo-forte);
+}
+
+/* Il riassunto: 16/24, al massimo 720px (circa 72 caratteri per riga) */
+.progetto-riassunto {
+  max-width: 45rem;
+  margin: 0 0 var(--moi-spazio-l);
+  font: var(--moi-tipo-corpo);
+}
+
+/* "Leggi tutto il testo": il bottone vuoto di componenti.css. Il triangolo
+   del <summary> non serve: lo togliamo */
+.progetto-completo > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.progetto-completo > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chiuso dice "Leggi tutto il testo", aperto "Chiudi il testo" */
+.progetto-completo-chiudi,
+.progetto-completo[open] .progetto-completo-apri {
+  display: none;
+}
+.progetto-completo[open] .progetto-completo-chiudi {
+  display: inline;
+}
+
+/* Il testo completo: la colonna di lettura dell'articolo */
+.progetto-completo-testo {
+  max-width: var(--moi-colonna-lettura);
+  padding-top: var(--moi-spazio-l);
+  font: var(--moi-tipo-lettura);
+}
+.progetto-completo-testo p {
+  margin: 0 0 var(--moi-spazio-m);
+}
+.progetto-completo-testo > :last-child {
+  margin-bottom: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. RACCONTI
+   La chiusura: "Leggi i racconti" (pieno) e "Sfoglia l'archivio" (vuoto).
+   -------------------------------------------------------------------------- */
+
+.progetto-racconti .progetto-intestazione {
+  margin-bottom: var(--moi-spazio-m);
+}
+
+.progetto-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--moi-spazio-s);
+  margin: 0;
+}
