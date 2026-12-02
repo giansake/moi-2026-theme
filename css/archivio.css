@@ -1,0 +1,618 @@
+/* ==========================================================================
+   MOI 2026 · archivio.css
+   L'ELENCO DEI RACCONTI: la pagina con i filtri.
+   Template: archive-workshop.php e template-parts/archivio/. Si carica solo lì.
+   Card, chip, bottoni, link d'azione e fascia di moduli stanno in
+   css/componenti.css. Tutti i valori arrivano da token.css.
+
+   Indice
+   1. La pagina
+   2. L'intestazione
+   3. La barra dei filtri
+   4. La griglia dei racconti
+   5. Il pannello dei filtri: il foglio (telefono e tablet)
+   6. Il pannello dei filtri: la colonna (desktop)
+   7. Un gruppo di filtri
+   8. Senza JavaScript
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. LA PAGINA
+   -------------------------------------------------------------------------- */
+
+/* Telefono e tablet: i racconti occupano tutta la larghezza, con gli stessi
+   margini della barra in alto (16px, poi 32px). Sopra 16px, sotto lo spazio
+   di una sezione */
+.archivio-risultati {
+  padding: var(--moi-spazio-m) var(--moi-testata-margine) var(--moi-sezione-spazio);
+}
+
+/* Desktop: a sinistra la colonna dei filtri, larga 456px, grigia, con
+   un'ombra verso destra; i racconti prendono tutto il resto */
+@media (min-width: 1200px) {
+  .archivio-corpo {
+    display: flex;
+  }
+  .archivio-pannello {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 var(--moi-pannello-larghezza);
+    padding: var(--moi-spazio-xl);
+    background-color: var(--moi-pannello-sfondo);
+    box-shadow: var(--moi-ombra-pannello);
+  }
+  .archivio-risultati {
+    flex: 1;
+    min-width: 0;
+    padding-top: var(--moi-spazio-xl);
+  }
+
+  /* "Nascondi filtri": la colonna sparisce e i racconti si allargano.
+     La classe sta su <html>: la mette js/archivio.js, e inc/archivio.php
+     (punto 7) la rimette al caricamento se il browser ricorda la scelta */
+  .filtri-chiusi .archivio-pannello {
+    display: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   2. L'INTESTAZIONE
+   -------------------------------------------------------------------------- */
+
+/* "Racconti": come il titolo di una sezione della Home (24/32, poi 28/36 e
+   32/40, lettere un po' strette). Sotto, 16px */
+.archivio-titolo {
+  margin: 0 0 var(--moi-spazio-m);
+  color: var(--moi-titolo);
+  font: var(--moi-tipo-titolo-sezione);
+  letter-spacing: var(--moi-spaziatura-titoli);
+}
+
+/* Desktop: il numero dei racconti sta subito sotto il titolo, a 4px */
+@media (min-width: 1200px) {
+  .archivio-titolo {
+    margin-bottom: var(--moi-spazio-xs);
+  }
+}
+
+/* Tra il numero e "Ordina" restano almeno 16px */
+.archivio-sottotesta {
+  gap: var(--moi-spazio-m);
+}
+
+/* "6 racconti": 14/20 grassetto, nel colore del testo secondario */
+.archivio-contatore {
+  margin: 0;
+  color: var(--moi-testo-secondario);
+  font: var(--moi-tipo-piccolo-forte);
+}
+
+/* "Ordina: più recenti +": l'etichetta e il menu a tendina sulla stessa
+   riga, 14/20 grassetto, del colore dei titoli */
+.ordina {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--moi-spazio-xs);
+  color: var(--moi-titolo);
+  font: var(--moi-tipo-piccolo-forte);
+}
+
+/* Il menu a tendina senza il suo aspetto di sistema: resta solo il testo.
+   A destra lascia 16px per il "+" */
+.ordina-scelta {
+  padding: 0 var(--moi-spazio-m) 0 0;
+  border: 0;
+  border-radius: var(--moi-raggio-voce);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Il "+" è disegnato sopra il menu: il clic lo attraversa e arriva al menu */
+.ordina::after {
+  content: "+";
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+/* Le voci del menu aperto: sempre bordeaux su bianco, anche nel modo scuro */
+.ordina-scelta option {
+  background-color: var(--moi-card-sfondo);
+  color: var(--moi-card-testo);
+}
+
+/* Col mouse sopra (solo dove c'è un mouse) la scelta si sottolinea */
+@media (hover: hover) {
+  .ordina-scelta:hover {
+    text-decoration: underline;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. LA BARRA DEI FILTRI
+   -------------------------------------------------------------------------- */
+
+/* L'interruttore: "Filtri" nella barra e "Nascondi filtri" nella colonna.
+   Come i bottoni della barra in alto (alto 44px, bordo sottile, angoli di
+   8px), ma con il testo 14/20 */
+.interruttore {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  height: var(--moi-bersaglio);
+  padding: 0 var(--moi-spazio-m);
+  border: var(--moi-bordo-sottile) solid var(--moi-bordo);
+  border-radius: var(--moi-raggio-controllo);
+  background-color: var(--moi-sfondo);
+  color: var(--moi-testo);
+  font: var(--moi-tipo-piccolo-forte);
+  white-space: nowrap;
+  transition:
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* Arancio col mouse (solo dove c'è un mouse), giallo mentre si preme */
+@media (hover: hover) {
+  .interruttore:hover {
+    background-color: var(--moi-hover);
+    color: var(--moi-su-colore);
+  }
+}
+.interruttore:active {
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+
+/* "Filtri", quello della barra: il bordo è di 2px */
+.archivio-apri {
+  border-width: var(--moi-bordo-campo);
+}
+
+/* Quanti filtri sono attivi: una pillola piena, 12/16, con gli stessi
+   colori di un filtro scelto */
+.interruttore-numero {
+  padding: 0 var(--moi-spazio-s);
+  border-radius: var(--moi-raggio-pillola);
+  background-color: var(--moi-chip-scelto-sfondo);
+  color: var(--moi-chip-scelto-testo);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+}
+
+/* Telefono e tablet: la barra è una riga sola che scorre in orizzontale e
+   resta attaccata sotto la barra in alto mentre si scorre la pagina (sticky).
+   Arriva fino ai bordi dello schermo (margine negativo) e ha il fondo della
+   pagina, così le card le passano sotto. Gli 8px sopra e sotto servono
+   all'anello della tastiera, che altrimenti verrebbe tagliato da overflow */
+.archivio-barra {
+  position: sticky;
+  top: calc(var(--moi-testata-altezza) + var(--wp-admin--admin-bar--height, 0px));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  margin: var(--moi-spazio-s) calc(-1 * var(--moi-testata-margine)) 0;
+  padding: var(--moi-spazio-s) var(--moi-testata-margine);
+  overflow-x: auto;
+  background-color: var(--moi-sfondo);
+  scrollbar-width: thin;
+  scrollbar-color: var(--moi-linea) transparent;
+}
+
+/* Sul telefono la barra di WordPress scorre via con la pagina (come in
+   css/testata.css, punto 1): sopra la barra dei filtri resta solo la nostra */
+@media (max-width: 600px) {
+  .archivio-barra {
+    top: var(--moi-testata-altezza);
+  }
+}
+
+/* I filtri attivi: uno accanto all'altro, a 8px, senza stringersi mai.
+   In fondo "Azzera tutto" */
+.filtri-attivi {
+  display: flex;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+}
+.filtri-attivi-lista {
+  display: flex;
+  gap: var(--moi-spazio-s);
+  margin: 0;
+}
+.filtri-attivi-lista li {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+/* Nessun filtro attivo: il riquadro vuoto non occupa posto */
+.filtri-attivi:empty {
+  display: none;
+}
+
+/* "Azzera tutto": alto 44px, così si tocca bene */
+.filtri-attivi-azzera {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--moi-bersaglio);
+  padding: 0 var(--moi-spazio-s);
+}
+
+/* Desktop: la barra è una riga normale, a 24px dall'intestazione, e se i
+   filtri sono tanti va a capo. Si vede solo quando la colonna dei filtri
+   è nascosta: quando c'è, i filtri scelti si leggono già lì */
+@media (min-width: 1200px) {
+  .archivio-barra {
+    position: static;
+    flex-wrap: wrap;
+    margin: var(--moi-spazio-l) 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .filtri-attivi,
+  .filtri-attivi-lista {
+    flex-wrap: wrap;
+  }
+  html:not(.filtri-chiusi) .archivio-barra {
+    display: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. LA GRIGLIA DEI RACCONTI
+   -------------------------------------------------------------------------- */
+
+/* Il riquadro che js/archivio.js riempie di nuovo a ogni filtro. Mentre
+   arrivano i racconti nuovi (aria-busy) quelli vecchi si schiariscono */
+.archivio-elenco {
+  margin-top: var(--moi-spazio-s);
+  transition: opacity var(--moi-durata-breve) var(--moi-curva);
+}
+.archivio-elenco[aria-busy="true"] {
+  opacity: var(--moi-opacita-tenue);
+}
+
+/* Le card: quante ne stanno in una riga lo decide lo spazio. Ogni card è
+   larga almeno 260px (o tutto lo schermo, se è più stretto): finché ce ne
+   sta un'altra il browser la aggiunge, poi si dividono lo spazio in parti
+   uguali (1fr). Una sul telefono, due sul tablet, tre accanto ai filtri,
+   quattro con i filtri nascosti */
+.archivio-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--moi-card-minima)), 1fr));
+  gap: var(--moi-griglia-spazio);
+  margin: 0;
+}
+
+/* Desktop: 24px da ciò che sta sopra; tra le card 32px in altezza e 24px in larghezza */
+@media (min-width: 1200px) {
+  .archivio-elenco {
+    margin-top: var(--moi-spazio-l);
+  }
+  .archivio-griglia {
+    gap: var(--moi-spazio-xl) var(--moi-spazio-l);
+  }
+}
+
+/* Nessun racconto: una frase e, sotto, "Azzera tutto" */
+.archivio-vuoto {
+  padding: var(--moi-spazio-xl) 0;
+}
+.archivio-vuoto-testo {
+  margin: 0 0 var(--moi-spazio-s);
+  font: var(--moi-tipo-corpo);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. IL PANNELLO DEI FILTRI: IL FOGLIO (telefono e tablet)
+   Sotto i 1200px Bootstrap ("offcanvas") tiene il pannello fuori dallo
+   schermo e lo fa salire dal basso quando si preme "Filtri". Qui gli diamo
+   le misure e i colori; da 1200px in su vale il punto 6.
+   -------------------------------------------------------------------------- */
+
+/* Il foglio lascia vedere 144px di pagina sopra di sé; su uno schermo basso
+   ne copre comunque tre quarti. Fondo e testo della pagina, senza bordo, i
+   due angoli in alto arrotondati */
+.filtri {
+  --bs-offcanvas-height: max(75%, calc(100% - var(--moi-foglio-margine)));
+  --bs-offcanvas-bg: var(--moi-sfondo);
+  --bs-offcanvas-color: var(--moi-testo);
+  --bs-offcanvas-border-width: 0;
+  border-radius: var(--moi-raggio-foglio) var(--moi-raggio-foglio) 0 0;
+}
+
+/* Quando il foglio si apre Bootstrap ci porta la tastiera (così il Tab
+   riparte da lì): è il foglio intero, e il suo anello finirebbe tagliato
+   dai bordi dello schermo. Il primo Tab va su "Chiudi", che l'anello ce l'ha */
+.filtri:focus-visible {
+  outline: none;
+}
+
+/* Dentro, i pezzi stanno uno sotto l'altro: la maniglia, la testa, il corpo
+   (l'unico che scorre) e le azioni, che restano ferme in fondo */
+.filtri-modulo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* La maniglia: un trattino grigio di 40 x 4px, al centro, in cima al foglio */
+.filtri-maniglia {
+  flex-shrink: 0;
+  align-self: center;
+  width: var(--moi-maniglia-larghezza);
+  height: var(--moi-spazio-xs);
+  margin-top: var(--moi-spazio-m);
+  border-radius: var(--moi-raggio-voce);
+  background-color: var(--moi-maniglia);
+}
+
+/* La testa: "Filtri (2)" a sinistra, "Chiudi" a destra */
+.filtri-testa {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--moi-spazio-m);
+  padding: var(--moi-spazio-m) var(--moi-spazio-m) 0;
+}
+.filtri-titolo {
+  margin: 0;
+  color: var(--moi-titolo);
+  font: var(--moi-tipo-titolo-pannello);
+}
+
+/* "Chiudi": alto 44px, così si tocca bene. I margini negativi lo fanno
+   sporgere sopra e sotto la riga, che resta alta quanto il titolo (24px),
+   e lo riallineano al bordo destro */
+.filtri-chiudi {
+  min-height: var(--moi-bersaglio);
+  margin: calc((var(--moi-spazio-l) - var(--moi-bersaglio)) / 2) calc(-1 * var(--moi-spazio-s));
+  margin-left: 0;
+  padding: 0 var(--moi-spazio-s);
+}
+
+/* "Nascondi filtri" serve solo nella colonna del desktop */
+.filtri-nascondi {
+  display: none;
+}
+
+/* Il corpo: scorre in verticale se i filtri non stanno nel foglio.
+   overscroll-behavior: arrivati in fondo, non si mette a scorrere la pagina dietro */
+.filtri-corpo {
+  flex: 1;
+  min-height: 0;
+  padding: var(--moi-spazio-m);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* In cima al foglio i filtri attivi: vanno a capo, senza "Azzera tutto"
+   (qui c'è il bottone "Azzera" in fondo) */
+.filtri .filtri-attivi,
+.filtri .filtri-attivi-lista {
+  flex-wrap: wrap;
+}
+.filtri .filtri-attivi {
+  margin-bottom: var(--moi-spazio-m);
+}
+.filtri .filtri-attivi-azzera {
+  display: none;
+}
+
+/* Il campo di ricerca nel foglio non c'è: sul telefono si cerca con la lente
+   in alto. Dove si vede (punti 6 e 8) ha 16px sotto */
+.filtri-cerca {
+  display: none;
+  margin-bottom: var(--moi-spazio-m);
+}
+
+/* Le azioni: i due bottoni larghi uguali, a 8px, con una linea sopra */
+.filtri-azioni {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--moi-spazio-s);
+  padding: var(--moi-spazio-m);
+  border-top: var(--moi-bordo-sottile) solid var(--moi-linea);
+}
+.filtri-azioni .bottone {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. IL PANNELLO DEI FILTRI: LA COLONNA (desktop)
+   Da 1200px Bootstrap lascia il pannello nella pagina, come un pezzo
+   normale. Il fondo grigio e l'ombra sono della colonna (punto 1).
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1200px) {
+  .filtri {
+    border-radius: 0;
+  }
+
+  /* Niente più foglio: i pezzi stanno uno sotto l'altro e la colonna è alta quanto serve */
+  .filtri-modulo {
+    display: block;
+    height: auto;
+  }
+  .filtri-corpo {
+    padding: 0;
+    overflow: visible;
+  }
+
+  /* Quello che serve solo al foglio */
+  .filtri-maniglia,
+  .filtri-chiudi,
+  .filtri-quanti,
+  .filtri .filtri-attivi,
+  .filtri-azioni {
+    display: none;
+  }
+
+  /* La testa: "Filtri" a sinistra, "Nascondi filtri" a destra; sotto, 24px */
+  .filtri-testa {
+    margin-bottom: var(--moi-spazio-l);
+    padding: 0;
+  }
+  .filtri-nascondi {
+    display: inline-flex;
+  }
+
+  /* Il campo di ricerca, su tutta la larghezza della colonna */
+  .filtri-cerca {
+    display: flex;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   7. UN GRUPPO DI FILTRI
+   Il titolo (un bottone che apre e chiude il gruppo) e sotto i chip.
+   -------------------------------------------------------------------------- */
+
+/* Telefono e tablet: una linea sopra ogni gruppo, tranne il primo */
+.filtro-gruppo + .filtro-gruppo {
+  border-top: var(--moi-bordo-sottile) solid var(--moi-linea);
+}
+
+.filtro-gruppo-testa {
+  margin: 0;
+}
+
+/* Il bottone è tutta la riga: il titolo a sinistra, "Comprimi –" o "+" a
+   destra. Con i 16px sopra e sotto è alto 56px, facile da toccare */
+.filtro-gruppo-bottone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--moi-spazio-m);
+  width: 100%;
+  padding: var(--moi-spazio-m) 0;
+  border: 0;
+  background: none;
+  color: var(--moi-titolo);
+  text-align: left;
+}
+
+/* Il primo gruppo non ha la linea sopra, quindi nemmeno lo spazio */
+.filtro-gruppo:first-of-type .filtro-gruppo-bottone {
+  padding-top: 0;
+}
+
+/* Il titolo: 18/24 grassetto, su una riga. Se le voci scelte sono tante, finisce con i puntini */
+.filtro-gruppo-titolo {
+  min-width: 0;
+  overflow: hidden;
+  font: var(--moi-tipo-titolo-piccolo);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Che cosa si vede dipende da aria-expanded, che Bootstrap cambia da solo:
+   gruppo aperto    "Comprimi –"
+   gruppo chiuso    "+" e, accanto al titolo, le voci scelte ("Giorno · 1 dic") */
+.filtro-gruppo-bottone[aria-expanded="true"] .filtro-gruppo-espandi,
+.filtro-gruppo-bottone[aria-expanded="true"] .filtro-gruppo-scelti,
+.filtro-gruppo-bottone[aria-expanded="false"] .filtro-gruppo-comprimi {
+  display: none;
+}
+
+/* Sul telefono, da chiuso, si vede solo il "+": la parola "Espandi" arriva dal desktop */
+.filtro-gruppo-parola {
+  display: none;
+}
+
+/* Col mouse sopra (solo dove c'è un mouse) il titolo si sottolinea */
+@media (hover: hover) {
+  .filtro-gruppo-bottone:hover .filtro-gruppo-titolo {
+    text-decoration: underline;
+  }
+}
+
+/* I chip: uno accanto all'altro, a 8px, e vanno a capo. Sotto, 16px */
+.filtro-voci {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--moi-spazio-s);
+  margin: 0;
+  padding-bottom: var(--moi-spazio-m);
+}
+.filtro-voci li {
+  max-width: 100%;
+}
+
+/* Desktop: niente linee. Tra un gruppo e l'altro 24px (16 di margine più
+   gli 8 sopra il titolo), tra il titolo e i chip 16px (8 più 8) */
+@media (min-width: 1200px) {
+  .filtro-gruppo + .filtro-gruppo {
+    margin-top: var(--moi-spazio-m);
+    border-top: 0;
+  }
+  .filtro-gruppo-bottone,
+  .filtro-gruppo:first-of-type .filtro-gruppo-bottone {
+    padding: var(--moi-spazio-s) 0;
+  }
+  .filtro-voci {
+    padding: var(--moi-spazio-s) 0 0;
+  }
+  .filtro-gruppo-parola {
+    display: inline;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   8. SENZA JAVASCRIPT
+   Se JavaScript è spento <html> non ha la classe "con-js" (inc/archivio.php,
+   punto 7) e il foglio non si potrebbe aprire. Allora il pannello resta
+   nella pagina, sopra i racconti, con tutti i gruppi aperti e il bottone
+   "Mostra i racconti" per applicare le scelte.
+   -------------------------------------------------------------------------- */
+
+/* Il pannello torna un pezzo normale della pagina */
+html:not(.con-js) .filtri {
+  position: static;
+  height: auto;
+  border-radius: 0;
+  visibility: visible;
+  transform: none;
+}
+html:not(.con-js) .filtri-modulo {
+  height: auto;
+}
+html:not(.con-js) .filtri-corpo {
+  overflow: visible;
+}
+
+/* Tutti i gruppi aperti, il campo di ricerca e i due bottoni sempre visibili */
+html:not(.con-js) .filtro-gruppo .collapse {
+  display: block;
+}
+html:not(.con-js) .filtri-cerca,
+html:not(.con-js) .filtri-azioni {
+  display: flex;
+}
+
+/* Quello che senza JavaScript non farebbe nulla */
+html:not(.con-js) .filtri-maniglia,
+html:not(.con-js) .filtri-chiudi,
+html:not(.con-js) .filtri-nascondi,
+html:not(.con-js) .filtro-gruppo-azione,
+html:not(.con-js) .archivio-apri {
+  display: none;
+}

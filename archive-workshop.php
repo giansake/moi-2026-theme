@@ -1,47 +1,47 @@
 <?php
 /**
- * ARCHIVIO WORKSHOP. Indirizzi: /workshop/  /tipo/nome-del-tipo/
- * (functions.php manda qui anche le pagine di un tipo)
- * CSS: css/custom.css, sezione "Archivio workshop" e "Card workshop"
+ * ELENCO DEI RACCONTI (archivio dei workshop). Indirizzi: /workshop/
+ * e le pagine di un tema, di un'area o di un giorno (/tipo/..., /area/...,
+ * /giorno/...), che functions.php manda qui.
  *
- * Qui WordPress ha già preparato l'elenco dei workshop:
- * basta fare il giro del Loop e stampare una card per ognuno.
+ * Qui WordPress ha già preparato l'elenco dei workshop, già filtrato: quali
+ * escono lo decide l'indirizzo della pagina (inc/archivio.php).
+ *
+ * La pagina è fatta di pezzi, ognuno con il suo file in template-parts/archivio/:
+ *   filtri         il pannello dei filtri: una colonna sul desktop, un foglio
+ *                  che sale dal basso su telefono e tablet
+ *   intestazione   il titolo, quanti racconti ci sono, l'ordine
+ *   barra          il bottone "Filtri" e i filtri scelti
+ *   griglia        le card dei racconti
+ * In cima c'è la fascia di moduli, la stessa del footer.
+ *
+ * CSS: css/archivio.css (la pagina), css/componenti.css (card, chip, bottoni)
+ * JS: js/archivio.js (aggiorna l'elenco senza ricaricare la pagina)
+ * Design: Figma "MOI 2026", frame "Pagina · Ricerca", desktop e mobile.
  */
+
+defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
 
-<div class="wrapper archivio-workshop">
-	<div class="container py-5">
+<main class="archivio">
 
-		<div class="archivio-intestazione mb-4">
-			<?php if ( is_tax() ) : ?>
-				<?php // Pagina di un tipo: il titolo è il nome del tipo ?>
-				<h1 class="archivio-titolo"><?php single_term_title(); ?></h1>
-			<?php else : ?>
-				<h1 class="archivio-titolo"><?php esc_html_e( 'Workshop', 'moi' ); ?></h1>
-			<?php endif; ?>
+		<?php get_template_part( 'template-parts/componenti/fascia' ); ?>
 
-			<?php // Link per filtrare per tipo: vedi snippets/filtro-tipo.php ?>
-			<?php get_template_part( 'snippets/filtro-tipo' ); ?>
-		</div>
+	<div class="archivio-corpo">
 
-		<?php
-		// row-cols-1 = una card per riga sul telefono
-		// row-cols-md-2 = due dal tablet, row-cols-lg-3 = tre dal computer
-		// g-4 = spazio tra le card
-		?>
-		<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-			<?php while ( have_posts() ) : ?>
-				<?php the_post(); ?>
-				<div class="col">
-					<?php get_template_part( 'snippets/card-workshop' ); ?>
-				</div>
-			<?php endwhile; ?>
-		</div>
+		<?php get_template_part( 'template-parts/archivio/filtri' ); ?>
+
+		<div class="archivio-risultati">
+			<?php get_template_part( 'template-parts/archivio/intestazione' ); ?>
+			<?php get_template_part( 'template-parts/archivio/barra' ); ?>
+			<?php get_template_part( 'template-parts/archivio/griglia' ); ?>
+			</div>
 
 	</div>
-</div>
+
+</main>
 
 <?php
 get_footer();
