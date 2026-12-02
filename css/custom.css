@@ -5866,10 +5866,11 @@ html[data-tema="scuro"] {
   --moi-rosa: #712d46;
 }
 
-/* LA FASCIA: un blocco della pagina a tutta larghezza, 24px di margine ai lati (Figma 390) */
+/* LA FASCIA: un blocco della pagina a tutta larghezza. Sul telefono 16px ai lati, lo stesso
+   margine di tutte le altre pagine: ogni testo parte dalla stessa linea a sinistra */
 .fascia,
 .fascia-apertura {
-  padding: 40px 24px;
+  padding: 40px 16px;
   background-color: var(--moi-bianco);
   color: var(--moi-bordeaux);
 }

@@ -904,3 +904,7 @@ Il contenuto esteso della pagina WordPress è conservato anche in `docs/testi/il
 Al posto dei collage di moduli, tre icone su misura con lo stesso linguaggio di quelle dei team (quadrato 96px, griglia 8×8 da 12px, colori del brand): `idea-icona-osservare` verde acqua, una lente che ingrandisce un dettaglio giallo · `idea-icona-immaginare` rosa, una nuvola con un'idea magenta al centro · `idea-icona-forma` corallo, pezzi giallo, bordeaux, arancio e verde acqua che si incastrano in un blocco.
 
 **Il progetto (2 dicembre 2026):** tolto l'indice della pagina (Il tema · Il «come se» · Dieci temi · Racconti) sotto l'apertura: la pagina è corta e si legge scorrendo.
+
+## 36. Allineamento del testo sul telefono (2 dicembre 2026)
+
+Regola: tutto il testo da leggere è **a bandiera a sinistra**, mai giustificato; centrato solo dentro i bottoni e nel contatore delle foto; a destra solo la data della copertina (Figma). Controllate da mobile (375px) Home, Il progetto, Redazione, pagine dei team, Archivio, Racconti, pagina del tema, articolo, ricerca e 404: nessun testo centrato o giustificato. Un solo margine sinistro per tutto il sito, **16px**: le fasce delle pagine dei team erano a 24px, ora sono allineate al resto.
