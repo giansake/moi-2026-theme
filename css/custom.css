@@ -1435,6 +1435,22 @@ a.filtro-chip:focus-visible {
     margin: 0;
     padding: 32px;
   }
+  /* Il pannello resta fermo mentre si scorrono le card (sticky in cima allo schermo);
+     se è più alto dello schermo scorre dentro di sé. Il grigio della colonna lo disegna
+     lo sfondo dell'archivio, così la colonna resta grigia fino in fondo */
+  .archivio[data-filtri="auto"],
+  .archivio[data-filtri="aperto"] {
+    background: linear-gradient(to right, var(--moi-grigio-chiaro) 456px, transparent 456px);
+  }
+  .archivio[data-filtri="auto"] .archivio-filtri,
+  .archivio[data-filtri="aperto"] .archivio-filtri {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   .archivio-risultati {
     grid-area: risultati;
     padding: 0 48px 64px;

@@ -951,19 +951,10 @@ document.addEventListener('DOMContentLoaded', function () {
   // così chi usa la tastiera riparte dall'inizio.
   var tornaSu = document.querySelector('.torna-su');
   if (tornaSu) {
-    // Quando si vede la riga legale del footer la casella si nasconde:
-    // lì c'è già il link "Torna su" e la casella lo coprirebbe
-    var rigaLegale = document.querySelector('.piede-legale');
-    var footerInVista = false;
+    // La casella resta fissa in basso a destra per tutta la pagina, anche sopra il footer
     var aggiornaTornaSu = function () {
-      tornaSu.classList.toggle('torna-su-visibile', window.scrollY > window.innerHeight && !footerInVista);
+      tornaSu.classList.toggle('torna-su-visibile', window.scrollY > window.innerHeight);
     };
-    if (rigaLegale && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (voci) {
-        footerInVista = voci[0].isIntersecting;
-        aggiornaTornaSu();
-      }).observe(rigaLegale);
-    }
     window.addEventListener('scroll', aggiornaTornaSu, { passive: true });
     aggiornaTornaSu();
 

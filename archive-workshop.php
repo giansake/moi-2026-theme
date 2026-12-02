@@ -627,6 +627,26 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 	</div>
 
 	<?php endif; ?>
+
+	<?php
+	/*
+	 * TORNA SU: lo stesso della Home (CSS sezione COPPIA 5 · TORNA SU, JS sezione HOME).
+	 * Compare dopo uno schermo di scorrimento e resta fisso in basso a destra.
+	 */
+	?>
+	<a class="torna-su" href="#page" aria-label="<?php esc_attr_e( 'Torna all’inizio della pagina', 'moi' ); ?>">
+		<?php // La freccia: 8 quadratini come i moduli del poster (--i = ordine per l'animazione) ?>
+		<svg width="48" height="48" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" focusable="false">
+			<rect x="21" y="11" width="6" height="6" style="--i:0"/>
+			<rect x="15" y="17" width="6" height="6" style="--i:1"/>
+			<rect x="27" y="17" width="6" height="6" style="--i:1"/>
+			<rect x="21" y="17" width="6" height="6" style="--i:2"/>
+			<rect x="9" y="23" width="6" height="6" style="--i:2"/>
+			<rect x="33" y="23" width="6" height="6" style="--i:2"/>
+			<rect x="21" y="23" width="6" height="6" style="--i:3"/>
+			<rect x="21" y="29" width="6" height="6" style="--i:4"/>
+		</svg>
+	</a>
 </main>
 
 <?php
