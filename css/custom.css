@@ -3821,6 +3821,31 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
   transition: background-color 0.2s;
 }
 
+/* Telefono, edizione con un solo sito: griglia a due colonne, anno a sinistra e bottone
+   a destra sulla stessa riga, il tema (se c'è) sotto su tutta la larghezza: la lista si accorcia */
+@media (max-width: 767.98px) {
+  .archivio-edizione-una {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .archivio-edizione-una .archivio-anno {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .archivio-edizione-una .archivio-siti {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .archivio-edizione-una .archivio-edizione-testi {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .archivio-edizione-una .archivio-sito {
+    min-width: 0;
+  }
+}
+
 /* I bottoni dei siti: in colonna sul telefono, 8px tra uno e l'altro */
 .archivio-siti {
   gap: 8px;

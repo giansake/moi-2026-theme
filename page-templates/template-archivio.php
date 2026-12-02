@@ -34,7 +34,8 @@ $icona_interno = file_get_contents( $cartella_img . '/icona-link-interno.svg' );
 $icona_corso   = file_get_contents( $cartella_img . '/icona-in-corso.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 $bollino       = file_get_contents( $cartella_img . '/bollino-citta.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 
-// Le edizioni passate, dalla più recente.
+// Le edizioni passate, dalla più recente. Il tema c'è solo se il sito di quell'anno lo dichiara:
+// 2023–2019 hanno solo il nome «Matter of Identity», il 2018 si chiamava «NABA Rivista».
 // 'siti': uno per città; 'citta' vuota = un solo sito ("Apri il sito")
 $edizioni = array(
 	array(
@@ -51,7 +52,7 @@ $edizioni = array(
 	array( 'anno' => '2021', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2021/' ) ) ),
 	array( 'anno' => '2020', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2020/' ) ) ),
 	array( 'anno' => '2019', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/luglio2019/' ) ) ),
-	array( 'anno' => '2018', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2018/' ) ) ),
+	array( 'anno' => '2018', 'tema' => 'NABA Rivista', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2018/' ) ) ),
 );
 
 // L'edizione in corso porta alla pagina Il progetto (se non c'è, alla Home)
@@ -101,7 +102,8 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 			</li>
 
 			<?php foreach ( $edizioni as $edizione ) : ?>
-				<li class="archivio-edizione d-flex flex-column flex-md-row align-items-md-center">
+				<?php // Un solo sito: sul telefono anno e bottone stanno sulla stessa riga (classe archivio-edizione-una) ?>
+				<li class="archivio-edizione d-flex flex-column flex-md-row align-items-md-center<?php echo 1 === count( $edizione['siti'] ) ? ' archivio-edizione-una' : ''; ?>">
 					<p class="archivio-anno mb-0"><?php echo esc_html( $edizione['anno'] ); ?></p>
 					<div class="archivio-edizione-testi">
 						<?php if ( $edizione['tema'] ) : ?>

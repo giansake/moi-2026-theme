@@ -791,3 +791,8 @@ Riga allineata a sinistra come la griglia delle card, 8px tra le caselle, 48px s
 **«Vai al contenuto»:** nascosto finché non arriva il focus da tastiera, poi compare fisso in alto a sinistra sopra l'header (non lo spinge giù): giallo, testo `#561317`, 44px, angoli 8, contorno 3px.
 
 **Regola:** ogni elemento che WordPress o l'accessibilità aggiungono (paginazione, skip link, focus, stati vuoti) si disegna nello stile MOI in tutti gli stati, chiaro e scuro, e va anche nei prototipi, nel DS e UI kit Figma e nel deck.
+
+## 26. Archivio, rifinitura (2 dicembre 2026)
+
+- **Temi passati:** letti dai siti delle edizioni. Dal 2019 al 2023 il sito non dichiara un tema (solo «Matter of Identity»): la riga resta senza tema, nessun testo inventato. Il 2018 si chiamava «NABA Rivista» e lo mostriamo.
+- **Telefono, un solo sito:** `li.archivio-edizione-una` diventa una griglia 1fr | auto: anno a sinistra, «Apri il sito» a destra sulla stessa riga, il tema sotto. La lista è lunga circa la metà. Con due siti (2025) i bottoni restano in colonna.
