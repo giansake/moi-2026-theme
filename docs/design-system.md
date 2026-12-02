@@ -880,3 +880,10 @@ La palette scura corrente include la modifica concorrente al corallo registrata 
 - **Animazioni:** due sole curve, come la splash. `--moi-curva` (ease-in-out) per tutti i passaggi di stato (hover, premuto, menu); `--moi-curva-rimbalzo` (il «pop» easeOutBack dei moduli della splash) per le entrate: righe dell'Archivio, moduli dei temi e dei team, campo dell'intestazione. Tutte le transizioni senza curva ora usano `--moi-curva`. Con «riduci movimento» o «Ferma movimento» nulla si muove.
 
 Aggiornamento finale: conservate e ricontrollate le modifiche concorrenti del commit f77c928 (campi pieni 3 × 3, rimozione della sezione IA, riga 2026 bianca anche al passaggio, curve del movimento).
+
+## 34. Icone fatte apposta per i team e per Come lavoriamo; Archivio bordeaux / corallo (2 dicembre 2026)
+
+- **Icone:** non più collage di moduli. Ogni team e ogni passo ha un'icona sua: un solo quadrato 96px colorato, disegnato su una griglia 8×8 di caselle da 12px (lo stesso linguaggio a pixel dei moduli), solo colori del brand.
+  - `team-icona-copy` giallo: righe di testo e cursore · `social` corallo: quattro nodi attorno a un centro · `video` (Media) verde acqua: inquadratura con il play · `motion` arancio: un quadrato che si sposta lasciando la scia · `web` rosa: finestra del browser con blocchi di pagina · `supervisori` sabbia: cornici una dentro l'altra.
+  - `passo-icona-aula` giallo: l'occhio che osserva · `intervista` corallo: due fumetti che si rispondono · `revisione` verde acqua: la spunta.
+- **Archivio, passaggio del mouse:** nel tema chiaro blocco **bordeaux** #561317 con testo bianco (14:1); nel tema scuro blocco **corallo** #ef5457 con testo bianco (3.2:1, valido per anno e tema grandi e in grassetto). Premuto arancio. Correzione della sezione 32.

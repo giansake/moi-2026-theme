@@ -3860,15 +3860,15 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
 }
 
 /* ---- ARCHIVIO · MOVIMENTO (12 principi dell'animazione) ----
-   1) COME IL MENU: al passaggio del mouse dietro la riga scorre un blocco corallo #ef5457 (il bordeaux si confondeva con il fondo) che si
-      riempie da sinistra a destra in 0.3s (stessa curva del menu); testo bordeaux profondo #3d0d10 (5.4:1).
+   1) COME IL MENU: al passaggio del mouse dietro la riga scorre un blocco bordeaux #561317 (nel tema scuro corallo #ef5457, perché il bordeaux si confonderebbe con il fondo) che si
+      riempie da sinistra a destra in 0.3s (stessa curva del menu); testo bianco (su bordeaux 14:1; su corallo 3.2:1, che basta per anno e tema grandi e in grassetto).
       Premuta (clic): il blocco diventa arancio, testo bordeaux vero. Anche l'edizione in corso torna bianca quando non è attiva. */
 .archivio-edizione::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: #ef5457;
+  background-color: #561317;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s var(--moi-curva), background-color 0.15s;
@@ -3878,14 +3878,18 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
     transform: scaleX(1);
   }
   .archivio-edizione:hover {
-    color: #3d0d10;
+    color: #fff;
   }
 }
 .archivio-edizione:focus-within::before {
   transform: scaleX(1);
 }
 .archivio-edizione:focus-within {
-  color: #3d0d10;
+  color: #fff;
+}
+/* Tema scuro: il blocco è corallo, il testo resta bianco */
+html[data-tema="scuro"] .archivio-edizione::before {
+  background-color: #ef5457;
 }
 .archivio-edizione:active::before {
   transform: scaleX(1);
@@ -6444,7 +6448,7 @@ html[data-tema="scuro"] .bottone-pieno {
 .archivio-in-corso { background-color: #fff; color: #561317; }
 .archivio-in-corso-tema { color: inherit; text-decoration: none; }
 .archivio-in-corso-etichetta svg { color: inherit; }
-.archivio-edizione:focus-within a.archivio-sito:focus-visible { outline-color: #3d0d10; }
+.archivio-edizione:focus-within a.archivio-sito:focus-visible { outline-color: var(--moi-giallo); }
 html[data-tema="scuro"] .campo-ricerca-testo::-webkit-search-cancel-button {
  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' stroke='%23f9f1f2' stroke-width='2'/%3E%3C/svg%3E");
 }

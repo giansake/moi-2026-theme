@@ -101,7 +101,7 @@ $passi = array(
 						</span>
 						<?php // Il modulo del team: solo decorazione, il nome è scritto accanto ?>
 						<img class="card-team-simbolo flex-shrink-0"
-							src="<?php echo esc_url( $cartella_img . '/team-modulo-' . $chiave . '.svg' ); ?>"
+							src="<?php echo esc_url( $cartella_img . '/team-icona-' . $chiave . '.svg' ); ?>"
 							alt="" width="96" height="96" loading="lazy">
 					</<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- tag fisso ?>>
 				</li>
@@ -164,7 +164,7 @@ $passi = array(
 		<ol class="row row-cols-1 row-cols-md-3 g-4 list-unstyled mb-0">
 			<?php foreach ( $passi as $numero => $passo ) : ?>
 				<li class="col">
-					<img class="pagina-modulo" src="<?php echo esc_url( $cartella_img . '/team-modulo-' . array( 'social', 'video', 'supervisori' )[ $numero ] . '.svg' ); ?>" alt="" width="96" height="96">
+					<img class="pagina-modulo" src="<?php echo esc_url( $cartella_img . '/passo-icona-' . array( 'aula', 'intervista', 'revisione' )[ $numero ] . '.svg' ); ?>" alt="" width="96" height="96">
 					<h3 class="pagina-passo-titolo"><?php echo esc_html( $passo[0] ); ?></h3>
 					<p class="pagina-passo-testo"><?php echo esc_html( $passo[1] ); ?></p>
 				</li>
