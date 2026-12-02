@@ -1,10 +1,11 @@
 <?php
 /**
  * GALLERIA DEL WORKSHOP: il campo "galleria" (tipo Galleria di SCF).
- * Si usa in single-workshop.php.
+ * Si usa nella scheda di un workshop (template-parts/articolo/scheda.php).
  * get_field( 'galleria' ) restituisce un elenco di immagini, nell'ordine
  * scelto in bacheca trascinandole. Ogni immagine ha url, alt e sizes.
- * CSS: css/custom.css, sezione "Singolo workshop"
+ * Le immagini stanno su due colonne (classi di Bootstrap).
+ * CSS: css/articolo.css, punto 4 "Scheda"
  */
 
 $galleria = get_field( 'galleria' );

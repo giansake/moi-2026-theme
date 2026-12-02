@@ -1,0 +1,389 @@
+/* ==========================================================================
+   MOI 2026 · articolo.css
+   La pagina di un WORKSHOP (single-workshop.php). Si carica solo lì.
+   I pezzi della pagina stanno in template-parts/articolo/.
+   Design: Figma "MOI 2026", frame "Pagina · Articolo", desktop e mobile.
+   Tutti i valori arrivano da token.css.
+
+   Indice
+   1. Pagina: il contenitore, il colore del tema
+   2. Apertura: filetto, fascia di moduli, occhiello, titolo, sottotitolo, metadati
+   3. Corpo: la colonna di lettura
+   4. Scheda: le informazioni sotto il racconto
+   5. Suggeriti: la colonna di destra
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. PAGINA
+   -------------------------------------------------------------------------- */
+
+/* Il contenitore: tiene il contenuto lontano dai bordi dello schermo, come
+   nel resto del sito (16, 32, 64px), e sugli schermi grandi non lo lascia
+   allargare oltre 1296px, tenendolo al centro. Si usa al posto di
+   "container" di Bootstrap, che ha margini diversi dai nostri */
+.articolo-contenitore {
+  width: 100%;
+  max-width: calc(var(--moi-pagina-larghezza) + 2 * var(--moi-margine));
+  margin-inline: auto;
+  padding-inline: var(--moi-margine);
+}
+
+/* Il colore del tema: una riga per tema. La classe sta su <main> e la
+   variabile --moi-tema vale per tutto quello che c'è dentro la pagina.
+   I dieci colori sono in token.css, punto 2 */
+.tema-01 { --moi-tema: var(--moi-tema-01); }
+.tema-02 { --moi-tema: var(--moi-tema-02); }
+.tema-03 { --moi-tema: var(--moi-tema-03); }
+.tema-04 { --moi-tema: var(--moi-tema-04); }
+.tema-05 { --moi-tema: var(--moi-tema-05); }
+.tema-06 { --moi-tema: var(--moi-tema-06); }
+.tema-07 { --moi-tema: var(--moi-tema-07); }
+.tema-08 { --moi-tema: var(--moi-tema-08); }
+.tema-09 { --moi-tema: var(--moi-tema-09); }
+.tema-10 { --moi-tema: var(--moi-tema-10); }
+
+
+/* --------------------------------------------------------------------------
+   2. APERTURA
+   -------------------------------------------------------------------------- */
+
+/* Riempie il 70% dell'altezza dello schermo. In cima ha il filetto del colore
+   del tema (bordeaux se il workshop non ha un tema).
+   "svh" è l'altezza dello schermo del telefono con le barre del browser
+   aperte; la riga con "vh" è per i browser che non lo conoscono */
+.articolo-apertura {
+  display: flex;
+  min-height: 70vh;
+  min-height: 70svh;
+  padding: calc(var(--moi-apertura-margine) - var(--moi-filetto)) 0 var(--moi-apertura-margine);
+  border-top: var(--moi-filetto) solid var(--moi-tema, var(--moi-bordo));
+}
+
+/* Dentro: la fascia sta in alto e i testi scendono in fondo */
+.apertura-dentro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--moi-spazio-xxl);
+}
+
+/* La fascia di moduli è una griglia di 54 colonne per 12 righe. Sul telefono
+   se ne vede solo il pezzo in alto a sinistra, 15 colonne per 10 righe:
+   l'immagine è più larga del suo riquadro, che taglia quello che avanza.
+   Così i moduli restano grandi e non vengono mai tagliati a metà */
+.apertura-fascia {
+  --colonne: 15;
+  --righe: 10;
+  overflow: hidden;
+  aspect-ratio: var(--colonne) / var(--righe);
+}
+.apertura-fascia img {
+  display: block;
+  width: calc(100% * 54 / var(--colonne));
+  max-width: none;
+  height: auto;
+}
+
+/* Tablet: 32 colonne, tutte e 12 le righe */
+@media (min-width: 768px) {
+  .apertura-fascia {
+    --colonne: 32;
+    --righe: 12;
+  }
+}
+
+/* Desktop: la fascia intera */
+@media (min-width: 1200px) {
+  .apertura-fascia {
+    --colonne: 54;
+  }
+}
+
+/* Il blocco dei testi: occhiello, titolo, sottotitolo, metadati uno sotto l'altro */
+.apertura-testi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--moi-apertura-distanza);
+}
+
+/* Occhiello: il simbolo del tema e il testo piccolo in maiuscolo, affiancati */
+.apertura-occhiello {
+  display: flex;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  margin: 0;
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+@media (min-width: 1200px) {
+  .apertura-occhiello {
+    gap: var(--moi-simbolo-distanza);
+  }
+}
+
+/* Titolo grande: 32px sul telefono, 48px sul desktop. Ha il colore del testo
+   (bordeaux), non quello dei titoli delle sezioni */
+.apertura-titolo {
+  margin: 0;
+  font: var(--moi-tipo-titolo-articolo);
+  color: inherit;
+  overflow-wrap: break-word;
+}
+
+/* Sottotitolo: più grande del testo, righe non troppo lunghe */
+.apertura-sottotitolo {
+  max-width: var(--moi-riga-larga);
+  margin: 0;
+  font: var(--moi-tipo-sommario);
+}
+
+/* Metadati (docenti, area, date): in grassetto. Su telefono e tablet sono
+   una riga di testo, con un puntino tra una voce e l'altra */
+.apertura-metadati {
+  margin: 0;
+  font: var(--moi-tipo-piccolo-forte);
+}
+.apertura-metadati li {
+  display: inline;
+}
+.apertura-metadati li + li::before {
+  content: " · ";
+}
+
+/* Sul desktop stanno in fila, staccati, senza puntino */
+@media (min-width: 1200px) {
+  .apertura-metadati {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--moi-spazio-l);
+  }
+  .apertura-metadati li + li::before {
+    content: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. CORPO
+   -------------------------------------------------------------------------- */
+
+/* Spazio sopra e sotto: sotto ce n'è una volta e mezza, prima del footer */
+.articolo-corpo {
+  padding-top: var(--moi-sezione-spazio);
+  padding-bottom: calc(var(--moi-sezione-spazio) * 1.5);
+}
+
+/* La colonna del racconto non diventa mai più larga di 640px, circa 70
+   caratteri per riga: oltre, si legge male. Serve su tablet, dove la griglia
+   non c'è; sul desktop la colonna della griglia è già più stretta di così */
+.articolo-colonna {
+  max-width: var(--moi-colonna-lettura);
+}
+
+/* "Lettura 6 min · 1300 battute": piccolo, maiuscolo, spaziato */
+.articolo-lettura {
+  margin: 0 0 var(--moi-spazio-l);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+/* Il testo del racconto: 16px sul telefono, 18px da tablet in su, interlinea ampia */
+.articolo-testo {
+  font: var(--moi-tipo-lettura);
+}
+
+/* Paragrafi ed elenchi: staccati di 24px */
+.articolo-testo p,
+.articolo-testo ul,
+.articolo-testo ol {
+  margin: 0 0 var(--moi-spazio-l);
+}
+
+/* I titoletti dentro il racconto */
+.articolo-testo h2,
+.articolo-testo h3,
+.articolo-testo h4 {
+  margin: var(--moi-spazio-xl) 0 var(--moi-spazio-s);
+  font: var(--moi-tipo-titolo-colonna);
+  color: inherit;
+}
+
+/* Citazione (blockquote): grande, in grassetto, rientrata di 32px */
+.articolo-testo blockquote {
+  margin: 0 0 var(--moi-spazio-l);
+  padding-left: var(--moi-spazio-xl);
+}
+.articolo-testo blockquote p {
+  margin: 0;
+  font: var(--moi-tipo-citazione);
+}
+
+/* Da tablet in su: rientrata di una colonna su sei, con più aria sopra e sotto */
+@media (min-width: 768px) {
+  .articolo-testo blockquote {
+    padding: var(--moi-spazio-l) 0 var(--moi-spazio-l) calc(100% / 6);
+  }
+}
+
+/* La "pausa" (linea orizzontale dell'editor): diventa una fascia di moduli
+   alta 48px. Sul telefono se ne vede la parte di sinistra ("cover" la tiene
+   alta 48px e taglia quello che avanza) */
+.articolo-testo hr {
+  height: var(--moi-pausa-altezza);
+  margin: 0 0 var(--moi-spazio-l);
+  border: 0;
+  opacity: 1;
+  background: url("../img/pattern/pausa.svg") left center / cover no-repeat;
+}
+
+/* Da tablet in su si vede tutta, larga quanto la colonna */
+@media (min-width: 768px) {
+  .articolo-testo hr {
+    background-size: contain;
+  }
+}
+
+/* Foto nel testo: larghe quanto la colonna, fondo grigio mentre caricano.
+   La copertina invece ha il suo riquadro 16:9, grigio se l'immagine manca:
+   è il pezzo "Immagine e segnaposto" (css/componenti.css, punto 5) */
+.articolo-testo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--moi-segnaposto);
+}
+
+/* Foto con didascalia: WordPress scrive una larghezza fissa nel tag, e solo
+   !important riesce a toglierla */
+.articolo-testo .wp-caption,
+.articolo-testo figure,
+.articolo-foto {
+  width: auto !important;
+  max-width: 100%;
+  margin: 0 0 var(--moi-spazio-l);
+}
+
+/* Didascalie: piccole, appena sotto la foto */
+.articolo-testo .wp-caption-text,
+.articolo-testo figcaption,
+.articolo-foto figcaption {
+  margin: var(--moi-spazio-s) 0 0;
+  font: var(--moi-tipo-piccolo);
+}
+
+/* L'ultima cosa del racconto non lascia spazio sotto: ci pensa la scheda */
+.articolo-testo > :last-child {
+  margin-bottom: 0;
+}
+
+/* La frase al posto del racconto, quando non è ancora stato scritto */
+.articolo-vuoto {
+  margin: 0;
+  font: var(--moi-tipo-lettura);
+  color: var(--moi-testo-secondario);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. SCHEDA
+   -------------------------------------------------------------------------- */
+
+/* Le informazioni sotto il racconto */
+.articolo-scheda {
+  margin-top: var(--moi-spazio-xxl);
+}
+
+/* Il video: largo quanto la colonna */
+.articolo-video video {
+  display: block;
+  width: 100%;
+  margin-top: var(--moi-spazio-l);
+}
+
+/* Le etichette "Docenti", "Dove e quando", "Tema", "Area", "Redazione":
+   piccole e maiuscole. Sono titoli (h2), così con un lettore di schermo si
+   salta da una all'altra */
+.scheda-etichetta {
+  margin: var(--moi-spazio-xl) 0 var(--moi-spazio-s);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+  color: inherit;
+}
+
+/* Docenti, luogo, date, crediti: testo normale, una riga sotto l'altra */
+.scheda-riga,
+.scheda-docente-nome,
+.scheda-docente-bio {
+  margin: 0;
+  font: var(--moi-tipo-corpo);
+}
+
+/* Tra un docente e l'altro un po' di spazio, il nome in grassetto */
+.scheda-docente + .scheda-docente {
+  margin-top: var(--moi-spazio-m);
+}
+.scheda-docente-nome {
+  font-weight: var(--moi-peso-grassetto);
+}
+
+/* Il tema e le aree: chip in fila, che vanno a capo se non ci stanno */
+.scheda-voci {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--moi-spazio-s);
+  margin: 0;
+}
+
+/* "Tutti i racconti": staccato dal resto (l'aspetto è quello dei link
+   d'azione, css/componenti.css, punto 12) */
+.scheda-tutti {
+  display: inline-block;
+  margin-top: var(--moi-spazio-xxl);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. SUGGERITI
+   -------------------------------------------------------------------------- */
+
+/* Su telefono e tablet stanno sotto il racconto */
+.suggeriti {
+  margin-top: var(--moi-spazio-xxl);
+}
+
+/* "Suggeriti": il titolo della colonna */
+.suggeriti-titolo {
+  margin: 0 0 var(--moi-spazio-m);
+  font: var(--moi-tipo-titolo-colonna);
+  color: inherit;
+}
+
+/* Sul desktop sono la colonna di destra, alla stessa altezza del racconto */
+@media (min-width: 1200px) {
+  .suggeriti {
+    margin-top: 0;
+  }
+  .suggeriti-titolo {
+    margin-bottom: var(--moi-spazio-l);
+  }
+}
+
+/* E restano fermi mentre si scorre, 24px sotto la barra in alto (più la barra
+   di WordPress, per chi ha fatto l'accesso). Solo se la finestra è abbastanza
+   alta da farli vedere tutti e due (860px): altrimenti il secondo resterebbe
+   tagliato per tutta la lettura */
+@media (min-width: 1200px) and (min-height: 860px) {
+  .suggeriti {
+    position: sticky;
+    top: calc(var(--moi-testata-altezza) + var(--wp-admin--admin-bar--height, 0px) + var(--moi-spazio-l));
+  }
+}
+
+/* Le card dei suggeriti sono la "Card racconto", senza la riga dei docenti:
+   css/componenti.css, punto 1 (template-parts/card/racconto.php) */

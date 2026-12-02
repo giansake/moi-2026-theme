@@ -1,0 +1,126 @@
+<?php
+/**
+ * ARTICOLO · SCHEDA: le altre informazioni del workshop, sotto il racconto.
+ *
+ * Dall'alto in basso, ognuna solo se c'è:
+ *   la copertina       sempre 16:9; se manca resta un riquadro grigio
+ *   la galleria        fino a 12 immagini (snippets/galleria-workshop.php)
+ *   il video
+ *   i docenti          nome e due righe su di loro
+ *   dove e quando      il luogo e le date
+ *   il tema e le aree  sono link: portano all'elenco dei racconti già filtrato
+ *   la redazione       chi ha scritto e fotografato
+ * In fondo, il link a tutti i racconti.
+ *
+ * Tutto arriva dai campi del gruppo "Workshop", letti con get_field() e
+ * the_field(), e dalle tassonomie del workshop.
+ *
+ * Si usa dentro il Loop. CSS: css/articolo.css, punto 4 "Scheda"
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$copertina = get_field( 'copertina' );
+$video     = get_field( 'video' );
+$tema      = moi_tema();
+$aree      = moi_termini_del_workshop( 'area' );
+?>
+<div class="articolo-scheda">
+
+	<?php // Copertina: template-parts/componenti/immagine.php fa il riquadro, grigio se l'immagine manca ?>
+	<figure class="articolo-foto">
+		<?php
+		get_template_part(
+			'template-parts/componenti/immagine',
+			null,
+			array(
+				'immagine' => $copertina,
+				'misura'   => 'large',
+				'forma'    => '16-9',
+			)
+		);
+		?>
+		<?php if ( $copertina && $copertina['caption'] ) : ?>
+			<figcaption><?php echo esc_html( $copertina['caption'] ); ?></figcaption>
+		<?php endif; ?>
+	</figure>
+
+	<?php get_template_part( 'snippets/galleria-workshop' ); ?>
+
+	<?php if ( $video ) : ?>
+		<div class="articolo-video">
+			<video src="<?php echo esc_url( $video ); ?>" controls playsinline preload="metadata"></video>
+		</div>
+	<?php endif; ?>
+
+	<?php if ( have_rows( 'docenti' ) ) : ?>
+		<h2 class="scheda-etichetta"><?php esc_html_e( 'Docenti', 'moi' ); ?></h2>
+		<?php
+		/*
+		 * IL RIPETITORE "docenti": un piccolo Loop dentro il Loop.
+		 * have_rows( 'docenti' )  "c'è ancora un docente?"
+		 * the_row()               "prepara il prossimo": da qui the_sub_field() parla di lui
+		 * the_sub_field( 'nome' ) stampa un campo della riga
+		 */
+		?>
+		<?php while ( have_rows( 'docenti' ) ) : ?>
+			<?php the_row(); ?>
+			<div class="scheda-docente">
+				<p class="scheda-docente-nome"><?php the_sub_field( 'nome' ); ?></p>
+				<?php if ( get_sub_field( 'bio' ) ) : ?>
+					<p class="scheda-docente-bio"><?php the_sub_field( 'bio' ); ?></p>
+				<?php endif; ?>
+			</div>
+		<?php endwhile; ?>
+	<?php endif; ?>
+
+	<?php if ( get_field( 'luogo' ) || moi_date() ) : ?>
+		<h2 class="scheda-etichetta"><?php esc_html_e( 'Dove e quando', 'moi' ); ?></h2>
+		<?php if ( get_field( 'luogo' ) ) : ?>
+			<p class="scheda-riga"><?php the_field( 'luogo' ); ?></p>
+		<?php endif; ?>
+		<?php if ( moi_date() ) : ?>
+			<p class="scheda-riga"><?php echo esc_html( moi_date() ); ?></p>
+		<?php endif; ?>
+	<?php endif; ?>
+
+	<?php
+	/*
+	 * IL TEMA E LE AREE sono "chip", gli stessi dei filtri (css/componenti.css,
+	 * punto 10). moi_link_filtro() scrive l'indirizzo dell'elenco dei racconti
+	 * con quel filtro già scelto (inc/archivio.php).
+	 */
+	?>
+	<?php if ( $tema ) : ?>
+		<h2 class="scheda-etichetta"><?php esc_html_e( 'Tema', 'moi' ); ?></h2>
+		<ul class="scheda-voci list-unstyled">
+			<li>
+				<a class="chip" href="<?php echo esc_url( moi_link_filtro( 'tipo', $tema->slug ) ); ?>">
+					<span class="chip-nome"><?php echo esc_html( moi_nome_termine( $tema ) ); ?></span>
+				</a>
+			</li>
+		</ul>
+	<?php endif; ?>
+
+	<?php if ( $aree ) : ?>
+		<?php // _n() sceglie da solo tra singolare e plurale: "Area" se ce n'è una, "Aree" se sono di più ?>
+		<h2 class="scheda-etichetta"><?php echo esc_html( _n( 'Area', 'Aree', count( $aree ), 'moi' ) ); ?></h2>
+		<ul class="scheda-voci list-unstyled">
+			<?php foreach ( $aree as $area ) : ?>
+				<li>
+					<a class="chip" href="<?php echo esc_url( moi_link_filtro( 'area', $area->slug ) ); ?>">
+						<span class="chip-nome"><?php echo esc_html( moi_nome_termine( $area ) ); ?></span>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	<?php endif; ?>
+
+	<?php if ( get_field( 'crediti' ) ) : ?>
+		<h2 class="scheda-etichetta"><?php esc_html_e( 'Redazione', 'moi' ); ?></h2>
+		<p class="scheda-riga"><?php the_field( 'crediti' ); ?></p>
+	<?php endif; ?>
+
+	<a class="link-azione scheda-tutti" href="<?php echo esc_url( get_post_type_archive_link( 'workshop' ) ); ?>"><?php esc_html_e( 'Tutti i racconti', 'moi' ); ?></a>
+
+</div>
