@@ -1,0 +1,277 @@
+/* ==========================================================================
+   MOI 2026 · home.css
+   La HOME: copertina, giorno per giorno, ultimi racconti, esplora per tema.
+   Template: front-page.php e template-parts/home/. Si carica solo nella Home.
+   Le card, le tessere e "Torna su" stanno in css/componenti.css.
+   Tutti i valori arrivano da token.css.
+
+   Indice
+   1. Le sezioni
+   2. La copertina
+   3. Giorno per giorno
+   4. Ultimi racconti
+   5. Esplora per tema
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. LE SEZIONI
+   -------------------------------------------------------------------------- */
+
+/* Ogni sezione ha spazio sopra e sotto e i margini ai lati. Le due misure
+   crescono con lo schermo: 32 e 16px, poi 48 e 32px, poi 64px (token.css, punto 4) */
+.home-sezione {
+  padding: var(--moi-sezione-spazio) var(--moi-margine);
+}
+
+/* Due sezioni di fila con lo stesso fondo: tra loro lo spazio è uno solo,
+   quindi la seconda non ha spazio sopra */
+.home-sezione:not(.home-sezione-evidenza) + .home-sezione:not(.home-sezione-evidenza) {
+  padding-top: 0;
+}
+
+/* La sezione in evidenza: sabbia con il testo inchiostro (nel modo scuro
+   inchiostro con il testo sabbia) */
+.home-sezione-evidenza {
+  background-color: var(--moi-sezione-sfondo);
+  color: var(--moi-sezione-testo);
+}
+
+/* Il titolo di una sezione: 24/32, poi 28/36 e 32/40, con le lettere un po' strette */
+.home-sezione-titolo {
+  margin: 0;
+  color: var(--moi-titolo);
+  font: var(--moi-tipo-titolo-sezione);
+  letter-spacing: var(--moi-spaziatura-titoli);
+}
+
+/* Nella sezione in evidenza il titolo ha il colore del suo testo */
+.home-sezione-evidenza .home-sezione-titolo {
+  color: inherit;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. LA COPERTINA
+   -------------------------------------------------------------------------- */
+
+/* Telefono: alta almeno 440px. In alto il titolo e le date, in una colonna
+   larga al massimo 300px; in fondo la fascia di moduli.
+   Le misure che servono solo qui stanno in tre variabili:
+   --copertina-altezza   quanto è alta almeno la copertina
+   --copertina-colonna   quanto è larga al massimo la colonna dei testi
+   --copertina-stacco    lo spazio tra "Intensive workshop" e le date (13px) */
+.home-copertina {
+  --copertina-altezza: 27.5rem;
+  --copertina-colonna: 18.75rem;
+  --copertina-stacco: 0.8125rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--copertina-altezza);
+  padding-top: var(--moi-spazio-m);
+  overflow: hidden;
+}
+
+/* La colonna dei testi */
+.home-copertina-contenuto {
+  max-width: var(--copertina-colonna);
+  margin: 0 var(--moi-margine);
+}
+
+/* Il titolo occupa tutta la colonna, 16px di spazio sotto */
+.home-copertina-titolo {
+  margin: 0 0 var(--moi-spazio-m);
+}
+
+/* "Matter of Identity 2026": un riquadro del colore del testo, ritagliato
+   con la forma del disegno (mask). Così è bordeaux nel modo chiaro e sabbia
+   nel modo scuro. aspect-ratio gli dà le proporzioni del disegno: 440 x 219.56 */
+.home-copertina-lettering {
+  display: block;
+  aspect-ratio: 440 / 219.56;
+  background-color: currentColor;
+  -webkit-mask: url("../img/titolo-moi-2026.svg") center / contain no-repeat;
+  mask: url("../img/titolo-moi-2026.svg") center / contain no-repeat;
+}
+
+/* "Intensive workshop" e le date: tutto maiuscolo, lettere appena più larghe */
+.home-copertina-date {
+  letter-spacing: var(--moi-spaziatura-poster);
+  text-transform: uppercase;
+}
+
+/* "Intensive workshop": 28px, sempre una parola per riga (min-content) */
+.home-copertina-workshop {
+  width: min-content;
+  margin: 0 0 var(--copertina-stacco);
+  font: var(--moi-tipo-poster);
+}
+
+/* Le date: 17px, a destra nella colonna, mai su due righe */
+.home-copertina-periodo {
+  margin: 0;
+  font: var(--moi-tipo-poster-date);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* <picture> non fa da scatola: nella pagina conta solo l'immagine che ha dentro */
+.home-copertina-sfondo {
+  display: contents;
+}
+
+/* La fascia di moduli: in fondo alla copertina, larga quanto lo schermo */
+.home-copertina-campo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+}
+
+/* DA TABLET IN SU la copertina è un poster in scala: campo, titolo e date
+   crescono e si stringono insieme alla larghezza, così le zone vuote del
+   campo restano sempre sotto il titolo e sotto le date.
+   --u è 1px della tavola di Figma misurato sulla larghezza della copertina
+   (cqw = un centesimo della larghezza del contenitore). Ogni misura qui
+   sotto è "pixel di Figma x --u": per questo non sono in rem. */
+
+/* Tablet: la tavola di Figma è 834 x 480 */
+@media (min-width: 768px) {
+  .home-copertina {
+    container-type: inline-size;
+    display: block;
+    min-height: 0;
+    aspect-ratio: 834 / 480;
+    padding-top: 0;
+  }
+
+  /* Il campo di moduli riempie tutta la copertina, dietro ai testi */
+  .home-copertina-campo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    margin-top: 0;
+    object-fit: cover;
+  }
+
+  /* I testi: il titolo in alto a sinistra, le date in basso a destra */
+  .home-copertina-contenuto {
+    --u: calc(100cqw / 834);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: calc(48 * var(--u)) calc(32 * var(--u)) calc(58 * var(--u));
+  }
+
+  /* Il titolo: largo 440px di Figma */
+  .home-copertina-titolo {
+    width: calc(440 * var(--u));
+    margin: 0;
+  }
+
+  /* Le date: a destra, con i testi allineati a destra */
+  .home-copertina-date {
+    align-self: flex-end;
+    text-align: right;
+  }
+  .home-copertina-workshop {
+    margin: 0 0 calc(18 * var(--u)) auto;
+    font-size: calc(40 * var(--u));
+  }
+  .home-copertina-periodo {
+    font-size: calc(24 * var(--u));
+  }
+}
+
+/* Da 1024px: la tavola di Figma è 1440 x 480, 64px sopra e sotto, 56px ai lati */
+@media (min-width: 1024px) {
+  .home-copertina {
+    aspect-ratio: 1440 / 480;
+  }
+  .home-copertina-contenuto {
+    --u: calc(100cqw / 1440);
+    padding: calc(64 * var(--u)) calc(56 * var(--u));
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. GIORNO PER GIORNO
+   -------------------------------------------------------------------------- */
+
+/* Telefono e tablet: le card stanno in fila, 16px tra una e l'altra, e si
+   scorrono in orizzontale. La fila arriva fino ai bordi dello schermo
+   (margine negativo) e quando ci si ferma una card è sempre allineata al
+   margine della pagina (scroll-snap).
+   Sopra e sotto c'è un po' di spazio in più, ripreso con il margine
+   negativo: serve all'anello della tastiera, che altrimenti verrebbe
+   tagliato da overflow */
+.home-giorni-lista {
+  display: flex;
+  gap: var(--moi-spazio-m);
+  margin: calc(-1 * var(--moi-spazio-s)) calc(-1 * var(--moi-margine));
+  padding: var(--moi-spazio-s) var(--moi-margine);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--moi-margine);
+  scrollbar-width: thin;
+  scrollbar-color: var(--moi-linea) transparent;
+}
+
+/* Ogni card: larga 248px, non si stringe mai */
+.home-giorni-voce {
+  flex: 0 0 var(--moi-card-giorno-larghezza);
+  scroll-snap-align: start;
+}
+
+/* Desktop: le cinque card stanno affiancate, larghe uguali, senza scorrere */
+@media (min-width: 1200px) {
+  .home-giorni-lista {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .home-giorni-voce {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. ULTIMI RACCONTI
+   -------------------------------------------------------------------------- */
+
+/* Il titolo e "Tutti i racconti": 16px tra i due, 24px prima delle card.
+   Come si dispongono (uno sotto l'altro, poi affiancati) lo dicono le
+   classi di Bootstrap nel template */
+.home-racconti-testa {
+  gap: var(--moi-titolo-testo);
+  margin-bottom: var(--moi-testo-contenuto);
+}
+
+/* "Tutti i racconti →": 14/20 grassetto, sottolineato, del colore del titolo */
+.home-racconti-tutti,
+.home-racconti-tutti:hover {
+  color: var(--moi-titolo);
+  font: var(--moi-tipo-piccolo-forte);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. ESPLORA PER TEMA
+   -------------------------------------------------------------------------- */
+
+/* La frase sotto il titolo: 16/24, a 16px dal titolo e a 24px dalle tessere */
+.home-temi-intro {
+  margin: var(--moi-titolo-testo) 0 var(--moi-testo-contenuto);
+  font: var(--moi-tipo-corpo);
+}
