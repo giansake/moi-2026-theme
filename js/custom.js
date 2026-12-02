@@ -785,10 +785,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var moduli = Array.prototype.slice.call(slider.querySelectorAll('.articolo-slider-modulo'));
     var attuale = 0;
 
-    // Il centro di un elemento sullo schermo, in orizzontale
+    // Il bordo iniziale: foto e testo condividono lo stesso allineamento.
     var centro = function (elemento) {
       var riquadro = elemento.getBoundingClientRect();
-      return riquadro.left + riquadro.width / 2;
+      return riquadro.left;
     };
 
     // Porta al centro della pista la foto numero "indice" (dopo l'ultima si torna alla prima)

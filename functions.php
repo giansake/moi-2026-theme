@@ -436,3 +436,6 @@ add_action( 'after_setup_theme', 'moi_traduzioni' );
 foreach ( glob( get_stylesheet_directory() . '/esercizi/*.php' ) as $moi_esercizio ) {
 	require_once $moi_esercizio;
 }
+
+// Tag e ricerca con suggerimenti, richiesti per i contenuti MOI.
+require_once get_stylesheet_directory() . '/inc/ricerca-tag.php';

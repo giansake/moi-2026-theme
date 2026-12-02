@@ -98,12 +98,36 @@ $ordine_temi = array(
 		$minuti     = max( 1, (int) round( $parole / 200 ) );
 		$battute    = mb_strlen( $solo_testo );
 
-		// Il testo diviso nei suoi blocchi (paragrafi, citazioni, elenchi, intertitoli),
-		// per impaginarlo come in Figma: 2 blocchi, fascia di moduli, 1 blocco, foto 16:9, il resto
-		$blocchi = $descrizione ? preg_split( '/(?<=<\/p>|<\/blockquote>|<\/ul>|<\/ol>|<\/h2>|<\/h3>)\s*/u', trim( $descrizione ), -1, PREG_SPLIT_NO_EMPTY ) : array();
-		$prima   = array_slice( $blocchi, 0, 2 );
-		$mezzo   = array_slice( $blocchi, 2, 1 );
-		$dopo    = array_slice( $blocchi, 3 );
+		// Blocchi editoriali interi: citazioni ed elenchi non vengono spezzati;
+		// gli intertitoli restano con il contenuto successivo.
+		$blocchi = array();
+		if ( $descrizione ) {
+			$documento = new DOMDocument();
+			$stato_errori = libxml_use_internal_errors( true );
+			$documento->loadHTML( '<?xml encoding="utf-8" ?><div id="moi-racconto">' . $descrizione . '</div>', LIBXML_HTML_NODEFDTD );
+			$radice = $documento->getElementById( 'moi-racconto' );
+			$pendente = '';
+			if ( $radice ) {
+				foreach ( $radice->childNodes as $nodo ) {
+					$html_blocco = $documento->saveHTML( $nodo );
+					if ( ! trim( $html_blocco ) ) { continue; }
+					if ( in_array( strtolower( $nodo->nodeName ), array( 'h2', 'h3', 'h4' ), true ) ) {
+						$pendente .= $html_blocco;
+					} else {
+						$blocchi[] = $pendente . $html_blocco;
+						$pendente = '';
+					}
+				}
+				if ( $pendente ) { $blocchi[] = $pendente; }
+			} else { $blocchi[] = $descrizione; }
+			libxml_clear_errors();
+			libxml_use_internal_errors( $stato_errori );
+		}
+		$quanti_blocchi = count( $blocchi );
+		$attacco_blocchi = $quanti_blocchi >= 6 ? 2 : 1;
+		$prima = array_slice( $blocchi, 0, $attacco_blocchi );
+		$mezzo = array();
+		$dopo = array_slice( $blocchi, $attacco_blocchi );
 
 		// L'ATTACCO: il primo paragrafo è più grande e la sua prima frase in grassetto,
 		// come nelle riviste (un appiglio per l'occhio: si capisce subito di cosa parla)
@@ -118,19 +142,14 @@ $ordine_temi = array(
 			}
 		}
 
-		// FOTO NEL TESTO: con 4 foto o più, le prime due escono dalla pellicola e stanno
-		// affiancate dentro il racconto; la pellicola tiene le altre
-		$coppia = ( is_array( $galleria ) && count( $galleria ) >= 4 ) ? array_slice( $galleria, 0, 2 ) : array();
-		if ( $coppia ) {
-			$galleria = array_slice( $galleria, 2 );
-		}
+		// Nei racconti brevi una sola galleria evita blocchi fotografici consecutivi.
+		$coppia = ( $quanti_blocchi >= 5 && is_array( $galleria ) && count( $galleria ) >= 4 ) ? array_slice( $galleria, 0, 2 ) : array();
+		if ( $coppia ) { $galleria = array_slice( $galleria, 2 ); }
+		$ultimo = $quanti_blocchi >= 3 ? array_slice( $dopo, -1 ) : array();
+		$centrali = $ultimo ? array_slice( $dopo, 0, -1 ) : $dopo;
+		$dopo_a = $coppia ? array_slice( $centrali, 0, 1 ) : $centrali;
+		$dopo_b = $coppia ? array_slice( $centrali, 1 ) : array();
 
-		// Il resto del testo in tre parti: un blocco, la coppia di foto, i blocchi centrali,
-		// la pellicola, l'ultimo blocco (il racconto si chiude dopo le foto)
-		$dopo_a = array_slice( $dopo, 0, 1 );
-		$resto  = array_slice( $dopo, 1 );
-		$ultimo = $resto ? array_slice( $resto, -1 ) : array();
-		$dopo_b = $ultimo ? array_slice( $resto, 0, -1 ) : $resto;
 		?>
 
 		<article class="articolo-pagina">
@@ -228,7 +247,7 @@ $ordine_temi = array(
 					</p>
 					<h2 class="visually-hidden"><?php esc_html_e( 'Il racconto', 'moi' ); ?></h2>
 					<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( implode( "\n", $prima ) ); ?></div>
-					<div class="articolo-fascia articolo-colonna" aria-hidden="true"></div>
+					<?php if ( ! $copertina ) : ?><div class="articolo-fascia articolo-colonna" aria-hidden="true"></div><?php endif; ?>
 					<?php if ( $mezzo ) : ?>
 						<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( implode( "\n", $mezzo ) ); ?></div>
 					<?php endif; ?>
