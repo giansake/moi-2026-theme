@@ -2,7 +2,7 @@
 <footer class="piede-sito">
   <!-- Striscia decorativa superiore -->
   <div class="piede-striscia">
-    <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/striscia_footer/Strisciaposter.svg' ); ?>" alt="" width="1440" height="48">
+    <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/striscia_footer/Striscia_poster.svg' ); ?>" alt="" width="1440" height="48">
   </div>
 
   <div class="piede-corpo">
