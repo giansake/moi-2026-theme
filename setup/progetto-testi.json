@@ -35,5 +35,83 @@
       "Building on these theoretical premises, this year's interdisciplinary activities invite students, guests, professionals, and academics to explore the concept of fantasy as a generative device. The dialogue remains open, and the proposals emerging here may continue to develop beyond the boundaries of the individual activities."
     ],
     "firma": "Guido Tattoni, Dean · Simone Domenico Liscio, Short Programs Course Leader"
+  },
+  "crediti": {
+    "it": {
+      "pagina": "crediti",
+      "blocchi": [
+        [
+          "p",
+          "Il sito di Matter of Identity 2026 è stato progettato e costruito durante la settimana di workshop dal gruppo del sito, con i suoi docenti. Ogni pezzo del tema porta il nome di chi lo ha fatto."
+        ],
+        [
+          "h2",
+          "Chi ha fatto che cosa"
+        ],
+        [
+          "li",
+          [
+            "Loveth Redaelli: il design del sito in Figma e il suo design system, la splash e la Home, la pagina \"Il progetto\".",
+            "Giada Trezzi e Alaaeddine Chkih (Aldin): le tessere dei temi e il movimento dei loro simboli, la riga dei giorni con le date, le prime versioni del footer e della pagina di un workshop. Giada anche il campo del sottotitolo.",
+            "Esmeralda Balliu, Giorgia De Salvo e Nicolò Carimati: gli stati della card di un workshop (il titolo su due righe, il passaggio del mouse, la tastiera, il tocco).",
+            "La classe: il design della pagina \"Archivio\", scelto insieme il 2 dicembre 2026."
+          ]
+        ],
+        [
+          "h2",
+          "Il testo dell'edizione"
+        ],
+        [
+          "p",
+          "Guido Tattoni, Dean, e Simone Domenico Liscio, Short Programs Course Leader."
+        ],
+        [
+          "h2",
+          "Identità visiva"
+        ],
+        [
+          "p",
+          "I moduli e i colori di Matter of Identity 2026 sono l'identità visiva di NABA per questa edizione."
+        ]
+      ]
+    },
+    "en": {
+      "pagina": "credits",
+      "blocchi": [
+        [
+          "p",
+          "The Matter of Identity 2026 website was designed and built during the workshop week by the website group, with its teachers. Every piece of the theme carries the name of whoever made it."
+        ],
+        [
+          "h2",
+          "Who did what"
+        ],
+        [
+          "li",
+          [
+            "Loveth Redaelli: the website design in Figma and its design system, the splash screen and the Home page, the \"The project\" page.",
+            "Giada Trezzi and Alaaeddine Chkih (Aldin): the theme tiles and the motion of their symbols, the row of days with their dates, the first versions of the footer and of the workshop page. Giada also the subtitle field.",
+            "Esmeralda Balliu, Giorgia De Salvo and Nicolò Carimati: the states of the workshop card (the two-line title, hover, keyboard, touch).",
+            "The class: the design of the \"Archive\" page, chosen together on 2 December 2026."
+          ]
+        ],
+        [
+          "h2",
+          "The edition text"
+        ],
+        [
+          "p",
+          "Guido Tattoni, Dean, and Simone Domenico Liscio, Short Programs Course Leader."
+        ],
+        [
+          "h2",
+          "Visual identity"
+        ],
+        [
+          "p",
+          "The modules and colours of Matter of Identity 2026 are NABA's visual identity for this edition."
+        ]
+      ]
+    }
   }
 }

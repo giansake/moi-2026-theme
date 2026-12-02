@@ -491,6 +491,19 @@ Due regole in più:
 
 ---
 
+## Crediti
+
+Il tema è stato progettato e costruito durante la settimana di workshop dal gruppo del sito. I pezzi fatti da ognuno sono stati riscritti nei file del tema (i rami di ognuno restano com'erano), e i commit che li portano dentro hanno i loro nomi come co-autori.
+
+| Chi | Che cosa |
+|---|---|
+| Loveth Redaelli | Il design in Figma e il design system, la splash e la Home, la pagina "Il progetto" |
+| Giada Trezzi e Alaaeddine Chkih (Aldin) | Le tessere dei temi e il movimento dei simboli, la riga dei giorni con le date, le prime versioni del footer e della pagina di un workshop; Giada anche il campo `sottotitolo` |
+| Esmeralda Balliu, Giorgia De Salvo, Nicolò Carimati | Gli stati della card di un workshop |
+| La classe | Il design della pagina "Archivio" (2 dicembre 2026) |
+
+Le stesse righe sono nella pagina "Crediti" del sito (`/crediti/`, `/en/credits/`), che si cambia in bacheca.
+
 ## Se qualcosa non va
 
 - **Il sito si apre ma la bacheca dà 404 o 502.** È la versione di PHP: in Local, nella scheda del sito (Overview), cambia **PHP version** in 8.2.36 o più recente, poi riavvia il sito.

@@ -8,6 +8,8 @@
  *   poi in bacheca
  * - "Archivio" (/archivio/) e "Archive" (/en/archive/) prendono il
  *   template "MOI Archivio": le edizioni stanno in inc/edizione.php, punto 7
+ * - "Crediti" (/crediti/) e "Credits" (/en/credits/): se sono vuote, chi ha
+ *   fatto che cosa (sempre da setup/progetto-testi.json, "crediti")
  *
  * Le pagine si cercano per indirizzo. Un contenuto già scritto NON SI TOCCA.
  * Si può rifare quante volte si vuole. NON CANCELLA MAI NIENTE.
@@ -72,4 +74,42 @@ foreach ( $pagine as $indirizzo => $template ) {
 	}
 }
 
-WP_CLI::success( 'Pagine "Il progetto" e "Archivio" a posto.' );
+// I crediti: solo nelle pagine ancora vuote
+foreach ( $testi['crediti'] as $lingua => $crediti ) {
+	$pagina = get_page_by_path( $crediti['pagina'] );
+
+	if ( ! $pagina ) {
+		WP_CLI::warning( "Pagina /{$crediti['pagina']}/ non trovata: saltata." );
+		continue;
+	}
+
+	if ( '' !== trim( $pagina->post_content ) ) {
+		WP_CLI::log( "/{$crediti['pagina']}/: il contenuto c'è già, non lo tocco" );
+		continue;
+	}
+
+	$blocchi = '';
+	foreach ( $crediti['blocchi'] as $blocco ) {
+		if ( 'h2' === $blocco[0] ) {
+			$blocchi .= '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( $blocco[1] ) . "</h2><!-- /wp:heading -->\n\n";
+		} elseif ( 'li' === $blocco[0] ) {
+			$voci = '';
+			foreach ( $blocco[1] as $voce ) {
+				$voci .= '<!-- wp:list-item --><li>' . esc_html( $voce ) . '</li><!-- /wp:list-item -->';
+			}
+			$blocchi .= '<!-- wp:list --><ul class="wp-block-list">' . $voci . "</ul><!-- /wp:list -->\n\n";
+		} else {
+			$blocchi .= '<!-- wp:paragraph --><p>' . esc_html( $blocco[1] ) . "</p><!-- /wp:paragraph -->\n\n";
+		}
+	}
+
+	wp_update_post(
+		array(
+			'ID'           => $pagina->ID,
+			'post_content' => $blocchi,
+		)
+	);
+	WP_CLI::log( "/{$crediti['pagina']}/ ($pagina->ID): crediti scritti" );
+}
+
+WP_CLI::success( 'Pagine "Il progetto", "Archivio" e "Crediti" a posto.' );
