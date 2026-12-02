@@ -43,6 +43,7 @@ require_once get_stylesheet_directory() . '/inc/file.php';
  *   lingue.php         le lingue del sito (Polylang)
  *   archivio.php       l'elenco dei racconti: la ricerca
  *   edizione.php       gli elenchi dell'anno: giorni, temi, aree
+ *   splash.php         la splash della Home: quando si vede e quando si scarica
  * ---------------------------------------------------------------------- */
 
 require_once get_stylesheet_directory() . '/inc/edizione.php';
@@ -51,6 +52,7 @@ require_once get_stylesheet_directory() . '/inc/tag-template.php';
 require_once get_stylesheet_directory() . '/inc/menu.php';
 require_once get_stylesheet_directory() . '/inc/lingue.php';
 require_once get_stylesheet_directory() . '/inc/archivio.php';
+require_once get_stylesheet_directory() . '/inc/splash.php';
 
 
 /* -------------------------------------------------------------------------

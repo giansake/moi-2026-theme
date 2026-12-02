@@ -165,6 +165,7 @@ Due sezioni bianche di fila: la seconda non ha spazio sopra (lo spazio non si so
 
 **Movimento**: curva `var(--moi-curva)` = `cubic-bezier(0.66, 0, 0.34, 1)`, durate 200–600 ms.
 Con `prefers-reduced-motion` o il bottone *Ferma movimento* JS mette `.movimento-fermo` su `<html>` e tutte le animazioni si spengono (l'unico `!important` del tema).
+La splash della Home segue la stessa regola: con `.movimento-fermo` è un'immagine ferma (la stanza già composta, con il titolo) e si entra senza dissolvenza.
 
 ### Light e dark mode
 
@@ -221,6 +222,7 @@ Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: 
 | Articolo · Corpo | `template-parts/articolo/corpo.php` | `.articolo-lettura` `.articolo-testo` `.articolo-vuoto` | "Lettura 6 min · 1300 battute" (le battute da tablet in su); dall'editor: citazione = `blockquote` (rientro 32px sul telefono, un sesto della colonna da tablet), pausa = `hr` (fascia `img/pattern/pausa.svg`, 48px), foto con didascalia 14/20; se il racconto non c'è ancora, una frase in grigio |
 | Articolo · Scheda | `template-parts/articolo/scheda.php` (+ `snippets/galleria-workshop.php`) | `.articolo-scheda` `.articolo-foto` `.articolo-video` `.scheda-etichetta` `.scheda-docente` `.scheda-docente-nome` `.scheda-docente-bio` `.scheda-riga` `.scheda-voci` `.scheda-tutti` | non è nel mockup "solo testo": copertina 16:9 (grigia se manca), galleria, video, docenti, dove e quando, tema e aree come chip che portano all'elenco filtrato, redazione, "Tutti i racconti"; le etichette sono `h2` |
 | Articolo · Suggeriti | `template-parts/articolo/suggeriti.php`, `moi_suggeriti()` in `inc/tag-template.php` | `.suggeriti` `.suggeriti-titolo` | due card racconto senza docenti, prima quelle dello stesso tema; telefono: in fondo, una sotto l'altra; tablet: affiancate; desktop: colonna di destra, ferma a 24px dalla testata (`position: sticky`) se la finestra è alta almeno 860px |
+| Pagina · Splash (apertura della Home, prototipo approvato del Team Web) | `template-parts/splash/splash.php` (chiamato da `front-page.php`), `css/splash.css`, `js/splash.js` + `js/vendor/three.*.min.js` (three.js 0.172.0, l'unica libreria del tema), `inc/splash.php` (solo chi insegna) | `.splash` `.splash-tela` `.splash-sfumatura` `.splash-caricamento` `.splash-griglia` `.splash-barra` `.splash-percentuale` `.splash-annuncio` `.splash-entra` · stati: `.splash-esce` `.splash-ferma` `.splash-caricamento-lento` `.splash-caricamento-finito` `.splash-accesa` · su `<html>`: `.splash-in-arrivo` `.splash-aperta` | copre tutta la finestra, sopra ogni cosa (`--moi-livello-splash`); fondo `--moi-sfondo`, titolo `--moi-testo`: segue da sola il modo chiaro e scuro; solo alla prima visita (il browser ricorda `moi-splash`), `?splash=1` la fa rivedere; si entra scorrendo, con un clic, con Invio o Esc; uscita in dissolvenza `--moi-durata-lunga` su `--moi-curva`; caricamento: griglia 5 × 5 di moduli (`--moi-splash-cella`), visibile solo se la rete è lenta, barra larga `--moi-splash-barra` con il movimento fermo; se un file manca o la stanza non parte, la Home si apre lo stesso |
 | 1 Atomi/Puntatore | `css/custom.css` GENERALE | - | `img/cursore.svg` (12 12), `img/cursore-link.svg` (16 16), solo `pointer: fine` |
 
 Stati dei controlli (uguali ovunque):
@@ -250,6 +252,7 @@ Stati dei controlli (uguali ovunque):
 | Campi workshop (Secure Custom Fields) | `acf-json/`; nel template `get_field`, `the_field`, ripetitore docenti `have_rows` / `the_row` / `the_sub_field` |
 | Workshop della lista ufficiale (80: codice, tema, titolo, docenti, giorni, aula) | `setup/workshop-ufficiali.json` + `setup/workshop-ufficiali.php` (WP-CLI) |
 | Aree dei workshop ufficiali: una prima proposta, una o due aree per workshop | `setup/aree-workshop.json` + `setup/aree-workshop.php` (WP-CLI): scrive solo dove non c'è ancora nessuna area, quindi non tocca quello che la redazione ha già scelto |
+| Splash della Home | `template-parts/splash/splash.php` + `css/splash.css` + `js/splash.js` + `js/vendor/` (three.js) + `img/lockup-poster.svg` (il titolo del poster). `inc/splash.php` (solo chi insegna) decide dalla `<head>` se chiederli: solo nella Home, solo alla prima visita o con `?splash=1`. Per spegnerla: togliere la riga di `inc/splash.php` da `functions.php` |
 | Fasce di moduli dei dieci temi (`img/pattern/apertura-NN.svg`) | `setup/fasce-dei-temi.php` (WP-CLI): le scrive a partire dalla 05, l'unica disegnata in Figma, scambiando il simbolo del tema |
 
 ### Contenuti: come si classifica un workshop
@@ -290,7 +293,7 @@ Stati dei controlli (uguali ovunque):
 
 | Regola | Come si fa |
 |---|---|
-| Saltare al contenuto | primo link dell'header `.skip-link` → `#content` |
+| Saltare al contenuto | primo link dell'header `.skip-link` → `#contenuto` |
 | Bersagli tattili | minimo 44 × 44px (2.75rem) |
 | Focus visibile | `:focus-visible` contorno 3px, mai `outline: none` senza sostituto |
 | Card cliccabili | tutta la card è **un solo** `<a>`, niente link annidati |
@@ -302,5 +305,6 @@ Stati dei controlli (uguali ovunque):
 | Immagini | `alt` che descrive; decorazioni con `aria-hidden="true"` o `alt=""` |
 | Icone SVG | `aria-hidden="true" focusable="false"` + testo `visually-hidden` |
 | Movimento | `prefers-reduced-motion` e bottone *Ferma movimento* (`aria-pressed`) |
+| Splash | è un dialogo (`role="dialog"`, `aria-modal="true"`) con nome e descrizione; la pagina dietro è `inert` e non scorre; Invio, Esc, clic o scorrimento entrano; Spazio ferma e riprende il movimento, annunciato in una riga `aria-live`; Tab porta al bottone *Entra nel sito*; alla chiusura il focus va a *Vai al contenuto* (tastiera) o all'inizio del contenuto |
 | Contrasto | vedi tabella colori: testo ≥ 4.5:1, grafica ≥ 3:1 |
 | Controllo | Chrome **e** Safari, a 390, 834, 1440px, anche con la sola tastiera |

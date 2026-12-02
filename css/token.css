@@ -180,6 +180,7 @@
   --moi-tipo-poster: 800 1.75rem/1 var(--moi-font);             /* 28/28 "Intensive workshop" */
   --moi-tipo-poster-date: 800 1.0625rem/1 var(--moi-font);      /* 17/17 "30 nov – 4 dic" */
 
+
   /* Pagina del workshop (articolo) */
   --moi-tipo-titolo-articolo: 700 2rem/2.5rem var(--moi-font);  /* 32/40 poi 40/48 e 48/56 */
   --moi-tipo-sommario: 400 1rem/1.5rem var(--moi-font);         /* 16/24 poi 20/32, sottotitolo */
@@ -355,6 +356,8 @@
   --moi-foglio-margine: 9rem;       /* 144px: quanto si vede della pagina sopra il foglio dei filtri */
   --moi-maniglia-larghezza: 2.5rem; /* 40px: la maniglia in cima al foglio */
   --moi-piede-respiro: 2.5rem;      /* 40px: sopra, sotto e tra i blocchi del footer, sul telefono */
+  --moi-splash-cella: clamp(1.75rem, 7vmin, 2.5rem); /* da 28 a 40px: una casella del caricamento della splash */
+  --moi-splash-barra: 12.5rem;      /* 200px: la barra del caricamento della splash, con il movimento fermo */
 
   /* Chi sta sopra a chi. Bootstrap: velo dei pannelli 1040, pannelli 1045,
      velo delle finestre 1050, finestre 1055 */
@@ -362,6 +365,7 @@
   --moi-livello-testata: 1030;
   --moi-livello-testata-su-pannello: 1046; /* la barra resta visibile col menu del telefono aperto */
   --moi-livello-apertura: 1100;
+  --moi-livello-splash: 100000;     /* la splash della Home: sopra a tutto, anche alla barra di WordPress (99999) */
 }
 
 @media (min-width: 768px) {

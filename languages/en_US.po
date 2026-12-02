@@ -364,3 +364,27 @@ msgid "attivo"
 msgid_plural "attivi"
 msgstr[0] "active"
 msgstr[1] "active"
+
+#: template-parts/splash/splash.php
+msgid "Apertura di MOI 2026"
+msgstr "MOI 2026 opening"
+
+#: template-parts/splash/splash.php
+msgid "Caricamento"
+msgstr "Loading"
+
+#: template-parts/splash/splash.php
+msgid "Movimento in pausa"
+msgstr "Motion paused"
+
+#: template-parts/splash/splash.php
+msgid "Movimento ripreso"
+msgstr "Motion resumed"
+
+#: template-parts/splash/splash.php
+msgid "Scorri, premi Invio o fai clic per entrare. Spazio ferma il movimento."
+msgstr "Scroll, press Enter or click to enter. Space pauses the motion."
+
+#: template-parts/splash/splash.php
+msgid "Entra nel sito"
+msgstr "Enter the site"

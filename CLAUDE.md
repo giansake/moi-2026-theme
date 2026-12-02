@@ -4,7 +4,7 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 
 ## Codice
 - Bootstrap 5.2 è disponibile: usare prima le sue classi (griglia, spaziature, card, badge, nav), poi CSS nostro
-- Il CSS del tema è diviso per argomento e lo carica inc/file.php in quest'ordine: css/token.css (le variabili), css/base.css (la pagina), css/componenti.css (i pezzi usati in più pagine), css/testata.css (la barra in alto, il menu, la ricerca), css/piede.css (il footer), poi il file della pagina (css/home.css solo nella Home, css/archivio.css solo nell'elenco dei racconti, css/articolo.css solo nel singolo workshop)
+- Il CSS del tema è diviso per argomento e lo carica inc/file.php in quest'ordine: css/token.css (le variabili), css/base.css (la pagina), css/componenti.css (i pezzi usati in più pagine), css/testata.css (la barra in alto, il menu, la ricerca), css/piede.css (il footer), poi il file della pagina (css/home.css e css/splash.css solo nella Home, css/archivio.css solo nell'elenco dei racconti, css/articolo.css solo nel singolo workshop)
 - css/custom.css e js/custom.js sono per prove e aggiunte, nella sezione della propria coppia: si caricano per ultimi e vincono
 - Colori, testi, spazi, ombre e durate: sempre una variabile di css/token.css, mai un esadecimale; se manca, la si aggiunge lì
 - Nei componenti si usano i ruoli (--moi-testo, --moi-sfondo, --moi-bordo, --moi-card-testo...), non la palette: così il modo scuro funziona da solo
@@ -12,6 +12,7 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 - Mobile first; media query in px come Bootstrap: 768px (tablet), 1200px (desktop), 1024px solo per la copertina della Home
 - Il design system (colori, tipografia, spazi, componenti, accessibilità) è in docs/design-system.md
 - JavaScript semplice, niente jQuery, niente librerie esterne; js/moi.js è il JavaScript del tema (menu, ricerca, "Ferma movimento", "Torna su")
+- L'unica libreria esterna è three.js (js/vendor/, versione 0.172.0, i due file ufficiali, non modificati): la usa solo js/splash.js per la splash della Home. Non si usa altrove e non se ne aggiungono altre
 - Le icone si stampano con moi_icona( 'nome' ): il file SVG sta in img/icone/, una riga in css/componenti.css
 - Niente Sass, npm o build: child-theme.min.css e child-theme.min.js non si modificano
 - Classi nostre in italiano, minuscole, con trattino (card-racconto, copertina-titolo)
@@ -33,7 +34,7 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 - L'elenco dei racconti si filtra SOLO dall'indirizzo: aree, giorni, docenti, temi (più voci separate da una virgola), cerca, ordina. Niente query scritte nei template: quali workshop escono, i numeri dentro i chip e i filtri attivi li calcola inc/archivio.php
 - Un pezzo dell'elenco che deve cambiare quando si sceglie un filtro ha un id e l'attributo data-aggiorna: js/archivio.js chiede la pagina nuova e ricopia quei pezzi, senza ricaricare. Un link che cambia i filtri ha data-archivio-link
 - I filtri devono funzionare anche senza JavaScript: sono caselle vere dentro un form, e i filtri attivi sono link veri
-- I pezzi di pagina stanno in template-parts/ (testata/: barra, menu, bottoni, lingue, ricerca, menu del telefono; piede/: fascia di moduli, colonne, riga legale; card/: racconto, giorno, tema; home/: copertina, giorni, racconti, temi; archivio/: intestazione, barra dei filtri, pannello dei filtri, gruppo di filtri, filtri attivi, griglia; articolo/: apertura, corpo, scheda, suggeriti; componenti/: immagine con il suo segnaposto, simbolo del tema, casella "Torna su", fascia di moduli) e si richiamano con get_template_part; header.php, footer.php, front-page.php, archive-workshop.php e single-workshop.php sono solo l'ossatura
+- I pezzi di pagina stanno in template-parts/ (testata/: barra, menu, bottoni, lingue, ricerca, menu del telefono; piede/: fascia di moduli, colonne, riga legale; card/: racconto, giorno, tema; home/: copertina, giorni, racconti, temi; archivio/: intestazione, barra dei filtri, pannello dei filtri, gruppo di filtri, filtri attivi, griglia; articolo/: apertura, corpo, scheda, suggeriti; componenti/: immagine con il suo segnaposto, simbolo del tema, casella "Torna su", fascia di moduli; splash/: il livello della splash) e si richiamano con get_template_part; header.php, footer.php, front-page.php, archive-workshop.php e single-workshop.php sono solo l'ossatura
 - I menu si gestiscono in Aspetto > Menu: posizione "Menu principale" e, per il footer, "Footer · Esplora", "Footer · Seguici", "Footer · Accessibilità", "Footer · Legale" (le voci di riserva sono in inc/menu.php); setup/pagine-e-menu.php crea pagine, voci del design e i menu "Seguici" e "Legale"
 - Non modificare functions.php, non installare plugin
 
@@ -54,7 +55,8 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 - Home, card e componenti (versione finale): front-page.php, template-parts/home/, template-parts/card/, template-parts/componenti/, css/home.css, css/componenti.css
 - Elenco dei racconti con i filtri (versione finale): archive-workshop.php, template-parts/archivio/, css/archivio.css, js/archivio.js
 - Articolo (versione finale): single-workshop.php, template-parts/articolo/, css/articolo.css
-- Solo chi insegna: functions.php, inc/, css/token.css, css/base.css, js/moi.js, js/archivio.js, snippets/ (tranne card-workshop.php), acf-json/, setup/, languages/, wpml-config.xml
+- Splash della Home (versione finale): template-parts/splash/splash.php (il livello, chiamato da front-page.php), css/splash.css, js/splash.js, js/vendor/three.*.min.js, img/lockup-poster.svg. Si vede solo alla prima visita (il browser ricorda "moi-splash"); per rivederla si aggiunge ?splash=1 all'indirizzo della Home. js/splash.js e three.js non si caricano come gli altri file: li chiede inc/splash.php, solo quando la splash serve. Con "Ferma movimento" o il movimento ridotto del sistema la splash è un'immagine ferma
+- Solo chi insegna: functions.php, inc/, css/token.css, css/base.css, js/moi.js, js/archivio.js, js/splash.js, js/vendor/, snippets/ (tranne card-workshop.php), acf-json/, setup/, languages/, wpml-config.xml
 
 ## Lavoro con l'AI
 - Prima di generare codice, chiedere quale template e quale sezione di custom.css si sta modificando

@@ -1,0 +1,229 @@
+/* ==========================================================================
+   MOI 2026 · splash.css
+   LA SPLASH: l'apertura animata della Home, solo alla prima visita.
+   Si carica solo nella Home (inc/file.php).
+
+   HTML: template-parts/splash/splash.php   JS: js/splash.js
+   Chi decide se mostrarla: inc/splash.php
+
+   Indice
+   1. L'attesa
+   2. Il livello
+   3. Il caricamento
+   4. "Entra nel sito"
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. L'ATTESA
+   -------------------------------------------------------------------------- */
+
+/* Mentre la splash sta arrivando (splash-in-arrivo) e mentre è aperta
+   (splash-aperta) la pagina dietro non scorre. Le due classi stanno su
+   <html>: le mette JS */
+.splash-in-arrivo,
+.splash-aperta {
+  overflow: hidden;
+}
+
+/* Prima che la splash sia pronta la Home non deve vedersi, nemmeno per un
+   attimo: la copre un riquadro del colore di fondo, grande come la finestra */
+.splash-in-arrivo::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--moi-livello-splash);
+  background-color: var(--moi-sfondo);
+}
+
+
+/* --------------------------------------------------------------------------
+   2. IL LIVELLO
+   -------------------------------------------------------------------------- */
+
+/* Copre tutta la finestra e sta sopra a tutto. Il fondo e il colore del
+   titolo sono quelli del sito: bianco e bordeaux nel modo chiaro, bordeaux
+   e sabbia nel modo scuro. js/splash.js li legge da qui per disegnare la
+   stanza. La transizione serve all'uscita */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: var(--moi-livello-splash);
+  overflow: hidden;
+  background-color: var(--moi-sfondo);
+  color: var(--moi-testo);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--moi-durata-lunga) var(--moi-curva);
+}
+
+/* Quando si apre riceve il focus, ma non è un controllo: niente anello */
+.splash:focus {
+  outline: 0;
+}
+
+/* Un clic in qualunque punto entra nel sito: il puntatore è quello dei link */
+@media (pointer: fine) {
+  .splash {
+    cursor: url("../img/icone/cursore-link.svg") 16 16, pointer;
+  }
+}
+
+/* Uscita: il livello sfuma e sotto compare la Home. Finché c'è, clic e
+   scorrimento li prende ancora lui */
+.splash-esce {
+  opacity: 0;
+}
+
+/* La tela su cui three.js disegna la stanza: grande come il livello */
+.splash-tela {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* I bordi che sfumano nel colore di fondo (le sfumature le scrive JS) */
+.splash-sfumatura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. IL CARICAMENTO
+   -------------------------------------------------------------------------- */
+
+/* Copre la tela con il colore di fondo finché la stanza non è pronta.
+   Se il caricamento è veloce non si vede altro. Se è lento, dopo mezzo
+   secondo JS aggiunge "splash-caricamento-lento" e compaiono la griglia
+   e la percentuale */
+.splash-caricamento {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--moi-spazio-l);
+  position: absolute;
+  inset: 0;
+  background-color: var(--moi-sfondo);
+  font: var(--moi-tipo-piccolo-forte);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: background-color var(--moi-durata-breve) linear;
+}
+
+.splash-griglia,
+.splash-barra,
+.splash-percentuale {
+  visibility: hidden;
+}
+
+.splash-caricamento-lento .splash-griglia,
+.splash-caricamento-lento .splash-barra,
+.splash-caricamento-lento .splash-percentuale {
+  visibility: visible;
+}
+
+.splash-percentuale {
+  margin: 0;
+}
+
+/* La griglia: 5 caselle per 5, ognuna con un modulo. JS le "accende" una
+   alla volta, dal centro verso fuori, man mano che i file arrivano */
+.splash-griglia {
+  display: grid;
+  grid-template-columns: repeat(5, var(--moi-splash-cella));
+  gap: calc(var(--moi-splash-cella) * 0.4);
+  transition: transform var(--moi-durata-lunga) var(--moi-curva);
+}
+
+.splash-griglia span {
+  width: var(--moi-splash-cella);
+  height: var(--moi-splash-cella);
+}
+
+.splash-griglia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(0);
+}
+
+/* Una casella accesa: il modulo cresce a scatti, con le misure del poster
+   (puntino, 26%, 55%, pieno) */
+.splash-accesa img {
+  animation: splash-cresce var(--moi-durata-lunga) ease-out both;
+}
+
+@keyframes splash-cresce {
+  0% {
+    transform: scale(0.1);
+  }
+  28% {
+    transform: scale(0.26);
+  }
+  56% {
+    transform: scale(0.55);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Fine del caricamento: il fondo diventa trasparente e scopre la stanza,
+   la griglia si richiude al centro */
+.splash-caricamento-finito {
+  background-color: transparent;
+}
+
+.splash-caricamento-finito .splash-griglia {
+  transform: scale(0);
+}
+
+.splash-caricamento-finito .splash-percentuale {
+  visibility: hidden;
+}
+
+/* Con il movimento fermo, al posto della griglia c'è una barra che si
+   riempie (la larghezza del pezzo pieno la scrive JS) */
+.splash-barra {
+  display: none;
+  width: var(--moi-splash-barra);
+  height: var(--moi-spazio-xs);
+  background-color: var(--moi-linea);
+}
+
+.splash-barra span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background-color: currentColor;
+}
+
+.splash-ferma .splash-griglia {
+  display: none;
+}
+
+.splash-ferma .splash-barra {
+  display: block;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. "ENTRA NEL SITO"
+   -------------------------------------------------------------------------- */
+
+/* È nascosto (classe visually-hidden-focusable di Bootstrap) finché non ci
+   arriva il tasto Tab: allora compare in basso, al centro. L'aspetto è
+   quello del bottone pieno (css/componenti.css) */
+.splash-entra {
+  position: absolute;
+  bottom: calc(var(--moi-spazio-xl) + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+}

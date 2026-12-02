@@ -13,6 +13,10 @@
  *   temi        le dieci tessere dei temi
  * In basso a destra, mentre si scorre, compare la casella "Torna su".
  *
+ * Alla prima visita, sopra a tutto si apre la splash: una stanza di moduli
+ * con il titolo del poster, che scorrendo lascia il posto alla Home
+ * (template-parts/splash/splash.php; dalla seconda visita non compare più).
+ *
  * CSS: css/home.css (la pagina) e css/componenti.css (card, tessere, "Torna su")
  * Design: Figma "MOI 2026", frame "Pagina · Home · desktop" e "Pagina · Home · mobile".
  */
@@ -21,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
+
+<?php get_template_part( 'template-parts/splash/splash' ); ?>
 
 <main class="home">
 

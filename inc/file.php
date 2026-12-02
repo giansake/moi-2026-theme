@@ -13,6 +13,7 @@
  *   css/testata.css           la barra in alto, il menu, la ricerca
  *   css/piede.css             il footer
  *   css/home.css              SOLO nella Home
+ *   css/splash.css            SOLO nella Home: la splash della prima visita
  *   css/archivio.css          SOLO nell'elenco dei racconti
  *   css/articolo.css          SOLO nella pagina di un workshop
  *   css/custom.css            prove e aggiunte: sempre per ultimo
@@ -21,6 +22,9 @@
  *   js/moi.js                 il JS del tema (menu, ricerca, "Ferma movimento", "Torna su")
  *   js/archivio.js            SOLO nell'elenco dei racconti: i filtri
  *   js/custom.js              il JS per prove e aggiunte
+ *
+ *   js/splash.js              NON si carica da qui: lo chiede inc/splash.php,
+ *   js/vendor/three.*.min.js  solo nella Home e solo alla prima visita
  *
  * Un CSS che serve a una sola pagina si carica solo lì: le altre restano leggere.
  */
@@ -75,6 +79,7 @@ function moi_file() {
 
 	if ( is_front_page() ) {
 		$fogli[] = 'home';
+		$fogli[] = 'splash';
 	}
 
 	if ( moi_e_elenco() ) {
