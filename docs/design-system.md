@@ -678,7 +678,7 @@ I sommari dei temi sono proposte:
 - 03b «Pagine Tema · Mobile 390 · …» (589:42238)
 - Una riga per tema, Light a sinistra e Dark a destra. Nome dei frame: `Tema NN · Nome · Formato · Light|Dark`.
 
-## 20. Il progetto, Redazione e Team in F7 (nel codice, 2 dic 2026)
+## 20. Il progetto, Redazione e Team in F7 (2 dic 2026; Il progetto e Redazione sostituite dalla sezione 21)
 
 Le tre pagine seguono i frame F7 mobile di Figma 03b (`Il progetto · Mobile · Light` 503:849, `Redazione · Mobile · Light` 503:1035, `Team Web · Mobile · Light` 503:1217) e condividono i blocchi della sezione «PAGINE F7» di `custom.css`.
 
@@ -701,3 +701,48 @@ Le tre pagine seguono i frame F7 mobile di Figma 03b (`Il progetto · Mobile · 
 - **Team:** apertura bordeaux «Redazione · Team X», Il lavoro del team (Web: 3 riquadri con link; gli altri: cosa realizzano, video del ledwall per Motion, mosaico se c'è una galleria), Persone strumenti cura (fascia sole), In parole nostre (fascia rosa), Continua in redazione. Il team Video si mostra come **Team Media** (la pagina resta `redazione/team-video`).
 - Tolte rispetto alla versione precedente: indice della pagina, sezione AI della Redazione, «Cosa facciamo», «Come lavoriamo» e «Racconti del team» nei team, «Gli altri team».
 
+
+## 21. Redazione 04, Il progetto 03 e tendina Temi (2 dic 2026)
+
+Redazione e Il progetto tornano sui frame Figma «04 · REDAZIONE» (desktop 447:45710, dark 565:84677) e «03 · IL PROGETTO / EDIZIONE» (mobile 450:103857, desktop 450:48474, dark 565:84587). La pagina Team resta in F7 (sezione 20). CSS: sezione «PAGINE · Redazione e Il progetto» di `custom.css`.
+
+### Blocchi
+| Classe | Cosa fa | Telefono / tablet / desktop |
+|---|---|---|
+| `pagina-intestazione` (+ `-testi`, `-occhiello` giallo, `-titolo` maiuscolo, `-intro`) | apertura bordeaux; la usa anche `404.php` | H1 40 / 48 / 56 px; padding 56·16 / 64·32 / 96·64 |
+| `pagina-intestazione-campo` | striscia di moduli 390×72; da desktop campo 480×320 a destra (Il progetto: `moi-in-moduli.png`, 480×165) | |
+| `pagina-indice` (+ `-sabbia`, `-titolo`) | link alle sezioni, voci alte 44 px, hover arancio, premuto giallo | |
+| `pagina-sezione` (+ `-sabbia`, `-bordeaux`) | sezione a tutta larghezza | 40·16 / 48·32 / 80·64 |
+| `pagina-occhiello`, `pagina-titolo`, `pagina-intro` | 12 px maiuscolo; H2 24/32, 28/32, 32/40 extra grassetto; frase 18/24 | |
+| `pagina-bottone` (+ `-pieno`) | bottone alto 48 px, bordo 2 px, raggio 24; largo quanto la colonna su telefono | |
+| `card-team` | come la card dei workshop: nome 20 px, cosa fa, modulo 96×96 (`tema-NN.svg`); tutta la card porta a `redazione/team-…` | 1 / 2 / 3 colonne |
+| `pagina-passo-numero` | numero nel modulo giallo 56 px | 1 / 3 / 3 colonne |
+| `pagina-ai`, `pagina-elenco`, `pagina-nota` | riquadri sabbia con elenco a quadratini | 1 / 2 / 2 colonne |
+| `edizione-etichette`, `edizione-idea`, `edizione-firme`, `edizione-testo`, `edizione-tema`, `edizione-bottoni` | blocchi di Il progetto | idee 1 / 1 / 3; temi 1 / 2 / 5 |
+
+### Scelte
+- Il progetto: sezioni sabbia e bordeaux su tutti i formati (il desktop Figma usava verde acqua e rosa, telefono e tablet no). Citazione segnaposto ed etichetta «frase da scegliere» tolte. «Leggi tutto il testo» è un `<details>` che apre il testo della pagina (bacheca). Il calendario segnato in Figma come «rimosso dalla revisione» non c'è.
+- Dark: `pagina-sezione-bordeaux` sta con le sezioni invertite (#3d0d10), `card-team` usa la superficie #6b1f24; i riquadri sabbia diventano #3d0d10 da soli.
+- Tolte le icone `img/team-*.svg` (non più usate).
+
+### Tendina Temi (header)
+- La voce «Temi» del menu apre la lista dei 10 temi (ordine ufficiale, simbolo 20 px + nome); ogni voce porta alla pagina del tema (es. Mondi possibili → `/tema/mondi-possibili/`).
+- Le voci entrano a cascata (30 ms l'una, opacità e 8 px dall'alto); con «Ferma movimento» compaiono subito.
+- Desktop: pannello sotto la voce, min 280 px, bordo bordeaux; Dark #6b1f24. Telefono: dentro il menu mobile, rientrate di 48 px. Esc chiude e torna sulla voce.
+
+## 22. Header fisso, barra NABA, giorni e dark (2 dic 2026)
+
+Figma: scheda «DS · 14c» nella pagina DS, componenti Header e Footer del UI kit aggiornati. Variabili nuove `base/bordeaux-profondo` e `color/bordeaux-profondo` = CSS `--moi-bordeaux-profondo: #3d0d10` (sostituisce tutti gli `#3d0d10` scritti a mano).
+
+| Cosa | Regola |
+|---|---|
+| Header | `position: sticky` in cima (z-index 1030), ombra `0 6 24` inchiostro 14%; con `header-scorrimento` (custom.js, dopo 50px) `0 8 28` al 20%. Da loggati si ferma sotto la barra di WordPress |
+| Header dark | filo chiaro 1px al 16%; scorrendo `0 8 28` nero al 55% |
+| `--testata-altezza` | 60px telefono, 72px desktop: `scroll-padding-top` delle ancore, `top` del pannello filtri dell'archivio |
+| Barra NABA (`piede-legale`) | fondo `--moi-bordeaux-profondo`, 24px sopra e sotto; dark: footer #561317, barra #3d0d10 |
+| Giorni della Home | di nuovo le card di Figma: nome 36px, data, pattern `giorno-N.svg`; scorrono fino a 1199px, affiancate da 1200px. Non sono link (non c'è un elenco per giorno). Tolto il calendario compatto |
+| Titolo della copertina in dark | `titolo-moi-2026.svg` è bordeaux: in dark `filter: brightness(0) invert(1)` |
+| Card dark | bordo chiaro al 20%, ombra `0 12 32` nera al 50%; premuta: testo `#561317` sulla barra gialla |
+| Copertine | 20 workshop hanno copertina e galleria dalle foto di Team Media («Foto per sito web», cartelle Teams); aggiunta Riot (ws95) |
+
+Pagine Privacy, Cookie e Crediti non esistono ancora: finché mancano, i link non compaiono nella barra NABA.

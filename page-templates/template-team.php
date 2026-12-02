@@ -48,7 +48,7 @@ get_header();
 $cartella_img = get_stylesheet_directory_uri() . '/img';
 
 /*
- * I SEI TEAM. La chiave è lo slug della pagina senza "team-": dà l'icona (img/team-copy.svg),
+ * I SEI TEAM. La chiave è lo slug della pagina senza "team-": dà
  * il colore (classe team-tinta-copy in custom.css) e i moduli dell'apertura.
  * - nome, missione (la frase dell'apertura), strumenti, uscite (cosa realizza il team);
  * - docente, cura (una frase sul lavoro), persone (nomi, se la pagina non ha l'elenco "persone");

@@ -47,8 +47,9 @@ document.addEventListener('DOMContentLoaded', function () {
     };
     vociMenu.addEventListener('click', function (evento) {
       var voce = evento.target.closest('a');
-      // Ctrl/Cmd+click apre un'altra scheda: qui non cambia niente
-      if (!voce || evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
+      // Ctrl/Cmd+click apre un'altra scheda: qui non cambia niente.
+      // "Temi" apre la tendina e non cambia pagina: niente blocco giallo
+      if (!voce || voce.hasAttribute('aria-controls') || evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
       azzeraScelta();
       voce.classList.add('testata-voce-scelta');
       vociMenu.classList.add('testata-voci-scelta');
@@ -278,6 +279,79 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   }
+
+  // TENDINA DEI TEMI (desktop e menu mobile): la voce "Temi" diventa un bottone che apre
+  // l'elenco dei 10 temi (header.php); ogni tema porta alla sua pagina.
+  // Le voci scendono a cascata (css/custom.css, "TENDINA DEI TEMI"). Senza JavaScript
+  // "Temi" resta un link alla sezione dei temi della Home.
+  // Si chiude con Esc (il focus torna su "Temi"), con un click fuori o uscendo con il Tab.
+  var preparaTemi = function (menu, elenco, dentroLaVoce) {
+    if (!menu || !elenco) return;
+    var voce = menu.querySelector('a[href$="#temi"]');
+    if (!voce) return;
+    voce.setAttribute('role', 'button');
+    voce.setAttribute('aria-expanded', 'false');
+    voce.setAttribute('aria-controls', elenco.id);
+    voce.classList.add('voce-temi');
+    // Sul telefono l'elenco sta subito sotto la voce, dentro la stessa riga dell'elenco
+    if (dentroLaVoce) voce.parentElement.appendChild(elenco);
+    // Le voci scendono una dopo l'altra: il ritardo di ognuna dipende dalla posizione
+    elenco.querySelectorAll('li').forEach(function (riga, indice) {
+      riga.style.setProperty('--cascata', indice);
+    });
+    var aperto = false;
+    var apriTemi = function (apri, rimettiFocus) {
+      aperto = apri;
+      voce.setAttribute('aria-expanded', apri ? 'true' : 'false');
+      if (apri && !dentroLaVoce) {
+        // Desktop: la tendina parte sotto la voce "Temi"
+        elenco.style.setProperty('--temi-sinistra', (voce.getBoundingClientRect().left - elenco.parentElement.getBoundingClientRect().left) + 'px');
+      }
+      elenco.hidden = !apri;
+      if (apri) {
+        void elenco.offsetWidth; // il browser disegna l'elenco chiuso prima della cascata
+        elenco.classList.add('temi-aperti');
+      } else {
+        elenco.classList.remove('temi-aperti');
+        if (rimettiFocus) voce.focus();
+      }
+    };
+    voce.addEventListener('click', function (evento) {
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
+      evento.preventDefault();
+      apriTemi(!aperto);
+    });
+    // role="button": anche la barra spaziatrice apre e chiude
+    voce.addEventListener('keydown', function (evento) {
+      if (evento.key === ' ') {
+        evento.preventDefault();
+        apriTemi(!aperto);
+      }
+    });
+    // Esc sulla voce o dentro l'elenco: chiude la tendina e il focus torna su "Temi".
+    // Nel menu mobile chiude solo la tendina, non tutto il pannello
+    voce.parentElement.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape' && aperto) {
+        evento.stopPropagation();
+        apriTemi(false, true);
+      }
+    });
+    if (!dentroLaVoce) {
+      elenco.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape' && aperto) apriTemi(false, true);
+      });
+    }
+    if (!dentroLaVoce) {
+      document.addEventListener('click', function (evento) {
+        if (aperto && !elenco.contains(evento.target) && evento.target !== voce) apriTemi(false);
+      });
+      elenco.addEventListener('focusout', function (evento) {
+        if (aperto && evento.relatedTarget && !elenco.contains(evento.relatedTarget) && evento.relatedTarget !== voce) apriTemi(false);
+      });
+    }
+  };
+  preparaTemi(document.querySelector('.testata-voci'), document.getElementById('testata-temi'), false);
+  preparaTemi(document.querySelector('.menu-mobile-voci'), document.getElementById('menu-mobile-temi'), true);
 
   // MENU MOBILE (header): il bottone "Menu" apre il pannello; si chiude con "Chiudi",
   // con Esc o toccando il velo scuro. Mentre è aperto il tasto Tab resta dentro il pannello

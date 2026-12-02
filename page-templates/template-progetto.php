@@ -3,18 +3,20 @@
  * Template Name: MOI Il progetto
  * Template Post Type: page
  *
- * COSA FA: la pagina "Il progetto", dal prototipo F7 (Figma 03b «Il progetto · Mobile · Light»,
- * Light e Dark affiancati). Dall'alto:
- *   1. Apertura (fascia rosa): "L'edizione 2026", il tema dell'edizione in grande (H1), date, campo di moduli
- *   2. Cos'è MOI (bianco): il testo della pagina, scritto in bacheca (the_content)
- *   3. Da dove vuoi cominciare? (fascia tenue): due bottoni, Per giorno e Per tema (ancore)
- *   4. Una settimana, molte strade (fascia sole): i cinque giorni
- *   5. Dieci modi di esplorare (bianco): i dieci temi numerati, ognuno porta alla sua pagina
- *   6. Perché la fantasia (fascia rosa): il senso dell'edizione e chi l'ha scritto
- * Differenze dal prototipo: i giorni non sono link uno per uno (i racconti non sono divisi
- * per giorno), sotto c'è un solo "Vedi i workshop"; la sezione "Cos'è MOI" tiene il testo della pagina.
+ * COSA FA: la pagina "Il progetto", dalle tavole Figma «03 · IL PROGETTO / EDIZIONE»
+ * (mobile, tablet, desktop, chiaro e DARK BORDEAUX). Dall'alto:
+ *   1. Apertura bordeaux: occhiello, titolo del tema dell'edizione (H1), frase, quattro etichette,
+ *      MOI fatto di moduli (decorazione: striscia su telefono e tablet, a destra su desktop)
+ *   2. Indice della pagina: link alle sezioni
+ *   3. Il tema in breve (bianco): tre idee in tre riquadri sabbia
+ *   4. Il testo dell'edizione (sabbia): titolo, firme, riassunto e "Leggi tutto il testo",
+ *      che apre il testo completo della pagina (the_content) senza JavaScript (<details>)
+ *   5. Dieci temi (bianco): ogni tema porta alla sua pagina
+ *   6. Leggi i racconti (bordeaux): due bottoni, archivio dei workshop e pagina Archivio
+ * In Figma desktop alcune sezioni sono verde acqua e rosa: qui restano sabbia e bordeaux
+ * come su telefono e tablet (mobile first). La citazione segnaposto non c'è: arriverà con il testo vero.
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
- * CSS: css/custom.css, sezione "PAGINE F7" (fasce, apertura, campo di moduli, riquadri, bottoni).
+ * CSS: css/custom.css, sezione "PAGINE · Redazione e Il progetto" (classi pagina-... ed edizione-...).
  */
 
 get_header();
@@ -22,8 +24,15 @@ get_header();
 // Cartella del tema: da qui prendiamo le immagini in img/
 $cartella_img = get_stylesheet_directory_uri() . '/img';
 
-// I 10 temi ufficiali di MOI 2026: stessa lista e stesso ordine della Home e dell'archivio.
-// La posizione dà il numero (01 ... 10) e il simbolo (img/tema-01.svg ... img/tema-10.svg).
+// Le tre idee del tema in breve: titolo e frase
+$idee = array(
+	array( __( 'Percezione', 'moi' ), __( 'Guardare non è registrare: quando vediamo, completiamo sempre quello che manca.', 'moi' ) ),
+	array( __( 'Come se', 'moi' ), __( 'La fantasia ci fa agire come se una cosa fosse vera: prove del mondo senza conseguenze.', 'moi' ) ),
+	array( __( 'Dispositivo', 'moi' ), __( 'Nei workshop la fantasia diventa uno strumento di progetto: genera forme, storie, oggetti.', 'moi' ) ),
+);
+
+// I 10 temi, nell'ordine ufficiale (lo stesso della tendina Temi nell'header).
+// Il numero dà il simbolo: img/tema-01.svg ... img/tema-10.svg
 $temi = array(
 	'mondi-possibili'         => __( 'Mondi possibili', 'moi' ),
 	'identita-in-movimento'   => __( 'Identità in movimento', 'moi' ),
@@ -37,14 +46,16 @@ $temi = array(
 	'cambiare-prospettiva'    => __( 'Cambiare prospettiva', 'moi' ),
 );
 
-// I cinque giorni del workshop (30 nov – 4 dic 2026): nome e data
-$giorni = array(
-	array( __( 'Lunedì', 'moi' ), __( '30 nov', 'moi' ) ),
-	array( __( 'Martedì', 'moi' ), __( '01 dic', 'moi' ) ),
-	array( __( 'Mercoledì', 'moi' ), __( '02 dic', 'moi' ) ),
-	array( __( 'Giovedì', 'moi' ), __( '03 dic', 'moi' ) ),
-	array( __( 'Venerdì', 'moi' ), __( '04 dic', 'moi' ) ),
+// Le etichette dell'apertura
+$etichette = array(
+	__( '30 nov – 4 dic 2026', 'moi' ),
+	__( 'NABA Milano', 'moi' ),
+	__( '80 workshop', 'moi' ),
+	__( '10 temi', 'moi' ),
 );
+
+$archivio_workshop = get_post_type_archive_link( 'workshop' );
+$pagina_archivio   = moi_pagina( 'archivio' );
 ?>
 
 <?php
@@ -53,110 +64,134 @@ $giorni = array(
 ?>
 <main class="wrapper template-progetto p-0" id="content" tabindex="-1">
 
-	<?php // 1. APERTURA (fascia rosa): occhiello, il tema dell'edizione (H1), frase e date, campo di moduli ?>
-	<section class="fascia-apertura fascia-rosa" aria-labelledby="progetto-titolo">
-		<p class="fascia-occhiello"><?php esc_html_e( 'L’edizione 2026 · NABA Milano', 'moi' ); ?></p>
-		<h1 class="fascia-apertura-titolo" id="progetto-titolo"><?php esc_html_e( 'Fantasia', 'moi' ); ?></h1>
-		<p class="fascia-sommario">
-			<?php esc_html_e( 'Cinque giorni per immaginare il possibile.', 'moi' ); ?><br>
-			<?php esc_html_e( '30 novembre – 4 dicembre 2026', 'moi' ); ?>
-		</p>
-		<div class="campo-moduli" aria-hidden="true">
-			<?php for ( $cella = 0; $cella < 26; $cella++ ) : ?>
-				<?php $simbolo = sprintf( 'tema-%02d', $cella % 10 + 1 ) . ( 1 === $cella % 5 ? '-premuto' : '' ); ?>
-				<span class="campo-moduli-cella" style="--i:<?php echo (int) $cella; ?>">
-					<img src="<?php echo esc_url( $cartella_img . '/' . $simbolo . '.svg' ); ?>" alt="" width="48" height="48" loading="lazy">
-				</span>
-			<?php endfor; ?>
+	<?php // 1. APERTURA: testi a sinistra; da desktop "MOI" fatto di moduli a destra ?>
+	<section class="pagina-intestazione edizione-apertura position-relative overflow-hidden" aria-labelledby="progetto-titolo">
+		<div class="pagina-intestazione-testi">
+			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'Matter of Identity · edizione 2026', 'moi' ); ?></p>
+			<h1 class="pagina-intestazione-titolo" id="progetto-titolo"><?php esc_html_e( 'Fantasia', 'moi' ); ?></h1>
+			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Che cosa succede quando immaginiamo? Per cinque giorni ottanta workshop provano a rispondere progettando il «come se».', 'moi' ); ?></p>
+			<ul class="edizione-etichette list-unstyled d-flex flex-wrap mb-0">
+				<?php foreach ( $etichette as $etichetta ) : ?>
+					<li><?php echo esc_html( $etichetta ); ?></li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
+		<?php // Solo decorazione (alt vuoto). Telefono e tablet: striscia di moduli 390 × 72; desktop: MOI in moduli 640 × 220 ?>
+		<picture class="pagina-intestazione-sfondo">
+			<source media="(min-width: 1200px)" srcset="<?php echo esc_url( $cartella_img . '/moi-in-moduli.png' ); ?>" width="640" height="220">
+			<img class="pagina-intestazione-campo"
+				src="<?php echo esc_url( $cartella_img . '/intestazione-campo-mobile.png' ); ?>"
+				alt="" width="390" height="72">
+		</picture>
 	</section>
 
-	<?php // 2. COS'È MOI: il testo della pagina, scritto in bacheca, in una colonna comoda da leggere ?>
-	<section class="fascia" aria-labelledby="cose-moi-titolo">
-		<h2 class="fascia-titolo" id="cose-moi-titolo"><?php esc_html_e( 'Cos’è MOI', 'moi' ); ?></h2>
-		<div class="pagina-contenuto fascia-intro">
-			<?php
-			while ( have_posts() ) :
-				the_post();
-				the_content();
-			endwhile;
-			?>
-		</div>
-	</section>
-
-	<?php // 3. DA DOVE VUOI COMINCIARE: due bottoni che portano alle sezioni dei giorni e dei temi ?>
-	<nav class="fascia fascia-tenue" aria-labelledby="comincia-titolo">
-		<h2 class="fascia-titolo" id="comincia-titolo"><?php esc_html_e( 'Da dove vuoi cominciare?', 'moi' ); ?></h2>
-		<p class="d-flex flex-wrap gap-3 mb-0">
-			<a class="bottone-chiaro" href="#giorni"><?php esc_html_e( 'Per giorno', 'moi' ); ?></a>
-			<a class="bottone-chiaro" href="#temi"><?php esc_html_e( 'Per tema', 'moi' ); ?></a>
-		</p>
+	<?php // 2. INDICE DELLA PAGINA: link alle sezioni con un id (ancore) ?>
+	<nav class="pagina-indice" aria-label="<?php esc_attr_e( 'In questa pagina', 'moi' ); ?>">
+		<ul class="pagina-indice-voci list-unstyled d-flex flex-wrap mb-0">
+			<li><a href="#tema"><?php esc_html_e( 'Il tema', 'moi' ); ?></a></li>
+			<li><a href="#testo"><?php esc_html_e( 'Il testo', 'moi' ); ?></a></li>
+			<li><a href="#temi"><?php esc_html_e( 'Dieci temi', 'moi' ); ?></a></li>
+			<li><a href="#racconti"><?php esc_html_e( 'Racconti', 'moi' ); ?></a></li>
+		</ul>
 	</nav>
 
-	<?php
-	/*
-	 * 4. LA SETTIMANA (fascia sole): un riquadro rosa per giorno, con il nome e la data.
-	 * Telefono una colonna, tablet due, desktop cinque affiancati. Sotto, il link a tutti i workshop.
-	 */
-	?>
-	<section class="fascia fascia-sole" id="giorni" aria-labelledby="giorni-titolo">
-		<h2 class="fascia-titolo" id="giorni-titolo"><?php esc_html_e( 'Una settimana, molte strade.', 'moi' ); ?></h2>
-		<p class="fascia-intro"><?php esc_html_e( 'Tutti i workshop durano l’intera settimana: dal lunedì al venerdì.', 'moi' ); ?></p>
-		<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-5 g-3 list-unstyled">
-			<?php foreach ( $giorni as $giorno ) : ?>
-				<li class="col">
-					<div class="riquadro riquadro-rosa h-100">
-						<p class="fascia-occhiello mb-1"><?php echo esc_html( $giorno[0] ); ?></p>
-						<p class="riquadro-data mb-0"><?php echo esc_html( $giorno[1] ); ?></p>
-					</div>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-		<a class="bottone-pieno" href="<?php echo esc_url( get_post_type_archive_link( 'workshop' ) ); ?>"><?php esc_html_e( 'Vedi i workshop', 'moi' ); ?></a>
-	</section>
+	<?php // 3. IL TEMA IN BREVE: tre riquadri sabbia (uno sotto l'altro, da desktop tre colonne) ?>
+	<section class="pagina-sezione" id="tema" aria-labelledby="tema-titolo">
+		<p class="pagina-occhiello"><?php esc_html_e( 'Il tema in breve', 'moi' ); ?></p>
+		<h2 class="pagina-titolo" id="tema-titolo"><?php esc_html_e( 'Tre idee per entrare nella fantasia', 'moi' ); ?></h2>
+		<p class="pagina-intro"><?php esc_html_e( 'Riassunto del testo dell’edizione. Sotto trovi il testo completo.', 'moi' ); ?></p>
 
-	<?php
-	/*
-	 * 5. I DIECI TEMI (bianco): tessere sole con numero e nome; ogni tessera porta alla pagina
-	 * del tema (/tema/slug/). Se il tema non c'è ancora, porta all'archivio di tutti i workshop.
-	 */
-	?>
-	<section class="fascia" id="temi" aria-labelledby="temi-titolo">
-		<h2 class="fascia-titolo" id="temi-titolo"><?php esc_html_e( 'Dieci modi di esplorare.', 'moi' ); ?></h2>
-		<ol class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-2 list-unstyled mb-0">
-			<?php $numero = 0; ?>
-			<?php foreach ( $temi as $slug => $tema ) : ?>
-				<?php
-				$numero++;
-				$link_tema = get_term_link( $slug, 'tema' );
-				if ( is_wp_error( $link_tema ) ) {
-					$link_tema = get_post_type_archive_link( 'workshop' );
-				}
-				?>
+		<ol class="row row-cols-1 row-cols-xl-3 g-3 g-xl-4 list-unstyled mb-0">
+			<?php foreach ( $idee as $numero => $idea ) : ?>
 				<li class="col">
-					<a class="tessera-tema tessera-tema-sole d-flex align-items-center h-100" href="<?php echo esc_url( $link_tema ); ?>">
-						<span class="tessera-tema-numero" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $numero ) ); ?></span>
-						<span class="tessera-tema-nome"><?php echo esc_html( $tema ); ?></span>
-					</a>
+					<div class="edizione-idea h-100">
+						<h3 class="edizione-idea-titolo"><?php echo esc_html( sprintf( '%02d', $numero + 1 ) . ' · ' . $idea[0] ); ?></h3>
+						<p class="edizione-idea-testo mb-0"><?php echo esc_html( $idea[1] ); ?></p>
+					</div>
 				</li>
 			<?php endforeach; ?>
 		</ol>
 	</section>
 
-	<?php // 6. PERCHÉ LA FANTASIA (fascia rosa): il senso dell'edizione e chi l'ha scritto ?>
-	<section class="fascia fascia-rosa" id="senso" aria-labelledby="senso-titolo">
-		<h2 class="fascia-titolo" id="senso-titolo"><?php esc_html_e( 'Perché la fantasia', 'moi' ); ?></h2>
-		<p class="fascia-intro"><?php esc_html_e( 'Il testo parte dalle lezioni di Husserl sulla percezione e arriva alla fantasia come capacità di immaginare il possibile: un’illusione consapevole che l’arte e il progetto usano per generare cose nuove.', 'moi' ); ?></p>
-		<p class="fascia-firma mb-0">
-			<?php esc_html_e( 'Guido Tattoni, Dean', 'moi' ); ?><br>
-			<?php esc_html_e( 'Simone Domenico Liscio, Short Programs Course Leader', 'moi' ); ?>
-		</p>
+	<?php
+	/*
+	 * 4. IL TESTO DELL'EDIZIONE: firme, riassunto e "Leggi tutto il testo".
+	 * <details> apre e chiude il testo completo da solo, anche senza JavaScript;
+	 * il testo completo è il contenuto della pagina, scritto in bacheca.
+	 */
+	?>
+	<section class="pagina-sezione pagina-sezione-sabbia" id="testo" aria-labelledby="testo-titolo">
+		<p class="pagina-occhiello"><?php esc_html_e( 'Il testo', 'moi' ); ?></p>
+		<h2 class="pagina-titolo" id="testo-titolo"><?php esc_html_e( 'Perché la fantasia', 'moi' ); ?></h2>
+		<p class="edizione-firme"><?php esc_html_e( 'Guido Tattoni, Dean · Simone Domenico Liscio, Short Programs Course Leader', 'moi' ); ?></p>
+		<p class="pagina-intro"><?php esc_html_e( 'Il testo parte dalle lezioni di Husserl sulla percezione e arriva alla fantasia come capacità di immaginare il possibile.', 'moi' ); ?></p>
+
+		<?php
+		while ( have_posts() ) :
+			the_post();
+			if ( get_the_content() ) :
+				?>
+				<details class="edizione-testo">
+					<summary class="pagina-bottone"><?php esc_html_e( 'Leggi tutto il testo', 'moi' ); ?></summary>
+					<div class="pagina-contenuto"><?php the_content(); ?></div>
+				</details>
+				<?php
+			endif;
+		endwhile;
+		?>
+	</section>
+
+	<?php
+	/*
+	 * 5. DIECI TEMI: simbolo e nome, ogni tema porta alla sua pagina.
+	 * Telefono: uno sotto l'altro. Tablet: due colonne. Desktop: cinque colonne.
+	 */
+	?>
+	<section class="pagina-sezione" id="temi" aria-labelledby="temi-titolo">
+		<p class="pagina-occhiello"><?php esc_html_e( 'Dieci temi', 'moi' ); ?></p>
+		<h2 class="pagina-titolo" id="temi-titolo"><?php esc_html_e( 'Ogni workshop sta in un tema', 'moi' ); ?></h2>
+		<p class="pagina-intro"><?php esc_html_e( 'Tocca un tema per vedere i suoi racconti.', 'moi' ); ?></p>
+
+		<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-5 g-0 g-md-3 list-unstyled mb-0">
+			<?php $numero = 0; ?>
+			<?php foreach ( $temi as $slug => $tema ) : ?>
+				<?php
+				++$numero;
+				// La pagina del tema; se il tema non c'è ancora, l'archivio di tutti i workshop
+				$link_tema = get_term_link( $slug, 'tema' );
+				if ( is_wp_error( $link_tema ) ) {
+					$link_tema = $archivio_workshop;
+				}
+				?>
+				<li class="col">
+					<a class="edizione-tema d-flex align-items-center" href="<?php echo esc_url( $link_tema ); ?>">
+						<?php // Il simbolo del tema: solo decorazione, il nome è scritto accanto ?>
+						<img class="flex-shrink-0" src="<?php echo esc_url( $cartella_img . '/tema-' . sprintf( '%02d', $numero ) . '.svg' ); ?>"
+							alt="" width="32" height="32" loading="lazy">
+						<span><?php echo esc_html( $tema ); ?></span>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</section>
+
+	<?php // 6. LEGGI I RACCONTI: fondo bordeaux, bottone pieno e bottone con bordo ?>
+	<section class="pagina-sezione pagina-sezione-bordeaux" id="racconti" aria-labelledby="racconti-titolo">
+		<p class="pagina-occhiello"><?php esc_html_e( 'Ottanta workshop, ottanta racconti', 'moi' ); ?></p>
+		<h2 class="pagina-titolo" id="racconti-titolo"><?php esc_html_e( 'La fantasia, raccontata giorno per giorno', 'moi' ); ?></h2>
+		<div class="edizione-bottoni d-flex flex-column flex-md-row">
+			<a class="pagina-bottone pagina-bottone-pieno" href="<?php echo esc_url( $archivio_workshop ); ?>"><?php esc_html_e( 'Leggi i racconti', 'moi' ); ?></a>
+			<?php if ( $pagina_archivio ) : ?>
+				<a class="pagina-bottone" href="<?php echo esc_url( $pagina_archivio ); ?>"><?php esc_html_e( 'Sfoglia l’archivio', 'moi' ); ?></a>
+			<?php endif; ?>
+		</div>
 	</section>
 
 	<?php
 	/*
 	 * TORNA SU: lo stesso della Home (CSS sezione HOME, JS sezione HOME).
-	 * La casella la fa comparire JS dopo uno schermo di scorrimento.
+	 * La casella la fa comparire JS dopo uno schermo di scorrimento: senza JavaScript resta nascosta
+	 * e per tornare su c'è il link "Torna su" nel footer.
 	 */
 	?>
 	<a class="torna-su" href="#page" aria-label="<?php esc_attr_e( 'Torna all’inizio della pagina', 'moi' ); ?>">
