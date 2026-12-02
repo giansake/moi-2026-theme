@@ -8,13 +8,12 @@
  *   1. Apertura bordeaux: occhiello, titolo del tema dell'edizione (H1), frase, quattro etichette,
  *      MOI fatto di moduli (decorazione: striscia su telefono e tablet, a destra su desktop)
  *   2. Indice della pagina: link alle sezioni
- *   3. Il tema in breve (bianco): tre idee in tre riquadri sabbia
- *   4. Il testo dell'edizione (sabbia): titolo, firme, riassunto e "Leggi tutto il testo",
- *      che apre il testo completo della pagina (the_content) senza JavaScript (<details>)
- *   5. Dieci temi (bianco): ogni tema porta alla sua pagina
- *   6. Leggi i racconti (bordeaux): due bottoni, archivio dei workshop e pagina Archivio
- * In Figma desktop alcune sezioni sono verde acqua e rosa: qui restano sabbia e bordeaux
- * come su telefono e tablet (mobile first). La citazione segnaposto non c'è: arriverà con il testo vero.
+ *   3. Il tema in breve (bianco): tre idee in tre riquadri verde acqua
+ *   4. Il testo dell'edizione (rosa): titolo, citazione con etichetta, firme, riassunto e
+ *      "Leggi tutto il testo", che apre il testo completo della pagina (the_content) senza JavaScript (<details>)
+ *   5. Dieci temi (bianco): card bianche, ogni tema porta alla sua pagina
+ *   6. Leggi i racconti (rosa): due bottoni, archivio dei workshop e pagina Archivio
+ * Tema scuro (Figma DARK BORDEAUX): tutte le sezioni bordeaux, idee verde acqua e card dei temi bianche.
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
  * CSS: css/custom.css, sezione "PAGINE · Redazione e Il progetto" (classi pagina-... ed edizione-...).
  */
@@ -95,17 +94,19 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 		</ul>
 	</nav>
 
-	<?php // 3. IL TEMA IN BREVE: tre riquadri sabbia (uno sotto l'altro, da desktop tre colonne) ?>
+	<?php // 3. IL TEMA IN BREVE: tre riquadri verde acqua (uno sotto l'altro, da desktop tre colonne) ?>
 	<section class="pagina-sezione" id="tema" aria-labelledby="tema-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Il tema in breve', 'moi' ); ?></p>
 		<h2 class="pagina-titolo" id="tema-titolo"><?php esc_html_e( 'Tre idee per entrare nella fantasia', 'moi' ); ?></h2>
-		<p class="pagina-intro"><?php esc_html_e( 'Riassunto del testo dell’edizione. Sotto trovi il testo completo.', 'moi' ); ?></p>
+		<p class="pagina-intro"><?php esc_html_e( 'Il testo dell’edizione parte dalla filosofia della percezione. Qui lo riassumiamo in tre idee; sotto trovi il testo completo.', 'moi' ); ?></p>
 
 		<ol class="row row-cols-1 row-cols-xl-3 g-3 g-xl-4 list-unstyled mb-0">
 			<?php foreach ( $idee as $numero => $idea ) : ?>
 				<li class="col">
 					<div class="edizione-idea h-100">
-						<h3 class="edizione-idea-titolo"><?php echo esc_html( sprintf( '%02d', $numero + 1 ) . ' · ' . $idea[0] ); ?></h3>
+						<?php // Il numero grande sopra il titolo: decorazione (l'elenco numerato lo dice già) ?>
+						<p class="edizione-idea-numero" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $numero + 1 ) ); ?></p>
+						<h3 class="edizione-idea-titolo"><?php echo esc_html( $idea[0] ); ?></h3>
 						<p class="edizione-idea-testo mb-0"><?php echo esc_html( $idea[1] ); ?></p>
 					</div>
 				</li>
@@ -120,9 +121,16 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 	 * il testo completo è il contenuto della pagina, scritto in bacheca.
 	 */
 	?>
-	<section class="pagina-sezione pagina-sezione-sabbia" id="testo" aria-labelledby="testo-titolo">
+	<section class="pagina-sezione pagina-sezione-rosa" id="testo" aria-labelledby="testo-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Il testo', 'moi' ); ?></p>
 		<h2 class="pagina-titolo" id="testo-titolo"><?php esc_html_e( 'Perché la fantasia', 'moi' ); ?></h2>
+		<?php // La citazione: una frase breve del testo, con l'etichetta che dice da dove viene ?>
+		<figure class="edizione-citazione">
+			<blockquote class="edizione-citazione-frase mb-0">
+				<p class="mb-0"><?php esc_html_e( '«La fantasia ci fa agire come se una cosa fosse vera.»', 'moi' ); ?></p>
+			</blockquote>
+			<figcaption class="edizione-citazione-etichetta"><?php esc_html_e( 'Dal testo dell’edizione', 'moi' ); ?></figcaption>
+		</figure>
 		<p class="edizione-firme"><?php esc_html_e( 'Guido Tattoni, Dean · Simone Domenico Liscio, Short Programs Course Leader', 'moi' ); ?></p>
 		<p class="pagina-intro"><?php esc_html_e( 'Il testo parte dalle lezioni di Husserl sulla percezione e arriva alla fantasia come capacità di immaginare il possibile.', 'moi' ); ?></p>
 
@@ -143,7 +151,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 
 	<?php
 	/*
-	 * 5. DIECI TEMI: simbolo e nome, ogni tema porta alla sua pagina.
+	 * 5. DIECI TEMI: card bianche con simbolo e nome, ogni tema porta alla sua pagina.
 	 * Telefono: uno sotto l'altro. Tablet: due colonne. Desktop: cinque colonne.
 	 */
 	?>
@@ -152,7 +160,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 		<h2 class="pagina-titolo" id="temi-titolo"><?php esc_html_e( 'Ogni workshop sta in un tema', 'moi' ); ?></h2>
 		<p class="pagina-intro"><?php esc_html_e( 'Tocca un tema per vedere i suoi racconti.', 'moi' ); ?></p>
 
-		<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-5 g-0 g-md-3 list-unstyled mb-0">
+		<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-5 g-2 g-md-3 list-unstyled mb-0">
 			<?php $numero = 0; ?>
 			<?php foreach ( $temi as $slug => $tema ) : ?>
 				<?php
@@ -175,8 +183,8 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 		</ul>
 	</section>
 
-	<?php // 6. LEGGI I RACCONTI: fondo bordeaux, bottone pieno e bottone con bordo ?>
-	<section class="pagina-sezione pagina-sezione-bordeaux" id="racconti" aria-labelledby="racconti-titolo">
+	<?php // 6. LEGGI I RACCONTI: fondo rosa, bottone pieno e bottone con bordo ?>
+	<section class="pagina-sezione pagina-sezione-rosa" id="racconti" aria-labelledby="racconti-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Ottanta workshop, ottanta racconti', 'moi' ); ?></p>
 		<h2 class="pagina-titolo" id="racconti-titolo"><?php esc_html_e( 'La fantasia, raccontata giorno per giorno', 'moi' ); ?></h2>
 		<div class="edizione-bottoni d-flex flex-column flex-md-row">

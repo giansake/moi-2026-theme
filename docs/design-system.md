@@ -746,3 +746,17 @@ Figma: scheda «DS · 14c» nella pagina DS, componenti Header e Footer del UI k
 | Copertine | 20 workshop hanno copertina e galleria dalle foto di Team Media («Foto per sito web», cartelle Teams); aggiunta Riot (ws95) |
 
 Pagine Privacy, Cookie e Crediti non esistono ancora: finché mancano, i link non compaiono nella barra NABA.
+
+## 23. Articoli con i testi, Il progetto come Figma 03, Archivio, Temi senza tendina (2 dicembre 2026)
+
+**Testi degli articoli.** I 24 testi del team Copy (zip «Testi workshops») sono nel campo `descrizione` dei workshop; docenti nel ripetitore `docenti`; chi ha scritto il racconto nel campo `_moi_autore`; la versione inglese è conservata in `_moi_titolo_en` e `_moi_descrizione_en` per la futura copia EN. Correzioni evidenti: «Pesaro» → Pasero (Riot), «Marela» → Maresa Lippolis.
+
+**Articolo (single-workshop.php), come «Pagina · Articolo · solo testo».** Ordine: «LETTURA N MIN · N BATTUTE», due paragrafi, fascia di moduli, un paragrafo, foto 16:9 con didascalia, il resto del testo. La citazione grande (`blockquote`, barra gialla di 4px) è solo una frase detta davvero, tra virgolette: esce dal paragrafo e il paragrafo continua sotto («Questo è ciò che ci racconta Asia…»), così il testo non si ripete. Firma dell'autore come nei giornali: «Testo di **Nome**» sotto i dati del workshop, con una linea sottile sopra. Desktop: griglia `articolo-griglia` con testo fino a 680px e colonna «Suggeriti» di 360px (due card); tablet due card affiancate sotto, telefono una sotto l'altra. I suggeriti scelgono prima i workshop con il racconto.
+
+**Il progetto (Figma 03 desktop).** Idee su verde acqua `--moi-verde-acqua #1ebaab` (testo #561317), sezioni «Il testo» e «Racconti» rosa `--moi-rosa-editoriale #eca3c8` (`.pagina-sezione-rosa`), citazione con barra chiara ed etichetta, card dei temi bianche con angoli di 8px e bordo leggero, bianche anche nel tema scuro. Tema scuro: tutte le sezioni bordeaux.
+
+**Card dei temi, stati.** Come le card «Esplora per tema» della Home: mouse sopra il nome si sottolinea, premuta diventa gialla, testo sempre bordeaux. Niente arancione e mai il blu dei link di Bootstrap (vale per `.edizione-tema`, `.tessera-tema` e i bottoni dell'Archivio).
+
+**Archivio (template-archivio.php, pagina /archivio/).** Dalle tavole 05/06: apertura bordeaux con legenda (città, sito dell'edizione, su questo sito, in corso), riquadro «Edizione in corso 2026 Fantasia» con «Vai all'edizione» giallo, edizioni 2025–2018 su pannello bianco (bianco anche nel tema scuro), bollini città arancio Milano e verde acqua Roma, fascia rosa «Leggi i racconti». Icone a moduli in `img/icona-link-esterno.svg`, `icona-link-interno.svg`, `icona-in-corso.svg`, `bollino-citta.svg`. **Da completare:** tema e indirizzo del sito di ogni edizione passata (array `$edizioni` nel template); finché mancano compaiono «Tema da inserire» e «Sito da inserire» senza link. Archivio compare nel menu da solo, ora che la pagina esiste.
+
+**Temi.** La tendina dell'header è tolta (header.php, js/custom.js, css/custom.css): la voce «Temi» porta alle card «Esplora per tema» della Home, ogni card apre la pagina del suo tema (es. /tema/mondi-possibili/).

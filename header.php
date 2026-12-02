@@ -50,49 +50,6 @@ $lingue = function ( $classe ) {
 	echo '</ul>';
 };
 
-// I 10 temi per la tendina della voce "Temi" (desktop e mobile), nell'ordine ufficiale:
-// la posizione nell'elenco dà il numero del simbolo (img/tema-01.svg ... img/tema-10.svg)
-$ordine_temi = array(
-	'mondi-possibili',
-	'identita-in-movimento',
-	'la-materia-cambia-forma',
-	'oltre-limmagine',
-	'storie-da-inventare',
-	'corpi-suoni-spazi',
-	'nuove-nature',
-	'futuri-artificiali',
-	'progettare-limpossibile',
-	'cambiare-prospettiva',
-);
-$temi_menu = get_terms( array( 'taxonomy' => 'tema', 'hide_empty' => false ) );
-$temi_menu = is_wp_error( $temi_menu ) ? array() : $temi_menu;
-usort(
-	$temi_menu,
-	function ( $a, $b ) use ( $ordine_temi ) {
-		return (int) array_search( $a->slug, $ordine_temi, true ) - (int) array_search( $b->slug, $ordine_temi, true );
-	}
-);
-
-// Stampa l'elenco dei temi: simbolo (decorativo) e nome, ogni voce porta alla pagina del tema
-$elenco_temi = function ( $classe, $id ) use ( $temi_menu, $ordine_temi ) {
-	if ( ! $temi_menu ) {
-		return;
-	}
-	echo '<ul class="' . esc_attr( $classe ) . '" id="' . esc_attr( $id ) . '" hidden>';
-	foreach ( $temi_menu as $tema ) {
-		$posizione = array_search( $tema->slug, $ordine_temi, true );
-		$simbolo   = sprintf( '%s/img/tema-%02d.svg', get_stylesheet_directory_uri(), false === $posizione ? 1 : $posizione + 1 );
-		$corrente  = is_tax( 'tema', $tema->term_id ) ? ' aria-current="page"' : '';
-		printf(
-			'<li><a href="%1$s"%2$s><img src="%3$s" width="20" height="20" alt="">%4$s</a></li>',
-			esc_url( get_term_link( $tema ) ),
-			$corrente, // testo fisso, non viene dall'utente
-			esc_url( $simbolo ),
-			esc_html( $tema->name )
-		);
-	}
-	echo '</ul>';
-};
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -149,8 +106,6 @@ $elenco_temi = function ( $classe, $id ) use ( $temi_menu, $ordine_temi ) {
 			<?php // Menu principale: si vede da 1200px, sotto c'è il bottone "Menu" ?>
 			<nav class="testata-menu" aria-label="<?php esc_attr_e( 'Menu principale', 'moi' ); ?>">
 				<?php $menu_principale( 'testata-voci' ); ?>
-				<?php // La tendina dei 10 temi: si apre dalla voce "Temi" (js/custom.js, COPPIA 1) ?>
-				<?php $elenco_temi( 'testata-temi', 'testata-temi' ); ?>
 			</nav>
 
 			<div class="testata-azioni">
@@ -219,8 +174,6 @@ $elenco_temi = function ( $classe, $id ) use ( $temi_menu, $ordine_temi ) {
 			<button class="menu-mobile-chiudi" type="button"><?php esc_html_e( 'Chiudi', 'moi' ); ?> <span aria-hidden="true">×</span></button>
 			<nav aria-label="<?php esc_attr_e( 'Navigazione principale', 'moi' ); ?>">
 			<?php $menu_principale( 'menu-mobile-voci' ); ?>
-			<?php // I 10 temi: js/custom.js li sposta sotto la voce "Temi" e li apre e chiude da lì ?>
-			<?php $elenco_temi( 'menu-mobile-temi', 'menu-mobile-temi' ); ?>
 			<?php $lingue( 'menu-mobile-lingue' ); ?>
 			</nav>
 		</div>

@@ -6,9 +6,10 @@
  * Dall'alto:
  * 1. APERTURA (alta il 70% dello schermo sul telefono): il campo di moduli del tema,
  *    poi occhiello (simbolo, tema, codice), titolo H1, sottotitolo, firma (docenti · tipo · date · luogo)
- * 2. CORPO in colonna 680px: "Lettura N min", testo, fascia di moduli, foto 16:9 con didascalia,
+ * 2. CORPO in colonna 680px: "Lettura N min · N battute", due paragrafi, fascia di moduli,
+ *    un paragrafo, foto 16:9 con didascalia, il resto del testo (con la citazione grande),
  *    slider delle foto (pellicola), video, chi insegna
- * 3. SUGGERITI: tre racconti dello stesso tema
+ * 3. SUGGERITI: due racconti dello stesso tema, a destra del corpo sul desktop
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
  *
  * Il workshop non ha il testo dell'editor: tutto arriva dai campi SCF del gruppo
@@ -61,6 +62,8 @@ $ordine_temi = array(
 		$crediti = get_field( 'crediti', false, false );
 		// Il codice ufficiale del workshop (ITA-45, ENG-33...), scritto da setup/workshop-ufficiali.php
 		$codice = get_field( '_moi_ufficiale' );
+		// Chi ha scritto il racconto (team Copy), salvato dall'importazione dei testi
+		$autore = get_field( '_moi_autore' );
 
 		// Tema (uno dei 10) e tipo del workshop
 		$elenco_temi = get_the_terms( get_the_ID(), 'tema' );
@@ -88,9 +91,19 @@ $ordine_temi = array(
 		// Crediti: una voce per riga ("Testo: team Copy", "Foto: team Social")
 		$voci_crediti = $crediti ? array_filter( array_map( 'trim', preg_split( '/\R/', $crediti ) ) ) : array();
 
-		// Tempo di lettura: parole della descrizione diviso 200 parole al minuto, almeno 1 minuto
-		$parole = $descrizione ? count( preg_split( '/\s+/u', trim( wp_strip_all_tags( $descrizione ) ), -1, PREG_SPLIT_NO_EMPTY ) ) : 0;
-		$minuti = max( 1, (int) round( $parole / 200 ) );
+		// Tempo di lettura: parole della descrizione diviso 200 parole al minuto, almeno 1 minuto.
+		// Battute: i caratteri del testo, spazi compresi (come in redazione)
+		$solo_testo = $descrizione ? trim( wp_strip_all_tags( $descrizione ) ) : '';
+		$parole     = $solo_testo ? count( preg_split( '/\s+/u', $solo_testo, -1, PREG_SPLIT_NO_EMPTY ) ) : 0;
+		$minuti     = max( 1, (int) round( $parole / 200 ) );
+		$battute    = mb_strlen( $solo_testo );
+
+		// Il testo diviso nei suoi blocchi (paragrafi, citazioni, elenchi, intertitoli),
+		// per impaginarlo come in Figma: 2 blocchi, fascia di moduli, 1 blocco, foto 16:9, il resto
+		$blocchi = $descrizione ? preg_split( '/(?<=<\/p>|<\/blockquote>|<\/ul>|<\/ol>|<\/h2>|<\/h3>)\s*/u', trim( $descrizione ), -1, PREG_SPLIT_NO_EMPTY ) : array();
+		$prima   = array_slice( $blocchi, 0, 2 );
+		$mezzo   = array_slice( $blocchi, 2, 1 );
+		$dopo    = array_slice( $blocchi, 3 );
 		?>
 
 		<article class="articolo-pagina">
@@ -153,35 +166,48 @@ $ordine_temi = array(
 						</p>
 					<?php endif; ?>
 
+					<?php if ( $autore ) : ?>
+						<?php // La firma di chi scrive, come nei giornali: "Testo di" piccolo, il nome in grassetto ?>
+						<p class="articolo-autore"><?php esc_html_e( 'Testo di', 'moi' ); ?> <span class="articolo-autore-nome"><?php echo esc_html( $autore ); ?></span></p>
+					<?php endif; ?>
+
 				</div>
 			</header>
 
-			<?php // 2. CORPO (Figma: "Sezione · Corpo"). Se il workshop ha solo il titolo, niente ?>
+			<?php
+			/*
+			 * 2. CORPO + SUGGERITI (Figma: "Sezione · Corpo" e la colonna "Suggeriti").
+			 * Desktop: il corpo a sinistra (680px) e i suggeriti a destra, nella griglia "articolo-griglia".
+			 * Telefono e tablet: i suggeriti vanno sotto il corpo.
+			 */
+			?>
+			<div class="articolo-griglia">
 			<?php if ( $descrizione || $copertina || $galleria || $video || $ci_sono_bio ) : ?>
 			<div class="articolo-corpo">
 
 				<?php
-				// Il testo (editor di SCF): paragrafi, grassetti, elenchi e citazioni (<blockquote>).
-				// Sopra, il tempo di lettura. Il titolo H2 "Il racconto" si sente ma non si vede:
-				// così i titoli vanno in ordine H1 → H2 → H3. Dopo il testo, la fascia di moduli.
+				// Il testo (editor di SCF) impaginato come in Figma: due blocchi, la fascia di moduli,
+				// un blocco, la foto 16:9, poi il resto (di solito si apre con la citazione grande).
+				// Sopra, "LETTURA 3 MIN · 2400 BATTUTE". Il titolo H2 "Il racconto" si sente ma non si vede:
+				// così i titoli vanno in ordine H1 → H2 → H3.
+				$didascalia = $copertina ? array_filter( array_merge( array( $copertina['caption'] ), $voci_crediti ) ) : array();
 				?>
 				<?php if ( $descrizione ) : ?>
 					<p class="articolo-lettura articolo-colonna">
 						<?php
-						/* translators: %d: minuti di lettura */
-						echo esc_html( sprintf( __( 'Lettura %d min', 'moi' ), $minuti ) );
+						/* translators: 1: minuti di lettura, 2: numero di battute */
+						echo esc_html( sprintf( __( 'Lettura %1$d min · %2$s battute', 'moi' ), $minuti, number_format_i18n( $battute ) ) );
 						?>
 					</p>
 					<h2 class="visually-hidden"><?php esc_html_e( 'Il racconto', 'moi' ); ?></h2>
-					<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( $descrizione ); ?></div>
+					<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( implode( "\n", $prima ) ); ?></div>
 					<div class="articolo-fascia articolo-colonna" aria-hidden="true"></div>
+					<?php if ( $mezzo ) : ?>
+						<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( implode( "\n", $mezzo ) ); ?></div>
+					<?php endif; ?>
 				<?php endif; ?>
 
-				<?php
-				// FOTO 16:9: la copertina, con didascalia e crediti ("Foto: team Social").
-				// Senza copertina i crediti vanno in fondo al corpo.
-				$didascalia = $copertina ? array_filter( array_merge( array( $copertina['caption'] ), $voci_crediti ) ) : array();
-				?>
+				<?php // FOTO 16:9: la copertina, con didascalia e crediti ("Testo: …", "Foto: …") ?>
 				<?php if ( $copertina ) : ?>
 					<figure class="articolo-foto articolo-colonna">
 						<?php echo wp_get_attachment_image( $copertina['ID'], 'large', false, array( 'class' => 'articolo-foto-immagine d-block w-100', 'sizes' => '(min-width: 768px) 680px, 100vw' ) ); ?>
@@ -189,6 +215,10 @@ $ordine_temi = array(
 							<figcaption class="articolo-didascalia"><?php echo esc_html( implode( ' · ', $didascalia ) ); ?></figcaption>
 						<?php endif; ?>
 					</figure>
+				<?php endif; ?>
+
+				<?php if ( $dopo ) : ?>
+					<div class="articolo-testo articolo-colonna"><?php echo wp_kses_post( implode( "\n", $dopo ) ); ?></div>
 				<?php endif; ?>
 
 				<?php
@@ -309,6 +339,66 @@ $ordine_temi = array(
 			</div>
 			<?php endif; ?>
 
+			<?php
+			/*
+			 * 3. SUGGERITI (Figma: colonna "Suggeriti"): due workshop dello stesso tema
+			 * (se il tema non c'è o è da solo, due a caso).
+			 * Stessa domanda di snippets/loop-workshop.php, con 2 workshop e senza quello aperto.
+			 * Le card sono snippets/card-workshop.php.
+			 * Telefono: una sotto l'altra. Tablet: affiancate. Desktop: in colonna a destra del testo.
+			 */
+			$domanda_vicini = array(
+				'post_type'      => 'workshop',
+				'posts_per_page' => 2,
+				'orderby'        => 'rand',
+				'post__not_in'   => array( get_the_ID() ),
+				'no_found_rows'  => true, // niente paginazione: WordPress non conta tutti i workshop
+				// Prima i workshop che hanno già il racconto (campo "descrizione" pieno)
+				'meta_query'     => array(
+					array(
+						'key'     => 'descrizione',
+						'value'   => '',
+						'compare' => '!=',
+					),
+				),
+			);
+			if ( $tema ) {
+				$domanda_vicini['tax_query'] = array(
+					array(
+						'taxonomy' => 'tema',
+						'field'    => 'term_id',
+						'terms'    => $tema->term_id,
+					),
+				);
+			}
+			$vicini = new WP_Query( $domanda_vicini );
+			// Se nel tema non ce ne sono, si cerca in tutti i temi; se ancora niente, anche senza racconto
+			if ( ! $vicini->have_posts() && $tema ) {
+				unset( $domanda_vicini['tax_query'] );
+				$vicini = new WP_Query( $domanda_vicini );
+			}
+			if ( ! $vicini->have_posts() ) {
+				unset( $domanda_vicini['meta_query'] );
+				$vicini = new WP_Query( $domanda_vicini );
+			}
+			?>
+			<?php if ( $vicini->have_posts() ) : ?>
+				<aside class="articolo-suggeriti" aria-labelledby="articolo-suggeriti-titolo">
+					<h2 class="articolo-suggeriti-titolo" id="articolo-suggeriti-titolo"><?php esc_html_e( 'Suggeriti', 'moi' ); ?></h2>
+					<div class="row row-cols-1 row-cols-md-2 row-cols-xl-1 g-3 g-md-4">
+						<?php while ( $vicini->have_posts() ) : ?>
+							<?php $vicini->the_post(); ?>
+							<div class="col">
+								<?php get_template_part( 'snippets/card-workshop' ); ?>
+							</div>
+						<?php endwhile; ?>
+						<?php // Fine del giro: si torna al workshop della pagina ?>
+						<?php wp_reset_postdata(); ?>
+					</div>
+				</aside>
+			<?php endif; ?>
+			</div>
+
 		</article>
 
 		<?php
@@ -328,53 +418,6 @@ $ordine_temi = array(
 					<button class="articolo-visore-bottone articolo-visore-chiudi ms-auto" type="button"><?php esc_html_e( 'Chiudi', 'moi' ); ?></button>
 				</div>
 			</dialog>
-		<?php endif; ?>
-
-		<?php
-		/*
-		 * 3. SUGGERITI (Figma: "Sezione · Suggeriti"): tre workshop dello stesso tema
-		 * (se il tema non c'è o è da solo, tre a caso).
-		 * Stessa domanda di snippets/loop-workshop.php, con 3 workshop e senza quello aperto.
-		 * Le card sono snippets/card-workshop.php (titolo, solo i docenti, simbolo del tema).
-		 * Telefono: due card una sotto l'altra. Tablet: due affiancate. Desktop: tre affiancate.
-		 */
-		$domanda_vicini = array(
-			'post_type'      => 'workshop',
-			'posts_per_page' => 3,
-			'orderby'        => 'rand',
-			'post__not_in'   => array( get_the_ID() ),
-			'no_found_rows'  => true, // niente paginazione: WordPress non conta tutti i workshop
-		);
-		if ( $tema ) {
-			$domanda_vicini['tax_query'] = array(
-				array(
-					'taxonomy' => 'tema',
-					'field'    => 'term_id',
-					'terms'    => $tema->term_id,
-				),
-			);
-		}
-		$vicini = new WP_Query( $domanda_vicini );
-		if ( ! $vicini->have_posts() && $tema ) {
-			unset( $domanda_vicini['tax_query'] );
-			$vicini = new WP_Query( $domanda_vicini );
-		}
-		?>
-		<?php if ( $vicini->have_posts() ) : ?>
-			<section class="articolo-suggeriti" aria-labelledby="articolo-suggeriti-titolo">
-				<h2 class="articolo-suggeriti-titolo" id="articolo-suggeriti-titolo"><?php esc_html_e( 'Suggeriti', 'moi' ); ?></h2>
-				<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-md-4">
-					<?php while ( $vicini->have_posts() ) : ?>
-						<?php $vicini->the_post(); ?>
-						<?php // La terza card si vede solo sul desktop (tre colonne) ?>
-						<div class="col<?php echo 2 === $vicini->current_post ? ' d-none d-xl-block' : ''; ?>">
-							<?php get_template_part( 'snippets/card-workshop' ); ?>
-						</div>
-					<?php endwhile; ?>
-					<?php // Fine del giro: si torna al workshop della pagina ?>
-					<?php wp_reset_postdata(); ?>
-				</div>
-			</section>
 		<?php endif; ?>
 
 	<?php endwhile; ?>

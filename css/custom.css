@@ -28,6 +28,8 @@
   --moi-grigio-chiaro: #eaeaea; /* color/neutro/100 · linee, segnaposto immagini */
   /* Colori dell'identità */
   --moi-sabbia: #dbcdc9;        /* identita/sabbia · sfondo delle sezioni in evidenza */
+  --moi-verde-acqua: #1ebaab;   /* identita/verde-acqua · riquadri delle idee (Il progetto) */
+  --moi-rosa-editoriale: #eca3c8; /* color/sfondo/editoriale · sezioni rosa (Il progetto, Archivio) */
   --moi-arancio: #f38023;       /* identita/arancio · stato hover */
   --moi-giallo: #fab516;        /* identita/giallo · stato premuto */
   /* Movimento: curva del team Motion */
@@ -95,12 +97,6 @@ html[data-tema="scuro"] .card-team {
   background-color: #6b1f24;
   box-shadow: 0 0 0 1px rgba(249, 241, 242, 0.2), 0 12px 32px rgba(0, 0, 0, 0.5);
 }
-/* La tendina dei temi (desktop): stessa superficie e ombra delle card, bordo chiaro sottile */
-html[data-tema="scuro"] .testata-temi {
-  border-color: rgba(249, 241, 242, 0.24);
-  background-color: #6b1f24;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
 /* La copertina della card ancora vuota: incavo scuro, così non sembra un'altra card */
 html[data-tema="scuro"] .card-racconto-immagine {
   background-color: var(--moi-bordeaux-profondo);
@@ -142,7 +138,6 @@ html[data-tema="scuro"] :is(.apertura-entra:active, .apertura-entra:hover,
   .edizione-tema:active, .edizione-tema:hover, .team-altro:active, .team-altro:hover,
   .team-video-bottone:active, .team-video-bottone:hover,
   .testata-bottone:active, .testata-bottone:hover, .testata-bottone[aria-expanded="true"], .testata-lingue a:hover,
-  .testata-temi a:hover, .testata-temi a:active, .testata-temi a:focus-visible, .menu-mobile-temi a:active,
   .testata-voci a, .torna-su:active, .torna-su:hover, a.filtro-chip:active, a.filtro-chip:hover, .filtro-chip[aria-current="true"]) {
   --moi-bordeaux: #561317;
   --moi-inchiostro: #561317;
@@ -843,123 +838,6 @@ html[data-tema="scuro"] .header-scorrimento {
   .testata-voci-scia,
   .testata-voci a::before {
     transition: none;
-  }
-}
-
-/* TENDINA DEI TEMI (header.php, js/custom.js): la voce "Temi" apre l'elenco dei 10 temi.
-   Ogni riga: simbolo del tema 20px + nome, alta almeno 44px; porta alla pagina del tema.
-   Le righe scendono a cascata: 8px più in alto e trasparenti, poi al loro posto,
-   ognuna 30ms dopo la precedente (--cascata = posizione, la mette js/custom.js).
-   Con "movimento fermo" le transizioni sono spente da GENERALE: l'elenco compare e basta. */
-.testata-temi,
-.menu-mobile-temi {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.testata-temi li,
-.menu-mobile-temi li {
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: opacity 0.2s var(--moi-curva), transform 0.25s var(--moi-curva);
-  transition-delay: calc(var(--cascata, 0) * 30ms);
-}
-.temi-aperti li {
-  opacity: 1;
-  transform: none;
-}
-.testata-temi a,
-.menu-mobile-temi a {
-  display: flex;
-  align-items: center;
-  gap: 12px; /* tra simbolo e nome */
-  min-height: 44px; /* area di tocco */
-  color: var(--moi-bordeaux);
-  font-weight: 700;
-  text-decoration: none;
-}
-.testata-temi img,
-.menu-mobile-temi img {
-  flex: none; /* il simbolo resta 20 × 20 anche con i nomi lunghi */
-}
-/* Il tema della pagina in cui ci si trova: sottolineato */
-.testata-temi [aria-current="page"],
-.menu-mobile-temi [aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-/* Menu mobile: i temi stanno sotto la voce "Temi", rientrati di 48px, testo 18/24 */
-.menu-mobile-temi {
-  padding-bottom: 8px;
-}
-.menu-mobile-temi a {
-  padding: 0 24px 0 48px;
-  font-size: 18px;
-  line-height: 24px;
-}
-.menu-mobile-temi a:active {
-  background-color: var(--moi-arancio);
-}
-.menu-mobile-temi a:focus-visible {
-  outline: 3px solid var(--moi-bordeaux);
-  outline-offset: -3px;
-}
-/* "Temi" aperta: una freccia piccola dopo la parola dice che c'è un elenco, girata quando è aperto */
-.voce-temi::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 10px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.2s var(--moi-curva);
-}
-.voce-temi[aria-expanded="true"]::after {
-  margin-top: 4px;
-  transform: rotate(225deg);
-}
-
-/* Desktop: tendina sotto la voce "Temi", pannello bianco con bordo e ombra come le card,
-   righe 14/20 grassetto con padding 12/16; arancio al passaggio del mouse, giallo premuto */
-@media (min-width: 1200px) {
-  .testata-menu {
-    position: relative; /* riferimento per la tendina */
-  }
-  .testata-temi {
-    position: absolute;
-    top: calc(100% + 16px); /* sotto la barra dell'header */
-    left: var(--temi-sinistra, 0);
-    z-index: 20;
-    min-width: 280px;
-    padding: 8px 0;
-    border: 1px solid var(--moi-bordeaux);
-    background-color: var(--moi-bianco);
-    box-shadow: 0 8px 24px rgba(86, 19, 23, 0.16);
-  }
-  .testata-temi a {
-    padding: 12px 16px;
-    font-size: 14px;
-    line-height: 20px;
-  }
-  .testata-temi a:hover,
-  .testata-temi a:focus-visible {
-    background-color: var(--moi-arancio);
-  }
-  .testata-temi a:active {
-    background-color: var(--moi-giallo);
-  }
-  .testata-temi a:focus-visible {
-    outline: 3px solid var(--moi-bordeaux);
-    outline-offset: -3px;
-  }
-  /* La freccia di "Temi" nel menu desktop è più piccola (voci a 14px) */
-  .testata-voci .voce-temi::after {
-    width: 6px;
-    height: 6px;
-    margin-left: 8px;
   }
 }
 
@@ -1778,6 +1656,20 @@ a.filtro-chip:focus-visible {
   line-height: 24px;
 }
 
+/* L'autore del racconto, come nei giornali: "Testo di" 14/20, nome 16/24 grassetto,
+   linea sottile sopra per staccarlo dai dati del workshop */
+.articolo-autore {
+  margin: 4px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--moi-grigio-chiaro);
+  font-size: 14px;
+  line-height: 20px;
+}
+.articolo-autore-nome {
+  font-size: 16px;
+  font-weight: 700;
+}
+
 /* Tra una voce della firma e l'altra " · " (non letto dai lettori di schermo) */
 .articolo-firma-voce + .articolo-firma-voce::before {
   content: " · ";
@@ -1852,8 +1744,9 @@ a.filtro-chip:focus-visible {
 /* Citazione (<blockquote>), Figma "Citazione (rientro 32 px)": 24/32 grassetto,
    rientrata di 32px a sinistra, 32px sopra e sotto */
 .articolo-testo blockquote {
-  margin: 32px 0;
-  padding: 0 0 0 32px;
+  margin: 40px 0 24px;
+  padding: 0 0 0 24px;
+  border-left: 4px solid var(--moi-giallo);
   font-size: 24px;
   font-weight: 700;
   line-height: 32px;
@@ -2182,6 +2075,13 @@ a.filtro-chip:focus-visible {
 
 /* ---- 3. SUGGERITI ---- */
 
+/* La griglia che tiene insieme corpo e suggeriti: sul telefono e sul tablet
+   è un blocco normale (i suggeriti vanno sotto), sul desktop diventa due colonne */
+.articolo-griglia {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
 /* La sezione delle card: 16px ai lati, 48px sotto, larga al massimo 1296px */
 .articolo-suggeriti {
   max-width: 1296px;
@@ -2308,9 +2208,28 @@ a.filtro-chip:focus-visible {
     font-size: 20px;
     line-height: 32px;
   }
-  /* Suggeriti: 64px ai lati, 80px sotto */
+  /* Apertura come in Figma: allineata a sinistra a 72px dal bordo, larga quanto la pagina */
+  .articolo-apertura {
+    max-width: 1440px;
+    padding: 48px 72px 64px;
+  }
+  /* Due colonne: il testo (fino a 680px) e i suggeriti (360px), 96px tra le due, 72px ai lati */
+  .articolo-griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) 360px;
+    column-gap: 96px;
+    justify-content: center;
+    padding: 0 72px;
+  }
+  /* Il corpo nella sua colonna: niente spazio ai lati (lo dà la griglia) */
+  .articolo-corpo {
+    padding: 64px 0 80px;
+  }
+  /* Suggeriti: in alto nella colonna, larghi quanto la colonna */
   .articolo-suggeriti {
-    padding: 0 64px 80px;
+    align-self: start;
+    width: 100%;
+    padding: 64px 0 80px;
   }
 }
 
@@ -3381,14 +3300,24 @@ a.card-team:is(:hover, :active) {
 
 /* ---- IL PROGETTO: tre idee, testo, temi, racconti ---- */
 
-/* Il riquadro dell'idea: sabbia, angoli di 8px, 16px dentro */
+/* Il riquadro dell'idea: verde acqua, angoli di 8px, 24px dentro; testo bordeaux
+   (#561317 su verde acqua 5.4:1), uguale anche nel tema scuro */
 .edizione-idea {
-  padding: 16px;
+  padding: 24px;
   border-radius: 8px;
-  background-color: var(--moi-sabbia);
+  background-color: var(--moi-verde-acqua);
+  color: #561317;
 }
 
-/* Titolo dell'idea "01 · Percezione": 18/24 extra grassetto, 8px sopra il testo */
+/* Il numero dell'idea "01": 24/32 extra grassetto, 16px sopra il titolo */
+.edizione-idea-numero {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 32px;
+  margin: 0 0 16px;
+}
+
+/* Titolo dell'idea: 18/24 extra grassetto, 8px sopra il testo */
 .edizione-idea-titolo {
   font-size: 18px;
   font-weight: 800;
@@ -3400,6 +3329,57 @@ a.card-team:is(:hover, :active) {
 .edizione-idea-testo {
   font-size: 16px;
   line-height: 24px;
+}
+
+/* Sezione rosa (Figma color/sfondo/editoriale): testo bordeaux 7.4:1;
+   nel tema scuro la sezione prende il bordeaux della pagina (--moi-bianco scambiato) */
+.pagina-sezione-rosa {
+  background-color: var(--moi-rosa-editoriale);
+  color: var(--moi-bordeaux);
+}
+html[data-tema="scuro"] .pagina-sezione-rosa {
+  background-color: var(--moi-bianco);
+}
+
+/* La citazione: barra chiara di 4px a sinistra, 20px di rientro, 24px sopra e sotto */
+.edizione-citazione {
+  margin: 24px 0;
+  padding-left: 20px;
+  border-left: 4px solid #f8f1f2;
+}
+
+/* La frase: 20/28 extra grassetto, righe bilanciate */
+.edizione-citazione-frase {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 28px;
+  text-wrap: balance;
+}
+
+/* L'etichetta sotto la frase: piccolo bollino bordeaux, 11/16 maiuscolo, 8px sopra */
+.edizione-citazione-etichetta {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #561317;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Sul rosa (e sul bordeaux scuro) i bottoni sono bianchi con testo bordeaux, come in Figma */
+.pagina-sezione-rosa .pagina-bottone-pieno,
+.pagina-sezione-rosa .edizione-testo summary {
+  border-color: #561317;
+  background-color: #fff;
+  color: #561317;
+}
+.pagina-sezione-rosa .pagina-bottone-pieno {
+  border-color: #fff;
 }
 
 /* Le firme del testo: 14/20 grassetto, 16px sotto il titolo */
@@ -3423,28 +3403,39 @@ a.card-team:is(:hover, :active) {
   margin-top: 24px;
 }
 
-/* Ogni tema: simbolo 32px e nome 18/24 grassetto bordeaux, riga alta 72px (bersaglio comodo) */
+/* Ogni tema è una card bianca (Figma "Tema (link → Racconti filtrati)"): simbolo 32px e nome
+   18/24 grassetto bordeaux, alta almeno 80px, angoli di 8px, bordo leggero per staccarla dal bianco.
+   Nel tema scuro resta bianca con testo bordeaux, come in Figma */
 .edizione-tema {
   gap: 16px;
-  min-height: 72px;
-  padding: 8px;
+  min-height: 80px;
+  height: 100%;
+  padding: 16px 24px;
+  border: 1px solid rgba(86, 19, 23, 0.16);
   border-radius: 8px;
+  background-color: #fff;
   font-size: 18px;
   font-weight: 700;
   line-height: 24px;
-  color: var(--moi-bordeaux);
+  color: #561317;
   text-decoration: none;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
-/* Mouse sopra arancio, premuto giallo */
-@media (hover: hover) {
-  .edizione-tema:hover {
-    background-color: var(--moi-arancio);
-  }
+/* Come le card dei temi della Home: mouse sopra il nome si sottolinea, premuta gialla,
+   testo sempre bordeaux */
+.edizione-tema:hover,
+.edizione-tema:focus {
+  color: #561317;
+}
+.edizione-tema:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .edizione-tema:active {
+  border-color: var(--moi-giallo);
   background-color: var(--moi-giallo);
+  color: #561317;
 }
 
 /* I bottoni dei racconti: 12px tra uno e l'altro, 24px sotto il titolo */
@@ -3525,6 +3516,349 @@ a.card-team:is(:hover, :active) {
   /* La foto di gruppo non supera 1312px */
   .pagina-foto {
     max-width: 1312px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   PAGINE · Archivio delle edizioni (page-templates/template-archivio.php)
+   Dalle tavole Figma «05 · ARCHIVIO · desktop» e «06 · Archivio delle edizioni», chiaro e DARK BORDEAUX.
+   MOBILE FIRST: telefono, poi TABLET (min-width: 768px), poi DESKTOP (min-width: 1200px).
+   Riusa .pagina-intestazione, .pagina-sezione e .pagina-sezione-rosa (sezione PAGINE).
+   -------------------------------------------------------------------------- */
+
+/* ---- 1. APERTURA: titolo e legenda ---- */
+
+/* Apertura: 24px tra titolo e legenda (sul telefono uno sotto l'altro) */
+.archivio-apertura {
+  gap: 24px;
+}
+
+/* Il titolo "ARCHIVIO": chiaro sul bordeaux (la regola generale dei titoli lo farebbe inchiostro) */
+.archivio-titolo {
+  color: var(--moi-bianco);
+}
+
+/* La legenda: righe 14/20 grassetto chiare, icona e testo distanti 8px, 4px tra le righe */
+.archivio-legenda {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.archivio-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Le icone della legenda: 16px, del colore del testo */
+.archivio-legenda svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Il quadratino verde acqua: le città (Milano e Roma nel 2025) */
+.archivio-legenda-citta {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background-color: var(--moi-verde-acqua);
+}
+
+
+/* ---- 2 e 3. LE EDIZIONI ---- */
+
+/* L'elenco: 16px ai lati e 40px sopra e sotto; sempre su fondo bianco con testo bordeaux,
+   anche nel tema scuro (in Figma è un pannello bianco sul bordeaux) */
+.archivio-elenco {
+  padding: 40px 16px;
+}
+.archivio-edizioni {
+  max-width: 1312px;
+  margin: 0 auto;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #561317;
+}
+
+/* Ogni edizione: 16px dentro, 8px tra le parti (telefono: una sotto l'altra), linea rosata sotto */
+.archivio-edizione {
+  gap: 8px 24px;
+  padding: 16px;
+  border-bottom: 1px solid #e8dcdf;
+}
+.archivio-edizione:last-child {
+  border-bottom: 0;
+}
+
+/* L'anno: 40/48 grassetto, cifre tutte larghe uguali (gli anni stanno in colonna) */
+.archivio-anno {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tema e mese accanto all'anno: tema 18/24, mese 18/24 grassetto */
+.archivio-edizione-testi {
+  flex: 1 1 auto;
+}
+.archivio-tema,
+.archivio-mese {
+  font-size: 18px;
+  line-height: 24px;
+}
+.archivio-mese {
+  font-weight: 700;
+}
+
+/* L'edizione in corso: riquadro bordeaux con testo chiaro, angoli di 8px, 24px dentro.
+   Nel tema scuro ha lo stesso bordeaux della pagina, come in Figma */
+.archivio-in-corso {
+  padding: 24px;
+  border-bottom: 0;
+  border-radius: 8px;
+  background-color: #561317;
+  color: #fff;
+}
+
+/* "EDIZIONE IN CORSO": 14/20 grassetto maiuscolo, quadrato giallo di 16px accanto */
+.archivio-in-corso-etichetta {
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.archivio-in-corso-etichetta svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Il tema dell'edizione in corso: 32/40 extra grassetto maiuscolo */
+.archivio-in-corso-tema {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 40px;
+  text-transform: uppercase;
+}
+
+/* Le date: 18/24 grassetto */
+.archivio-in-corso-date {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* "Vai all'edizione": bottone giallo con testo bordeaux (7.9:1), alto 56px, angoli di 8px,
+   freccia dritta a destra; sul telefono largo quanto il riquadro */
+.archivio-vai {
+  gap: 24px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: var(--moi-giallo);
+  color: #561317;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+/* I bottoni dei siti: in colonna sul telefono, 8px tra uno e l'altro */
+.archivio-siti {
+  gap: 8px;
+}
+
+/* Un sito: riquadro bianco con bordo rosato, alto almeno 56px, angoli di 8px,
+   nome 18/24 extra grassetto, freccia obliqua bordeaux a destra */
+.archivio-sito {
+  gap: 12px;
+  min-height: 56px;
+  min-width: 184px;
+  padding: 8px 16px;
+  border: 1px solid #e8dcdf;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #231f20;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* La freccia del link: 20px, bordeaux, spinta in fondo a destra */
+.archivio-sito > svg,
+.archivio-vai > svg {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  color: #561317;
+}
+
+/* Il bollino della città (36 × 46): arancio Milano, verde acqua Roma */
+.archivio-bollino {
+  display: inline-flex;
+  width: 28px;
+  height: 36px;
+}
+.archivio-bollino svg {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.archivio-bollino-arancio {
+  color: var(--moi-arancio);
+}
+.archivio-bollino-verde-acqua {
+  color: var(--moi-verde-acqua);
+}
+
+/* Sito non ancora scritto: niente link, testo grigio inchiostro (6.2:1), bordo tratteggiato */
+.archivio-sito-vuoto {
+  border-style: dashed;
+  color: rgba(35, 31, 32, 0.72);
+  font-weight: 700;
+}
+
+/* Mouse sopra: il nome si sottolinea (come le card dei temi); premuto giallo; testo sempre bordeaux */
+a.archivio-sito:hover,
+.archivio-vai:hover {
+  color: #561317;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+a.archivio-sito:active,
+.archivio-vai:active {
+  border-color: var(--moi-giallo);
+  background-color: var(--moi-giallo);
+  color: #561317;
+}
+
+/* Tastiera: contorno bordeaux di 3px staccato di 2px (giallo sul riquadro bordeaux) */
+a.archivio-sito:focus-visible {
+  outline: 3px solid #561317;
+  outline-offset: 2px;
+}
+.archivio-vai:focus-visible {
+  outline: 3px solid var(--moi-giallo);
+  outline-offset: 3px;
+}
+
+
+/* ---- 4. FASCIA ROSA: i racconti di quest'anno ---- */
+
+/* Testo e bottone: 16px tra i due (sul telefono uno sotto l'altro) */
+.archivio-racconti-riga {
+  gap: 16px;
+}
+
+/* La frase: 18/24 grassetto */
+.archivio-racconti-testo {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* "Leggi i racconti": bottone bordeaux pieno con testo bianco, alto 48px, angoli di 16px.
+   Nel tema scuro (fascia bordeaux) diventa bianco con testo bordeaux */
+.archivio-racconti-bottone {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background-color: #561317;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+html[data-tema="scuro"] .archivio-racconti-bottone,
+html[data-tema="scuro"] .archivio-racconti-bottone:hover {
+  background-color: #fff;
+  color: #561317;
+}
+/* Mouse sopra: sottolineato, colori invariati (il colore va ripetuto, se no Bootstrap lo fa blu) */
+.archivio-racconti-bottone:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.archivio-racconti-bottone:active,
+html[data-tema="scuro"] .archivio-racconti-bottone:active {
+  background-color: var(--moi-giallo);
+  color: #561317;
+}
+.archivio-racconti-bottone:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+
+/* ---- TABLET (da 768px) ---- */
+@media (min-width: 768px) {
+  /* Apertura: 48px tra titolo e legenda */
+  .archivio-apertura {
+    gap: 48px;
+  }
+  /* Elenco: 32px ai lati, 48px sopra e sotto */
+  .archivio-elenco {
+    padding: 48px 32px;
+  }
+  /* Ogni edizione su una riga: anno, testi, bottoni a destra; 24px dentro */
+  .archivio-edizione {
+    padding: 24px;
+  }
+  /* L'anno resta largo quanto serve, non va a capo */
+  .archivio-anno {
+    flex-shrink: 0;
+    font-size: 48px;
+    line-height: 56px;
+  }
+  /* Il bottone giallo non è più largo quanto il riquadro */
+  .archivio-vai {
+    flex-shrink: 0;
+  }
+}
+
+
+/* ---- DESKTOP (da 1200px) ---- */
+@media (min-width: 1200px) {
+  /* Apertura: 96px sopra e sotto, 64px ai lati (niente spazio a destra per i moduli) */
+  .archivio-apertura {
+    min-height: 0;
+    padding: 64px;
+  }
+  /* Elenco: 64px ai lati, 80px sopra e sotto */
+  .archivio-elenco {
+    padding: 80px 64px;
+  }
+  /* Anno 56/64 come in Figma, edizione in corso con tema 40/48 */
+  .archivio-anno {
+    font-size: 56px;
+    line-height: 64px;
+  }
+  .archivio-in-corso-tema {
+    font-size: 40px;
+    line-height: 48px;
+  }
+  /* Tema e mese 22/32 */
+  .archivio-tema,
+  .archivio-mese {
+    font-size: 22px;
+    line-height: 32px;
   }
 }
 
@@ -5475,9 +5809,19 @@ html[data-tema="scuro"] .bottone-pieno {
   width: 32px;
   height: 32px;
 }
-/* Passandoci sopra: arancio dell'identità, come gli altri elementi cliccabili */
-.tessera-tema:hover {
-  background-color: var(--moi-arancio);
+/* Come le card dei temi della Home: passandoci sopra il nome si sottolinea,
+   premuta diventa gialla; il testo resta sempre bordeaux (mai il blu dei link di Bootstrap) */
+.tessera-tema:hover,
+.tessera-tema:active,
+.tessera-tema:focus {
+  color: #561317;
+}
+.tessera-tema:hover .tessera-tema-nome {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tessera-tema:active {
+  background-color: var(--moi-giallo);
 }
 
 /* TEAM · le persone: un nome per riga, 18px; il ruolo più leggero */
