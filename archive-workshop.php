@@ -10,6 +10,8 @@
 
 get_header();
 ?>
+<?php get_template_part( 'snippets/temi' ); ?>
+
 
 <div class="wrapper archivio-workshop">
 	<div class="container py-5">

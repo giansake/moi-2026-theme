@@ -104,3 +104,73 @@ html:lang(zh) * {
   text-transform: none;
   letter-spacing: 0;
 }
+
+/* Temi 
+
+/* Sezione temi: sfondo tortora chiaro */
+.sezione-temi {
+  background-color: #d8c8c4;
+}
+
+/* Card tema: colore testo bordeaux scuro */
+.card-tema {
+  color: #541d23;
+}
+.card-tema:hover,
+.card-tema:focus-visible {
+  color: #541d23;
+}
+
+/* Contenitore simbolo: box quadrato per gli stati del simbolo */
+.card-tema-simbolo {
+  width: 36px;
+  height: 36px;
+}
+
+/* Simboli a riposo e premuto: sovrapposti con trasformazione fluida in 0.4s */
+.card-tema-simbolo .simbolo-riposo,
+.card-tema-simbolo .simbolo-premuto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1) rotate(0deg);
+  will-change: transform, opacity;
+  transition: transform 0.4s var(--moi-curva, ease), opacity 0.2s var(--moi-curva, ease) 0s;
+}
+
+/* A riposo l'immagine alternativa è nascosta */
+.card-tema-simbolo .simbolo-premuto {
+  opacity: 0;
+}
+
+/* Hover e focus tastiera: rimpicciolisce al 50% e ruota di 90 gradi in 0.4s */
+.card-tema:hover .card-tema-simbolo .simbolo-riposo,
+.card-tema:focus-visible .card-tema-simbolo .simbolo-riposo,
+.card-tema:hover .card-tema-simbolo .simbolo-premuto,
+.card-tema:focus-visible .card-tema-simbolo .simbolo-premuto {
+  transform: scale(0.5) rotate(90deg);
+}
+
+/* Transizione fluida verso lo stato visivo alternativo a fine corsa (ritardo 0.25s + durata 0.15s = 0.4s) */
+.card-tema:hover .card-tema-simbolo .simbolo-riposo,
+.card-tema:focus-visible .card-tema-simbolo .simbolo-riposo {
+  opacity: 0;
+  transition: transform 0.4s var(--moi-curva, ease), opacity 0.15s var(--moi-curva, ease) 0.25s;
+}
+
+.card-tema:hover .card-tema-simbolo .simbolo-premuto,
+.card-tema:focus-visible .card-tema-simbolo .simbolo-premuto {
+  opacity: 1;
+  transition: transform 0.4s var(--moi-curva, ease), opacity 0.15s var(--moi-curva, ease) 0.25s;
+}
+
+/* Ferma movimento: disattiva trasformazioni e transizioni */
+.ferma-movimento .card-tema-simbolo .simbolo-riposo,
+.ferma-movimento .card-tema-simbolo .simbolo-premuto {
+  transition: none;
+  transform: none;
+}
+
+
