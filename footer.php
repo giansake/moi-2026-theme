@@ -60,9 +60,18 @@ $menu_o_riserva = function ( $posizione, $riserva ) {
 				<h2 class="piede-titolo" id="piede-titolo-seguici"><?php esc_html_e( 'Seguici', 'moi' ); ?></h2>
 				<?php $menu_o_riserva( 'footer-seguici', array() ); ?>
 			</nav>
-		<?php endif; ?>
+        <?php else : ?>
+            <div class="piede-seguici">
+                <h2 class="piede-titolo"><?php esc_html_e( 'Social', 'moi' ); ?></h2>
+                <ul class="piede-social-statici">
+                    <li><a href="https://www.instagram.com/matterofidentity/" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
+                    <li><a href="https://www.youtube.com/@MatterofIdentity" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3Z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a></li>
+                    <li><a href="https://www.tiktok.com/@workshop_naba" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3v12a5 5 0 1 1-5-5v3a2 2 0 1 0 2 2V3h3c.4 3 2 5 6 5v3c-2.5 0-4.5-1-6-2.5"/></svg><span>TikTok</span></a></li>
+                </ul>
+            </div>
+        <?php endif; ?>
 
-		<?php // Accessibilità: dichiarazione e pulsante per fermare le animazioni del sito ?>
+        <?php // Accessibilità: dichiarazione e pulsante per fermare le animazioni del sito ?>
 		<div class="piede-accessibilita">
 			<h2 class="piede-titolo"><?php esc_html_e( 'Accessibilità', 'moi' ); ?></h2>
 			<?php

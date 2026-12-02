@@ -122,11 +122,11 @@ textarea {
    COPPIA 1 · Header, menu, footer
    -------------------------------------------------------------------------- */
 
-/* HEADER (header.php): bianco, linea grigia sotto, testi bordeaux (contrasto 12:1) */
+/* HEADER (header.php): bianco, senza filetto, testi bordeaux (contrasto 14,0:1) */
 .testata {
   position: relative;
   background-color: var(--moi-bianco);
-  border-bottom: 1px solid var(--moi-grigio-chiaro);
+
   color: var(--moi-bordeaux);
 }
 
@@ -246,7 +246,7 @@ textarea {
   right: 0;
   z-index: 1020;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--moi-grigio-chiaro);
+
   background-color: var(--moi-bianco);
   opacity: 0;
   transform: translateY(-8px);
@@ -264,6 +264,8 @@ textarea {
   padding: 0 8px 0 12px;
 }
 .testata-ricerca .campo-ricerca-invia {
+  /* Il campo cede spazio; il pulsante resta interamente leggibile. */
+  flex-shrink: 0;
   min-height: 48px;
   padding: 0 14px;
 }
@@ -275,6 +277,8 @@ textarea {
 /* Il campo (componente Figma "Campo di ricerca"): alto 56px, bordo bordeaux di 2px,
    arancio col mouse, anello di 3px quando si scrive */
 .campo-ricerca {
+  /* Consente al contenitore flex di restringersi insieme al campo. */
+  min-width: 0;
   display: flex;
   flex: 1;
   align-items: center;
@@ -335,6 +339,8 @@ textarea {
 
 /* MENU MOBILE: pannello bianco che scende dall'alto sopra la pagina */
 .menu-mobile {
+  /* Lo scorrimento del pannello non si propaga alla pagina sottostante. */
+  overscroll-behavior: contain;
   position: fixed;
   top: 0;
   right: 0;
@@ -520,32 +526,102 @@ textarea {
     padding: 0;
   }
   .testata-voci a {
+    position: relative; /* riferimento per il blocco giallo (::before) */
+    isolation: isolate; /* il blocco sta dietro al testo ma dentro la voce */
     display: flex;
     align-items: center;
-    min-height: 40px;
-    padding: 8px 12px;
+    min-height: 40px; /* 2.5rem */
+    padding: 8px 12px; /* 0.5rem 0.75rem */
+    overflow: hidden; /* il blocco che sale resta dentro gli angoli */
     border-radius: 4px;
-    color: var(--moi-bordeaux);
-    font-size: 14px;
+    color: var(--moi-bordeaux); /* bordeaux su bianco 14,0:1, su arancio 5,3:1, su giallo 7,8:1 */
+    font-size: 14px; /* 0.875rem */
     font-weight: 700;
     line-height: 20px;
     text-decoration: none;
+    transition: background-color 0.2s var(--moi-curva); /* l'arancio dell'hover entra morbido */
   }
 
-  /* Mouse sopra: rettangolo arancio (solo dove c'è il mouse). Premuta: giallo */
-  .testata-voci a:hover {
+  /* MENU CHE SI COLORA (Figma "Navigazione", header desktop v4 di Alain e Giada, parti 7–8):
+     al posto della riga che scorre, dietro la voce scelta sale un blocco giallo,
+     come un quadrato MOI che si riempie dal basso in 0.3s. È solo decorativo:
+     lo stato vero è aria-current="page". Con "movimento fermo" (o riduci movimento
+     nel sistema) la transizione è spenta da GENERALE: resta solo il cambio di colore. */
+  .testata-voci a::before {
+    content: "";
+    position: absolute;
+    inset: 0; /* copre tutta la voce */
+    z-index: -1; /* dietro al testo */
+    background-color: var(--moi-giallo);
+    transform: scaleY(0); /* a riposo il blocco è schiacciato sul fondo */
+    transform-origin: bottom; /* cresce dal basso verso l'alto */
+    transition: transform 0.3s var(--moi-curva);
+  }
+
+  /* Mouse sopra e tastiera: rettangolo arancio; con la tastiera anche il contorno bordeaux di 3px (vedi sopra) */
+  .testata-voci a:hover,
+  .testata-voci a:focus-visible {
     background-color: var(--moi-arancio);
   }
-  .testata-voci a:active {
-    background-color: var(--moi-giallo);
+
+  /* Voce premuta, voce appena cliccata e pagina in cui ci si trova: il blocco giallo sale pieno */
+  .testata-voci a:active::before,
+  .testata-voci .testata-voce-scelta::before,
+  .testata-voci [aria-current="page"]::before {
+    transform: scaleY(1);
   }
 
-  /* La pagina in cui ci si trova: linea bordeaux di 3px sotto, niente rettangolo */
-  .testata-voci [aria-current="page"],
-  .testata-voci [aria-current="page"]:hover {
-    border-bottom: 3px solid var(--moi-bordeaux);
-    border-radius: 0;
-    background: none;
+  /* Al click su un'altra voce la pagina attuale si svuota, mentre si riempie quella scelta */
+  .testata-voci-scelta [aria-current="page"]:not(.testata-voce-scelta)::before {
+    transform: scaleY(0);
+  }
+
+  /* SCIA ARANCIO TRA LE VOCI (12 principi dell'animazione): un solo blocco arancio
+     viaggia dietro le voci seguendo il mouse o la tastiera, creato da js/custom.js.
+     - slow in / slow out: curva MOI, parte e arriva morbido
+     - squash & stretch + follow through: il bordo davanti parte subito (0.22s),
+       la coda arriva dopo (0.38s, 0.04s di ritardo), così il blocco si allunga
+       in viaggio e si ricompatta all'arrivo
+     - anticipazione: all'entrata nel menu il blocco sale dal basso come il giallo
+     - timing: tempi brevi, il menu resta rapido da usare */
+  .testata-voci {
+    position: relative; /* riferimento per la scia */
+    isolation: isolate; /* la scia sta dietro alle voci */
+  }
+  .testata-voci-scia {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--scia-sinistra, 0);
+    right: var(--scia-destra, 100%);
+    z-index: -1; /* dietro al testo e al giallo della pagina attuale */
+    border-radius: 4px;
+    background-color: var(--moi-arancio);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    pointer-events: none;
+    transition: transform 0.25s var(--moi-curva);
+  }
+  /* Visibile: sale pieno (all'uscita dal menu torna giù) */
+  .testata-voci-scia-visibile {
+    transform: scaleY(1);
+  }
+  /* In viaggio verso destra: il bordo destro guida, il sinistro segue */
+  .testata-voci-scia-destra {
+    transition: transform 0.25s var(--moi-curva),
+      right 0.22s var(--moi-curva),
+      left 0.38s var(--moi-curva) 0.04s;
+  }
+  /* In viaggio verso sinistra: il bordo sinistro guida, il destro segue */
+  .testata-voci-scia-sinistra {
+    transition: transform 0.25s var(--moi-curva),
+      left 0.22s var(--moi-curva),
+      right 0.38s var(--moi-curva) 0.04s;
+  }
+  /* Con la scia attiva le voci non hanno più l'arancio proprio: lo porta la scia */
+  .testata-voci-con-scia a:hover,
+  .testata-voci-con-scia a:focus-visible {
+    background-color: transparent;
   }
 
   /* Lingue come bottoni: alti 44px, bordo grigio, quella attuale con bordo bordeaux spesso */
@@ -570,6 +646,15 @@ textarea {
   }
   .testata-lingue a:hover {
     background-color: var(--moi-arancio);
+  }
+}
+
+/* Con movimento ridotto, scia arancio e riempimento giallo cambiano senza transizioni. */
+@media (prefers-reduced-motion: reduce) {
+  /* Ferma sia il viaggio e la salita della scia sia la salita del giallo. */
+  .testata-voci-scia,
+  .testata-voci a::before {
+    transition: none;
   }
 }
 
@@ -1524,12 +1609,12 @@ a.filtro-chip:focus-visible {
   text-wrap: balance;
 }
 
-/* Citazione in evidenza (<blockquote>): filo inchiostro in alto, testo 24/32 extra grassetto,
+/* Citazione in evidenza (<blockquote>): senza filetto, testo 24/32 extra grassetto,
    24px sopra e sotto il testo, 32px fuori */
 .articolo-testo blockquote {
   margin: 32px 0;
   padding: 24px 0;
-  border-top: 2px solid var(--moi-inchiostro);
+
   font-size: 24px;
   font-weight: 800;
   line-height: 32px;
@@ -1596,11 +1681,11 @@ a.filtro-chip:focus-visible {
   background-color: var(--moi-inchiostro);
 }
 
-/* Chi insegna: 48px sopra, filo grigio, poi titolo 24/32 grassetto */
+/* Chi insegna: 48px sopra, separazione con spazio, poi titolo 24/32 grassetto */
 .articolo-docenti {
   margin-top: 48px;
   padding-top: 32px;
-  border-top: 1px solid var(--moi-grigio-chiaro);
+
 }
 .articolo-docenti-titolo {
   margin: 0 0 16px;
@@ -2097,6 +2182,36 @@ a.filtro-chip:focus-visible {
 }
 
 
+/* Calendario informativo della home: cinque giorni visibili senza carosello.
+   La variante compatta non modifica le card della pagina Il progetto. */
+.home-giorni-compatta .home-giorni-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  overflow: visible;
+}
+.home-giorni-compatta .home-giorni-voce { width: auto; min-width: 0; }
+.home-giorni-compatta .card-giorno {
+  height: auto;
+  min-height: 100px;
+  padding: 16px;
+
+}
+.home-giorni-compatta .card-giorno-nome {
+  font-size: 20px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.home-giorni-nota { margin: 12px 0 0; }
+/* Da tablet tutti i giorni stanno sulla stessa riga. */
+@media (min-width: 768px) {
+  .home-giorni-compatta .home-giorni-lista {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
 /* ---- ULTIMI RACCONTI ---- */
 
 /* Titolo e link "Tutti i racconti": uno sotto l'altro sul telefono, sulla stessa riga
@@ -2116,9 +2231,9 @@ a.filtro-chip:focus-visible {
   text-decoration: underline;
 }
 
-/* La card del racconto: bianca, bordo sottile, ombra sfumata che la stacca dal fondo */
+/* La card del racconto: bianca, senza bordo, ombra sfumata che la stacca dal fondo */
 .card-racconto {
-  border: 1px solid var(--moi-bordeaux);
+  border: 0;
   background-color: var(--moi-bianco);
   box-shadow: 0 2px 6px rgba(35, 31, 32, 0.08), 0 8px 24px rgba(35, 31, 32, 0.10);
   transition: box-shadow 0.2s, transform 0.2s;
@@ -2497,12 +2612,12 @@ a.filtro-chip:focus-visible {
 
 /* ---- INDICE DELLA PAGINA ---- */
 
-/* La fascia dell'indice: 8px sopra e sotto, 16px ai lati; su fondo bianco una linea sottile sotto */
+/* La fascia dell'indice: 8px sopra e sotto, 16px ai lati; su fondo bianco senza filetto */
 .pagina-indice {
   padding: 8px 16px;
 }
 .pagina-indice:not(.home-sezione-sabbia) {
-  border-bottom: 1px solid var(--moi-grigio-chiaro);
+
 }
 
 /* Le voci: vanno a capo se non ci stanno, 8px tra le righe e 16px tra le voci;
@@ -2662,10 +2777,10 @@ a.filtro-chip:focus-visible {
 
 /* ---- COME LAVORIAMO (Redazione) ---- */
 
-/* Ogni passo: linea bordeaux di 3px sopra, 16px tra la linea e il titolo */
+/* Ogni passo: spaziatura sopra, 16px tra la linea e il titolo */
 .pagina-passo {
   padding-top: 16px;
-  border-top: 3px solid var(--moi-bordeaux);
+
 }
 
 /* Numero e titolo del passo sulla stessa riga ("01 · In aula"): 18/24 grassetto */
@@ -2686,10 +2801,10 @@ a.filtro-chip:focus-visible {
 
 /* ---- INTELLIGENZA ARTIFICIALE (Redazione) ---- */
 
-/* Ogni colonna (dove la usiamo, dove no): linea bordeaux di 3px sopra, come i passi */
+/* Ogni colonna (dove la usiamo, dove no): spaziatura sopra, come i passi */
 .pagina-ai {
   padding-top: 16px;
-  border-top: 3px solid var(--moi-bordeaux);
+
 }
 
 /* Titolo della colonna: 18/24 grassetto */
@@ -3317,9 +3432,9 @@ a.filtro-chip:focus-visible {
   margin: 0;
 }
 
-/* I tre dati: righe separate da una linea bianca sottile (32% di bianco sul bordeaux) */
+/* I tre dati: dati separati dalla spaziatura */
 .team-dati {
-  border-bottom: 1px solid color-mix(in srgb, var(--moi-bianco) 32%, transparent);
+
 }
 
 /* Ogni dato: etichetta in una colonna di 104px e valore accanto, allineati sulla stessa riga di base */
@@ -3329,7 +3444,7 @@ a.filtro-chip:focus-visible {
   gap: 16px;
   align-items: baseline;
   padding: 16px 0;
-  border-top: 1px solid color-mix(in srgb, var(--moi-bianco) 32%, transparent);
+
 }
 
 /* L'etichetta ("Persone"): 12/16 grassetto, maiuscola */
@@ -3512,10 +3627,10 @@ a.filtro-chip:focus-visible {
 
 /* ---- COSA FACCIAMO (sabbia) ---- */
 
-/* Ogni voce: riquadro bianco, 24px dentro, una barra di 8px nel colore del team in alto */
+/* Ogni voce: riquadro bianco, 24px dentro, una modulo nel colore del team */
 .team-fare {
   padding: 24px;
-  border-top: 8px solid var(--team-colore);
+
   background-color: var(--moi-bianco);
 }
 
@@ -3685,14 +3800,8 @@ a.filtro-chip:focus-visible {
 
 /* Telefono: una linea verticale (32% di bianco) lega i numeri, da un modulo al successivo */
 .team-passo:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: 64px;
-  bottom: calc(8px - var(--bs-gutter-y));
-  left: calc(var(--bs-gutter-x) * 0.5 + 27px);
-  width: 2px;
-  background-color: color-mix(in srgb, var(--moi-bianco) 32%, transparent);
-}
+    content: none;
+  }
 
 /* Titolo del passo: 20/28 grassetto, 16px sopra (al centro del modulo), 8px sotto */
 .team-passo-titolo {
@@ -3728,35 +3837,35 @@ a.filtro-chip:focus-visible {
   margin: 0 0 16px;
 }
 
-/* L'elenco: una colonna, una linea sottile sopra; 24px tra le colonne quando ce ne sono di più */
+/* L'elenco: una colonna, senza filetto; 24px tra le colonne quando ce ne sono di più */
 .team-persone {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   column-gap: 24px;
-  border-top: 1px solid var(--moi-grigio-chiaro);
+
 }
 
-/* Ogni persona: 16px sopra e sotto, una linea sottile sotto */
+/* Ogni persona: 16px sopra e sotto, senza filetto */
 .team-persona {
   padding: 16px 0;
-  border-bottom: 1px solid var(--moi-grigio-chiaro);
+
 }
 
-/* Nome 18/24 grassetto, ruolo 14/20 grigio (6.2:1 sul bianco) */
+/* Nome grassetto e ruolo 16/24 inchiostro: contrasto 10,55:1 sui riquadri sabbia. */
 .team-persona-nome {
   font-size: 18px;
   font-weight: 700;
   line-height: 24px;
 }
 .team-persona-ruolo {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--moi-inchiostro-60);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--moi-inchiostro);
 }
 
-/* Segnaposto: il nome finto è grigio come il ruolo, così non sembra un nome vero */
+/* I segnaposto restano identificati dall’etichetta; il testo mantiene contrasto sul sabbia. */
 .team-persona-segnaposto .team-persona-nome {
-  color: var(--moi-inchiostro-60);
+  color: var(--moi-inchiostro);
 }
 
 /* La foto del team in 4:3, ritagliata senza deformarsi, grigio chiaro finché non arriva */
@@ -3820,7 +3929,7 @@ a.filtro-chip:focus-visible {
 .team-altro:hover {
   gap: 8px;
   padding: 24px;
-  border-top: 8px solid var(--team-colore);
+
   background-color: var(--moi-bianco);
   color: var(--moi-bordeaux);
   text-decoration: none;
@@ -4062,13 +4171,7 @@ a.filtro-chip:focus-visible {
     padding-top: 64px;
   }
   .team-passo:not(:last-child)::before {
-    content: "";
-    top: 27px;
-    bottom: auto;
-    left: calc(var(--bs-gutter-x) * 0.5 + 64px);
-    right: calc(8px - var(--bs-gutter-x) * 0.5);
-    width: auto;
-    height: 2px;
+    content: none;
   }
 
   /* Persone senza foto: tre colonne */
@@ -4114,4 +4217,246 @@ html:lang(zh) * {
   font-style: normal;
   text-transform: none;
   letter-spacing: 0;
+}
+
+/* SISTEMA DI SEPARAZIONE · moduli dell'identità, senza filetti decorativi.
+   La fascia è decorativa, statica, e mantiene le proporzioni dei moduli. */
+.separatore-moduli,
+.piede-fascia {
+  height: 100px;
+  background: var(--moi-bordeaux) url('../img/separatore-moduli.svg?v=2') center / 1400px 100px repeat-x;
+}
+.separatore-moduli { width: 100%; }
+/* Fra calendario e racconti il pattern resta sul fondo bianco della home. */
+.template-home > .separatore-moduli { background-color: var(--moi-bianco); }
+/* Anche le citazioni e i gruppi informativi usano spazio, non righe. */
+hr, .wp-block-separator { border: 0; height: 48px; opacity: 1;
+  background: url('../img/separatore-moduli.svg?v=2') center / 1000px auto no-repeat; }
+.menu-mobile-voci [aria-current="page"]::before { width: 10px; height: 10px; top: 50%; transform: translateY(-50%); }
+
+/* REDAZIONE · un manifesto tipografico, con moduli al posto dei pittogrammi giganti.
+   Le dimensioni fluide mantengono leggibili anche i nomi più lunghi a 320px. */
+.template-team { --team-manifesto: var(--team-colore); }
+/* Titoli Video e Motion: bianco sul bordeaux; gli accenti cromatici restano nei moduli. */
+.team-tinta-video,
+.team-tinta-motion { --team-manifesto: var(--moi-bianco); }
+.team-tinta-supervisori { --team-manifesto: var(--moi-sabbia); }
+.template-team .team-apertura { position: relative; overflow: hidden; }
+.template-team .team-apertura > .row { position: relative; display: block; }
+.template-team .team-apertura-testo { width: 100%; min-height: 0; padding: 24px 20px 40px; gap: 48px; }
+.template-team .team-apertura-colonne { display: block; }
+.template-team .team-apertura-capo { position: relative; z-index: 1; gap: 24px; }
+.template-team .team-titolo { width: 100%; max-width: none; font-size: clamp(64px, 13vw, 190px); line-height: .9; letter-spacing: -.055em; text-transform: uppercase; color: var(--team-manifesto); }
+.team-titolo-prefisso { display: block; margin-bottom: 14px; font-size: 16px; line-height: 1.2; letter-spacing: .16em; color: var(--moi-bianco); }
+.team-titolo-nome { display: block; }
+.team-tinta-supervisori .team-titolo { font-size: clamp(34px, 8.2vw, 130px); }
+.template-team .team-missione { max-width: 32ch; font-size: clamp(18px, 2.4vw, 30px); line-height: 1.35; margin-top: 12px; font-weight: 500; }
+.template-team .team-dati { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 40px; max-width: 1100px; }
+.template-team .team-dato { display: block; padding: 0; }
+.template-team .team-dato dt { margin-bottom: 8px; color: var(--moi-bianco); }
+.template-team .team-dato dd { font-weight: 500; }
+/* La costellazione affianca il titolo su desktop; su mobile diventa un fregio compatto. */
+.team-costellazione { display: flex; gap: 12px; padding: 0 20px 32px; justify-content: flex-end; }
+.team-costellazione img { width: clamp(52px, 11vw, 140px); height: auto; }
+.team-costellazione img:nth-child(2) { transform: translateY(-18px); }
+.team-tinta-social .team-costellazione img:first-child { transform: rotate(45deg); }
+.team-tinta-video .team-costellazione img:last-child { transform: rotate(-15deg); }
+.template-team .team-video { width: 100%; padding: 0; }
+/* Titoli larghi e numeri come elementi tipografici: niente griglia di riquadri identici. */
+.template-team .team-sezione { padding-top: 64px; padding-bottom: 64px; }
+.template-team .home-sezione-titolo { font-size: clamp(32px, 5.2vw, 76px); line-height: 1.03; letter-spacing: -.04em; max-width: 12ch; }
+.template-team .team-fare { padding: 0; background: transparent; }
+.template-team .team-fare-numero { font-size: clamp(64px, 9vw, 128px); line-height: 1; letter-spacing: -.07em; margin-bottom: 24px; }
+.template-team .team-fare-titolo { font-size: clamp(22px, 2.5vw, 34px); line-height: 1.15; text-align: left; text-wrap: initial; }
+.template-team .team-fare-testo { max-width: 34ch; }
+.template-team .team-banda { position: relative; padding-top: 132px; }
+.template-team .team-banda::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100px; background: url('../img/separatore-moduli.svg?v=2') center / 1400px 100px repeat-x; }
+.template-team .team-passo-numero { background: transparent; color: var(--moi-giallo); font-size: 52px; line-height: 1; }
+.template-team .team-persona { padding: 24px; background: var(--moi-sabbia); }
+.template-team .team-persone { gap: 16px; }
+.template-team .team-persona-nome { font-size: 24px; line-height: 1.2; }
+.template-team .team-altro { padding: 24px; background: transparent; gap: 16px; }
+.template-team .team-altro-icona { width: 64px; height: 64px; }
+.template-team .team-altro-nome { font-size: 28px; line-height: 1.1; }
+@media (min-width: 768px) {
+  .template-team .team-apertura-testo { padding: 32px 48px 56px; gap: 64px; }
+  .template-team .team-dati { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .team-costellazione { position: absolute; right: 48px; top: 120px; padding: 0; width: 24%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .team-costellazione img { width: 100%; max-width: 150px; }
+  .team-costellazione img:nth-child(2) { transform: translateY(36px); }
+  .team-costellazione img:last-child { grid-column: 2; }
+  .team-tinta-supervisori .team-costellazione { top: 270px; width: 16%; }
+  .template-team .team-apertura-capo { max-width: 76%; }
+  .team-tinta-supervisori .team-apertura-capo { max-width: 100%; }
+  .template-team .team-sezione { padding-top: 96px; padding-bottom: 96px; }
+  .template-team .team-banda { padding-top: 156px; }
+  .template-team .team-fare { padding-top: 32px; }
+  .template-team [aria-labelledby="fare-titolo"] li:nth-child(2) { padding-top: 48px; }
+  .template-team [aria-labelledby="fare-titolo"] li:nth-child(3) { padding-top: 96px; }
+}
+/* Titoli e moduli restano separati anche sui tablet più stretti. */
+@media (min-width: 1200px) {
+  .template-team .team-apertura-testo { padding: 32px 64px 64px; }
+  .template-team .team-missione { margin-left: 12%; }
+  .template-team .team-dati { margin-top: 64px; }
+}
+
+/* Il telefono mostra il gruppo iniziale e la progressione dei moduli, non solo il centro minuto. */
+@media (max-width: 767px) {
+  .separatore-moduli, .piede-fascia, .template-team .team-banda::before {
+    background-size: 700px 50px;
+    background-position: left center;
+    height: 72px;
+  }
+}
+
+/* Navigazione in rilievo e ripristino della fascia originale del footer. */
+#wrapper-navbar { position: relative; z-index: 1030; box-shadow: 0 6px 24px rgba(35,31,32,.14); }
+#wrapper-navbar .testata-barra { background: var(--moi-bianco); }
+.piede-fascia { height: 72px; background: url('../img/footer-fascia.svg') repeat-x left top; background-size: auto 72px; }
+.piede-legale { gap: 20px; }
+@media (min-width: 768px) {
+  .piede-colonne { padding-top: 32px; }
+}
+
+/* DS · 3 / Illustrazione Macchia, nodo Figma 135:26598: intera e fuori dal testo. */
+.template-team .team-banda::before { content: none; }
+.template-team .team-banda { padding-top: 56px; }
+.team-metodo-apertura { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; margin-bottom: 32px; }
+.team-metodo-apertura .pagina-intro { margin-bottom: 0; }
+.team-metodo-macchia { width: min(100%, 480px); height: auto; justify-self: center; }
+@media (min-width: 768px) {
+  .template-team .team-banda { padding-top: 64px; }
+  .team-metodo-apertura { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; margin-bottom: 48px; }
+  .team-metodo-macchia { justify-self: end; }
+}
+
+/* Chiusura dell’apertura team: campo diffuso ripreso dalla fascia del footer. */
+.template-team > .separatore-moduli {
+  height: 96px;
+  background: var(--moi-bordeaux) url('../img/footer-fascia.svg') repeat-x left center;
+  background-size: auto 72px;
+}
+@media (max-width: 767px) {
+  .template-team > .separatore-moduli { height: 72px; background-size: auto 64px; }
+}
+
+/* In parole nostre: rosa chiaro dell’identità, testo bordeaux. */
+.template-team [aria-labelledby="parole-titolo"] {
+  background-color: #eca3c8;
+  color: var(--moi-bordeaux);
+}
+.template-team [aria-labelledby="parole-titolo"] :is(h2,h3,h4,p,li,a,figcaption,blockquote) {
+  color: var(--moi-bordeaux);
+}
+.template-team [aria-labelledby="parole-titolo"] a:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 3px;
+}
+
+/* Campo di moduli nell’apertura: stessa famiglia della home, senza figure isolate. */
+.team-pattern { padding: 0 16px 24px; width: 100%; }
+.team-pattern img { display: block; width: 100%; max-width: 480px; height: auto; margin-left: auto; }
+@media (min-width: 768px) {
+  .team-pattern { position: absolute; right: 24px; top: 96px; width: 27%; padding: 0; }
+  .team-tinta-supervisori .team-pattern { top: 280px; width: 20%; }
+}
+
+/* Composizione editoriale sul rosa: campo decorativo bordeaux, fuori dalla lettura. */
+.template-team [aria-labelledby="parole-titolo"] {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px;
+}
+.template-team [aria-labelledby="parole-titolo"]::after {
+  content: ''; display: block; width: min(100%, 400px); aspect-ratio: 3 / 2;
+  justify-self: end; background-color: var(--moi-bordeaux);
+  -webkit-mask: url('../img/intestazione-campo.png') center / contain no-repeat;
+  mask: url('../img/intestazione-campo.png') center / contain no-repeat;
+}
+.template-team [aria-labelledby="parole-titolo"] > * { min-width: 0; }
+.team-pattern img { max-width: none; }
+@media (min-width: 1000px) {
+  .template-team [aria-labelledby="parole-titolo"] {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 112px); row-gap: 24px;
+  }
+  .template-team [aria-labelledby="parole-titolo"] > * { grid-column: 1; }
+  .template-team [aria-labelledby="parole-titolo"]::after {
+    grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; max-width: 560px;
+  }
+  .team-pattern { width: 32%; max-width: 640px; right: 48px; top: 112px; }
+  .team-tinta-supervisori .team-pattern { top: 300px; width: 26%; }
+}
+@media (min-width: 1440px) {
+  .team-pattern { right: 64px; width: 34%; }
+}
+@media (max-width: 767px) {
+  .team-pattern { padding: 0 20px 24px; }
+  .team-pattern img { max-width: 400px; }
+}
+
+/* Palette decorativa sul rosa; il testo conserva il contrasto bordeaux/rosa. */
+.template-team [aria-labelledby="parole-titolo"]::after {
+  background: conic-gradient(from 0deg at 52% 48%, #561317 0deg 90deg, #ffffff 90deg 180deg, #f38023 180deg 270deg, #e6007e 270deg 360deg);
+}
+/* Titolo e campo sono parte della stessa griglia, con dati su tutta la riga. */
+.template-team .team-pattern,
+.template-team .team-tinta-supervisori .team-pattern {
+  position: static; width: 100%; max-width: none; padding: 0; align-self: center;
+}
+.template-team .team-pattern img { width: 100%; max-width: none; }
+@media (min-width: 1000px) {
+  .template-team .team-apertura-colonne:has(.team-pattern) {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px 64px; align-items: center;
+  }
+  .template-team .team-apertura-colonne:has(.team-pattern) .team-apertura-capo { max-width: none; }
+  .template-team .team-apertura-colonne:has(.team-pattern) .team-titolo { font-size: clamp(72px, 9.5vw, 170px); }
+  .template-team .team-tinta-supervisori .team-apertura-colonne:has(.team-pattern) .team-titolo { font-size: clamp(40px, 4.7vw, 84px); }
+  .template-team .team-apertura-colonne:has(.team-pattern) .team-missione { margin-left: 0; }
+  .template-team .team-apertura-colonne:has(.team-pattern) .team-dati { grid-column: 1 / -1; margin-top: 0; max-width: none; }
+}
+@media (max-width: 999px) {
+  .template-team .team-pattern { margin: 32px 0 0 auto; max-width: 480px; }
+}
+
+/* Social fucsia; titolo più luminoso sul bordeaux, pittogramma bianco. */
+.team-tinta-social { --team-colore: #e6007e; --team-testo: #ffffff; --team-manifesto: #f062b0; }
+/* Macchia originale ricolorata nei singoli tracciati, senza quadranti cromatici. */
+.template-team [aria-labelledby="parole-titolo"]::after {
+  background: url('../img/macchia-pink.svg') center / contain no-repeat;
+  -webkit-mask: none; mask: none; aspect-ratio: 2 / 1;
+}
+
+/* Social del piede: elenco con icona e nome (usato finché non esiste il menu "Footer · Seguici") */
+.piede-social-statici { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.piede-social-statici li { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.piede-social-statici svg { width: 24px; height: 24px; flex: 0 0 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+/* Seguici: i social sono link veri, a tutta riga, con il colore del testo del piede e la sottolineatura solo al passaggio */
+.piede-social-statici a { display: flex; align-items: center; gap: 10px; min-height: 32px; color: inherit; text-decoration: none; }
+.piede-social-statici a:hover span,
+.piede-social-statici a:focus-visible span { text-decoration: underline; text-underline-offset: 0.2em; }
+/* Campo mobile orizzontale: intero, senza ritagli né dilatazioni. */
+@media (max-width: 999px) {
+  .template-team .team-pattern { display: block; width: 100%; max-width: 480px; margin: 24px 0; }
+  .template-team .team-pattern img { display: block; width: 100%; height: auto; aspect-ratio: 384 / 72; object-fit: contain; }
+}
+
+/* Separatore home: margini allineati ai contenuti e respiro verticale simmetrico. */
+.template-home > .separatore-moduli {
+  width: auto;
+  margin: 24px 16px;
+  height: 96px;
+  background-position: left center;
+}
+@media (min-width: 768px) {
+  .template-home > .separatore-moduli { margin: 32px 32px; height: 112px; }
+}
+@media (min-width: 1200px) {
+  .template-home > .separatore-moduli { margin: 40px 64px; height: 128px; }
+}
+
+/* Moduli su passo 32px: tre taglie 24/16/8px, almeno 8px di aria. */
+.template-home > .separatore-moduli {
+  background-image: url('../img/separatore-moduli-spaziato.svg');
+  background-size: 1792px 96px;
+  background-position: left center;
+  background-repeat: repeat-x;
 }

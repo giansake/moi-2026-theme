@@ -33,6 +33,141 @@ document.addEventListener('DOMContentLoaded', function () {
      COPPIA 1 · Header, menu, footer
      ------------------------------------------------------------------------ */
 
+  // MENU DESKTOP CHE SI COLORA: al click su una voce, quella voce prende la classe
+  // "testata-voce-scelta" (il blocco giallo sale) e il menu "testata-voci-scelta"
+  // (la pagina attuale si svuota), mentre il browser apre la nuova pagina.
+  // Tornando indietro con il browser (pagina dalla cache) le classi si tolgono.
+  var vociMenu = document.querySelector('.testata-voci');
+  if (vociMenu) {
+    var azzeraScelta = function () {
+      vociMenu.classList.remove('testata-voci-scelta');
+      vociMenu.querySelectorAll('.testata-voce-scelta').forEach(function (voce) {
+        voce.classList.remove('testata-voce-scelta');
+      });
+    };
+    vociMenu.addEventListener('click', function (evento) {
+      var voce = evento.target.closest('a');
+      // Ctrl/Cmd+click apre un'altra scheda: qui non cambia niente
+      if (!voce || evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
+      azzeraScelta();
+      voce.classList.add('testata-voce-scelta');
+      vociMenu.classList.add('testata-voci-scelta');
+    });
+    window.addEventListener('pageshow', function (evento) {
+      if (evento.persisted) azzeraScelta();
+    });
+  }
+
+  // SCIA ARANCIO TRA LE VOCI: un blocco arancio (span decorativo) segue il mouse
+  // o la tastiera da una voce all'altra. JS calcola solo dove deve andare
+  // (variabili --scia-sinistra e --scia-destra) e la direzione del viaggio;
+  // il movimento lo fa il CSS (sezione COPPIA 1, "SCIA ARANCIO TRA LE VOCI").
+  if (vociMenu) {
+    var scia = document.createElement('span');
+    scia.className = 'testata-voci-scia';
+    scia.setAttribute('aria-hidden', 'true');
+    vociMenu.appendChild(scia);
+    vociMenu.classList.add('testata-voci-con-scia');
+    var sciaVisibile = false;
+    var chiusuraScia = null;
+    var ultimaSinistra = null;
+    var voceSorvolata = null;
+    var voceFocus = null;
+    var voceAttuale = null;
+
+    // Posiziona la scia: durante la chiusura conserva il viaggio orizzontale.
+    var portaScia = function (voce, senzaViaggio) {
+      window.clearTimeout(chiusuraScia);
+      chiusuraScia = null;
+      voceAttuale = voce;
+      var menuBox = vociMenu.getBoundingClientRect();
+      var voceBox = voce.getBoundingClientRect();
+      var sinistra = voceBox.left - menuBox.left;
+      var destra = menuBox.right - voceBox.right;
+      if (!sciaVisibile || senzaViaggio) {
+        // Prima entrata e resize: aggiorna i bordi senza viaggio, mantenendo la salita.
+        scia.classList.remove('testata-voci-scia-destra', 'testata-voci-scia-sinistra');
+      } else {
+        // Il bordo davanti guida il viaggio verso la nuova voce.
+        var versoDestra = sinistra > ultimaSinistra;
+        scia.classList.toggle('testata-voci-scia-destra', versoDestra);
+        scia.classList.toggle('testata-voci-scia-sinistra', !versoDestra);
+      }
+      scia.style.setProperty('--scia-sinistra', sinistra + 'px');
+      scia.style.setProperty('--scia-destra', destra + 'px');
+      ultimaSinistra = sinistra;
+      sciaVisibile = true;
+      scia.classList.add('testata-voci-scia-visibile');
+    };
+
+    // La scia è nascosta solo quando sono trascorsi i 250 ms della discesa.
+    var nascondiScia = function () {
+      voceAttuale = null;
+      if (!sciaVisibile || chiusuraScia !== null) return;
+      scia.classList.remove('testata-voci-scia-visibile');
+      chiusuraScia = window.setTimeout(function () {
+        sciaVisibile = false;
+        chiusuraScia = null;
+      }, 250);
+    };
+
+    // L'ultima interazione guida la scia; se termina, resta l'altra voce attiva.
+    var aggiornaScia = function (voce) {
+      var destinazione = voce || voceSorvolata || voceFocus;
+      if (destinazione) portaScia(destinazione);
+      else nascondiScia();
+    };
+
+    // Il mouse segue le singole voci, compresi gli spazi vuoti tra loro.
+    vociMenu.addEventListener('mouseover', function (evento) {
+      voceSorvolata = evento.target.closest('a');
+      aggiornaScia(voceSorvolata);
+    });
+    // Uscendo da una voce conserva l'eventuale destinazione del mouse o il focus.
+    vociMenu.addEventListener('mouseout', function (evento) {
+      var destinazione = evento.relatedTarget;
+      voceSorvolata = destinazione && vociMenu.contains(destinazione)
+        ? destinazione.closest('a') : null;
+      aggiornaScia(voceSorvolata);
+    });
+    // Il focus da tastiera resta indipendente dal mouse.
+    vociMenu.addEventListener('focusin', function (evento) {
+      var voce = evento.target.closest('a');
+      voceFocus = voce && voce.matches(':focus-visible') ? voce : null;
+      aggiornaScia(voceFocus);
+    });
+    // Perdendo il focus, la scia torna alla voce ancora sorvolata.
+    vociMenu.addEventListener('focusout', function () {
+      voceFocus = null;
+      aggiornaScia();
+    });
+
+    // Ricalcola i bordi senza viaggio; se il menu scompare, azzera ogni stato.
+    var ridimensionaScia = function () {
+      if (!vociMenu.getClientRects().length || !vociMenu.getBoundingClientRect().width) {
+        window.clearTimeout(chiusuraScia);
+        chiusuraScia = null;
+        sciaVisibile = false;
+        voceSorvolata = null;
+        voceFocus = null;
+        voceAttuale = null;
+        ultimaSinistra = null;
+        scia.classList.remove('testata-voci-scia-visibile', 'testata-voci-scia-destra', 'testata-voci-scia-sinistra');
+        scia.style.removeProperty('--scia-sinistra');
+        scia.style.removeProperty('--scia-destra');
+      } else if (voceAttuale) {
+        portaScia(voceAttuale, true);
+      }
+    };
+    // Osserva anche i cambiamenti di dimensione dovuti al contenuto del menu.
+    if (window.ResizeObserver) {
+      var osservatoreScia = new ResizeObserver(ridimensionaScia);
+      osservatoreScia.observe(vociMenu);
+    }
+    // Il resize della finestra copre anche gli spostamenti ai breakpoint.
+    window.addEventListener('resize', ridimensionaScia);
+  }
+
   // BARRA DI RICERCA (header): la lente apre e chiude la barra accanto a sé.
   // Apertura: si toglie hidden, poi (al disegno successivo) la classe "testata-ricerca-aperta"
   // fa allungare la barra dalla lente. Chiusura: si toglie la classe e, finita l'animazione,
@@ -86,17 +221,45 @@ document.addEventListener('DOMContentLoaded', function () {
   var menuMobile = document.getElementById('menu-mobile');
   var velo = document.querySelector('.menu-mobile-velo');
   if (bottoneMenu && menuMobile && velo) {
+    // Rendiamo inerti solo i fratelli del pannello e dei suoi antenati.
+    // Conserviamo i valori precedenti, anche per la barra amministrativa WordPress.
+    var sfondoMenu = [];
+    var scorrimentoPrima = '';
+    var menuAperto = false;
     var apriMenu = function (apri) {
-      menuMobile.hidden = !apri;
-      velo.hidden = !apri;
+      if (apri === menuAperto) return;
+      menuAperto = apri;
       bottoneMenu.setAttribute('aria-expanded', apri ? 'true' : 'false');
-      document.body.style.overflow = apri ? 'hidden' : '';
       if (apri) {
+        scorrimentoPrima = document.body.style.overflow;
+        menuMobile.hidden = false;
+        velo.hidden = false;
         menuMobile.querySelector('a, button').focus();
+        var ramo = menuMobile;
+        while (ramo.parentElement) {
+          Array.from(ramo.parentElement.children).forEach(function (elemento) {
+            if (elemento !== ramo && elemento !== velo && !elemento.contains(velo)) {
+              sfondoMenu.push({ elemento: elemento, inerte: elemento.inert });
+              elemento.inert = true;
+            }
+          });
+          ramo = ramo.parentElement;
+          if (ramo === document.body) break;
+        }
+        document.body.style.overflow = 'hidden';
       } else {
-        bottoneMenu.focus();
+        sfondoMenu.forEach(function (stato) { stato.elemento.inert = stato.inerte; });
+        sfondoMenu = [];
+        menuMobile.hidden = true;
+        velo.hidden = true;
+        document.body.style.overflow = scorrimentoPrima;
+        bottoneMenu.focus({ preventScroll: true });
       }
     };
+    // Uscendo dal layout mobile sblocchiamo la pagina senza lasciare un menu invisibile.
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', function (evento) {
+      if (evento.matches && menuAperto) apriMenu(false);
+    });
     bottoneMenu.addEventListener('click', function () {
       apriMenu(true);
     });
@@ -204,7 +367,9 @@ document.addEventListener('DOMContentLoaded', function () {
     // Salva la scelta per le pagine successive
     var salvaFiltri = function (aperto) {
       try {
-        window.localStorage.setItem('moi-filtri', aperto ? 'aperto' : 'chiuso');
+        if (window.matchMedia('(min-width: 1200px)').matches) {
+          window.localStorage.setItem('moi-filtri', aperto ? 'aperto' : 'chiuso');
+        }
       } catch (errore) {
         // Navigazione privata: la scelta vale solo per questa pagina
       }
@@ -565,4 +730,34 @@ document.addEventListener('DOMContentLoaded', function () {
     lasciaPerdere();
   }
 
+});
+
+// Ingresso delle sezioni editoriali: una sola volta, senza nascondere contenuti
+// prima dell'avvio e senza animare ricerca, filtri o navigazione.
+document.addEventListener('DOMContentLoaded', function () {
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  var root = document.documentElement;
+  var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var running = new Set();
+  var stopped = function () { return preference.matches || root.classList.contains('movimento-fermo'); };
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      if (stopped() || entry.target.contains(document.activeElement)) return;
+      var animation = entry.target.animate([
+        { opacity: .35, transform: 'translateY(16px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 500, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      running.add(animation);
+      animation.onfinish = animation.oncancel = function () { running.delete(animation); };
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+  document.querySelectorAll('.home-sezione, .template-team section, .separatore-moduli').forEach(function (section) {
+    if (section.getBoundingClientRect().top >= window.innerHeight) observer.observe(section);
+  });
+  var stop = function () { if (stopped()) running.forEach(function (animation) { animation.cancel(); }); };
+  new MutationObserver(stop).observe(root, { attributes: true, attributeFilter: ['class'] });
+  preference.addEventListener('change', stop);
+  document.addEventListener('focusin', function () { running.forEach(function (animation) { animation.cancel(); }); });
 });

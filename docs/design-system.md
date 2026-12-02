@@ -108,6 +108,25 @@ Formato "16/24px" = dimensione / interlinea. I campi di testo non scendono mai s
 
 **Mobile first**: la regola senza media query è il telefono, poi si aggiunge solo ciò che cambia.
 
+### Griglia flessibile (2 dic 2026)
+
+In Figma ogni frame dei prototipi (pagine 03a, 03b, 03c) ha lo stile griglia del suo formato: colonne *Stretch* (fluide) + righe ogni 8px (base 8).
+
+| Formato | Stile griglia Figma | Colonne | Margini | Gutter | Bootstrap 5.2 |
+|---|---|---|---|---|---|
+| Mobile 390 | Griglia/Mobile 390 | 4 | 16px · 1rem | 16px · 1rem | `.row.g-3`; 4 colonne Figma = `.col-12`, 2 = `.col-6` |
+| Tablet 834 (da 768) | Griglia/Tablet 834 | 8 | 32px · 2rem | 24px · 1.5rem | `.row.g-md-4`; 4 colonne Figma = `.col-md-6`, 8 = `.col-md-12` |
+| Desktop 1440 (da 1200) | Griglia/Desktop 1440 | 12 | 64px · 4rem | 24px · 1.5rem | `.row.g-4`; `.col-xl-*` = colonne Figma 1:1 |
+
+Linee guida:
+1. **Colonne fluide**: in codice sempre `.row` + `.col-*` (percentuali), mai contenitori larghi in px fissi.
+2. **Margini**: oggi fissi per breakpoint (16 / 32 / 64px, vedi `.home-sezione`). Per un margine continuo tra un breakpoint e l'altro si può usare `padding-inline: clamp(1rem, 4.4vw, 4rem)` (16px a 360, ~32px a 768, 64px da 1440).
+3. **Larghezza massima** del contenuto: 1312px (1440 − 2 × 64).
+4. **Breakpoint**: 768 (`md`), 1024 (`lg`, solo copertina), 1200 (`xl`). Bootstrap ha sempre 12 colonne: il telefono "4 colonne" è un modo di contare in Figma, non una griglia diversa in codice.
+5. **Base 8**: altezze, spazi e interlinee multipli di 8.
+
+Nel deck Figma Slides la griglia è della slide (1920 × 1080): 12 colonne, margini 120, gutter 24, contenuti tra y 304 e 960, piede a y 1000.
+
 ### Spazi delle sezioni (`.home-sezione`)
 
 | | Mobile | Tablet | Desktop |
@@ -171,7 +190,7 @@ Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: 
 | Componente Figma | File | Classi principali | Misure chiave |
 |---|---|---|---|
 | 3 Organismi/Header/Desktop · /Mobile | `header.php` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem) |
-| 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `header.php` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; attuale: linea 3px |
+| 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `header.php` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; hover e focus: **scia arancio** che passa da una voce all’altra (`.testata-voci-scia`, bordo davanti 220 ms, coda 380 ms + 40 ms: si allunga e si ricompatta), sale dal basso all’entrata e scende all’uscita; premuto giallo; attuale e voce cliccata: **blocco giallo che sale dal basso** (`::before`, `scaleY` 0 → 1, 300 ms), niente riga; con `.movimento-fermo` solo il cambio di colore |
 | 3 Organismi/Navigazione/Menu mobile aperto | `header.php` + `js/custom.js` | `.menu-mobile` `.menu-mobile-velo` `.menu-mobile-chiudi` `.menu-mobile-voci` `.menu-mobile-lingue` | voce 56px (3.5rem), rientro 24px; attuale: barra 4px |
 | 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **allungandosi dalla lente** verso sinistra (0,3 s, curva del brand): il menu resta visibile e al massimo si sposta un po'. Larga 360px (22,5rem) sul tablet e 400px (25rem) su desktop; sul telefono scende sotto l'header a tutta larghezza; campo e bottone 44px (2,75rem); focus 3px staccato di 2px; etichetta `visually-hidden` |
 | 3 Organismi/Footer | `footer.php` | `.piede` `.piede-fascia` `.piede-colonne` `.piede-titolo` `.piede-elenco` `.piede-ferma` `.piede-legale` | fascia 72px (4.5rem); padding 40/16 → 48/32 → 48/64px |
@@ -191,7 +210,7 @@ Stati dei controlli (uguali ovunque):
 | Hover (solo dove c'è il mouse) | fondo arancio | `@media (hover: hover) { …:hover }` |
 | Premuto / aperto | fondo giallo | `:active`, `[aria-expanded="true"]` |
 | Tastiera | contorno 3px bordeaux, staccato 2px | `:focus-visible { outline: 3px solid var(--moi-bordeaux); outline-offset: 2px; }` |
-| Pagina attuale | linea 3px (desktop) o barra 4px (mobile) | `[aria-current="page"]` |
+| Pagina attuale | blocco giallo pieno (desktop) o barra 4px (mobile) | `[aria-current="page"]` |
 
 ### Pagine
 
@@ -235,7 +254,7 @@ Stati dei controlli (uguali ovunque):
 |---|---|---|
 | Primary Menu | header (desktop) e menu mobile | `moi_voci_principali()` |
 | Footer · Esplora | footer, colonna Esplora | `moi_voci_principali()` |
-| Footer · Seguici | footer, colonna Seguici (social) | la colonna non si vede |
+| Footer · Seguici | footer, colonna Seguici (social) | se manca, footer.php mostra i link fissi Instagram (@matterofidentity), YouTube (@MatterofIdentity), TikTok (@workshop_naba), uguali in IT e EN |
 | Footer · Accessibilità | footer | Dichiarazione di accessibilità, se la pagina esiste |
 | Footer · Legale | riga legale | Privacy, Cookie, Crediti (solo quelli che esistono) |
 
@@ -271,6 +290,7 @@ Stati dei controlli (uguali ovunque):
 | Cosa | Regola |
 |---|---|
 | Bottone Menu (burger) | icona 3 × 3 quadratini 18px + parola “Menu”, alto 44px (2.75rem); hover arancio, aperto giallo |
+| Menu desktop che si colora | la voce attuale e quella cliccata si riempiono di giallo dal basso (`.testata-voci a::before`, `scaleY` 0 → 1, 300 ms); al click la voce attuale si svuota (`.testata-voci-scelta`, JS in COPPIA 1); niente riga che scorre; con `.movimento-fermo` solo il colore |
 | Favicon | `img/favicon.svg` (modulo “Più con angoli” su bordeaux), `img/favicon-180.png` per iPhone, `theme-color` #561317; niente testo |
 | Hover dei simboli | `scale(0.5) rotate(90deg)`, 400 ms |
 | Card in hover | `translateY(-2px)` + ombra più larga, 200 ms |
