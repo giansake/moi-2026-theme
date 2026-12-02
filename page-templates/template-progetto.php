@@ -155,7 +155,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 	 * Telefono: uno sotto l'altro. Tablet: due colonne. Desktop: cinque colonne.
 	 */
 	?>
-	<section class="pagina-sezione" id="temi" aria-labelledby="temi-titolo">
+	<section class="pagina-sezione pagina-sezione-sabbia" id="temi" aria-labelledby="temi-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Dieci temi', 'moi' ); ?></p>
 		<h2 class="pagina-titolo" id="temi-titolo"><?php esc_html_e( 'Ogni workshop sta in un tema', 'moi' ); ?></h2>
 		<p class="pagina-intro"><?php esc_html_e( 'Tocca un tema per vedere i suoi racconti.', 'moi' ); ?></p>
@@ -172,19 +172,24 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 				}
 				?>
 				<li class="col">
-					<a class="edizione-tema d-flex align-items-center" href="<?php echo esc_url( $link_tema ); ?>">
-						<?php // Il simbolo del tema: solo decorazione, il nome è scritto accanto ?>
-						<img class="flex-shrink-0" src="<?php echo esc_url( $cartella_img . '/tema-' . sprintf( '%02d', $numero ) . '.svg' ); ?>"
+					<?php
+					// La stessa card dei temi della Home (card-tema): il simbolo gira al passaggio del mouse,
+					// il nome si sottolinea, premuta diventa gialla con il simbolo "premuto"; fondo sabbia come in Home
+					?>
+					<a class="card-tema d-flex h-100" href="<?php echo esc_url( $link_tema ); ?>">
+						<img class="card-tema-simbolo simbolo-riposo flex-shrink-0" src="<?php echo esc_url( $cartella_img . '/tema-' . sprintf( '%02d', $numero ) . '.svg' ); ?>"
 							alt="" width="32" height="32" loading="lazy">
-						<span><?php echo esc_html( $tema ); ?></span>
+						<img class="card-tema-simbolo simbolo-premuto flex-shrink-0" src="<?php echo esc_url( $cartella_img . '/tema-' . sprintf( '%02d', $numero ) . '-premuto.svg' ); ?>"
+							alt="" width="32" height="32">
+						<span class="card-tema-nome"><?php echo esc_html( $tema ); ?></span>
 					</a>
 				</li>
 			<?php endforeach; ?>
 		</ul>
 	</section>
 
-	<?php // 6. LEGGI I RACCONTI: fondo rosa, bottone pieno e bottone con bordo ?>
-	<section class="pagina-sezione pagina-sezione-rosa" id="racconti" aria-labelledby="racconti-titolo">
+	<?php // 6. LEGGI I RACCONTI: fondo bianco (il rosa resta solo a «Il testo»), bottone pieno e bottone con bordo ?>
+	<section class="pagina-sezione" id="racconti" aria-labelledby="racconti-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Ottanta workshop, ottanta racconti', 'moi' ); ?></p>
 		<h2 class="pagina-titolo" id="racconti-titolo"><?php esc_html_e( 'La fantasia, raccontata giorno per giorno', 'moi' ); ?></h2>
 		<div class="edizione-bottoni d-flex flex-column flex-md-row">

@@ -804,3 +804,13 @@ Da 1200px `section.edizione-sezione-testo` è una griglia 1fr | 1fr con 96px tra
 ## 28. Redazione · Contatti con i canali social (2 dicembre 2026)
 
 La sezione Contatti diceva «scrivici sui canali social» ma non li mostrava, e il bottone portava a Il progetto. Ora sotto il testo ci sono tre bottoni `pagina-bottone` (Instagram, YouTube, TikTok, gli stessi indirizzi del footer) in `ul.contatti-social`: 8px tra loro, 24px sopra, icona a linee 20px con `stroke: currentColor` (segue il tema scuro). Sul telefono vanno a capo. Il resto della pagina (team, come lavoriamo, IA) non è cambiato.
+
+## 29. Home in ordine di percorso, temi uguali ovunque, suggerimenti di ricerca (2 dicembre 2026)
+
+**Home, ordine (user journey):** copertina (cos'è) → **Esplora per tema** (scegli cosa leggere; la voce «Temi» del menu porta qui, `#temi`) → Ultimi racconti (cosa c'è di nuovo) → Giorno per giorno (quando; le card non sono link, quindi in fondo). Tolta la fascia di moduli doppia prima del footer.
+
+**Card dei temi, una sola:** Il progetto usa la stessa `card-tema` della Home (simbolo che gira e si rimpicciolisce, nome sottolineato, premuta gialla con simbolo «premuto») sullo stesso fondo sabbia. Eliminata la card `edizione-tema`.
+
+**Il progetto, colori:** bordeaux (apertura) → bianco con idee verde acqua → rosa solo per «Il testo» → sabbia per i temi (come in Home) → bianco per «Leggi i racconti». Nuovo `pagina-bottone-pieno` su fondo chiaro: bordeaux con testo chiaro (in scuro si inverte da solo).
+
+**Suggerimenti di ricerca:** «SUGGERIMENTI» 12/16 maiuscolo; sotto ogni titolo il tema con il suo quadratino 16px (`img/tema-NN.svg`, ordine ufficiale dei temi in `js/custom.js`); «Vedi tutti i risultati · N →» è un bottone pieno bordeaux alto 48px, angoli 8, mai blu; mouse sopra sottolineato, premuto giallo.

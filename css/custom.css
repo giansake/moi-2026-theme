@@ -135,7 +135,7 @@ html[data-tema="scuro"] :is(.apertura-entra:active, .apertura-entra:hover,
   .card-racconto:active .card-racconto-barra, .card-tema:active, .filtri-interruttore:active, .filtri-interruttore:hover,
   .menu-mobile-voci a:active, .pagina-indice-voci a:active, .pagina-indice-voci a:hover,
   a.card-team:active, a.card-team:hover, .pagina-bottone:active, .pagina-bottone:hover,
-  .edizione-tema:active, .edizione-tema:hover, .team-altro:active, .team-altro:hover,
+  .team-altro:active, .team-altro:hover,
   .team-video-bottone:active, .team-video-bottone:hover,
   .testata-bottone:active, .testata-bottone:hover, .testata-bottone[aria-expanded="true"], .testata-lingue a:hover,
   .testata-voci a, .torna-su:active, .torna-su:hover, a.filtro-chip:active, a.filtro-chip:hover, .filtro-chip[aria-current="true"]) {
@@ -3260,6 +3260,13 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   color: var(--moi-bianco);
 }
 
+/* Bottone pieno su fondo chiaro: fondo bordeaux, testo chiaro (l'azione principale si distingue dal secondario) */
+.pagina-bottone-pieno {
+  border-color: var(--moi-bordeaux);
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+
 /* Bottone pieno (su bordeaux): fondo chiaro, testo bordeaux */
 .pagina-sezione-bordeaux .pagina-bottone-pieno {
   border-color: var(--moi-bianco);
@@ -3287,7 +3294,6 @@ html[data-tema="scuro"] .home-copertina-titolo img {
 .pagina-indice-voci a:focus-visible,
 .card-team:focus-visible,
 .pagina-bottone:focus-visible,
-.edizione-tema:focus-visible,
 .pagina-contenuto a:focus-visible {
   outline: 3px solid var(--moi-bordeaux);
   outline-offset: 2px;
@@ -3613,40 +3619,8 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
   margin-top: 24px;
 }
 
-/* Ogni tema è una card bianca (Figma "Tema (link → Racconti filtrati)"): simbolo 32px e nome
-   18/24 grassetto bordeaux, alta almeno 80px, angoli di 8px, bordo leggero per staccarla dal bianco.
-   Nel tema scuro resta bianca con testo bordeaux, come in Figma */
-.edizione-tema {
-  gap: 16px;
-  min-height: 80px;
-  height: 100%;
-  padding: 16px 24px;
-  border: 1px solid rgba(86, 19, 23, 0.16);
-  border-radius: 8px;
-  background-color: #fff;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 24px;
-  color: #561317;
-  text-decoration: none;
-  transition: background-color 0.2s, border-color 0.2s;
-}
-
-/* Come le card dei temi della Home: mouse sopra il nome si sottolinea, premuta gialla,
-   testo sempre bordeaux */
-.edizione-tema:hover,
-.edizione-tema:focus {
-  color: #561317;
-}
-.edizione-tema:hover span {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.edizione-tema:active {
-  border-color: var(--moi-giallo);
-  background-color: var(--moi-giallo);
-  color: #561317;
-}
+/* I temi di Il progetto sono le stesse card-tema della Home, sullo stesso fondo sabbia:
+   stesse animazioni e stati (sezione HOME), nessuna regola in più */
 
 /* I bottoni dei racconti: 12px tra uno e l'altro, 24px sotto il titolo */
 .edizione-bottoni {
@@ -6229,10 +6203,27 @@ html[data-tema="scuro"] .bottone-pieno {
 .ricerca-suggerimenti ul { list-style: none; margin: 0; padding: 0; }
 .ricerca-suggerimenti [role="option"] { cursor: pointer; min-height: 48px; padding: 12px; border-bottom: 1px solid var(--moi-grigio-chiaro); overflow-wrap: anywhere; }
 .ricerca-suggerimento-titolo { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; }
-.ricerca-suggerimento-tema { display: block; font-size: 14px; line-height: 1.4; margin-top: 4px; }
+/* Il tema sotto il titolo, con il suo quadratino da 16px davanti (8px tra i due) */
+.ricerca-suggerimento-tema { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; margin-top: 4px; }
+.ricerca-suggerimento-tema img { flex-shrink: 0; width: 16px; height: 16px; }
 .ricerca-suggerimenti [role="option"]:hover, .ricerca-suggerimenti [aria-selected="true"] { color: #561317; background: #fab516; box-shadow: inset 4px 0 #561317; }
-.ricerca-suggerimenti-tutti { display: block; padding: 12px; min-height: 44px; color: var(--moi-bordeaux); font-weight: 700; }
-.ricerca-suggerimenti-tutti:focus-visible { outline: 3px solid var(--moi-bordeaux); outline-offset: -3px; }
+/* "Suggerimenti": etichetta 12/16 maiuscola grassetto, come gli occhielli */
+.ricerca-suggerimenti .ricerca-suggerimenti-stato { font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
+/* "Vedi tutti i risultati · N": bottone pieno bordeaux, alto 48px, angoli 8, 14/20 grassetto bianco,
+   freccia a destra; mouse sopra sottolineato, premuto giallo (testo bordeaux vero), mai blu */
+.ricerca-suggerimenti .ricerca-suggerimenti-tutti,
+.ricerca-suggerimenti .ricerca-suggerimenti-tutti:visited,
+.ricerca-suggerimenti .ricerca-suggerimenti-tutti:hover {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 48px; margin-top: 8px; padding: 12px 16px; border-radius: 8px;
+  background-color: var(--moi-bordeaux); color: var(--moi-bianco);
+  font-size: 14px; font-weight: 700; line-height: 20px; text-decoration: none;
+}
+.ricerca-suggerimenti .ricerca-suggerimenti-tutti::after { content: "→"; }
+.ricerca-suggerimenti .ricerca-suggerimenti-tutti:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ricerca-suggerimenti .ricerca-suggerimenti-tutti:active { background-color: var(--moi-giallo); color: #561317; }
+.ricerca-suggerimenti .ricerca-suggerimenti-tutti[hidden] { display: none; }
+.ricerca-suggerimenti-tutti:focus-visible { outline: 3px solid var(--moi-bordeaux); outline-offset: 2px; }
 
 .ricerca-suggerimenti [hidden] { display: none; }
 

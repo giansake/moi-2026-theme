@@ -1223,3 +1223,111 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+// RICERCA IN TEMPO REALE: suggerimenti dopo due caratteri, senza togliere il normale invio del modulo.
+// Accanto al nome del tema c'è il suo quadratino (img/tema-NN.svg): la cartella img si ricava
+// dall'indirizzo di questo file, il numero dall'ordine ufficiale dei dieci temi
+var moiCartellaImg = document.currentScript ? document.currentScript.src.replace(/js\/custom\.js.*$/, 'img/') : '';
+var moiTemiOrdine = ['Mondi possibili', 'Identità in movimento', 'La materia cambia forma', 'Oltre l’immagine', 'Storie da inventare',
+  'Corpi, suoni, spazi', 'Nuove nature', 'Futuri artificiali', 'Progettare l’impossibile', 'Cambiare prospettiva'];
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.moiRicerca || !window.fetch) return;
+  document.querySelectorAll('form[role="search"] input[name="s"]').forEach(function (campo, numero) {
+    var form = campo.form;
+    if (!form.querySelector('input[name="post_type"][value="workshop"]')) return;
+    form.classList.add('ricerca-con-suggerimenti');
+    var pannello = document.createElement('div');
+    pannello.className = 'ricerca-suggerimenti'; pannello.hidden = true;
+    var stato = document.createElement('p'); stato.className = 'ricerca-suggerimenti-stato';
+    var lista = document.createElement('ul'); lista.id = 'moi-suggerimenti-' + numero;
+    lista.setAttribute('role', 'listbox'); lista.setAttribute('aria-label', 'Workshop suggeriti');
+    var tutti = document.createElement('a'); tutti.className = 'ricerca-suggerimenti-tutti';
+    var annuncio = document.createElement('span'); annuncio.className = 'visually-hidden';
+    annuncio.setAttribute('role', 'status'); annuncio.setAttribute('aria-live', 'polite');
+    pannello.append(stato, lista, tutti); form.append(pannello, annuncio);
+    campo.setAttribute('role', 'combobox'); campo.setAttribute('aria-autocomplete', 'list');
+    campo.setAttribute('aria-controls', lista.id); campo.setAttribute('aria-expanded', 'false');
+    campo.setAttribute('autocomplete', 'off');
+    var timer, controller, versione = 0, attivo = -1, risultati = [], composizione = false;
+    function chiudi() {
+      clearTimeout(timer); versione++; if (controller) controller.abort();
+      pannello.hidden = true; campo.setAttribute('aria-expanded', 'false');
+      campo.removeAttribute('aria-activedescendant'); lista.removeAttribute('aria-busy'); attivo = -1;
+    }
+    function scegli(indice) {
+      attivo = indice;
+      Array.from(lista.children).forEach(function (voce, i) { voce.setAttribute('aria-selected', i === attivo ? 'true' : 'false'); });
+      campo.setAttribute('aria-activedescendant', lista.children[attivo].id);
+      lista.children[attivo].scrollIntoView({ block: 'nearest' });
+    }
+    function cerca() {
+      chiudi(); risultati = []; lista.replaceChildren(); annuncio.textContent = '';
+      var testo = campo.value.trim();
+      if (testo.length < 2 || composizione) return;
+      var corrente = versione;
+      timer = setTimeout(function () {
+        var url = new URL(moiRicerca.endpoint);
+        url.searchParams.set('q', testo.slice(0, 80));
+        ['tema', 'tipo'].forEach(function (nome) {
+          var filtro = form.querySelector('input[name="' + nome + '"]');
+          if (filtro && filtro.value) url.searchParams.set(nome, filtro.value);
+        });
+        var destinazione = new URL(form.action, location.href);
+        new FormData(form).forEach(function (valore, nome) { destinazione.searchParams.set(nome, valore); });
+        tutti.href = destinazione.href; tutti.hidden = false; tutti.textContent = 'Vedi tutti i risultati';
+        stato.textContent = 'Ricerca in corso…'; pannello.hidden = false;
+        campo.setAttribute('aria-expanded', 'true'); lista.setAttribute('aria-busy', 'true');
+        controller = new AbortController();
+        fetch(url.href, { signal: controller.signal, credentials: 'omit' }).then(function (risposta) {
+          if (!risposta.ok) throw new Error('Ricerca non disponibile');
+          return risposta.json();
+        }).then(function (dati) {
+          if (corrente !== versione || !form.contains(document.activeElement)) return;
+          lista.removeAttribute('aria-busy'); risultati = dati.items;
+          risultati.forEach(function (risultato, i) {
+            var voce = document.createElement('li'); voce.id = lista.id + '-' + i;
+            voce.setAttribute('role', 'option'); voce.setAttribute('aria-selected', 'false');
+            var titolo = document.createElement('span'); titolo.className = 'ricerca-suggerimento-titolo'; titolo.textContent = risultato.title;
+            var tema = document.createElement('span'); tema.className = 'ricerca-suggerimento-tema'; tema.textContent = risultato.theme;
+            var numeroTema = moiTemiOrdine.indexOf(risultato.theme) + 1;
+            if (numeroTema && moiCartellaImg) {
+              var quadratino = document.createElement('img');
+              quadratino.src = moiCartellaImg + 'tema-' + (numeroTema < 10 ? '0' : '') + numeroTema + '.svg';
+              quadratino.alt = ''; quadratino.width = 16; quadratino.height = 16;
+              tema.prepend(quadratino);
+            }
+            voce.append(titolo, tema);
+            voce.addEventListener('mousedown', function (e) { e.preventDefault(); });
+            voce.addEventListener('click', function () { window.location.assign(risultato.url); });
+            lista.append(voce);
+          });
+          stato.textContent = risultati.length ? 'Suggerimenti' : 'Nessun workshop trovato. Prova un’altra parola.';
+          tutti.textContent = 'Vedi tutti i risultati · ' + dati.total;
+          tutti.hidden = !risultati.length;
+          annuncio.textContent = risultati.length ? risultati.length + (risultati.length === 1 ? ' suggerimento. Usa le frecce per scegliere e Invio per aprire.' : ' suggerimenti. Usa le frecce per scegliere e Invio per aprire.') : stato.textContent;
+        }).catch(function (errore) {
+          if (errore.name === 'AbortError' || corrente !== versione) return;
+          lista.removeAttribute('aria-busy'); tutti.hidden = false;
+          stato.textContent = 'Suggerimenti non disponibili. Premi Invio per cercare.';
+          annuncio.textContent = stato.textContent;
+        });
+      }, 220);
+    }
+    campo.addEventListener('input', cerca);
+    campo.addEventListener('compositionstart', function () { composizione = true; chiudi(); });
+    campo.addEventListener('compositionend', function () { composizione = false; cerca(); });
+    campo.addEventListener('focus', cerca);
+    campo.addEventListener('keydown', function (e) {
+      if (e.isComposing) return;
+      if (e.key === 'Escape' && !pannello.hidden) { e.preventDefault(); e.stopPropagation(); chiudi(); }
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && risultati.length && !pannello.hidden) {
+        e.preventDefault(); scegli(e.key === 'ArrowDown' ? (attivo + 1) % risultati.length : (attivo < 0 ? risultati.length - 1 : (attivo - 1 + risultati.length) % risultati.length));
+      } else if (e.key === 'Enter' && attivo >= 0 && !pannello.hidden) {
+        e.preventDefault(); window.location.assign(risultati[attivo].url);
+      }
+    });
+    form.addEventListener('focusout', function () { setTimeout(function () { if (!form.contains(document.activeElement)) chiudi(); }, 0); });
+    form.addEventListener('submit', chiudi);
+    document.addEventListener('pointerdown', function (e) { if (!form.contains(e.target)) chiudi(); });
+  });
+});

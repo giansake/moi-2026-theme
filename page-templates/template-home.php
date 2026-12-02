@@ -5,7 +5,8 @@
  *
  * COSA FA: la homepage del sito, ricreata dal prototipo Figma
  * (pagine "03b · Prototipo mobile", "03c · Prototipo tablet", "03a · Prototipo desktop").
- * Quattro blocchi: copertina, giorno per giorno, ultimi racconti, esplora per tema.
+ * Quattro blocchi nell'ordine del percorso di chi arriva: copertina (cos'è) → esplora per tema
+ * (scegli cosa leggere) → ultimi racconti (cosa c'è di nuovo) → giorno per giorno (quando).
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
  * Eccezione: la copertina usa la tavola desktop già da 1024px (poster in scala).
  * CSS: css/custom.css, sezione "HOME" (classi home-... e card-...)
@@ -117,46 +118,52 @@ $testi_apertura = array(
 
 	<?php
 	/*
-	 * GIORNO PER GIORNO (Figma «Pagina · Home», sezione Giorno per giorno): cinque card,
-	 * una per giorno, con nome, data e il pattern di moduli del giorno (giorno-1.svg ... giorno-5.svg).
-	 * Telefono e tablet: le card scorrono in orizzontale con il dito.
-	 * Desktop (da 1200px): le cinque card stanno affiancate.
-	 * Non sono link: non c'è ancora un elenco dei racconti per giorno,
-	 * e cinque link uguali verso lo stesso archivio sarebbero una promessa falsa.
+	 * ESPLORA PER TEMA (subito dopo la copertina: è la strada principale per scegliere cosa leggere,
+	 * e la voce «Temi» del menu porta qui, #temi): i dieci temi ufficiali ($temi, in cima al file), ognuno con il suo simbolo.
+	 * Telefono: una colonna, nome accanto al simbolo. Tablet (da 768px): cinque colonne,
+	 * simbolo sopra il nome, nome sempre su due righe. Desktop (da 1200px): simbolo accanto al nome.
+	 * Ogni riquadro porta alla pagina del tema (/tema/mondi-possibili/) con i suoi workshop.
 	 */
-	$giorni = array(
-		__( 'Lunedì', 'moi' )    => __( '30 nov', 'moi' ),
-		__( 'Martedì', 'moi' )   => __( '1 dic', 'moi' ),
-		__( 'Mercoledì', 'moi' ) => __( '2 dic', 'moi' ),
-		__( 'Giovedì', 'moi' )   => __( '3 dic', 'moi' ),
-		__( 'Venerdì', 'moi' )   => __( '4 dic', 'moi' ),
-	);
 	?>
-	<section class="home-sezione home-giorni" aria-labelledby="home-giorni-titolo">
-		<h2 class="visually-hidden" id="home-giorni-titolo"><?php esc_html_e( 'Cinque giorni di workshop', 'moi' ); ?></h2>
+	<section class="home-sezione home-sezione-sabbia home-temi" id="temi">
+		<h2 class="home-sezione-titolo"><?php esc_html_e( 'Esplora per tema', 'moi' ); ?></h2>
+		<p class="home-temi-intro"><?php esc_html_e( 'Dieci temi del workshop. Ogni tema ha il suo modulo dell’identità.', 'moi' ); ?></p>
 
-		<ul class="home-giorni-lista list-unstyled d-flex">
-			<?php $numero = 0; ?>
-			<?php foreach ( $giorni as $giorno => $data ) : ?>
-				<?php ++$numero; ?>
-				<li class="home-giorni-voce flex-shrink-0">
-					<div class="card-giorno d-block position-relative overflow-hidden">
-
-						<?php // Il pattern del giorno: giorno-1.svg ... giorno-5.svg, solo decorazione ?>
-						<img class="card-giorno-pattern position-absolute bottom-0 start-0"
-							src="<?php echo esc_url( $cartella_img . '/giorno-' . $numero . '.svg' ); ?>"
-							alt="" width="248" height="288" loading="lazy">
-
-						<h3 class="card-giorno-nome d-block position-relative m-0"><?php echo esc_html( $giorno ); ?></h3>
-						<p class="card-giorno-data d-block position-relative mb-0"><?php echo esc_html( $data ); ?></p>
-
-					</div>
+		<ul class="row row-cols-1 row-cols-md-5 g-3 list-unstyled mb-0">
+			<?php foreach ( $temi as $slug => $tema ) : ?>
+				<?php
+				// La pagina del tema; se il tema non c'è ancora (script non lanciato), l'archivio di tutti i workshop
+				$link_tema = get_term_link( $slug, 'tema' );
+				if ( is_wp_error( $link_tema ) ) {
+					$link_tema = get_post_type_archive_link( 'workshop' );
+				}
+				?>
+				<li class="col">
+					<a class="card-tema d-flex h-100" href="<?php echo esc_url( $link_tema ); ?>">
+						<?php // Il simbolo del tema (solo decorazione): a riposo e premuto (si scambiano in custom.css) ?>
+						<img class="card-tema-simbolo simbolo-riposo flex-shrink-0"
+							src="<?php echo esc_url( $simbolo_tema( $slug ) ); ?>"
+							alt="" width="32" height="32" loading="lazy">
+						<img class="card-tema-simbolo simbolo-premuto flex-shrink-0"
+							src="<?php echo esc_url( $simbolo_tema( $slug, 'premuto' ) ); ?>"
+							alt="" width="32" height="32">
+						<?php
+						// Il nome in due righe (si vedono separate solo sul tablet, vedi $a_capo_tema)
+						$parole = explode( ' ', $tema );
+						$prima  = implode( ' ', array_slice( $parole, 0, $a_capo_tema[ $slug ] ) );
+						$resto  = implode( ' ', array_slice( $parole, $a_capo_tema[ $slug ] ) );
+						?>
+						<span class="card-tema-nome">
+							<span class="card-tema-riga"><?php echo esc_html( $prima ); ?></span>
+							<?php if ( $resto ) : ?>
+								<span class="card-tema-riga"><?php echo esc_html( $resto ); ?></span>
+							<?php endif; ?>
+						</span>
+					</a>
 				</li>
 			<?php endforeach; ?>
 		</ul>
 	</section>
-
-	<div class="separatore-moduli" aria-hidden="true"></div>
 
 	<?php
 	/*
@@ -262,53 +269,48 @@ $testi_apertura = array(
 		</section>
 	<?php endif; ?>
 
+
 	<?php
 	/*
-	 * ESPLORA PER TEMA: i dieci temi ufficiali ($temi, in cima al file), ognuno con il suo simbolo.
-	 * Telefono: una colonna, nome accanto al simbolo. Tablet (da 768px): cinque colonne,
-	 * simbolo sopra il nome, nome sempre su due righe. Desktop (da 1200px): simbolo accanto al nome.
-	 * Ogni riquadro porta alla pagina del tema (/tema/mondi-possibili/) con i suoi workshop.
+	 * GIORNO PER GIORNO (in fondo: è contesto, le card non sono link) (Figma «Pagina · Home», sezione Giorno per giorno): cinque card,
+	 * una per giorno, con nome, data e il pattern di moduli del giorno (giorno-1.svg ... giorno-5.svg).
+	 * Telefono e tablet: le card scorrono in orizzontale con il dito.
+	 * Desktop (da 1200px): le cinque card stanno affiancate.
+	 * Non sono link: non c'è ancora un elenco dei racconti per giorno,
+	 * e cinque link uguali verso lo stesso archivio sarebbero una promessa falsa.
 	 */
+	$giorni = array(
+		__( 'Lunedì', 'moi' )    => __( '30 nov', 'moi' ),
+		__( 'Martedì', 'moi' )   => __( '1 dic', 'moi' ),
+		__( 'Mercoledì', 'moi' ) => __( '2 dic', 'moi' ),
+		__( 'Giovedì', 'moi' )   => __( '3 dic', 'moi' ),
+		__( 'Venerdì', 'moi' )   => __( '4 dic', 'moi' ),
+	);
 	?>
-	<section class="home-sezione home-sezione-sabbia home-temi" id="temi">
-		<h2 class="home-sezione-titolo"><?php esc_html_e( 'Esplora per tema', 'moi' ); ?></h2>
-		<p class="home-temi-intro"><?php esc_html_e( 'Dieci temi del workshop. Ogni tema ha il suo modulo dell’identità.', 'moi' ); ?></p>
+	<section class="home-sezione home-giorni" aria-labelledby="home-giorni-titolo">
+		<h2 class="visually-hidden" id="home-giorni-titolo"><?php esc_html_e( 'Cinque giorni di workshop', 'moi' ); ?></h2>
 
-		<ul class="row row-cols-1 row-cols-md-5 g-3 list-unstyled mb-0">
-			<?php foreach ( $temi as $slug => $tema ) : ?>
-				<?php
-				// La pagina del tema; se il tema non c'è ancora (script non lanciato), l'archivio di tutti i workshop
-				$link_tema = get_term_link( $slug, 'tema' );
-				if ( is_wp_error( $link_tema ) ) {
-					$link_tema = get_post_type_archive_link( 'workshop' );
-				}
-				?>
-				<li class="col">
-					<a class="card-tema d-flex h-100" href="<?php echo esc_url( $link_tema ); ?>">
-						<?php // Il simbolo del tema (solo decorazione): a riposo e premuto (si scambiano in custom.css) ?>
-						<img class="card-tema-simbolo simbolo-riposo flex-shrink-0"
-							src="<?php echo esc_url( $simbolo_tema( $slug ) ); ?>"
-							alt="" width="32" height="32" loading="lazy">
-						<img class="card-tema-simbolo simbolo-premuto flex-shrink-0"
-							src="<?php echo esc_url( $simbolo_tema( $slug, 'premuto' ) ); ?>"
-							alt="" width="32" height="32">
-						<?php
-						// Il nome in due righe (si vedono separate solo sul tablet, vedi $a_capo_tema)
-						$parole = explode( ' ', $tema );
-						$prima  = implode( ' ', array_slice( $parole, 0, $a_capo_tema[ $slug ] ) );
-						$resto  = implode( ' ', array_slice( $parole, $a_capo_tema[ $slug ] ) );
-						?>
-						<span class="card-tema-nome">
-							<span class="card-tema-riga"><?php echo esc_html( $prima ); ?></span>
-							<?php if ( $resto ) : ?>
-								<span class="card-tema-riga"><?php echo esc_html( $resto ); ?></span>
-							<?php endif; ?>
-						</span>
-					</a>
+		<ul class="home-giorni-lista list-unstyled d-flex">
+			<?php $numero = 0; ?>
+			<?php foreach ( $giorni as $giorno => $data ) : ?>
+				<?php ++$numero; ?>
+				<li class="home-giorni-voce flex-shrink-0">
+					<div class="card-giorno d-block position-relative overflow-hidden">
+
+						<?php // Il pattern del giorno: giorno-1.svg ... giorno-5.svg, solo decorazione ?>
+						<img class="card-giorno-pattern position-absolute bottom-0 start-0"
+							src="<?php echo esc_url( $cartella_img . '/giorno-' . $numero . '.svg' ); ?>"
+							alt="" width="248" height="288" loading="lazy">
+
+						<h3 class="card-giorno-nome d-block position-relative m-0"><?php echo esc_html( $giorno ); ?></h3>
+						<p class="card-giorno-data d-block position-relative mb-0"><?php echo esc_html( $data ); ?></p>
+
+					</div>
 				</li>
 			<?php endforeach; ?>
 		</ul>
 	</section>
+
 
 	<?php
 	/*
