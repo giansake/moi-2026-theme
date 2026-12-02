@@ -3,7 +3,7 @@
  * FOOTER del sito MOI 2026 (prende il posto di quello di Understrap; il tema base non si tocca).
  *
  * COSA FA: fascia di moduli, colonne (MOI 2026, Esplora, Seguici, Accessibilità, Lingua)
- * e riga legale (logo NABA, ©, privacy/cookie/crediti, Torna su).
+ * e riga legale (logo NABA, ©, crediti, Torna su).
  * Dal prototipo Figma: 3 Organismi/Footer (sfondo Bordeaux, Desktop e Mobile).
  * I link si gestiscono dalla bacheca, Aspetto > Menu (posizioni "Footer · ...", registrate in functions.php).
  * Se un menu non è assegnato si vedono solo i link che esistono già nel sito.
@@ -119,11 +119,10 @@ $menu_o_riserva = function ( $posizione, $riserva ) {
 			alt="<?php esc_attr_e( 'NABA – Nuova Accademia di Belle Arti', 'moi' ); ?>" width="172" height="48" loading="lazy">
 		<p class="piede-diritti"><?php esc_html_e( '© 2026 NABA – Nuova Accademia di Belle Arti', 'moi' ); ?></p>
 		<?php
+		// Il sito non usa cookie né raccoglie dati: niente Privacy e Cookie, solo Crediti (se la pagina esiste)
 		$menu_o_riserva(
 			'footer-legale',
 			array(
-				array( __( 'Privacy', 'moi' ), get_privacy_policy_url() ),
-				array( __( 'Cookie', 'moi' ), moi_pagina( 'cookie' ) ),
 				array( __( 'Crediti', 'moi' ), moi_pagina( 'crediti' ) ),
 			)
 		);

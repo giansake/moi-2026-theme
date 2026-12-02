@@ -15,8 +15,10 @@
  * freccia obliqua = sito esterno, quadrato giallo = in corso).
  *
  * I siti delle edizioni passate sono quelli elencati su https://workshop.naba.it/.
- * DA COMPLETARE: il tema di ogni edizione passata ('tema' in $edizioni): finché è vuoto
- * la pagina mostra "Tema da inserire", come nel prototipo Figma.
+ * Il tema viene dai siti stessi: 2025 «Between what is and what could be» (sito di Milano),
+ * 2024 «Le intelligenze multiple» (pagina Chi siamo). Dal 2018 al 2023 i siti non dichiarano
+ * un tema dell'edizione: 'tema' resta vuoto e la riga non si scrive.
+ * Roma compare solo nel 2025: nel 2026 MOI è solo a Milano (vedi CLAUDE.md).
  *
  * Mobile first: telefono, poi tablet (da 768px), poi desktop (da 1200px).
  * CSS: css/custom.css, sezione "PAGINE · Archivio delle edizioni" (classi archivio-...).
@@ -38,13 +40,13 @@ $edizioni = array(
 	array(
 		'anno' => '2025',
 		'mese' => '',
-		'tema' => '',
+		'tema' => 'Between what is and what could be',
 		'siti' => array(
 			array( 'citta' => __( 'Milano', 'moi' ), 'colore' => 'arancio', 'url' => 'https://workshop.naba.it/milano/' ),
 			array( 'citta' => __( 'Roma', 'moi' ), 'colore' => 'verde-acqua', 'url' => 'https://workshop.naba.it/roma/' ),
 		),
 	),
-	array( 'anno' => '2024', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2024/' ) ) ),
+	array( 'anno' => '2024', 'mese' => '', 'tema' => __( 'Le intelligenze multiple', 'moi' ), 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2024/' ) ) ),
 	array( 'anno' => '2023', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2023/' ) ) ),
 	array( 'anno' => '2022', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2022/' ) ) ),
 	array( 'anno' => '2021', 'mese' => '', 'tema' => '', 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2021/' ) ) ),
@@ -106,9 +108,9 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 						<?php if ( $edizione['mese'] ) : ?>
 							<p class="archivio-mese mb-0"><?php echo esc_html( $edizione['mese'] ); ?></p>
 						<?php endif; ?>
-						<p class="archivio-tema mb-0">
-							<?php echo $edizione['tema'] ? esc_html( $edizione['tema'] ) : esc_html__( 'Tema da inserire', 'moi' ); ?>
-						</p>
+						<?php if ( $edizione['tema'] ) : ?>
+							<p class="archivio-tema mb-0"><?php echo esc_html( $edizione['tema'] ); ?></p>
+						<?php endif; ?>
 					</div>
 					<ul class="archivio-siti list-unstyled d-flex flex-column flex-md-row mb-0">
 						<?php foreach ( $edizione['siti'] as $sito ) : ?>
