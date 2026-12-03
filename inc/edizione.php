@@ -342,11 +342,11 @@ function moi_edizioni() {
 			'siti' => array(
 				array(
 					'citta'     => 'milano',
-					'indirizzo' => 'https://workshop.naba.it/milano/',
+					'indirizzo' => 'https://workshop.naba.it/2025/milano/',
 				),
 				array(
 					'citta'     => 'roma',
-					'indirizzo' => 'https://workshop.naba.it/roma/',
+					'indirizzo' => 'https://workshop.naba.it/2025/roma/',
 				),
 			),
 		),
