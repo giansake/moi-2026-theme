@@ -20,8 +20,8 @@ get_header();
 	<section class="pagina-intestazione position-relative overflow-hidden">
 		<div class="pagina-intestazione-testi">
 			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'MOI 2026 · Errore 404', 'moi' ); ?></p>
-			<h1 class="pagina-intestazione-titolo"><?php esc_html_e( 'Questa pagina non c’è', 'moi' ); ?></h1>
-			<p class="pagina-intestazione-intro"><?php esc_html_e( 'L’indirizzo è sbagliato oppure la pagina è stata spostata. Cerca un racconto o riparti da una di queste pagine.', 'moi' ); ?></p>
+			<h1 class="pagina-intestazione-titolo"><?php esc_html_e( 'Questa pagina è rimasta un’idea', 'moi' ); ?></h1>
+			<p class="pagina-intestazione-intro"><?php esc_html_e( 'L’indirizzo è sbagliato o la pagina si è spostata. Cerca un racconto o riparti da una di queste pagine.', 'moi' ); ?></p>
 		</div>
 		<?php // L'illustrazione a moduli (solo decorazione, animata): inc/intestazione-moduli.php ?>
 		<div class="pagina-intestazione-illustrazione">

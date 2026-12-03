@@ -50,7 +50,7 @@ $temi = array(
 		<div class="pagina-intestazione-testi">
 			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'MOI 2026 · Dieci strade', 'moi' ); ?></p>
 			<h1 class="pagina-intestazione-titolo" id="temi-titolo"><?php esc_html_e( 'Temi', 'moi' ); ?></h1>
-			<p class="pagina-intestazione-intro"><?php esc_html_e( 'I workshop di MOI 2026 sono divisi in dieci temi. Scegline uno per leggere i racconti dei suoi workshop.', 'moi' ); ?></p>
+			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Ottanta workshop, dieci temi. Ogni tema è una strada dentro la fantasia: scegline una e leggi che cosa è successo nelle aule.', 'moi' ); ?></p>
 		</div>
 		<?php // L'illustrazione a moduli (solo decorazione, animata): inc/intestazione-moduli.php ?>
 		<div class="pagina-intestazione-illustrazione">
@@ -123,13 +123,18 @@ $temi = array(
 							<img class="card-tema-simbolo simbolo-premuto flex-shrink-0"
 								src="<?php echo esc_url( $cartella_img . '/tema-' . $numero_tema . '-premuto.svg' ); ?>"
 								alt="" width="48" height="48">
-							<span class="card-tema-grande-nome"><?php echo esc_html( $tema ); ?></span>
+							<?php // Numero del tema (01 ... 10) sopra il nome: aiuta a orientarsi tra dieci riquadri ?>
+							<span class="d-flex flex-column">
+								<span class="card-tema-grande-numero"><?php echo esc_html( $numero_tema ); ?></span>
+								<span class="card-tema-grande-nome"><?php echo esc_html( $tema ); ?></span>
+							</span>
 						</span>
 
 						<?php if ( $esempi ) : ?>
 							<span class="card-tema-grande-esempi">
 								<span class="card-tema-grande-etichetta"><?php esc_html_e( 'Tra i workshop', 'moi' ); ?></span>
 								<?php foreach ( $esempi as $esempio ) : ?>
+									<?php // Ogni titolo ha davanti un quadratino, come un modulo: si legge come un elenco ?>
 									<span class="card-tema-grande-esempio"><?php echo esc_html( $esempio ); ?></span>
 								<?php endforeach; ?>
 							</span>
@@ -140,7 +145,8 @@ $temi = array(
 							/* translators: %s: numero di racconti del tema */
 							echo esc_html( sprintf( _n( 'Vedi %s racconto', 'Vedi i %s racconti', $racconti, 'moi' ), number_format_i18n( $racconti ) ) );
 							?>
-							<span aria-hidden="true">→</span>
+							<?php // La freccia a pixel dell'identità, la stessa delle card dei temi in Home e in Il progetto ?>
+							<span class="card-tema-grande-freccia d-inline-flex align-items-center justify-content-center flex-shrink-0" aria-hidden="true"><?php echo file_get_contents( get_stylesheet_directory() . '/img/icona-link-interno.svg' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- SVG del tema ?></span>
 						</span>
 					</a>
 				</li>

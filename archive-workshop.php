@@ -278,7 +278,7 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 			__( 'Una storia può abitare un libro, una scena o un marchio. Qui si esplorano le forme del racconto e i modi per condividerlo.', 'moi' ),
 			__( 'Un gesto cambia lo spazio. Un suono cambia il modo di abitarlo. I workshop mettono in relazione corpi, ascolto e luoghi.', 'moi' ),
 			__( 'Animali, piante, organismi e materiali: guardare la natura significa anche ripensare il nostro posto al suo interno.', 'moi' ),
-			__( 'Dati, macchine e intelligenza artificiale entrano nel processo creativo. Quali possibilità aprono? E quali scelte restano nelle nostre mani?', 'moi' ),
+			__( 'Dati, macchine e intelligenza artificiale entrano nel processo creativo. I workshop provano a capire che cosa aprono e quali scelte restano a noi.', 'moi' ),
 			__( 'Si parte da un’idea ancora da mettere alla prova. Marchi, oggetti e spazi diventano occasioni per dare forma a possibilità inattese.', 'moi' ),
 			__( 'Un archivio da rileggere, un confine da interrogare, un’immagine da discutere. Cambiare prospettiva comincia dal punto in cui scegliamo di guardare.', 'moi' ),
 		);
@@ -418,7 +418,7 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 		<?php // 3. GLI ALTRI 9 TEMI (fascia sole): una tessera per tema, con simbolo, nome e freccia ?>
 		<nav class="fascia temi-esplora-sabbia" aria-labelledby="altri-temi-titolo">
 			<h2 class="fascia-titolo" id="altri-temi-titolo"><?php esc_html_e( 'Esplora gli altri temi', 'moi' ); ?></h2>
-			<p class="fascia-intro"><?php esc_html_e( 'Altri nove percorsi, altre prospettive. Scegli un tema e continua tra le esperienze dei workshop.', 'moi' ); ?></p>
+			<p class="fascia-intro"><?php esc_html_e( 'Ogni tema guarda la fantasia da un altro punto. Scegline un altro e continua a leggere.', 'moi' ); ?></p>
 			<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-2 list-unstyled mb-0">
 				<?php foreach ( $ordine_temi as $indice => $slug ) : ?>
 					<?php

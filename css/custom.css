@@ -161,7 +161,7 @@ html[data-tema="scuro"] :is(.apertura-entra:active, .apertura-entra:hover,
   .articolo-slider-passo:hover, .articolo-slider-passo:active,
   .card-racconto:active .card-racconto-barra, .card-tema:active, a.card-giorno:active, .filtri-interruttore:active, .filtri-interruttore:hover,
   .menu-mobile-voci a:active, .pagina-indice-voci a:active, .pagina-indice-voci a:hover,
-  a.card-team:active, .pagina-bottone:active, .pagina-bottone:hover,
+  button.card-team:active, .pagina-bottone:active, .pagina-bottone:hover,
   .team-altro:active, .team-altro:hover,
   .team-video-bottone:active, .team-video-bottone:hover,
   .testata-bottone:active, .testata-bottone:hover, .testata-bottone[aria-expanded="true"], .testata-lingue a:hover,
@@ -3423,76 +3423,116 @@ html[data-tema="scuro"] a.card-giorno:active {
   font-weight: 800;
 }
 
-/* Il riquadro del tema: bianco, contorno bordeaux 1px, angoli 8px, 24px dentro e 16px tra le parti.
+/* Il riquadro del tema (tema chiaro): superficie bianca senza contorno, ombra morbida sotto che la stacca
+   dalla sabbia, angoli 12px, 24px dentro. Tre livelli chiari dall'alto: chi è (simbolo, numero, nome),
+   cosa c'è dentro (due workshop), cosa fare (azione in fondo, separata da un filetto).
    Tutto il riquadro è il link: è grande e si colpisce facilmente (legge di Fitts) */
 .card-tema-grande {
-  gap: 16px;
+  gap: 20px;
   padding: 24px;
-  border: 1px solid var(--moi-bordeaux);
-  border-radius: 8px;
-  background-color: var(--moi-bianco);
-  color: var(--moi-bordeaux);
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(86, 19, 23, 0.08), 0 8px 24px rgba(86, 19, 23, 0.10);
+  color: #561317;
   text-decoration: none;
+  transition: transform 0.3s var(--moi-curva), box-shadow 0.3s var(--moi-curva);
 }
 
-/* Simbolo 48px accanto al nome; il nome 20/28 extra grassetto, la cosa che si legge per prima */
+/* 1. Chi è: simbolo 56px, accanto il numero (12/16 maiuscolo, 70%) e il nome 22/28 extra grassetto */
 .card-tema-grande-testa {
   gap: 16px;
 }
 .card-tema-grande .card-tema-simbolo {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
+  transition: transform 0.4s var(--moi-curva);
+}
+.card-tema-grande-numero {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  opacity: 0.7;
 }
 .card-tema-grande-nome {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 800;
   line-height: 28px;
   text-wrap: balance;
 }
 
-/* "Tra i workshop" e due titoli veri: dicono cosa si trova dentro prima del clic.
-   Etichetta 12/16 maiuscola grigia, titoli 14/20 inchiostro, al massimo due righe ciascuno */
+/* 2. Cosa c'è dentro: etichetta 12/16 maiuscola al 70%, poi i titoli 15/22 su una riga sola,
+   ognuno con un quadratino di 6px davanti (un piccolo modulo) */
 .card-tema-grande-esempi {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 .card-tema-grande-etichetta {
+  margin-bottom: 2px;
   font-size: 12px;
   font-weight: 700;
   line-height: 16px;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--moi-inchiostro-60);
+  opacity: 0.7;
 }
 .card-tema-grande-esempio {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  position: relative;
+  padding-left: 16px;
   overflow: hidden;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--moi-inchiostro);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  line-height: 22px;
+}
+.card-tema-grande-esempio::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: currentColor;
+  opacity: 0.5;
 }
 
-/* "Vedi i 13 racconti →": l'azione, in fondo al riquadro, separata da 16px; 16/24 grassetto bordeaux */
+/* 3. Cosa fare: in fondo (mt-auto), staccato solo dallo spazio, "Vedi i 13 racconti" 16/24 grassetto
+   e a destra la freccia a pixel in un quadrato bordeaux di 40px (si vede da lontano che è cliccabile) */
 .card-tema-grande-vai {
-  padding-top: 16px;
+  padding-top: 8px;
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
 }
+.card-tema-grande-freccia {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #561317;
+  color: #f9f1f2;
+}
+.card-tema-grande-freccia svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--moi-curva);
+}
 
-/* Mouse sopra o tastiera: l'azione si sottolinea, la freccia avanza di 4px, il simbolo gira come nella home */
+/* Mouse sopra o tastiera: il riquadro si alza di 4px con l'ombra più ampia, l'azione si sottolinea,
+   la freccia avanza di 4px, il simbolo gira come nella home */
+.card-tema-grande:hover,
+.card-tema-grande:focus-visible {
+  color: #561317; /* il colore resta bordeaux: niente blu dei link di Bootstrap */
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(86, 19, 23, 0.10), 0 16px 40px rgba(86, 19, 23, 0.16);
+}
 .card-tema-grande:hover .card-tema-grande-vai,
 .card-tema-grande:focus-visible .card-tema-grande-vai {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.card-tema-grande-vai span {
-  transition: transform 0.2s var(--moi-curva);
-}
-.card-tema-grande:hover .card-tema-grande-vai span,
-.card-tema-grande:focus-visible .card-tema-grande-vai span {
+.card-tema-grande:hover .card-tema-grande-freccia svg,
+.card-tema-grande:focus-visible .card-tema-grande-freccia svg {
   transform: translateX(4px);
 }
 .card-tema-grande:hover .card-tema-simbolo,
@@ -3500,12 +3540,13 @@ html[data-tema="scuro"] a.card-giorno:active {
   transform: scale(0.7) rotate(90deg);
 }
 .card-tema-grande:focus-visible {
-  outline: 3px solid var(--moi-bordeaux);
-  outline-offset: 2px;
+  outline: 3px solid #561317;
+  outline-offset: 3px;
 }
 
-/* Premuto: fondo giallo e simbolo bordeaux e rosa, come i riquadri della home */
+/* Premuto: il riquadro torna giù, fondo giallo e simbolo bordeaux e rosa, come i riquadri della home */
 .card-tema-grande:active {
+  transform: none;
   background-color: var(--moi-giallo);
   color: #561317;
 }
@@ -3514,6 +3555,42 @@ html[data-tema="scuro"] a.card-giorno:active {
 }
 .card-tema-grande:active .simbolo-premuto {
   display: block;
+}
+
+/* Movimento fermo: niente salita né giri */
+.movimento-fermo .card-tema-grande,
+.movimento-fermo .card-tema-grande .card-tema-simbolo,
+.movimento-fermo .card-tema-grande-freccia svg {
+  transform: none !important;
+}
+
+/* TEMA SCURO: niente bianco. Il riquadro è una superficie bordeaux (#561317) sopra il corallo,
+   filo chiaro e ombra nera; testo chiaro (14:1). La freccia passa al chiaro */
+html[data-tema="scuro"] .card-tema-grande {
+  background-color: #561317;
+  box-shadow: 0 0 0 1px rgba(249, 241, 242, 0.16), 0 12px 32px rgba(61, 13, 16, 0.45);
+  color: #f9f1f2;
+}
+html[data-tema="scuro"] .card-tema-grande:hover,
+html[data-tema="scuro"] .card-tema-grande:focus-visible {
+  color: #f9f1f2;
+  box-shadow: 0 0 0 1px rgba(249, 241, 242, 0.24), 0 18px 44px rgba(61, 13, 16, 0.55);
+}
+html[data-tema="scuro"] .card-tema-grande-freccia {
+  background-color: #f9f1f2;
+  color: #561317;
+}
+html[data-tema="scuro"] .card-tema-grande:focus-visible {
+  outline-color: #f9f1f2;
+}
+/* Premuto nel tema scuro: giallo con testo bordeaux vero */
+html[data-tema="scuro"] .card-tema-grande:active {
+  background-color: var(--moi-giallo);
+  color: #561317;
+}
+html[data-tema="scuro"] .card-tema-grande:active .card-tema-grande-freccia {
+  background-color: #561317;
+  color: #f9f1f2;
 }
 
 
@@ -3727,9 +3804,29 @@ html[data-tema="scuro"] .pagina-intestazione-occhiello {
   }
 }
 
+/* CAMPO A MODULI (Redazione, Temi, Archivio, 404): lo stesso linguaggio della Home
+   (vedi "PATTERN IN MOVIMENTO"). Il disegno non cambia, cambia solo il modo di arrivare e di vivere:
+   - entrata con gli SCALINI DEL POSTER (10 → 26 → 55 → 100 %), anticipazione di un ottavo
+     all'indietro e sovraslancio (1.08, 6°), stesse keyframes della Home (modulo-entra);
+   - a riposo, ogni 2,4 s, JS fa "respirare" una piccola chiazza (modulo-respira) oppure
+     fa fare a un modulo il gesto dell'hover (modulo-gira), come le fasce della Home. */
+@media (prefers-reduced-motion: no-preference) {
+  .intestazione-moduli-campo .intestazione-modulo,
+  .intestazione-moduli-campo .intestazione-modulo-gira {
+    animation: modulo-entra 0.9s var(--d, 0ms) both;
+  }
+  .intestazione-moduli-campo .intestazione-modulo.intestazione-respira {
+    animation: modulo-respira 1.6s step-end both;
+  }
+  .intestazione-moduli-campo .intestazione-modulo.intestazione-gesto {
+    animation: modulo-gira 1.1s var(--moi-curva) both;
+  }
+}
+
 /* Movimento fermo (vedi GENERALE): moduli già al loro posto, nessun giro */
-.movimento-fermo .intestazione-modulo {
-  animation: none;
+.movimento-fermo .intestazione-modulo,
+.movimento-fermo .intestazione-moduli-campo .intestazione-modulo {
+  animation: none !important;
 }
 
 /* Le etichette dell'apertura di Il progetto: pillole con bordo chiaro, 14/20 grassetto, alte 36px */
@@ -3972,7 +4069,7 @@ html[data-tema="scuro"] .pagina-intestazione-occhiello {
 /* ---- I TEAM (Redazione) ---- */
 
 /* La card del team, come la card dei workshop: bianca, angoli di 8px, testi a sinistra,
-   modulo 96 × 96 a destra, 16px dentro; se è un link tutta la card si preme */
+   modulo 96 × 96 a destra, 16px dentro; tutta la card è un bottone che apre la finestra del team */
 .card-team {
   gap: 16px;
   height: 100%;
@@ -3981,6 +4078,7 @@ html[data-tema="scuro"] .pagina-intestazione-occhiello {
   border-radius: 8px;
   background-color: var(--moi-bianco);
   color: var(--moi-inchiostro);
+  border: 0; /* è un <button>: niente bordo del browser */
   text-decoration: none;
   transition: background-color 0.2s var(--moi-curva);
 }
@@ -4010,25 +4108,281 @@ html[data-tema="scuro"] .pagina-intestazione-occhiello {
 /* Stati come card-tema e card-racconto (design system): mouse sopra e tastiera = nome sottolineato
    e modulo che si rimpicciolisce all'80% girando di un quarto; premuta = fondo giallo,
    modulo fermo; testo sempre bordeaux. Niente arancio */
-a.card-team:is(:hover, :focus-visible) .card-team-nome {
+button.card-team:is(:hover, :focus-visible) .card-team-nome {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-a.card-team:is(:hover, :focus-visible) .card-team-simbolo {
+button.card-team:is(:hover, :focus-visible) .card-team-simbolo {
   transform: scale(0.8) rotate(90deg);
 }
-a.card-team:active {
+button.card-team:active {
   background-color: var(--moi-giallo);
 }
-a.card-team:active .card-team-simbolo {
+button.card-team:active .card-team-simbolo {
   transform: none;
 }
-a.card-team:is(:hover, :active) .card-team-nome,
-a.card-team:is(:hover, :active) {
+button.card-team:is(:hover, :active) .card-team-nome,
+button.card-team:is(:hover, :active) {
   color: var(--moi-bordeaux);
 }
-.movimento-fermo a.card-team .card-team-simbolo {
+.movimento-fermo button.card-team .card-team-simbolo {
   transform: none;
+}
+
+/* ---- LA FINESTRA DEL TEAM (Redazione) ----
+   <dialog> nativo: tiene il focus dentro, si chiude con Esc, «×» o clic sul fondo (js/custom.js).
+   Architettura: tre livelli e basta. 1) chi è il team, 2) quante persone, 3) le persone.
+   Niente filetti: ogni persona è una piccola scheda, i gruppi si leggono per vicinanza (Gestalt).
+   L'icona di ogni persona (un modulo dell'identità) aiuta a riconoscere e a contare a colpo d'occhio
+   (riconoscere è più facile che ricordare); il nome è il testo più forte, Instagram sta sotto.
+   Due colonne dal tablet: otto nomi in quattro righe si scorrono senza perdere il segno.
+   */
+.team-finestra {
+  width: calc(100% - 32px);
+  max-width: 640px;
+  max-height: 88vh;
+  padding: 24px;
+  border: 0;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 24px 64px rgba(61, 13, 16, 0.35);
+  color: #561317;
+}
+/* La finestra stessa riceve il focus all'apertura (si legge il nome del team): nessun contorno su di lei */
+.team-finestra:focus {
+  outline: none;
+}
+/* Il fondo dietro la finestra: bordeaux profondo al 60%, la pagina resta intuibile sotto */
+.team-finestra::backdrop {
+  background-color: rgba(61, 13, 16, 0.6);
+}
+
+/* 1. Chi è: simbolo 64px, nome del team 26/32 extra grassetto, cosa fa 16/24; «×» a destra */
+.team-finestra-testa {
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.team-finestra-simbolo {
+  width: 64px;
+  height: 64px;
+  border-radius: 4px;
+}
+.team-finestra-titolo {
+  margin: 0 0 2px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 32px;
+  color: inherit;
+}
+.team-finestra-descrizione {
+  font-size: 16px;
+  line-height: 24px;
+  opacity: 0.8;
+}
+/* Chiudi: 44 × 44 (si colpisce bene col dito), fondo tenue del bordeaux, niente bordo; × 26px.
+   Mouse sopra: fondo bordeaux pieno e × che gira di un quarto; premuto: giallo */
+.team-finestra-chiudi {
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background-color: rgba(86, 19, 23, 0.08);
+  color: inherit;
+  font-size: 26px;
+  line-height: 1;
+  transition: background-color 0.2s var(--moi-curva), color 0.2s var(--moi-curva);
+}
+.team-finestra-chiudi span {
+  display: block;
+  transition: transform 0.3s var(--moi-curva);
+}
+.team-finestra-chiudi:hover {
+  background-color: #561317;
+  color: #f9f1f2;
+}
+.team-finestra-chiudi:hover span {
+  transform: rotate(90deg);
+}
+.team-finestra-chiudi:active {
+  background-color: var(--moi-giallo);
+  color: #561317;
+}
+
+/* 2. Quante persone: «8 persone», 12/16 grassetto maiuscolo al 70% */
+.team-finestra-occhiello {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* 3. Le persone: griglia, una colonna sul telefono, due dal tablet; 8px tra le schede */
+.team-finestra-persone {
+  display: grid;
+  gap: 8px;
+}
+/* La scheda della persona: fondo tenue del colore del sito, angoli 12px, 12px dentro, alta almeno 64px */
+.team-finestra-persona {
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: #f7f1f3;
+}
+/* L'icona della persona: un modulo dell'identità 44px (fondo e segno da una coppia del sistema),
+   angoli 6px come i simboli dei temi; si riconosce prima del nome */
+.team-finestra-icona {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+.team-finestra-chi {
+  min-width: 0;
+}
+/* Il nome: 16/22 grassetto, la cosa che si legge per prima */
+.team-finestra-nome {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+/* Instagram: @nome 14/20 sottolineato e freccia obliqua a pixel 12px; area cliccabile alta 28px
+   (dentro una scheda alta 64px), il nome lungo va a capo senza uscire */
+.team-finestra-instagram {
+  gap: 6px;
+  min-height: 28px;
+  font-size: 14px;
+  line-height: 20px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.team-finestra-instagram svg {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s var(--moi-curva);
+}
+.team-finestra-instagram:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+.team-finestra-instagram:hover svg {
+  transform: translate(2px, -2px);
+}
+.team-finestra :focus-visible {
+  outline: 3px solid #561317;
+  outline-offset: 2px;
+}
+
+/* Tablet e oltre: 32px dentro, persone su due colonne */
+@media (min-width: 768px) {
+  .team-finestra {
+    padding: 32px;
+  }
+  .team-finestra-persone {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* IL MOVIMENTO (12 principi, motion design MOI):
+   - Staging: prima sfuma il fondo, poi arriva la finestra, poi il simbolo, poi le persone.
+   - Slow in / slow out e timing: curva MOI; entrata 420ms, uscita più rapida (220ms): chi chiude ha già deciso.
+   - Squash & stretch ed exaggeration (misurati): la finestra sale di 24px, supera (101%) e si assesta.
+   - Anticipation e arcs: il simbolo del team parte piccolo e girato di un quarto all'indietro, poi si assesta,
+     come i moduli delle intestazioni.
+   - Overlapping action e follow-through: le persone arrivano una dopo l'altra (45ms tra una e l'altra),
+     le icone dei moduli crescono a scalini come il poster (55 → 100%) girando di un quarto.
+   - Solid drawing e appeal: si muovono solo forme del sistema, mai decorazioni nuove.
+   Con «Ferma movimento» o «riduci movimento» la finestra compare e basta. */
+@media (prefers-reduced-motion: no-preference) {
+  .team-finestra[open] {
+    animation: team-finestra-entra 0.42s var(--moi-curva) both;
+  }
+  .team-finestra[open]::backdrop {
+    animation: team-finestra-fondo 0.3s ease-out both;
+  }
+  .team-finestra[open] .team-finestra-simbolo {
+    animation: team-finestra-simbolo 0.6s var(--moi-curva) 0.12s both;
+  }
+  .team-finestra[open] .team-finestra-persona {
+    animation: team-finestra-persona 0.4s var(--moi-curva) both;
+    animation-delay: calc(0.18s + var(--i, 0) * 45ms);
+  }
+  .team-finestra[open] .team-finestra-icona {
+    animation: team-finestra-icona 0.5s both;
+    animation-delay: calc(0.24s + var(--i, 0) * 45ms);
+  }
+  /* Uscita (classe messa da JS prima di chiudere): scende di 12px e sparisce, il fondo sfuma */
+  .team-finestra.team-finestra-esce {
+    animation: team-finestra-esce 0.22s ease-in both;
+  }
+  .team-finestra.team-finestra-esce::backdrop {
+    animation: team-finestra-fondo 0.22s ease-in reverse both;
+  }
+}
+@keyframes team-finestra-entra {
+  0% { opacity: 0; transform: translateY(24px) scale(0.96); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes team-finestra-esce {
+  to { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+@keyframes team-finestra-fondo {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes team-finestra-simbolo {
+  0% { opacity: 0; transform: scale(0.4) rotate(-90deg); }
+  60% { opacity: 1; transform: scale(1.08) rotate(6deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes team-finestra-persona {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes team-finestra-icona {
+  0% { transform: scale(0) rotate(-90deg); animation-timing-function: step-end; }
+  30% { transform: scale(0.55) rotate(-45deg); animation-timing-function: var(--moi-curva); }
+  75% { transform: scale(1.08) rotate(6deg); animation-timing-function: var(--moi-curva); }
+  100% { transform: none; }
+}
+.movimento-fermo .team-finestra,
+.movimento-fermo .team-finestra::backdrop,
+.movimento-fermo .team-finestra *,
+.movimento-fermo .team-finestra-chiudi:hover span,
+.movimento-fermo .team-finestra-instagram:hover svg {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* TEMA SCURO: niente bianco. Pannello #6b1f24 con filo chiaro, schede un gradino più scure (#561317),
+   testo chiaro (12:1), fondo dietro quasi nero; le icone restano nei colori dell'identità */
+html[data-tema="scuro"] .team-finestra {
+  background-color: #6b1f24;
+  box-shadow: 0 0 0 1px rgba(249, 241, 242, 0.2), 0 24px 64px rgba(0, 0, 0, 0.6);
+  color: #f9f1f2;
+}
+html[data-tema="scuro"] .team-finestra::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+html[data-tema="scuro"] .team-finestra-persona {
+  background-color: #561317;
+}
+html[data-tema="scuro"] .team-finestra-chiudi {
+  background-color: rgba(249, 241, 242, 0.1);
+}
+html[data-tema="scuro"] .team-finestra-chiudi:hover {
+  background-color: #f9f1f2;
+  color: #561317;
+}
+html[data-tema="scuro"] .team-finestra :focus-visible {
+  outline-color: #f9f1f2;
 }
 
 

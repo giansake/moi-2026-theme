@@ -694,6 +694,43 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     };
     if (daStampare.length) quandoPronta(function () { window.requestAnimationFrame(stampa); });
+
+    // CAMPO A MODULI DELLE INTESTAZIONI (Redazione, Temi, Archivio, 404): come le fasce della Home.
+    // L'entrata a scalini la fa il CSS (--d); finita l'entrata, ogni 2,4 s una piccola chiazza
+    // di moduli vicini "respira" oppure un modulo solo fa il gesto dell'hover.
+    document.querySelectorAll('.intestazione-moduli-campo').forEach(function (campo) {
+      var moduli = Array.prototype.slice.call(campo.querySelectorAll('.intestazione-modulo'))
+        .filter(function (m) { return !m.classList.contains('intestazione-modulo-polvere'); });
+      if (!moduli.length) return;
+      var ultimo = moduli.reduce(function (max, m) {
+        return Math.max(max, parseInt(m.style.getPropertyValue('--d'), 10) || 0);
+      }, 0);
+      // Toglie la classe a fine animazione, così lo stesso modulo può ripartire più tardi
+      var togliAFine = function (m, classe) {
+        m.addEventListener('animationend', function () { m.classList.remove(classe); m.style.animationDelay = ''; }, { once: true });
+      };
+      window.setTimeout(function () {
+        window.setInterval(function () {
+          if (document.hidden || radice.classList.contains('movimento-fermo')) return;
+          var centro = moduli[Math.floor(Math.random() * moduli.length)];
+          if (Math.random() < 0.4) {
+            centro.classList.add('intestazione-gesto');
+            togliAFine(centro, 'intestazione-gesto');
+            return;
+          }
+          // Chiazza: i moduli entro 1,6 lati dal centro scelto
+          var cx = +centro.getAttribute('x'), cy = +centro.getAttribute('y'), lato = +centro.getAttribute('width');
+          moduli.forEach(function (m) {
+            var dx = +m.getAttribute('x') - cx, dy = +m.getAttribute('y') - cy;
+            if (Math.sqrt(dx * dx + dy * dy) <= lato * 1.6) {
+              m.style.animationDelay = (Math.random() * 0.2).toFixed(2) + 's';
+              m.classList.add('intestazione-respira');
+              togliAFine(m, 'intestazione-respira');
+            }
+          });
+        }, 2400);
+      }, ultimo + 1200);
+    });
   }
 
 
@@ -901,6 +938,47 @@ document.addEventListener('DOMContentLoaded', function () {
         evento.preventDefault();
         vaiA(attuale + (evento.key === 'ArrowRight' ? 1 : -1));
       }
+    });
+  });
+
+  /* ---- REDAZIONE · Finestre dei team ----
+     Ogni card dei team è un bottone (aria-controls = id della finestra): il clic apre il <dialog>
+     con le persone. Si chiude con «×», con Esc (lo fa già <dialog>) o con un clic sul fondo scuro;
+     alla chiusura il focus torna alla card da cui si era partiti (lo fa già showModal). */
+  document.querySelectorAll('.card-team[aria-controls]').forEach(function (card) {
+    var finestra = document.getElementById(card.getAttribute('aria-controls'));
+    if (!finestra || typeof finestra.showModal !== 'function') return;
+    card.addEventListener('click', function () {
+      finestra.showModal();
+      // Il focus va alla finestra (il lettore di schermo legge il nome del team), non subito sul «×»
+      finestra.focus();
+    });
+  });
+  document.querySelectorAll('.team-finestra').forEach(function (finestra) {
+    // Chiusura animata: la classe fa partire l'uscita (220ms), poi il <dialog> si chiude davvero.
+    // Con il movimento fermo (o ridotto dal sistema) si chiude subito.
+    var chiudi = function () {
+      var fermo = radice.classList.contains('movimento-fermo') ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (fermo) { finestra.close(); return; }
+      finestra.classList.add('team-finestra-esce');
+      window.setTimeout(function () {
+        finestra.classList.remove('team-finestra-esce');
+        finestra.close();
+      }, 220);
+    };
+    finestra.querySelector('.team-finestra-chiudi').addEventListener('click', chiudi);
+    // Esc: stessa uscita animata invece della chiusura secca
+    finestra.addEventListener('cancel', function (evento) {
+      evento.preventDefault();
+      chiudi();
+    });
+    // Clic sul fondo: il clic arriva al <dialog> stesso solo fuori dal pannello
+    finestra.addEventListener('click', function (evento) {
+      if (evento.target !== finestra) return;
+      var r = finestra.getBoundingClientRect();
+      var fuori = evento.clientX < r.left || evento.clientX > r.right || evento.clientY < r.top || evento.clientY > r.bottom;
+      if (fuori) chiudi();
     });
   });
 

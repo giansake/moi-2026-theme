@@ -79,7 +79,7 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 		<div class="pagina-intestazione-testi">
 			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'Matter of Identity · dal 2018', 'moi' ); ?></p>
 			<h1 class="pagina-intestazione-titolo" id="archivio-titolo"><?php esc_html_e( 'Archivio', 'moi' ); ?></h1>
-			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Tutte le edizioni di MOI, dalla più recente. Ogni anno ha avuto il suo tema e la sua identità: apri il sito di un’edizione per rileggerla.', 'moi' ); ?></p>
+			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Dal 2018 MOI cambia tema e identità ogni anno. Qui trovi tutte le edizioni, dalla più recente: apri un sito per tornare dentro quell’anno.', 'moi' ); ?></p>
 		</div>
 		<?php // L'illustrazione a moduli (solo decorazione, animata): inc/intestazione-moduli.php ?>
 		<div class="pagina-intestazione-illustrazione">
@@ -166,7 +166,7 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 	<?php // 4. FASCIA ROSA: i racconti di quest'anno ?>
 	<section class="pagina-sezione pagina-sezione-rosa archivio-racconti" aria-label="<?php esc_attr_e( 'Racconti', 'moi' ); ?>">
 		<div class="d-flex flex-column flex-md-row align-items-md-center archivio-racconti-riga">
-			<p class="archivio-racconti-testo mb-0"><?php esc_html_e( 'Ogni edizione apre nuove domande. Torna ai workshop di quest’anno e segui le esperienze di MOI 2026.', 'moi' ); ?></p>
+			<p class="archivio-racconti-testo mb-0"><?php esc_html_e( 'Ogni edizione lascia domande aperte. Quelle di quest’anno sono nei racconti di MOI 2026.', 'moi' ); ?></p>
 			<a class="archivio-racconti-bottone" href="<?php echo esc_url( $archivio_workshop ); ?>"><?php esc_html_e( 'Leggi i racconti', 'moi' ); ?></a>
 		</div>
 	</section>

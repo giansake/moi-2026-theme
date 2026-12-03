@@ -27,7 +27,7 @@ $cartella_img = get_stylesheet_directory_uri() . '/img';
 $idee = array(
 	array( __( 'Osservare', 'moi' ), __( 'Fermarsi su un dettaglio, ascoltare un suono, seguire un gesto. La percezione mette in relazione ciò che incontriamo e il modo in cui lo viviamo.', 'moi' ) ),
 	array( __( 'Immaginare', 'moi' ), __( 'Un personaggio o un mondo inventato possono coinvolgerci anche quando sappiamo che non sono reali. È lo spazio del «come se».', 'moi' ) ),
-	array( __( 'Dare forma', 'moi' ), __( 'Un’intuizione diventa una prova, una scelta, un progetto. Nei workshop, linguaggi e materiali diversi permettono di esplorare ciò che abbiamo immaginato.', 'moi' ) ),
+	array( __( 'Dare forma', 'moi' ), __( 'Un’intuizione diventa una prova, poi una scelta, poi un progetto. Nei workshop le mani e i materiali verificano quello che la mente ha immaginato.', 'moi' ) ),
 );
 
 // I 10 temi, nell'ordine ufficiale (lo stesso della tendina Temi nell'header).
@@ -68,7 +68,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 		<div class="pagina-intestazione-testi">
 			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'Matter of Identity · edizione 2026', 'moi' ); ?></p>
 			<h1 class="pagina-intestazione-titolo" id="progetto-titolo"><?php esc_html_e( 'Fantasia', 'moi' ); ?></h1>
-			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Che cosa succede quando immaginiamo? MOI 2026 esplora la fantasia attraverso ottanta workshop: cinque giorni per incontrare altri linguaggi, mettere alla prova le idee e scoprire che forma possono prendere.', 'moi' ); ?></p>
+			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Che cosa succede quando immaginiamo? Per cinque giorni, ottanta workshop mettono alla prova la fantasia. Incontrano altri linguaggi, sbagliano, riprovano e scoprono che forma può prendere un’idea.', 'moi' ); ?></p>
 			<ul class="edizione-etichette list-unstyled d-flex flex-wrap mb-0">
 				<?php foreach ( $etichette as $etichetta ) : ?>
 					<li><?php echo esc_html( $etichetta ); ?></li>
@@ -85,7 +85,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 	<section class="pagina-sezione" id="tema" aria-labelledby="tema-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Il tema in breve', 'moi' ); ?></p>
 		<h2 class="pagina-titolo" id="tema-titolo"><?php esc_html_e( 'Da uno sguardo nasce un’idea', 'moi' ); ?></h2>
-		<p class="pagina-intro"><?php esc_html_e( 'Tutto comincia da ciò che percepiamo. Un’immagine, un suono o un gesto possono suggerire qualcosa che ancora non c’è. La fantasia apre questo spazio: possiamo esplorarlo, abitarlo e provare a dargli forma.', 'moi' ); ?></p>
+		<p class="pagina-intro"><?php esc_html_e( 'Tutto comincia da ciò che percepiamo. Un’immagine, un suono, un gesto suggeriscono qualcosa che ancora non c’è. La fantasia è lo spazio tra quello che vediamo e quello che potrebbe esistere.', 'moi' ); ?></p>
 
 		<ol class="row row-cols-1 row-cols-xl-3 g-3 g-xl-4 list-unstyled mb-0">
 			<?php foreach ( $idee as $numero => $idea ) : ?>
@@ -144,7 +144,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 	<section class="pagina-sezione pagina-sezione-sabbia" id="temi" aria-labelledby="temi-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Dieci temi', 'moi' ); ?></p>
 		<h2 class="pagina-titolo" id="temi-titolo"><?php esc_html_e( 'Da quale tema vuoi cominciare?', 'moi' ); ?></h2>
-		<p class="pagina-intro"><?php esc_html_e( 'Corpi, immagini, materia, storie: dieci percorsi attraversano i workshop di MOI 2026. Scegli quello che ti incuriosisce e segui le esperienze di chi vi ha preso parte.', 'moi' ); ?></p>
+		<p class="pagina-intro"><?php esc_html_e( 'Corpi, immagini, materia, storie: dieci temi attraversano i workshop. Comincia da quello che ti incuriosisce e segui chi ci ha lavorato.', 'moi' ); ?></p>
 
 		<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-5 g-2 g-md-3 list-unstyled mb-0">
 			<?php $numero = 0; ?>
@@ -180,7 +180,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 	<section class="pagina-sezione" id="racconti" aria-labelledby="racconti-titolo">
 		<p class="pagina-occhiello"><?php esc_html_e( 'Voci dai workshop', 'moi' ); ?></p>
 		<h2 class="pagina-titolo" id="racconti-titolo"><?php esc_html_e( 'Tra le idee e le mani', 'moi' ); ?></h2>
-		<p class="pagina-intro"><?php esc_html_e( 'Una domanda, un tentativo, una scoperta. Nei racconti dei workshop trovi le voci e i gesti che danno forma a questa edizione.', 'moi' ); ?></p>
+		<p class="pagina-intro"><?php esc_html_e( 'Nei racconti trovi le domande, i tentativi e le persone che hanno dato forma a questa edizione, scritti da chi era in aula.', 'moi' ); ?></p>
 		<div class="edizione-bottoni d-flex flex-column flex-md-row">
 			<a class="pagina-bottone pagina-bottone-pieno" href="<?php echo esc_url( $archivio_workshop ); ?>"><?php esc_html_e( 'Leggi i racconti', 'moi' ); ?></a>
 			<?php if ( $pagina_archivio ) : ?>

@@ -1053,3 +1053,15 @@ La classificazione è una proposta fatta dai titoli e dai testi dei workshop: va
 - Controllati: immagini rotte, `alt`, id doppi, un solo H1, link senza nome, scorrimento orizzontale, contrasto WCAG del testo, fondi bianchi nel tema scuro.
 - Restano solo falsi allarmi: la voce attiva del menu ha il giallo in un `::before`, che il controllo non legge.
 
+
+## 43. Tono di voce «Fantasia» e finestra dei team (3 dic 2026)
+
+**Tono di voce.** Resta valida la sezione 15 (chiaro, preciso, cordiale senza confidenza). Il concept dell'edizione, *Fantasia* dentro *Matter of Identity*, aggiunge tre scelte:
+- **Concreto prima che astratto.** Si parte da cose che si vedono e si toccano: mani, materiali, gesti, aule, errori. La fantasia si racconta mostrando che cosa produce, non con aggettivi.
+- **La redazione dice «noi».** Chi scrive è dentro le aule («Entriamo nelle aule mentre il lavoro succede»). Chi legge viene invitato con un verbo chiaro («scegline una», «apri un team»).
+- **Ritmo breve, un'immagine per frase.** Frasi di 10–20 parole, al massimo una piccola immagine per frase («Ogni tema è una strada dentro la fantasia»). Le domande solo se sono domande vere a cui il testo risponde.
+Restano vietati punti esclamativi, «viaggio», «esperienza immersiva», terne di aggettivi. I nomi dei temi, i titoli dei workshop, le citazioni e i microtesti dell'interfaccia non cambiano. Home e racconti restano del Team Copy.
+
+**Testi riscritti.** Redazione (apertura, descrizioni dei team, tre passi del metodo, contatti), Temi (apertura), Il progetto (apertura, tema in breve, idee, dieci temi, racconti), Archivio (apertura, chiusura), 404 («Questa pagina è rimasta un'idea»), pagina del tema (sommario di Futuri artificiali, altri temi). L'inglese (languages/en_US.po) va aggiornato da chi insegna: finché manca, le frasi nuove compaiono in italiano anche nella versione inglese.
+
+**Finestra del team** (Redazione, `.team-finestra`, `<dialog>`). Le card dei team aprono una finestra; le pagine dei team sono nel cestino. Tre livelli: chi è il team (simbolo 64, nome, cosa fa), quante persone, le persone come schede senza filetti (fondo #f7f1f3, scuro #561317; una colonna sul telefono, due dal tablet). Ogni persona ha un'icona: uno dei 13 moduli con una coppia di colori dell'identità, scelta dal nome (sempre la stessa, mai due uguali nello stesso team). Instagram sotto il nome, con la freccia obliqua a pixel. Movimento: fondo che sfuma, finestra che sale e si assesta, simbolo che gira, schede in sequenza ogni 45 ms, icone che crescono a scalini; uscita in 220 ms. Esc, «×» e clic fuori chiudono; il focus va alla finestra e torna alla card.
