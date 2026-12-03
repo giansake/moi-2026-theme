@@ -136,6 +136,35 @@
   height: 66.667%;
 }
 
+/* Il campo respira (js/campo.js): ogni simbolo cresce e cala nella sua
+   casella. --campo-scala va da 0.35 a 1; senza JavaScript, o con "Ferma
+   movimento", vale 1 e il campo è quello del design */
+.tema-casella .simbolo-tema {
+  transform: scale(var(--campo-scala, 1));
+}
+
+/* Lo sfarfallio: per un attimo il simbolo passa a "premuto", sul giallo... */
+.tema-casella.campo-lampo .simbolo-tema {
+  background-color: var(--moi-premuto);
+}
+.tema-casella.campo-lampo .simbolo-riposo {
+  opacity: 0;
+}
+.tema-casella.campo-lampo .simbolo-premuto {
+  opacity: 1;
+}
+
+/* ...e quello già premuto torna per un attimo a riposo, senza il giallo */
+.tema-casella.campo-lampo .simbolo-tema-fisso-premuto {
+  background-color: transparent;
+}
+.tema-casella.campo-lampo .simbolo-tema-fisso-premuto .simbolo-riposo {
+  opacity: 1;
+}
+.tema-casella.campo-lampo .simbolo-tema-fisso-premuto .simbolo-premuto {
+  opacity: 0;
+}
+
 /* Desktop: i testi a sinistra, il campo a destra, centrato in altezza */
 @media (min-width: 1200px) {
   .tema-apertura-dentro {

@@ -57,9 +57,10 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 - Home, card e componenti (versione finale): front-page.php, template-parts/home/, template-parts/card/, template-parts/componenti/, css/home.css, css/componenti.css
 - Elenco dei racconti con i filtri (versione finale): archive-workshop.php, template-parts/archivio/, css/archivio.css, js/archivio.js
 - Articolo (versione finale): single-workshop.php, template-parts/articolo/, css/articolo.css
+- Campi di moduli che respirano (copertina della Home, fascia del footer, apertura di un racconto e di un tema): js/campo.js, dal prototipo del primo giorno (variante A "Breathe"). Legge lo stesso SVG che la pagina mostra e lo ridisegna su una tela; l'immagine ferma resta per "Ferma movimento". Le immagini dei campi sono SVG con <symbol> e <use>, non PNG. Per provare lo sfarfallio: ?sfarfallio=0.05
 - Pagina di un tema (versione finale): page-templates/template-tema.php, template-parts/tema/, css/tema.css, js/tema.js. Le righe "Gli altri 9 temi" sono la tessera tema con 'forma' => 'riga' (template-parts/card/tema.php)
 - Splash della Home (versione finale): template-parts/splash/splash.php (il livello, chiamato da front-page.php), css/splash.css, js/splash.js, js/vendor/three.*.min.js, img/lockup-poster.svg. Si vede solo alla prima visita (il browser ricorda "moi-splash"); per rivederla si aggiunge ?splash=1 all'indirizzo della Home. js/splash.js e three.js non si caricano come gli altri file: li chiede inc/splash.php, solo quando la splash serve. Con "Ferma movimento" o il movimento ridotto del sistema la splash è un'immagine ferma
-- Solo chi insegna: functions.php, inc/, css/token.css, css/base.css, js/moi.js, js/archivio.js, js/tema.js, js/splash.js, js/vendor/, snippets/ (tranne card-workshop.php), acf-json/, setup/, languages/, wpml-config.xml
+- Solo chi insegna: functions.php, inc/, css/token.css, css/base.css, js/moi.js, js/campo.js, js/archivio.js, js/tema.js, js/splash.js, js/vendor/, snippets/ (tranne card-workshop.php), acf-json/, setup/, languages/, wpml-config.xml
 
 ## Lavoro con l'AI
 - Prima di generare codice, chiedere quale template e quale sezione di custom.css si sta modificando

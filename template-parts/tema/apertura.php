@@ -10,6 +10,9 @@
  * 4 righe con il simbolo del tema, alcune più piccole, alcune "premute"
  * (gialle). Il disegno del campo è lo stesso per tutti i temi: cambia solo
  * il simbolo. Nella pagina "Temi" ogni casella ha il simbolo di un tema diverso.
+ * Le caselle respirano: js/campo.js fa crescere e calare ogni simbolo e,
+ * ogni tanto, lo fa passare per un attimo da riposo a premuto
+ * (data-campo="tema"). Con "Ferma movimento" il campo resta fermo.
  *
  * Riceve da page-templates/template-tema.php:
  *   tema       il tema della pagina (null nella pagina "Temi")
@@ -72,7 +75,7 @@ $casella = 0;
 		</div>
 
 		<?php // Il campo è solo una decorazione: i lettori di schermo lo saltano ?>
-		<div class="tema-campo" aria-hidden="true">
+		<div class="tema-campo" data-campo="tema" aria-hidden="true">
 			<?php foreach ( $campo as $riga ) : ?>
 				<?php foreach ( $riga as $tipo ) : ?>
 					<?php

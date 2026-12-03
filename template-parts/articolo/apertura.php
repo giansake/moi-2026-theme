@@ -16,6 +16,10 @@
  * Il colore del filetto lo mette la classe "tema-04" su <main>
  * (single-workshop.php).
  *
+ * I moduli della fascia respirano: js/campo.js legge lo stesso SVG e lo
+ * ridisegna su una tela, con ogni modulo che cresce e cala
+ * (data-campo="apertura"). Con "Ferma movimento" resta l'immagine ferma.
+ *
  * Si usa dentro il Loop. CSS: css/articolo.css, punto 2 "Apertura"
  */
 
@@ -51,7 +55,7 @@ foreach ( moi_termini_del_workshop( 'area' ) as $area ) {
 	<div class="articolo-contenitore apertura-dentro">
 
 		<?php // La fascia è solo una decorazione: i lettori di schermo la saltano ?>
-		<div class="apertura-fascia" aria-hidden="true">
+		<div class="apertura-fascia" data-campo="apertura" aria-hidden="true">
 			<img src="<?php echo esc_url( get_stylesheet_directory_uri() . $fascia ); ?>" alt="" width="1296" height="288" decoding="async">
 		</div>
 

@@ -75,6 +75,7 @@
 .apertura-fascia {
   --colonne: 15;
   --righe: 10;
+  position: relative;
   overflow: hidden;
   aspect-ratio: var(--colonne) / var(--righe);
 }

@@ -18,7 +18,7 @@
  *            nella tessera di un tema), 'minimo' (24px, nell'occhiello
  *            di un articolo) oppure 'campo' (riempie la sua casella: il campo
  *            di moduli in cima alla pagina di un tema)
- *   premuto  true = solo il simbolo "premuto", fisso, sul fondo giallo (nel
+ *   premuto  true = il simbolo "premuto", fisso, sul fondo giallo (nel
  *            campo di moduli). Di solito no
  *
  * Stampa due immagini: il simbolo a riposo e quello "premuto", che si vede
@@ -58,14 +58,8 @@ if ( $numero < 1 || ! file_exists( get_stylesheet_directory() . $file . '.svg' )
 $indirizzo = get_stylesheet_directory_uri() . $file;
 $lato      = $lati[ $misura ];
 ?>
-<?php if ( $premuto || 'campo' === $misura ) : ?>
-<?php // Nel campo di moduli il simbolo non cambia mai: basta un'immagine, a riposo oppure premuta ?>
+<?php // Premuto fisso (nel campo di moduli): si vede l'immagine "premuta"; l'altra serve allo sfarfallio di js/campo.js ?>
 <span class="simbolo-tema simbolo-tema-<?php echo esc_attr( $misura ); ?><?php echo $premuto ? ' simbolo-tema-fisso-premuto' : ''; ?>" aria-hidden="true">
-	<img src="<?php echo esc_url( $indirizzo . ( $premuto ? '-premuto.svg' : '.svg' ) ); ?>" alt="" width="<?php echo esc_attr( $lato ); ?>" height="<?php echo esc_attr( $lato ); ?>" decoding="async">
-</span>
-<?php else : ?>
-<span class="simbolo-tema simbolo-tema-<?php echo esc_attr( $misura ); ?>" aria-hidden="true">
 	<img class="simbolo-riposo" src="<?php echo esc_url( $indirizzo . '.svg' ); ?>" alt="" width="<?php echo esc_attr( $lato ); ?>" height="<?php echo esc_attr( $lato ); ?>" decoding="async">
 	<img class="simbolo-premuto" src="<?php echo esc_url( $indirizzo . '-premuto.svg' ); ?>" alt="" width="<?php echo esc_attr( $lato ); ?>" height="<?php echo esc_attr( $lato ); ?>" decoding="async">
 </span>
-<?php endif; ?>

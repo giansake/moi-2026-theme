@@ -20,6 +20,7 @@
    13. Fascia di moduli (template-parts/componenti/fascia.php)
    14. Apertura di una pagina (template-parts/componenti/apertura-pagina.php)
    15. Griglia dei temi (template-parts/componenti/griglia-temi.php)
+   16. Campi che respirano (js/campo.js)
 
    Le card e le tessere sono link interi e restano uguali nei due modi:
    bianche con il testo bordeaux, anche quando la pagina è scura.
@@ -30,13 +31,12 @@
    1. CARD RACCONTO
    -------------------------------------------------------------------------- */
 
-/* La card: bordo bordeaux sottile, angoli vivi, un'ombra sfumata che la
-   stacca dal fondo. Riempie in altezza la colonna in cui sta */
+/* La card: senza bordo, angoli vivi, un'ombra sfumata che la stacca dal
+   fondo. Riempie in altezza la colonna in cui sta */
 .card-racconto {
   display: flex;
   flex-direction: column;
   height: 100%;
-  border: var(--moi-bordo-sottile) solid var(--moi-card-bordo);
   background-color: var(--moi-card-sfondo);
   box-shadow: var(--moi-ombra-card);
   text-decoration: none;
@@ -585,6 +585,14 @@
   opacity: 0;
 }
 
+/* Premuto fisso (nel campo di moduli di un tema): si vede sempre quello "premuto" */
+.simbolo-tema-fisso-premuto .simbolo-riposo {
+  opacity: 0;
+}
+.simbolo-tema-fisso-premuto .simbolo-premuto {
+  opacity: 1;
+}
+
 /* IL SIMBOLO DENTRO UN LINK (card di un racconto, tessera e riga di un tema).
    Il movimento è di Giada e Aldin (ramo branch_Aladin): col mouse sopra il
    simbolo si rimpicciolisce a metà mentre gira di un quarto (0.4s), e verso
@@ -942,6 +950,7 @@
 /* Alta 72px (tre righe di caselle). L'immagine parte da sinistra e, se lo
    schermo è più largo di lei, si ripete: le caselle restano sulla griglia */
 .fascia-moduli {
+  position: relative;
   height: var(--moi-fascia-altezza);
   background-image: url("../img/pattern/fascia-moduli-mobile.svg");
   background-repeat: repeat-x;
@@ -1097,3 +1106,39 @@
 .griglia-temi-titolo + .griglia-temi-lista {
   margin-top: var(--moi-testo-contenuto);
 }
+
+
+/* --------------------------------------------------------------------------
+   16. CAMPI CHE RESPIRANO
+   I moduli della copertina della Home, della fascia del footer e della
+   fascia di un racconto crescono e calano (js/campo.js, dal prototipo del
+   primo giorno). js/campo.js mette una tela (<canvas class="campo-tela">)
+   sopra l'immagine ferma, della stessa misura, e ci ridisegna i moduli.
+   Quando il primo fotogramma è pronto, chi ospita il campo prende la classe
+   "campo-vivo": l'immagine ferma sparisce e si vede la tela. Con "Ferma
+   movimento" la classe se ne va e torna l'immagine.
+   Il campo di un tema (caselle HTML) è in css/tema.css.
+   -------------------------------------------------------------------------- */
+
+/* La tela sta sopra l'immagine (o dentro la fascia), senza toccare i clic */
+.campo-tela {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Il campo si muove: la tela si vede, l'immagine ferma no (ma tiene il suo posto) */
+.campo-vivo + .campo-tela,
+.campo-vivo > .campo-tela {
+  visibility: visible;
+}
+img.campo-vivo {
+  visibility: hidden;
+}
+.fascia-moduli.campo-vivo {
+  background-image: none;
+}
+

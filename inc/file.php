@@ -23,6 +23,7 @@
  *
  *   js/child-theme.min.js     JS di Bootstrap (menu, finestre, pannelli), NON si modifica
  *   js/moi.js                 il JS del tema (menu, ricerca, "Ferma movimento", "Torna su")
+ *   js/campo.js               i campi di moduli che respirano (copertina, fascia del footer, aperture)
  *   js/archivio.js            SOLO nell'elenco dei racconti: i filtri
  *   js/tema.js                SOLO nella pagina di un tema: i chip delle lingue
  *   js/custom.js              il JS per prove e aggiunte
@@ -116,6 +117,9 @@ function moi_file() {
 	// 5. JavaScript, in fondo alla pagina
 	wp_enqueue_script( 'child-understrap-scripts', $cartella . '/js/child-theme.min.js', array(), moi_versione( '/js/child-theme.min.js' ), true );
 	wp_enqueue_script( 'moi', $cartella . '/js/moi.js', array( 'child-understrap-scripts' ), moi_versione( '/js/moi.js' ), true );
+
+	// I campi di moduli che respirano: copertina, fascia del footer, aperture (in ogni pagina c'è almeno la fascia)
+	wp_enqueue_script( 'moi-campo', $cartella . '/js/campo.js', array( 'moi' ), moi_versione( '/js/campo.js' ), true );
 
 	// Solo nell'elenco dei racconti: i filtri che aggiornano la pagina da soli
 	if ( moi_e_elenco() ) {
