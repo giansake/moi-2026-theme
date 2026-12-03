@@ -55,6 +55,8 @@
   color: var(--moi-edizione-testo);
   text-decoration: none;
   transition:
+    transform var(--moi-durata-breve) var(--moi-curva),
+    box-shadow var(--moi-durata-breve) var(--moi-curva),
     background-color var(--moi-durata-breve) var(--moi-curva),
     color var(--moi-durata-breve) var(--moi-curva);
 }
@@ -100,7 +102,8 @@ a.edizione:hover {
 /* L'edizione di quest'anno: bordeaux (nel modo scuro inchiostro), il
    quadratino e "In corso" gialli, la frase in grassetto */
 .edizione-attuale,
-a.edizione-attuale:hover {
+a.edizione-attuale:hover,
+a.edizione-attuale:focus-visible {
   background-color: var(--moi-edizione-attuale-sfondo);
   color: var(--moi-apertura-testo);
 }
@@ -118,24 +121,36 @@ a.edizione-attuale:hover {
   background-color: var(--moi-apertura-occhiello);
 }
 
-/* Una tessera che è un link: arancio col mouse (solo dove c'è un mouse),
-   giallo mentre si preme; il testo diventa tutto bordeaux */
+/* Una tessera che è un link fa come le card del resto del sito (la card di
+   un racconto, css/componenti.css punto 1): col mouse (solo dove c'è un
+   mouse) sale di 2px, prende l'ombra e "Apri il sito" si sottolinea; con il
+   Tab la sottolineatura (l'anello arriva da base.css). Mentre si preme torna
+   giù, l'ombra si stringe e diventa gialla, con il testo tutto bordeaux.
+   Una tessera con un sito per città (2025, Milano e Roma) non è un link:
+   lì rispondono le pillole delle città (punto 3) */
 @media (hover: hover) {
   a.edizione:hover {
-    background-color: var(--moi-hover);
+    transform: translateY(var(--moi-salita-card));
+    box-shadow: var(--moi-ombra-card-hover);
   }
-  a.edizione:hover,
-  a.edizione:hover .edizione-etichetta,
-  a.edizione:hover .edizione-tema,
   a.edizione:hover .edizione-azione {
-    color: var(--moi-su-colore);
-  }
-  a.edizione:hover .edizione-segno {
-    background-color: var(--moi-su-colore);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 }
+a.edizione:focus-visible .edizione-azione {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 a.edizione:active {
+  transform: none;
+  box-shadow: var(--moi-ombra-card-premuto);
   background-color: var(--moi-premuto);
+}
+
+/* Con il movimento fermo la tessera non si alza */
+.movimento-fermo a.edizione:hover {
+  transform: none;
 }
 a.edizione:active,
 a.edizione:active .edizione-etichetta,
