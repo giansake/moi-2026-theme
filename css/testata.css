@@ -315,8 +315,9 @@
    4. LA RICERCA
    -------------------------------------------------------------------------- */
 
-/* La finestra di ricerca è una "modal" di Bootstrap: qui prende la nostra forma.
-   Larga quanto la pagina, attaccata in alto, senza bordo né angoli.
+/* La ricerca è una "modal" di Bootstrap: qui prende la nostra forma.
+   Una barra larga quanto la pagina, attaccata in alto sopra la barra del
+   sito e alta come lei, senza angoli. Sotto, quando ci sono, i suggerimenti.
    Per chi ha fatto l'accesso parte sotto la barra di WordPress. */
 .cerca {
   --bs-modal-margin: 0;
@@ -334,37 +335,118 @@
   transition: transform var(--moi-durata-menu) var(--moi-curva);
 }
 
-/* Lo spazio attorno: ai lati come la barra */
+/* Ai lati lo stesso spazio della barra; sotto, la stessa linea sottile */
 .cerca-contenuto {
-  padding: var(--moi-spazio-l) var(--moi-testata-margine) var(--moi-spazio-xl);
+  padding: 0 var(--moi-testata-margine);
+  border-bottom: var(--moi-bordo-sottile) solid var(--moi-linea);
 }
 
-/* Una colonna stretta al centro. Sopra l'etichetta e "Chiudi", sotto il campo */
-.cerca-colonna {
-  display: grid;
-  grid-template-columns: 1fr auto;
+/* La riga: campo, "Cerca" e "Chiudi", alta quanto la barra del sito.
+   Il campo e il bottone sono alti 44px come i bottoni della barra.
+   width: 100% serve perché la modal di Bootstrap è una colonna flex: con i
+   margini "auto" la riga sarebbe larga quanto il suo contenuto */
+.cerca-riga {
+  display: flex;
   align-items: center;
-  row-gap: var(--moi-spazio-s);
+  gap: var(--moi-spazio-s);
+  width: 100%;
+  max-width: var(--moi-colonna-stretta);
+  height: var(--moi-testata-altezza);
+  margin: 0 auto;
+}
+.cerca .campo-ricerca,
+.cerca .campo-ricerca-invia {
+  height: var(--moi-bersaglio);
+}
+.cerca .campo-ricerca {
+  gap: var(--moi-spazio-s);
+  padding: 0 var(--moi-spazio-s) 0 var(--moi-spazio-m);
+}
+.cerca-chiudi {
+  flex-shrink: 0;
+}
+
+/* I SUGGERIMENTI: sotto il campo, larghi quanto la riga */
+.cerca-suggerimenti {
   width: 100%;
   max-width: var(--moi-colonna-stretta);
   margin: 0 auto;
-}
-.cerca-etichetta {
-  grid-row: 1;
-  grid-column: 1;
-  font: var(--moi-tipo-corpo-forte);
-}
-.cerca-chiudi {
-  grid-row: 1;
-  grid-column: 2;
+  padding-bottom: var(--moi-spazio-m);
 }
 
-/* Il campo e il bottone "Cerca" sulla stessa riga */
-.cerca-riga {
-  grid-row: 2;
-  grid-column: 1 / -1;
+/* "Ricerca in corso…", "Suggerimenti", "Nessun racconto trovato" */
+.cerca-stato {
+  margin: 0 0 var(--moi-spazio-xs);
+  font: var(--moi-tipo-piccolo);
+  color: var(--moi-testo-secondario);
+}
+
+.cerca-elenco {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Un suggerimento: il simbolo del tema, poi il titolo e sotto docenti e tema.
+   Tutta la riga è un link alto almeno 56px */
+.cerca-voce a {
   display: flex;
-  gap: var(--moi-spazio-s);
+  align-items: center;
+  gap: var(--moi-spazio-m);
+  min-height: var(--moi-campo-altezza);
+  padding: var(--moi-spazio-s) var(--moi-spazio-m);
+  border-radius: var(--moi-raggio-controllo);
+  color: var(--moi-testo);
+  text-decoration: none;
+  transition:
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
+}
+.cerca-voce img {
+  flex-shrink: 0;
+  width: var(--moi-simbolo-minimo);
+  height: var(--moi-simbolo-minimo);
+}
+.cerca-voce-testi {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Il titolo su una riga sola, poi i puntini */
+.cerca-voce-titolo {
+  overflow: hidden;
+  font: var(--moi-tipo-corpo-forte);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cerca-voce-dettagli {
+  overflow: hidden;
+  font: var(--moi-tipo-piccolo);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Arancio col mouse e quando lo si sceglie con le frecce, giallo mentre si preme */
+@media (hover: hover) {
+  .cerca-voce a:hover {
+    background-color: var(--moi-hover);
+    color: var(--moi-su-colore);
+  }
+}
+.cerca-voce[aria-selected="true"] a {
+  background-color: var(--moi-hover);
+  color: var(--moi-su-colore);
+}
+.cerca-voce a:active {
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+
+/* "Vedi tutti i risultati · 12" */
+.cerca-tutti {
+  display: inline-block;
+  margin: var(--moi-spazio-s) 0 0 var(--moi-spazio-m);
 }
 
 

@@ -183,13 +183,20 @@ function moi_testo_semplice( $testo ) {
  *   nomi                 slug del docente => nome del docente
  *   testo                titolo, codice, docenti e termini: è dove si cerca
  *
- * Si costruisce una volta sola per pagina.
+ * Si costruisce una volta sola per pagina (e per lingua).
+ *
+ *   $lingua   la lingua dei workshop (it, en). Di solito non serve: vale
+ *             quella della pagina. Lo passano i suggerimenti della ricerca
+ *             (inc/suggerimenti.php), che non hanno una pagina
  */
-function moi_indice_racconti() {
-	static $indice = null;
+function moi_indice_racconti( $lingua = '' ) {
+	static $indici = array();
 
-	if ( null !== $indice ) {
-		return $indice;
+	if ( ! $lingua && function_exists( 'pll_current_language' ) ) {
+		$lingua = (string) pll_current_language();
+	}
+	if ( isset( $indici[ $lingua ] ) ) {
+		return $indici[ $lingua ];
 	}
 
 	$indice  = array();
@@ -202,8 +209,8 @@ function moi_indice_racconti() {
 	);
 
 	// Polylang: solo i workshop della lingua in cui si sta leggendo
-	if ( function_exists( 'pll_current_language' ) && pll_current_language() ) {
-		$domanda['lang'] = pll_current_language();
+	if ( $lingua ) {
+		$domanda['lang'] = $lingua;
 	}
 
 	foreach ( get_posts( $domanda ) as $racconto ) {
@@ -233,6 +240,8 @@ function moi_indice_racconti() {
 		$riga['testo']            = moi_testo_semplice( implode( ' ', $parole ) );
 		$indice[ $racconto->ID ] = $riga;
 	}
+
+	$indici[ $lingua ] = $indice;
 
 	return $indice;
 }

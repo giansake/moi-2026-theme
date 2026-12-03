@@ -140,8 +140,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ------------------------------------------------------------------------
      2. RICERCA
-     La finestra la apre e la chiude Bootstrap (data-bs-toggle="modal" sulla
-     lente). Qui solo una cosa: appena è aperta si può già scrivere.
+     La barra la apre e la chiude Bootstrap (data-bs-toggle="modal" sulla
+     lente). Qui: appena è aperta si può già scrivere, e mentre si scrive
+     sotto il campo compaiono i racconti suggeriti.
+
+     I SUGGERIMENTI (idea e primo codice di Loveth Redaelli). Dopo due
+     lettere, e dopo una pausa di 220 millisecondi (non a ogni tasto),
+     chiediamo a WordPress i racconti: /wp-json/moi/v1/suggerimenti
+     (inc/suggerimenti.php). L'indirizzo e le frasi tradotte arrivano in
+     window.moiCerca. Frecce su e giù per scegliere, Invio per aprire,
+     Esc per chiudere l'elenco (un secondo Esc chiude la barra).
      ------------------------------------------------------------------------ */
   function ricerca() {
     var finestra = document.getElementById('cerca');
@@ -151,11 +159,170 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var campo = finestra.querySelector('.campo-ricerca-testo');
 
-    // "shown.bs.modal" = la finestra ha finito di aprirsi
+    // "shown.bs.modal" = la barra ha finito di aprirsi
     finestra.addEventListener('shown.bs.modal', function () {
       campo.focus();
       campo.select();
+      cerca();
     });
+
+    var dati = window.moiCerca;
+    var pannello = finestra.querySelector('.cerca-suggerimenti');
+    if (!dati || !window.fetch || !pannello) {
+      return;
+    }
+
+    var modulo = campo.form;
+    var stato = pannello.querySelector('.cerca-stato');
+    var elenco = pannello.querySelector('.cerca-elenco');
+    var tutti = pannello.querySelector('.cerca-tutti');
+    var annuncio = finestra.querySelector('.cerca-annuncio');
+    var attesa = null;      // il timer della pausa
+    var richiesta = null;   // la richiesta in corso, per poterla annullare
+    var risultati = [];
+    var scelto = -1;        // il suggerimento scelto con le frecce (-1: nessuno)
+
+    function chiudi() {
+      window.clearTimeout(attesa);
+      if (richiesta) {
+        richiesta.abort();
+      }
+      pannello.hidden = true;
+      campo.setAttribute('aria-expanded', 'false');
+      campo.removeAttribute('aria-activedescendant');
+      scelto = -1;
+    }
+
+    function scegli(numero) {
+      scelto = numero;
+      Array.prototype.forEach.call(elenco.children, function (voce, i) {
+        voce.setAttribute('aria-selected', i === scelto ? 'true' : 'false');
+      });
+      campo.setAttribute('aria-activedescendant', elenco.children[scelto].id);
+    }
+
+    // Un suggerimento: simbolo del tema, titolo, docenti · tema. È un link
+    // vero (anche per aprirlo in un'altra scheda), ma il Tab lo salta: si
+    // sceglie con le frecce dal campo
+    function voce(racconto, numero) {
+      var li = document.createElement('li');
+      li.className = 'cerca-voce';
+      li.id = 'cerca-voce-' + numero;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+
+      var link = document.createElement('a');
+      link.href = racconto.indirizzo;
+      link.tabIndex = -1;
+
+      if (racconto.numero) {
+        var simbolo = document.createElement('img');
+        simbolo.src = dati.simboli + 'tema-' + String(racconto.numero).padStart(2, '0') + '.svg';
+        simbolo.alt = '';
+        link.append(simbolo);
+      }
+
+      var testi = document.createElement('span');
+      testi.className = 'cerca-voce-testi';
+      var titolo = document.createElement('span');
+      titolo.className = 'cerca-voce-titolo';
+      titolo.textContent = racconto.titolo;
+      testi.append(titolo);
+
+      var dettagli = [racconto.docenti, racconto.tema].filter(Boolean).join(' · ');
+      if (dettagli) {
+        var riga = document.createElement('span');
+        riga.className = 'cerca-voce-dettagli';
+        riga.textContent = dettagli;
+        testi.append(riga);
+      }
+
+      link.append(testi);
+      // Il clic non toglie il focus al campo prima di aprire il link
+      link.addEventListener('mousedown', function (evento) {
+        evento.preventDefault();
+      });
+      li.append(link);
+      return li;
+    }
+
+    function cerca() {
+      chiudi();
+      var parola = campo.value.trim();
+      if (parola.length < 2) {
+        return;
+      }
+
+      attesa = window.setTimeout(function () {
+        var indirizzo = new URL(dati.indirizzo);
+        indirizzo.searchParams.set('cerca', parola.slice(0, 80));
+        if (dati.lingua) {
+          indirizzo.searchParams.set('lang', dati.lingua);
+        }
+
+        // "Vedi tutti": l'elenco dei racconti con la stessa parola
+        var elencoCompleto = new URL(modulo.action, window.location.href);
+        elencoCompleto.searchParams.set('cerca', parola);
+        tutti.href = elencoCompleto.href;
+
+        stato.textContent = dati.testi.cercando;
+        elenco.replaceChildren();
+        tutti.hidden = true;
+        pannello.hidden = false;
+        campo.setAttribute('aria-expanded', 'true');
+
+        richiesta = new AbortController();
+        window.fetch(indirizzo.href, { signal: richiesta.signal, credentials: 'omit' })
+          .then(function (risposta) {
+            if (!risposta.ok) {
+              throw new Error('suggerimenti');
+            }
+            return risposta.json();
+          })
+          .then(function (risposta) {
+            risultati = risposta.racconti;
+            risultati.forEach(function (racconto, numero) {
+              elenco.append(voce(racconto, numero));
+            });
+            stato.textContent = risultati.length ? dati.testi.trovati : dati.testi.nessuno;
+            tutti.textContent = dati.testi.tutti.replace('%d', risposta.totale);
+            tutti.hidden = !risultati.length;
+            annuncio.textContent = risultati.length ?
+              (risultati.length === 1 ? dati.testi.uno : dati.testi.tanti).replace('%d', risultati.length) :
+              dati.testi.nessuno;
+          })
+          .catch(function (errore) {
+            if (errore.name === 'AbortError') {
+              return;
+            }
+            stato.textContent = dati.testi.errore;
+            annuncio.textContent = dati.testi.errore;
+          });
+      }, 220);
+    }
+
+    campo.addEventListener('input', cerca);
+
+    campo.addEventListener('keydown', function (evento) {
+      var aperto = !pannello.hidden && risultati.length;
+      if (evento.key === 'Escape' && !pannello.hidden) {
+        // Il primo Esc chiude l'elenco, non la barra
+        evento.preventDefault();
+        evento.stopPropagation();
+        chiudi();
+      } else if ((evento.key === 'ArrowDown' || evento.key === 'ArrowUp') && aperto) {
+        evento.preventDefault();
+        var passo = evento.key === 'ArrowDown' ? 1 : -1;
+        scegli((scelto + passo + risultati.length) % risultati.length);
+      } else if (evento.key === 'Enter' && aperto && scelto >= 0) {
+        // Invio su un suggerimento scelto: si apre quel racconto
+        evento.preventDefault();
+        window.location.assign(risultati[scelto].indirizzo);
+      }
+    });
+
+    modulo.addEventListener('submit', chiudi);
+    finestra.addEventListener('hidden.bs.modal', chiudi);
   }
 
 

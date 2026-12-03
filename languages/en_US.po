@@ -906,6 +906,37 @@ msgstr "Next"
 msgid "Modo scuro"
 msgstr "Dark mode"
 
+#: template-parts/testata/cerca.php inc/suggerimenti.php
+msgid "Racconti suggeriti"
+msgstr "Suggested stories"
+
+#: inc/suggerimenti.php
+msgid "Ricerca in corso…"
+msgstr "Searching…"
+
+#: inc/suggerimenti.php
+msgid "Nessun racconto trovato. Prova con un’altra parola."
+msgstr "No stories found. Try another word."
+
+#: inc/suggerimenti.php
+msgid "I suggerimenti non sono disponibili. Premi Invio per cercare."
+msgstr "Suggestions are not available. Press Enter to search."
+
+#. translators: %d: quanti racconti trovati in tutto
+#: inc/suggerimenti.php
+msgid "Vedi tutti i risultati · %d"
+msgstr "See all results · %d"
+
+#. translators: %d: quanti suggerimenti (1)
+#: inc/suggerimenti.php
+msgid "%d suggerimento: frecce su e giù per scegliere, Invio per aprire."
+msgstr "%d suggestion: up and down arrows to choose, Enter to open."
+
+#. translators: %d: quanti suggerimenti (più di 1)
+#: inc/suggerimenti.php
+msgid "%d suggerimenti: frecce su e giù per scegliere, Invio per aprire."
+msgstr "%d suggestions: up and down arrows to choose, Enter to open."
+
 #~ msgid "Workshop"
 #~ msgstr "Workshop"
 
