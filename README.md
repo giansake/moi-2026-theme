@@ -44,7 +44,7 @@ Nella documentazione di WordPress, in inglese, questa coppia si chiama "parent t
 | `page-templates/` | i template a scelta per pagine e articoli |
 | `snippets/` | pezzi di template riusabili (la card, la galleria...) |
 | `css/`, `js/` | lo stile e le interazioni |
-| `acf-json/` | i campi del Workshop e delle pagine (Il progetto, Tema, Redazione), salvati come file |
+| `acf-json/` | i campi del Workshop, delle pagine (Il progetto, Tema, Redazione, Archivio) e dei Testi del sito, salvati come file |
 | `languages/` | la traduzione inglese dei testi fissi dei template |
 | `wpml-config.xml` | le istruzioni per Polylang: cosa si traduce e cosa resta uguale nelle due lingue |
 | `setup/` | lo script che crea i workshop di prova |
@@ -268,6 +268,20 @@ Un workshop può avere più docenti. Il campo `docenti` è un **Ripetitore**: in
 ### Anche i campi stanno nel codice
 
 Per la stessa ragione dello stile: i campi sono nel tema, in `acf-json/group_workshop.json`. SCF li legge da lì (la cartella si chiama ancora `acf-json`), per questo arrivano con il clone del repository e funzionano subito. In SCF > Gruppi di campi vedrai "Sincronizzazione disponibile": per usare i campi non serve premere nulla. Si preme "Sincronizza" solo per vedere e modificare il gruppo in bacheca.
+
+### I testi delle pagine
+
+Titoli, occhielli, frasi d'apertura e descrizioni del sito non sono scritti fissi nel codice: si correggono in bacheca.
+
+| Dove si vedono | Dove si scrivono |
+|---|---|
+| Il progetto, Redazione, Archivio | nei campi in fondo alla pagina (Pagine > apri la pagina), una scheda per sezione. Ogni lingua ha la sua pagina, quindi i suoi testi |
+| Home, elenco dei racconti, pagine dei temi, footer | **Testi del sito**, nel menu a sinistra: italiano e inglese affiancati |
+| Le persone dei team (Redazione) e le edizioni passate (Archivio) | solo nella pagina **italiana**: valgono per tutte e due le lingue |
+
+Ogni campo si apre già scritto con il testo che oggi si vede sul sito, nella lingua della pagina: si corregge quello che serve e si preme Aggiorna. Un campo lasciato vuoto torna al testo di partenza. I testi di partenza e la funzione che li legge, `moi_testo()`, sono in `inc/testi.php`.
+
+Restano nel codice, tradotte in `languages/en_US.po`, le etichette dell'interfaccia: bottoni, filtri, "Chiudi", i messaggi per il lettore di schermo.
 
 ### Esercizio: aggiungi un campo
 

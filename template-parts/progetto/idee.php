@@ -17,9 +17,9 @@ $idee = ! empty( $args['idee'] ) ? $args['idee'] : array();
 <section class="progetto-sezione progetto-idee" id="tema" aria-labelledby="tema-titolo">
 
 	<div class="progetto-intestazione">
-		<p class="progetto-occhiello"><?php esc_html_e( 'Il tema in breve', 'moi' ); ?></p>
-		<h2 class="progetto-titolo" id="tema-titolo"><?php esc_html_e( 'Tre idee per entrare nella fantasia', 'moi' ); ?></h2>
-		<p class="progetto-intro"><?php esc_html_e( 'Il testo dell’edizione parte dalla filosofia della percezione. Qui lo riassumiamo in tre idee; sotto trovi il testo completo.', 'moi' ); ?></p>
+		<p class="progetto-occhiello"><?php echo esc_html( moi_testo( 'progetto', 'idee_occhiello' ) ); ?></p>
+		<h2 class="progetto-titolo" id="tema-titolo"><?php echo esc_html( moi_testo( 'progetto', 'idee_titolo' ) ); ?></h2>
+		<p class="progetto-intro"><?php echo esc_html( moi_testo( 'progetto', 'idee_intro' ) ); ?></p>
 	</div>
 
 	<ol class="progetto-idee-lista row row-cols-1 row-cols-md-3 list-unstyled">

@@ -15,8 +15,8 @@ $archivio = moi_pagina_archivio();
 <section class="progetto-sezione progetto-racconti" id="racconti" aria-labelledby="racconti-titolo">
 
 	<div class="progetto-intestazione">
-		<p class="progetto-occhiello"><?php esc_html_e( 'Ottanta workshop, ottanta racconti', 'moi' ); ?></p>
-		<h2 class="progetto-titolo" id="racconti-titolo"><?php esc_html_e( 'La fantasia, raccontata giorno per giorno', 'moi' ); ?></h2>
+		<p class="progetto-occhiello"><?php echo esc_html( moi_testo( 'progetto', 'racconti_occhiello' ) ); ?></p>
+		<h2 class="progetto-titolo" id="racconti-titolo"><?php echo esc_html( moi_testo( 'progetto', 'racconti_titolo' ) ); ?></h2>
 	</div>
 
 	<p class="progetto-azioni">

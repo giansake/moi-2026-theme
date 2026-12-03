@@ -45,6 +45,7 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 - Il sito ha italiano (predefinito) e inglese, con il plugin Polylang: una copia per lingua di ogni workshop e pagina
 - Nei template non si controlla la lingua: the_field e have_rows restituiscono già la lingua della pagina
 - Ogni testo fisso scritto in un template va in italiano dentro esc_html_e( 'Testo', 'moi' ), vedi snippets/testo-fisso.php
+- Questo vale per le etichette dell'interfaccia (bottoni, filtri, messaggi). Un titolo, un occhiello o una frase di una pagina si scrive in bacheca: va in inc/testi.php, con il suo campo in acf-json, e si stampa con moi_testo()
 - Il font è Proxima Nova e arriva da Adobe Fonts (il codice del web project sta in inc/file.php); niente Google Fonts
 - Niente YouTube o Vimeo: i video stanno nella libreria media
 - Niente testo dentro le immagini

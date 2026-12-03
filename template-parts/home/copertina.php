@@ -36,7 +36,7 @@ $cartella = get_stylesheet_directory_uri() . '/img/pattern/';
 		</h1>
 
 		<div class="home-copertina-date">
-			<p class="home-copertina-workshop"><?php esc_html_e( 'Intensive workshop', 'moi' ); ?></p>
+			<p class="home-copertina-workshop"><?php echo esc_html( moi_testo( 'sito', 'sottotitolo' ) ); ?></p>
 			<p class="home-copertina-periodo"><?php echo esc_html( moi_periodo() ); ?></p>
 		</div>
 

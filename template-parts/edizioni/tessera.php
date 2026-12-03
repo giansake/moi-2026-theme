@@ -7,7 +7,8 @@
  *                            con il quadratino giallo finché dura la
  *                            settimana (poi "Edizione"), il tema e le date,
  *                            "Apri l'edizione →" alla pagina "Il progetto"
- *   'edizione' => array(...)  un'edizione passata (inc/edizione.php, punto 7):
+ *   'edizione' => array(...)  un'edizione passata (pagina Archivio italiana,
+ *                            campo "Le edizioni"; di partenza inc/edizione.php, punto 7):
  *                            sabbia, "Edizione", l'anno, il tema, e
  *                            - un sito: tutta la tessera è il link, "Apri il sito ↗"
  *                            - più siti: una pillola per città, ognuna con il suo link
@@ -24,8 +25,7 @@ $citta = moi_citta();
 // L'edizione di quest'anno: il tema lo dice la pagina "Il progetto"
 if ( ! empty( $args['attuale'] ) ) {
 	$progetto = moi_pagina_progetto();
-	$tema     = $progetto && function_exists( 'get_field' ) ? get_field( 'titolo', $progetto ) : '';
-	$tema     = $tema ? $tema : __( 'Fantasia', 'moi' );
+	$tema     = $progetto ? moi_testo( 'progetto', 'titolo', $progetto ) : __( 'Fantasia', 'moi' );
 
 	// "In corso" fino all'ultimo giorno della settimana compreso
 	$giorni   = array_values( moi_giorni() );

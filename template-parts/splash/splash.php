@@ -61,7 +61,7 @@ $cartella = get_stylesheet_directory_uri();
 
 	<p class="visually-hidden" id="splash-descrizione">
 		Matter of Identity 2026.
-		<?php esc_html_e( 'Intensive workshop', 'moi' ); ?>, <?php echo esc_html( moi_periodo() ); ?>.
+		<?php echo esc_html( moi_testo( 'sito', 'sottotitolo' ) ); ?>, <?php echo esc_html( moi_periodo() ); ?>.
 		<?php esc_html_e( 'Scorri, premi Invio o fai clic per entrare. Spazio ferma il movimento.', 'moi' ); ?>
 	</p>
 	<p class="visually-hidden splash-annuncio" aria-live="polite"></p>

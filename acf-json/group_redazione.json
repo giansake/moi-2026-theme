@@ -1,7 +1,163 @@
 {
     "key": "group_redazione",
-    "title": "Pagina della redazione: i team",
+    "title": "Pagina della redazione: i testi e i team",
     "fields": [
+        {
+            "key": "field_moi_redazione_avviso",
+            "label": "Come funzionano questi campi",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Ogni campo si apre con il testo che oggi si vede sul sito, nella lingua di questa pagina: correggi quello che serve e premi Aggiorna. Un campo lasciato vuoto torna al testo di partenza.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_moi_redazione_tab_apertura",
+            "label": "Apertura",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_occhiello",
+            "label": "Occhiello",
+            "name": "occhiello",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "La riga gialla sopra il titolo. Il titolo è quello della pagina.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_introduzione",
+            "label": "Frase d’apertura",
+            "name": "introduzione",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Sotto il titolo.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_redazione_tab_team",
+            "label": "I team",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_team_titolo",
+            "label": "Titolo della sezione",
+            "name": "team_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_team_intro",
+            "label": "Frase della sezione",
+            "name": "team_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Sopra le sei card.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_redazione_team_avviso",
+            "label": "I team",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Ogni team ha la sua scheda qui accanto: il nome e la descrizione della card, e (nella pagina italiana) le persone e la supervisione che si leggono nella finestra.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
         {
             "key": "field_moi_redazione_tab_copy",
             "label": "Team Copy",
@@ -21,6 +177,48 @@
             "selected": 0
         },
         {
+            "key": "field_moi_redazione_team_copy_nome",
+            "label": "Nome del team",
+            "name": "team_copy_nome",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Sulla card e nella finestra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_team_copy_descrizione",
+            "label": "Che cosa fa",
+            "name": "team_copy_descrizione",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Una riga sotto il nome.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_moi_redazione_copy_persone",
             "label": "Persone",
             "name": "team_copy_persone",
@@ -31,7 +229,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -52,7 +250,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -61,6 +259,24 @@
             "rows": 3,
             "new_lines": "",
             "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_copy_avviso_lingua",
+            "label": "Persone e supervisione",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "moi-solo-tradotta",
+                "id": ""
+            },
+            "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
+            "new_lines": "wpautop",
+            "esc_html": 0
         },
         {
             "key": "field_moi_redazione_tab_social",
@@ -81,6 +297,48 @@
             "selected": 0
         },
         {
+            "key": "field_moi_redazione_team_social_nome",
+            "label": "Nome del team",
+            "name": "team_social_nome",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Sulla card e nella finestra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_team_social_descrizione",
+            "label": "Che cosa fa",
+            "name": "team_social_descrizione",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Una riga sotto il nome.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_moi_redazione_social_persone",
             "label": "Persone",
             "name": "team_social_persone",
@@ -91,7 +349,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -112,7 +370,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -121,6 +379,24 @@
             "rows": 3,
             "new_lines": "",
             "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_social_avviso_lingua",
+            "label": "Persone e supervisione",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "moi-solo-tradotta",
+                "id": ""
+            },
+            "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
+            "new_lines": "wpautop",
+            "esc_html": 0
         },
         {
             "key": "field_moi_redazione_tab_video",
@@ -141,6 +417,48 @@
             "selected": 0
         },
         {
+            "key": "field_moi_redazione_team_video_nome",
+            "label": "Nome del team",
+            "name": "team_video_nome",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Sulla card e nella finestra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_team_video_descrizione",
+            "label": "Che cosa fa",
+            "name": "team_video_descrizione",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Una riga sotto il nome.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_moi_redazione_video_persone",
             "label": "Persone",
             "name": "team_video_persone",
@@ -151,7 +469,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -172,7 +490,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -181,6 +499,24 @@
             "rows": 3,
             "new_lines": "",
             "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_video_avviso_lingua",
+            "label": "Persone e supervisione",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "moi-solo-tradotta",
+                "id": ""
+            },
+            "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
+            "new_lines": "wpautop",
+            "esc_html": 0
         },
         {
             "key": "field_moi_redazione_tab_motion",
@@ -201,6 +537,48 @@
             "selected": 0
         },
         {
+            "key": "field_moi_redazione_team_motion_nome",
+            "label": "Nome del team",
+            "name": "team_motion_nome",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Sulla card e nella finestra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_team_motion_descrizione",
+            "label": "Che cosa fa",
+            "name": "team_motion_descrizione",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Una riga sotto il nome.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_moi_redazione_motion_persone",
             "label": "Persone",
             "name": "team_motion_persone",
@@ -211,7 +589,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -232,7 +610,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -241,6 +619,24 @@
             "rows": 3,
             "new_lines": "",
             "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_motion_avviso_lingua",
+            "label": "Persone e supervisione",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "moi-solo-tradotta",
+                "id": ""
+            },
+            "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
+            "new_lines": "wpautop",
+            "esc_html": 0
         },
         {
             "key": "field_moi_redazione_tab_web",
@@ -261,6 +657,48 @@
             "selected": 0
         },
         {
+            "key": "field_moi_redazione_team_web_nome",
+            "label": "Nome del team",
+            "name": "team_web_nome",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Sulla card e nella finestra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_team_web_descrizione",
+            "label": "Che cosa fa",
+            "name": "team_web_descrizione",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Una riga sotto il nome.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_moi_redazione_web_persone",
             "label": "Persone",
             "name": "team_web_persone",
@@ -271,7 +709,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -292,7 +730,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -301,6 +739,24 @@
             "rows": 3,
             "new_lines": "",
             "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_web_avviso_lingua",
+            "label": "Persone e supervisione",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "moi-solo-tradotta",
+                "id": ""
+            },
+            "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
+            "new_lines": "wpautop",
+            "esc_html": 0
         },
         {
             "key": "field_moi_redazione_tab_supervisori",
@@ -321,6 +777,48 @@
             "selected": 0
         },
         {
+            "key": "field_moi_redazione_team_supervisori_nome",
+            "label": "Nome del team",
+            "name": "team_supervisori_nome",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Sulla card e nella finestra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_team_supervisori_descrizione",
+            "label": "Che cosa fa",
+            "name": "team_supervisori_descrizione",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Una riga sotto il nome.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_moi_redazione_supervisori_persone",
             "label": "Persone",
             "name": "team_supervisori_persone",
@@ -331,7 +829,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -352,7 +850,7 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
-                "class": "",
+                "class": "moi-solo-italiano",
                 "id": ""
             },
             "default_value": "",
@@ -361,6 +859,288 @@
             "rows": 3,
             "new_lines": "",
             "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_supervisori_avviso_lingua",
+            "label": "Persone e supervisione",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "moi-solo-tradotta",
+                "id": ""
+            },
+            "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_moi_redazione_tab_foto",
+            "label": "La foto",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_foto_titolo",
+            "label": "Titolo della sezione",
+            "name": "foto_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "La foto è l’immagine in evidenza della pagina (colonna a destra); testo alternativo e didascalia si scrivono nella libreria media.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_tab_metodo",
+            "label": "Come lavoriamo",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_metodo_titolo",
+            "label": "Titolo della sezione",
+            "name": "metodo_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_metodo_intro",
+            "label": "Frase della sezione",
+            "name": "metodo_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_redazione_passo_1_titolo",
+            "label": "Passo 1: titolo",
+            "name": "passo_1_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_passo_1_testo",
+            "label": "Passo 1: testo",
+            "name": "passo_1_testo",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_redazione_passo_2_titolo",
+            "label": "Passo 2: titolo",
+            "name": "passo_2_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_passo_2_testo",
+            "label": "Passo 2: testo",
+            "name": "passo_2_testo",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_redazione_passo_3_titolo",
+            "label": "Passo 3: titolo",
+            "name": "passo_3_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_redazione_passo_3_testo",
+            "label": "Passo 3: testo",
+            "name": "passo_3_testo",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_redazione_tab_contatti",
+            "label": "Contatti",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_contatti_titolo",
+            "label": "Titolo della sezione",
+            "name": "contatti_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Il testo dei contatti è il contenuto della pagina, nell’editor in alto. I bottoni dei social vengono dal menu \"Footer · Seguici\" (Aspetto > Menu).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -379,10 +1159,10 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Le persone e la supervisione di ognuno dei sei team della pagina \"Redazione\" (template \"MOI Redazione\"). Si scrivono solo nella pagina italiana: quella inglese le prende da lì.",
+    "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "enable_acf_abilities": true,
+    "enable_acf_abilities": false,
     "ai_description": "",
-    "modified": 1796342400
+    "modified": 1796428800
 }

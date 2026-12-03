@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <section class="home-sezione home-giorni" aria-labelledby="home-giorni-titolo">
 
-	<h2 class="home-sezione-titolo" id="home-giorni-titolo"><?php esc_html_e( 'Giorno per giorno', 'moi' ); ?></h2>
+	<h2 class="home-sezione-titolo" id="home-giorni-titolo"><?php echo esc_html( moi_testo( 'sito', 'home_giorni_titolo' ) ); ?></h2>
 
 	<ul class="home-giorni-lista">
 		<?php foreach ( array_keys( moi_giorni() ) as $slug ) : ?>

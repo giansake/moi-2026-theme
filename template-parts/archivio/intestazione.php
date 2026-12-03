@@ -19,7 +19,7 @@ $ordine = moi_ordine();
 ?>
 <header class="archivio-testa">
 
-	<h1 class="archivio-titolo"><?php esc_html_e( 'Racconti', 'moi' ); ?></h1>
+	<h1 class="archivio-titolo"><?php echo esc_html( moi_testo( 'sito', 'racconti_titolo' ) ); ?></h1>
 
 	<?php // d-flex... (Bootstrap): il numero a sinistra, "Ordina" a destra, sulla stessa riga ?>
 	<div class="archivio-sottotesta d-flex align-items-baseline justify-content-between">

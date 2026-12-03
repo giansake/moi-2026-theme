@@ -32,7 +32,7 @@ get_template_part(
 	null,
 	array(
 		'titolo'  => $titolo,
-		'testo'   => __( 'Ogni tema raccoglie i workshop che guardano l’identità dallo stesso punto.', 'moi' ),
+		'testo'   => moi_testo( 'sito', 'temi_altri_testo' ),
 		'id'      => 'temi',
 		'classe'  => 'tema-altri',
 		'escludi' => $tema ? $tema->slug : '',

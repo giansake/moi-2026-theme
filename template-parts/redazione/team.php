@@ -20,27 +20,23 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// I sei team, nell'ordine del Figma: nome e che cosa fa. La chiave dà il
-// file del modulo e l'indirizzo della pagina del team. Il team Video nel
-// Figma si chiama Media: la sua pagina resta team-video
-$team = array(
-	'copy'        => array( __( 'Team Copy', 'moi' ), __( 'Interviste e racconti', 'moi' ) ),
-	'social'      => array( __( 'Team Social', 'moi' ), __( 'Storie e contenuti social', 'moi' ) ),
-	'video'       => array( __( 'Team Media', 'moi' ), __( 'Riprese e montaggio', 'moi' ) ),
-	'motion'      => array( __( 'Team Motion', 'moi' ), __( 'Animazioni e identità in movimento', 'moi' ) ),
-	'web'         => array( __( 'Team Web', 'moi' ), __( 'Progetto e sviluppo del sito', 'moi' ) ),
-	'supervisori' => array( __( 'Team Supervisori', 'moi' ), __( 'Coordinamento e revisione', 'moi' ) ),
-);
+// I sei team, nell'ordine del Figma: nome e che cosa fa, dai campi della
+// pagina (inc/testi.php). La chiave dà il file del modulo e l'indirizzo
+// della pagina del team. Il team Video nel Figma si chiama Media: la sua
+// pagina resta team-video
+$team = array();
+foreach ( array( 'copy', 'social', 'video', 'motion', 'web', 'supervisori' ) as $chiave ) {
+	$team[ $chiave ] = array(
+		moi_testo( 'redazione', 'team_' . $chiave . '_nome' ),
+		moi_testo( 'redazione', 'team_' . $chiave . '_descrizione' ),
+	);
+}
 
 // Le pagine dei team stanno sotto la Redazione italiana
 $madre = function_exists( 'pll_default_language' ) ? 'redazione' : get_post_field( 'post_name', get_the_ID() );
 
-// I nomi si leggono dalla pagina italiana (Polylang), anche quando si guarda quella inglese
-$pagina_nomi = get_the_ID();
-if ( function_exists( 'pll_get_post' ) && function_exists( 'pll_default_language' ) ) {
-	$italiana    = pll_get_post( $pagina_nomi, pll_default_language() );
-	$pagina_nomi = $italiana ? $italiana : $pagina_nomi;
-}
+// Le persone si leggono dalla pagina italiana (Polylang), anche quando si guarda quella inglese
+$pagina_nomi = moi_pagina_italiana( get_the_ID() );
 
 // Un campo "un nome per riga" diventa un elenco di nomi, senza righe vuote
 $nomi_del_campo = function ( $campo ) use ( $pagina_nomi ) {
@@ -54,8 +50,8 @@ $finestre = array();
 <section class="redazione-sezione redazione-fascia" id="team" aria-labelledby="team-titolo">
 
 	<div class="redazione-intestazione">
-		<h2 class="redazione-titolo" id="team-titolo"><?php esc_html_e( 'I team', 'moi' ); ?></h2>
-		<p class="redazione-intro"><?php esc_html_e( 'Sei team, modi diversi di raccontare la stessa settimana. Esplora i loro contributi e incontra le persone che lavorano a MOI.', 'moi' ); ?></p>
+		<h2 class="redazione-titolo" id="team-titolo"><?php echo esc_html( moi_testo( 'redazione', 'team_titolo' ) ); ?></h2>
+		<p class="redazione-intro"><?php echo esc_html( moi_testo( 'redazione', 'team_intro' ) ); ?></p>
 	</div>
 
 	<ul class="redazione-team row row-cols-1 row-cols-md-2 row-cols-xl-3 list-unstyled">

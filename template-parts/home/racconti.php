@@ -36,7 +36,7 @@ $posto = 0;
 
 	<?php // Telefono: titolo e link uno sotto l'altro. Da tablet: sulla stessa riga, il link a destra ?>
 	<div class="home-racconti-testa d-flex flex-column flex-md-row align-items-start align-items-md-baseline justify-content-md-between">
-		<h2 class="home-sezione-titolo" id="home-racconti-titolo"><?php esc_html_e( 'Ultimi racconti', 'moi' ); ?></h2>
+		<h2 class="home-sezione-titolo" id="home-racconti-titolo"><?php echo esc_html( moi_testo( 'sito', 'home_racconti_titolo' ) ); ?></h2>
 		<a class="home-racconti-tutti" href="<?php echo esc_url( get_post_type_archive_link( 'workshop' ) ); ?>"><?php esc_html_e( 'Tutti i racconti', 'moi' ); ?>&nbsp;<span aria-hidden="true">→</span></a>
 	</div>
 

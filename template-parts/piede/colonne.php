@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="piede-moi">
 		<p class="piede-marchio">MOI 2026</p>
 		<p class="piede-nome">Matter of Identity</p>
-		<p class="piede-info"><?php esc_html_e( 'Intensive workshop · 30 nov – 4 dic 2026 · NABA Milano', 'moi' ); ?></p>
+		<p class="piede-info"><?php echo esc_html( moi_testo( 'sito', 'piede_info' ) ); ?></p>
 	</div>
 
 	<?php // Esplora: le pagine del sito ?>

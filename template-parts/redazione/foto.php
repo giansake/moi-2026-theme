@@ -22,7 +22,7 @@ if ( ! $foto && ! $puo_curare ) {
 ?>
 <section class="redazione-sezione redazione-foto" aria-labelledby="foto-titolo">
 
-	<h2 class="redazione-titolo" id="foto-titolo"><?php esc_html_e( 'La redazione al lavoro', 'moi' ); ?></h2>
+	<h2 class="redazione-titolo" id="foto-titolo"><?php echo esc_html( moi_testo( 'redazione', 'foto_titolo' ) ); ?></h2>
 
 	<?php if ( $foto ) : ?>
 		<?php

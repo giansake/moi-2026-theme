@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 	<?php // Il logo è largo il doppio (344x96): così resta nitido sugli schermi ad alta densità ?>
 	<img class="piede-logo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/logo-naba-bianco.png' ); ?>" alt="<?php esc_attr_e( 'NABA – Nuova Accademia di Belle Arti', 'moi' ); ?>" width="172" height="48" loading="lazy" decoding="async">
 
-	<p class="piede-diritti"><?php esc_html_e( '© 2026 NABA – Nuova Accademia di Belle Arti', 'moi' ); ?></p>
+	<p class="piede-diritti"><?php echo esc_html( moi_testo( 'sito', 'piede_diritti' ) ); ?></p>
 
 	<?php moi_menu_legale( 'piede-legali' ); ?>
 

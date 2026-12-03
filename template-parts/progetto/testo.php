@@ -23,8 +23,8 @@ $riassunto = isset( $args['riassunto'] ) ? $args['riassunto'] : '';
 <section class="progetto-sezione progetto-testo" id="testo" aria-labelledby="testo-titolo">
 
 	<div class="progetto-intestazione">
-		<p class="progetto-occhiello"><?php esc_html_e( 'Il testo', 'moi' ); ?></p>
-		<h2 class="progetto-titolo" id="testo-titolo"><?php esc_html_e( 'Perché la fantasia', 'moi' ); ?></h2>
+		<p class="progetto-occhiello"><?php echo esc_html( moi_testo( 'progetto', 'testo_occhiello' ) ); ?></p>
+		<h2 class="progetto-titolo" id="testo-titolo"><?php echo esc_html( moi_testo( 'progetto', 'testo_titolo' ) ); ?></h2>
 	</div>
 
 	<?php if ( $citazione ) : ?>

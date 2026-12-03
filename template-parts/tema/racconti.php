@@ -97,7 +97,7 @@ $chip = array(
 		<?php else : ?>
 
 			<p class="tema-sezione-intro">
-				<?php esc_html_e( 'Ogni workshop ha il suo racconto.', 'moi' ); ?>
+				<?php echo esc_html( moi_testo( 'sito', 'temi_racconti_testo' ) ); ?>
 				<?php if ( $con_chip ) : ?>
 					<?php esc_html_e( 'Scegli la lingua per vedere solo quelli.', 'moi' ); ?>
 				<?php endif; ?>

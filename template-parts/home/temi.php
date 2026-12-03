@@ -16,8 +16,8 @@ get_template_part(
 	'template-parts/componenti/griglia-temi',
 	null,
 	array(
-		'titolo' => __( 'Esplora per tema', 'moi' ),
-		'testo'  => __( 'Dieci temi del workshop. Ogni tema ha il suo modulo dell’identità.', 'moi' ),
+		'titolo' => moi_testo( 'sito', 'home_temi_titolo' ),
+		'testo'  => moi_testo( 'sito', 'home_temi_testo' ),
 		'id'     => 'temi',
 		'classe' => 'home-temi',
 	)

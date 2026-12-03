@@ -45,6 +45,8 @@ require_once get_stylesheet_directory() . '/inc/file.php';
  *   suggerimenti.php   i racconti suggeriti sotto la barra di ricerca
  *   edizione.php       gli elenchi dell'anno: giorni, temi, aree
  *   splash.php         la splash della Home: quando si vede e quando si scarica
+ *   testi.php          i testi del sito che si scrivono in bacheca (campi delle
+ *                      pagine e "Testi del sito"), con i loro testi di partenza
  * ---------------------------------------------------------------------- */
 
 require_once get_stylesheet_directory() . '/inc/edizione.php';
@@ -55,6 +57,7 @@ require_once get_stylesheet_directory() . '/inc/lingue.php';
 require_once get_stylesheet_directory() . '/inc/archivio.php';
 require_once get_stylesheet_directory() . '/inc/suggerimenti.php';
 require_once get_stylesheet_directory() . '/inc/splash.php';
+require_once get_stylesheet_directory() . '/inc/testi.php';
 
 
 /* -------------------------------------------------------------------------

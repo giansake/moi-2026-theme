@@ -23,12 +23,20 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$edizioni = moi_edizioni();
+$edizioni = moi_lista_edizioni(); // dalla pagina Archivio italiana, o dal tema (inc/testi.php, punto 5)
 $quante   = count( $edizioni ) + 1; // più quella di quest'anno
 ?>
 
 <?php while ( have_posts() ) : ?>
 	<?php the_post(); ?>
+	<?php
+	// La frase d'apertura: quella del campo, oppure una che conta le edizioni
+	$introduzione = moi_testo( 'archivio', 'introduzione' );
+	if ( '' === $introduzione ) {
+		/* translators: %s: quante edizioni, in lettere ("Nove") */
+		$introduzione = sprintf( __( '%s edizioni. Scegline una per aprire il suo sito.', 'moi' ), ucfirst( moi_numero_in_lettere( $quante ) ) );
+	}
+	?>
 
 	<main class="edizioni">
 
@@ -37,10 +45,9 @@ $quante   = count( $edizioni ) + 1; // più quella di quest'anno
 			'template-parts/componenti/apertura-pagina',
 			null,
 			array(
-				'occhiello' => 'Matter of Identity',
+				'occhiello' => moi_testo( 'archivio', 'occhiello' ),
 				'titolo'    => get_the_title(),
-				/* translators: %s: quante edizioni, in lettere ("Nove") */
-				'testo'     => sprintf( __( '%s edizioni. Scegline una per aprire il suo sito.', 'moi' ), ucfirst( moi_numero_in_lettere( $quante ) ) ),
+				'testo'     => $introduzione,
 			)
 		);
 		?>

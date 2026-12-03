@@ -26,7 +26,13 @@
  *                       alla pagina italiana (un nome per riga): cliccando la card
  *                       del team si aprono in una finestra. La pagina inglese li
  *                       prende da quella italiana
- * Gli altri testi sono qui e nei pezzi, tradotti in languages/en_US.po.
+ *   i testi             occhiello, frase d'apertura, titoli e frasi delle
+ *                       sezioni, nome e descrizione dei team, i tre passi:
+ *                       i campi della pagina, una scheda per sezione
+ *                       (acf-json/group_redazione.json); vuoti, si vede il
+ *                       testo di partenza (inc/testi.php)
+ * Le etichette ("Chiudi", "Supervisione"...) sono nei pezzi, tradotte in
+ * languages/en_US.po.
  *
  * CSS: css/redazione.css (la pagina), css/componenti.css (apertura, campo di
  * moduli, bottoni, torna su)
@@ -47,9 +53,9 @@ get_header();
 			'template-parts/componenti/apertura-pagina',
 			null,
 			array(
-				'occhiello'      => __( 'MOI 2026 · Chi racconta', 'moi' ),
+				'occhiello'      => moi_testo( 'redazione', 'occhiello' ),
 				'titolo'         => get_the_title(),
-				'testo'          => __( 'Tra i tavoli dei workshop ci sono idee, gesti e voci da raccogliere. La redazione di MOI 2026 le racconta con testi, fotografie, video e animazioni. Qui incontri i team che danno forma a queste storie.', 'moi' ),
+				'testo'          => moi_testo( 'redazione', 'introduzione' ),
 				'lato'           => 'template-parts/componenti/campo-moduli',
 				'lato_argomenti' => array( 'seme' => 3 ),
 			)

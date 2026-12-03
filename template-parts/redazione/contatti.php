@@ -21,7 +21,7 @@ if ( ! empty( $posti['footer-seguici'] ) ) {
 ?>
 <section class="redazione-sezione redazione-fascia" id="contatti" aria-labelledby="contatti-titolo">
 
-	<h2 class="redazione-titolo" id="contatti-titolo"><?php esc_html_e( 'Contatti', 'moi' ); ?></h2>
+	<h2 class="redazione-titolo" id="contatti-titolo"><?php echo esc_html( moi_testo( 'redazione', 'contatti_titolo' ) ); ?></h2>
 
 	<div class="redazione-contenuto">
 		<?php if ( '' !== trim( get_the_content() ) ) : ?>

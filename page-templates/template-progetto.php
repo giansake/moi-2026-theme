@@ -18,22 +18,15 @@
  *   racconti   "Leggi i racconti" e "Sfoglia l'archivio" (progetto/racconti.php)
  *
  * Da dove arrivano i testi: dai campi della pagina, in bacheca (gruppo
- * "Pagina del progetto", acf-json/group_progetto.json). Un campo vuoto
- * mostra il testo scritto qui sotto, che ha già la sua traduzione inglese
- * (languages/en_US.po). Il testo completo dell'edizione è il contenuto
- * della pagina, nell'editor.
+ * "Pagina del progetto: i testi", acf-json/group_progetto.json), una
+ * scheda per sezione. Un campo vuoto mostra il testo di partenza
+ * (inc/testi.php), già tradotto in inglese. Il testo completo dell'edizione
+ * è il contenuto della pagina, nell'editor.
  *
  * CSS: css/progetto.css (la pagina), css/componenti.css (apertura, griglia, bottoni)
  */
 
 defined( 'ABSPATH' ) || exit;
-
-// Il valore di un campo della pagina, oppure il testo di partenza se il campo è vuoto
-$campo = function ( $nome, $predefinito ) {
-	$valore = function_exists( 'get_field' ) ? get_field( $nome ) : '';
-
-	return ( is_string( $valore ) && '' !== trim( $valore ) ) ? trim( $valore ) : $predefinito;
-};
 
 get_header();
 ?>
@@ -60,7 +53,7 @@ get_header();
 	$pillole = array(
 		/* translators: %s: il periodo dei workshop, "30 nov – 4 dic" */
 		sprintf( __( '%s 2026', 'moi' ), moi_periodo() ),
-		__( 'NABA Milano', 'moi' ),
+		moi_testo( 'progetto', 'luogo' ),
 	);
 	if ( $quanti ) {
 		/* translators: %d: quanti workshop ci sono */
@@ -70,15 +63,10 @@ get_header();
 	$pillole[] = sprintf( _n( '%d tema', '%d temi', count( moi_temi() ), 'moi' ), count( moi_temi() ) );
 
 	$idee = array();
-	$predefinite = array(
-		1 => array( __( 'Percezione', 'moi' ), __( 'Guardare non è registrare: quando vediamo, completiamo sempre quello che manca.', 'moi' ) ),
-		2 => array( __( 'Come se', 'moi' ), __( 'La fantasia ci fa agire come se una cosa fosse vera: prove del mondo senza conseguenze.', 'moi' ) ),
-		3 => array( __( 'Dispositivo', 'moi' ), __( 'Nei workshop la fantasia diventa uno strumento di progetto: genera forme, storie, oggetti.', 'moi' ) ),
-	);
-	foreach ( $predefinite as $numero => $idea ) {
+	foreach ( array( 1, 2, 3 ) as $numero ) {
 		$idee[] = array(
-			'titolo' => $campo( 'idea_' . $numero . '_titolo', $idea[0] ),
-			'testo'  => $campo( 'idea_' . $numero . '_testo', $idea[1] ),
+			'titolo' => moi_testo( 'progetto', 'idea_' . $numero . '_titolo' ),
+			'testo'  => moi_testo( 'progetto', 'idea_' . $numero . '_testo' ),
 		);
 	}
 	?>
@@ -90,9 +78,9 @@ get_header();
 			'template-parts/componenti/apertura-pagina',
 			null,
 			array(
-				'occhiello' => $campo( 'occhiello', __( 'Matter of Identity · Edizione 2026', 'moi' ) ),
-				'titolo'    => $campo( 'titolo', __( 'Fantasia', 'moi' ) ),
-				'testo'     => $campo( 'introduzione', __( 'Che cosa succede quando immaginiamo? Per cinque giorni ottanta workshop provano a rispondere progettando il «come se».', 'moi' ) ),
+				'occhiello' => moi_testo( 'progetto', 'occhiello' ),
+				'titolo'    => moi_testo( 'progetto', 'titolo' ),
+				'testo'     => moi_testo( 'progetto', 'introduzione' ),
 				'pillole'   => $pillole,
 				'lato'      => 'template-parts/componenti/moi-moduli',
 			)
@@ -108,9 +96,9 @@ get_header();
 			'template-parts/progetto/testo',
 			null,
 			array(
-				'citazione' => $campo( 'citazione', __( 'Tutto possiede il carattere del come-se.', 'moi' ) ),
-				'autori'    => $campo( 'autori', 'Guido Tattoni, Dean · Simone Domenico Liscio, Short Programs Course Leader' ),
-				'riassunto' => $campo( 'riassunto', __( 'Il testo parte dalle lezioni di Husserl sulla percezione e arriva alla fantasia come capacità di immaginare il possibile: un’illusione consapevole che l’arte e il progetto usano per generare cose nuove.', 'moi' ) ),
+				'citazione' => moi_testo( 'progetto', 'citazione' ),
+				'autori'    => moi_testo( 'progetto', 'autori' ),
+				'riassunto' => moi_testo( 'progetto', 'riassunto' ),
 			)
 		);
 		?>
@@ -120,9 +108,9 @@ get_header();
 			'template-parts/componenti/griglia-temi',
 			null,
 			array(
-				'occhiello' => __( 'Dieci temi', 'moi' ),
-				'titolo'    => __( 'Ogni workshop sta in un tema', 'moi' ),
-				'testo'     => __( 'Tocca un tema per vedere i suoi racconti.', 'moi' ),
+				'occhiello' => moi_testo( 'progetto', 'temi_occhiello' ),
+				'titolo'    => moi_testo( 'progetto', 'temi_titolo' ),
+				'testo'     => moi_testo( 'progetto', 'temi_testo' ),
 				'id'        => 'temi',
 				'classe'    => 'progetto-temi',
 			)
