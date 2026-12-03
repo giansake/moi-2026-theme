@@ -937,6 +937,38 @@ msgstr "%d suggestion: up and down arrows to choose, Enter to open."
 msgid "%d suggerimenti: frecce su e giù per scegliere, Invio per aprire."
 msgstr "%d suggestions: up and down arrows to choose, Enter to open."
 
+#: template-parts/archivio/filtro-gruppo.php
+msgid "Mostra"
+msgstr "Show"
+
+#: template-parts/archivio/filtro-gruppo.php
+#, php-format
+msgid "%s area"
+msgid_plural "%s aree"
+msgstr[0] "%s area"
+msgstr[1] "%s areas"
+
+#: template-parts/archivio/filtro-gruppo.php
+#, php-format
+msgid "%s giorno"
+msgid_plural "%s giorni"
+msgstr[0] "%s day"
+msgstr[1] "%s days"
+
+#: template-parts/archivio/filtro-gruppo.php
+#, php-format
+msgid "%s docente"
+msgid_plural "%s docenti"
+msgstr[0] "%s teacher"
+msgstr[1] "%s teachers"
+
+#: template-parts/archivio/filtro-gruppo.php
+#, php-format
+msgid "%s tema"
+msgid_plural "%s temi"
+msgstr[0] "%s theme"
+msgstr[1] "%s themes"
+
 #: page-templates/template-redazione.php
 msgid "MOI 2026 · Chi racconta"
 msgstr "MOI 2026 · Who tells the stories"

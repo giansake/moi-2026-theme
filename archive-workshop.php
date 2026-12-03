@@ -13,7 +13,7 @@
  *   intestazione   il titolo, quanti racconti ci sono, l'ordine
  *   barra          il bottone "Filtri" e i filtri scelti
  *   griglia        le card dei racconti
- * In cima c'è la fascia di moduli, la stessa del footer.
+ * La pagina comincia subito sotto la barra in alto: niente fascia di moduli.
  *
  * CSS: css/archivio.css (la pagina), css/componenti.css (card, chip, bottoni)
  * JS: js/archivio.js (aggiorna l'elenco senza ricaricare la pagina)
@@ -26,8 +26,6 @@ get_header();
 ?>
 
 <main class="archivio">
-
-		<?php get_template_part( 'template-parts/componenti/fascia' ); ?>
 
 	<div class="archivio-corpo">
 

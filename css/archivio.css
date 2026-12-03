@@ -28,8 +28,10 @@
   padding: var(--moi-spazio-m) var(--moi-testata-margine) var(--moi-sezione-spazio);
 }
 
-/* Desktop: a sinistra la colonna dei filtri, larga 456px, grigia, con
-   un'ombra verso destra; i racconti prendono tutto il resto */
+/* Desktop: a sinistra la colonna dei filtri, larga 456px, grigia fino in
+   fondo alla pagina, con un'ombra verso destra; i racconti prendono tutto il
+   resto. Lo spazio dentro la colonna è del pannello (punto 6), che resta
+   fermo mentre si scorre */
 @media (min-width: 1200px) {
   .archivio-corpo {
     display: flex;
@@ -38,7 +40,6 @@
     position: relative;
     z-index: 1;
     flex: 0 0 var(--moi-pannello-larghezza);
-    padding: var(--moi-spazio-xl);
     background-color: var(--moi-pannello-sfondo);
     box-shadow: var(--moi-ombra-pannello);
   }
@@ -327,7 +328,7 @@
    due angoli in alto arrotondati */
 .filtri {
   --bs-offcanvas-height: max(75%, calc(100% - var(--moi-foglio-margine)));
-  --bs-offcanvas-bg: var(--moi-sfondo);
+  --bs-offcanvas-bg: var(--moi-pannello-sfondo);
   --bs-offcanvas-color: var(--moi-testo);
   --bs-offcanvas-border-width: 0;
   border-radius: var(--moi-raggio-foglio) var(--moi-raggio-foglio) 0 0;
@@ -413,11 +414,21 @@
   display: none;
 }
 
-/* Il campo di ricerca nel foglio non c'è: sul telefono si cerca con la lente
-   in alto. Dove si vede (punti 6 e 8) ha 16px sotto */
+/* La ricerca, come nel pannello di Loveth: l'etichetta "Cerca nei racconti"
+   sempre visibile (14/20 grassetto, 8px sotto), poi il campo e il bottone
+   "Cerca" sulla stessa riga, a 8px. Sotto, 24px prima dei gruppi */
 .filtri-cerca {
-  display: none;
-  margin-bottom: var(--moi-spazio-m);
+  margin-bottom: var(--moi-spazio-l);
+}
+.filtri-cerca-etichetta {
+  display: block;
+  margin-bottom: var(--moi-spazio-s);
+  color: var(--moi-titolo);
+  font: var(--moi-tipo-piccolo-forte);
+}
+.filtri-cerca-riga {
+  display: flex;
+  gap: var(--moi-spazio-s);
 }
 
 /* Le azioni: i due bottoni larghi uguali, a 8px, con una linea sopra */
@@ -445,7 +456,20 @@
     border-radius: 0;
   }
 
-  /* Niente più foglio: i pezzi stanno uno sotto l'altro e la colonna è alta quanto serve */
+  /* Il pannello resta fermo sotto la barra in alto mentre scorrono le card
+     (sticky); se è più alto dello schermo scorre dentro di sé, e arrivati in
+     fondo non trascina la pagina. Il grigio lo disegna la colonna (punto 1),
+     così arriva fino in fondo alla pagina */
+  .filtri {
+    position: sticky;
+    top: calc(var(--moi-testata-altezza) + var(--wp-admin--admin-bar--height, 0px));
+    max-height: calc(100vh - var(--moi-testata-altezza) - var(--wp-admin--admin-bar--height, 0px));
+    padding: var(--moi-spazio-xl);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Niente più foglio: i pezzi stanno uno sotto l'altro */
   .filtri-modulo {
     display: block;
     height: auto;
@@ -472,107 +496,128 @@
   .filtri-nascondi {
     display: inline-flex;
   }
-
-  /* Il campo di ricerca, su tutta la larghezza della colonna */
-  .filtri-cerca {
-    display: flex;
-  }
 }
 
 
 /* --------------------------------------------------------------------------
    7. UN GRUPPO DI FILTRI
-   Il titolo (un bottone che apre e chiude il gruppo) e sotto i chip.
+   Come nel pannello di Loveth (ramo loveth-redaelli): ogni gruppo è un
+   riquadro sul grigio del pannello. In alto il titolo (un bottone che apre
+   e chiude il gruppo), sotto i chip.
    -------------------------------------------------------------------------- */
 
-/* Telefono e tablet: una linea sopra ogni gruppo, tranne il primo */
+/* Il riquadro: fondo della pagina (bianco, bordeaux nel modo scuro) sul
+   grigio, angoli di 8px, 8px tra un riquadro e l'altro. Niente linee: è il
+   fondo comune a dire che quei chip vanno insieme */
+.filtro-gruppo {
+  border-radius: var(--moi-raggio-controllo);
+  background-color: var(--moi-sfondo);
+}
 .filtro-gruppo + .filtro-gruppo {
-  border-top: var(--moi-bordo-sottile) solid var(--moi-linea);
+  margin-top: var(--moi-spazio-s);
 }
 
 .filtro-gruppo-testa {
   margin: 0;
 }
 
-/* Il bottone è tutta la riga: il titolo a sinistra, "Comprimi –" o "+" a
-   destra. Con i 16px sopra e sotto è alto 56px, facile da toccare */
+/* Il bottone è tutta la riga: il nome a sinistra, "Mostra" o "Chiudi" e il
+   cerchio a destra. Alto almeno 64px, facile da toccare */
 .filtro-gruppo-bottone {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--moi-spazio-m);
   width: 100%;
-  padding: var(--moi-spazio-m) 0;
+  min-height: var(--moi-spazio-3xl);
+  padding: var(--moi-spazio-s) var(--moi-spazio-m);
   border: 0;
+  border-radius: var(--moi-raggio-controllo);
   background: none;
   color: var(--moi-titolo);
   text-align: left;
 }
 
-/* Il primo gruppo non ha la linea sopra, quindi nemmeno lo spazio */
-.filtro-gruppo:first-of-type .filtro-gruppo-bottone {
-  padding-top: 0;
-}
-
-/* Il titolo: 18/24 grassetto, su una riga. Se le voci scelte sono tante, finisce con i puntini */
+/* Il nome (20/28 extra grassetto) e, sotto, su una riga a sé, che cosa c'è
+   nel gruppo ("10 aree", 14/20 nel colore del testo secondario) oppure le
+   voci scelte (grassetto, del colore dei titoli). Se sono tante, i puntini */
 .filtro-gruppo-titolo {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+}
+.filtro-gruppo-nome {
+  font: var(--moi-tipo-titolo-gruppo);
+}
+.filtro-gruppo-sotto {
   overflow: hidden;
-  font: var(--moi-tipo-titolo-piccolo);
+  color: var(--moi-testo-secondario);
+  font: var(--moi-tipo-piccolo);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.filtro-gruppo-sotto:empty {
+  display: none;
+}
+.filtro-gruppo-scelti {
+  color: var(--moi-titolo);
+  font-weight: 700;
+}
+
+/* "Mostra" o "Chiudi" per esteso (14/20 grassetto) con il cerchio accanto */
+.filtro-gruppo-azione {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  font: var(--moi-tipo-piccolo-forte);
+}
 
 /* Che cosa si vede dipende da aria-expanded, che Bootstrap cambia da solo:
-   gruppo aperto    "Comprimi –"
-   gruppo chiuso    "+" e, accanto al titolo, le voci scelte ("Giorno · 1 dic") */
-.filtro-gruppo-bottone[aria-expanded="true"] .filtro-gruppo-espandi,
-.filtro-gruppo-bottone[aria-expanded="true"] .filtro-gruppo-scelti,
-.filtro-gruppo-bottone[aria-expanded="false"] .filtro-gruppo-comprimi {
+   gruppo aperto    "Chiudi" e il segno –
+   gruppo chiuso    "Mostra", il segno + e la riga sotto il nome
+   (da aperto i chip dicono già che cosa c'è dentro) */
+.filtro-gruppo-bottone[aria-expanded="true"] .filtro-gruppo-mostra,
+.filtro-gruppo-bottone[aria-expanded="true"] .filtro-gruppo-sotto,
+.filtro-gruppo-bottone[aria-expanded="false"] .filtro-gruppo-chiudi {
   display: none;
 }
 
-/* Sul telefono, da chiuso, si vede solo il "+": la parola "Espandi" arriva dal desktop */
-.filtro-gruppo-parola {
-  display: none;
+/* Il segno: da aperto la linea verticale si schiaccia e resta il –.
+   Con il movimento fermo cambia subito (css/base.css) */
+.filtro-gruppo-segno {
+  flex-shrink: 0;
+}
+.filtro-gruppo-segno-verticale {
+  transform-origin: 12px 12px;
+  transition: transform var(--moi-durata-breve) var(--moi-curva);
+}
+.filtro-gruppo-bottone[aria-expanded="true"] .filtro-gruppo-segno-verticale {
+  transform: scaleY(0);
 }
 
-/* Col mouse sopra (solo dove c'è un mouse) il titolo si sottolinea */
+/* Col mouse sopra (solo dove c'è un mouse) il cerchio si riempie del colore
+   dei titoli e il segno resta vuoto, del colore del riquadro */
 @media (hover: hover) {
-  .filtro-gruppo-bottone:hover .filtro-gruppo-titolo {
-    text-decoration: underline;
+  .filtro-gruppo-bottone:hover .filtro-gruppo-segno circle {
+    fill: var(--moi-titolo);
+  }
+  .filtro-gruppo-bottone:hover .filtro-gruppo-segno path {
+    stroke: var(--moi-sfondo);
   }
 }
 
-/* I chip: uno accanto all'altro, a 8px, e vanno a capo. Sotto, 16px */
+/* I chip: uno accanto all'altro, a 8px, e vanno a capo. 16px dai bordi del
+   riquadro, tranne sopra, dove c'è già il bottone */
 .filtro-voci {
   display: flex;
   flex-wrap: wrap;
   gap: var(--moi-spazio-s);
   margin: 0;
-  padding-bottom: var(--moi-spazio-m);
+  padding: 0 var(--moi-spazio-m) var(--moi-spazio-m);
 }
 .filtro-voci li {
   max-width: 100%;
-}
-
-/* Desktop: niente linee. Tra un gruppo e l'altro 24px (16 di margine più
-   gli 8 sopra il titolo), tra il titolo e i chip 16px (8 più 8) */
-@media (min-width: 1200px) {
-  .filtro-gruppo + .filtro-gruppo {
-    margin-top: var(--moi-spazio-m);
-    border-top: 0;
-  }
-  .filtro-gruppo-bottone,
-  .filtro-gruppo:first-of-type .filtro-gruppo-bottone {
-    padding: var(--moi-spazio-s) 0;
-  }
-  .filtro-voci {
-    padding: var(--moi-spazio-s) 0 0;
-  }
-  .filtro-gruppo-parola {
-    display: inline;
-  }
 }
 
 
@@ -603,7 +648,6 @@ html:not(.con-js) .filtri-corpo {
 html:not(.con-js) .filtro-gruppo .collapse {
   display: block;
 }
-html:not(.con-js) .filtri-cerca,
 html:not(.con-js) .filtri-azioni {
   display: flex;
 }

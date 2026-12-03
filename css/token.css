@@ -198,7 +198,8 @@
   --moi-tipo-titolo-sezione: 800 1.5rem/2rem var(--moi-font);   /* 24/32 poi 28/36 e 32/40 */
   --moi-tipo-nome-giorno: 800 2.25rem/2.75rem var(--moi-font);  /* 36/44 */
   --moi-tipo-marchio: 700 1.5rem/2rem var(--moi-font);          /* 24/32 poi 32/40, "MOI 2026" nel footer */
-  --moi-tipo-titolo-piccolo: 700 1.125rem/1.5rem var(--moi-font); /* 18/24 "Matter of Identity" nel footer, titolo di un gruppo di filtri */
+  --moi-tipo-titolo-piccolo: 700 1.125rem/1.5rem var(--moi-font); /* 18/24 "Matter of Identity" nel footer */
+  --moi-tipo-titolo-gruppo: 800 1.25rem/1.75rem var(--moi-font); /* 20/28 il nome di un gruppo di filtri: "Giorno", "Area" */
   --moi-tipo-titolo-pannello: 700 1.25rem/1.5rem var(--moi-font); /* 20/24 poi 24/32, "Filtri" */
   --moi-tipo-voce-mobile: 700 1.5rem/2rem var(--moi-font);      /* 24/32 voce del menu sul telefono */
   --moi-tipo-logo: 700 1.125rem/1.5rem var(--moi-font);         /* 18/24 poi 22/32 */

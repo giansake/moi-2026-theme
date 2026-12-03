@@ -18,8 +18,15 @@
  *   la maniglia    il trattino in cima al foglio
  *   la testa       "Filtri" e il bottone per chiudere o nascondere
  *   i filtri attivi   solo nel foglio (sul desktop si vedono già spuntati)
- *   la ricerca     solo nella colonna (sul telefono c'è la lente in alto)
- *   i gruppi       Area, Giorno, Docente, Tema: template-parts/archivio/filtro-gruppo.php
+ *   la ricerca     "Cerca nei racconti", il campo e il bottone "Cerca"
+ *   i gruppi       Giorno, Tema, Area, Docente: template-parts/archivio/filtro-gruppo.php
+ *
+ * Aspetto e comportamento seguono il pannello di Loveth (ramo
+ * loveth-redaelli): sul desktop la colonna resta ferma mentre scorrono le
+ * card, e ogni gruppo è un riquadro sul grigio. L'ordine dei gruppi segue
+ * chi visita durante la settimana: prima "che cosa c'è oggi?" (Giorno), poi
+ * l'idea (Tema), il campo (Area) e infine il Docente, la lista più lunga,
+ * che si trova anche scrivendo il nome nella ricerca.
  *   le azioni      "Azzera" e "Mostra N racconti", ferme in fondo al foglio
  *
  * Funzioni: inc/archivio.php
@@ -55,7 +62,7 @@ $quanti_racconti = moi_quanti_racconti();
 				<button class="interruttore filtri-nascondi" type="button" aria-expanded="true" aria-controls="filtri">
 					<?php moi_icona( 'filtri' ); ?>
 					<?php esc_html_e( 'Nascondi filtri', 'moi' ); ?>
-					<span aria-hidden="true">◂</span>
+					<span aria-hidden="true">←</span>
 				</button>
 
 			</div>
@@ -64,15 +71,41 @@ $quanti_racconti = moi_quanti_racconti();
 
 				<?php get_template_part( 'template-parts/archivio/filtri-attivi', null, array( 'id' => 'attivi-foglio' ) ); ?>
 
-				<?php // Il campo di ricerca è lo stesso della finestra "Cerca" (css/componenti.css, punto 4) ?>
-				<div class="campo-ricerca filtri-cerca">
-					<?php moi_icona( 'lente' ); ?>
-					<label class="visually-hidden" for="filtri-cerca"><?php esc_html_e( 'Cerca nei racconti', 'moi' ); ?></label>
-					<input class="campo-ricerca-testo" type="search" id="filtri-cerca" name="cerca" value="<?php echo esc_attr( moi_cerca() ); ?>" placeholder="<?php esc_attr_e( 'Cerca docente, area, workshop', 'moi' ); ?>" autocomplete="off">
+				<?php // Il campo di ricerca e il bottone sono quelli della finestra "Cerca" (css/componenti.css, punto 4). L'elenco si aggiorna già mentre si scrive: "Cerca" serve senza JavaScript e a chi preferisce premere ?>
+				<div class="filtri-cerca">
+					<label class="filtri-cerca-etichetta" for="filtri-cerca"><?php esc_html_e( 'Cerca nei racconti', 'moi' ); ?></label>
+					<div class="filtri-cerca-riga">
+						<div class="campo-ricerca">
+							<?php moi_icona( 'lente' ); ?>
+							<input class="campo-ricerca-testo" type="search" id="filtri-cerca" name="cerca" value="<?php echo esc_attr( moi_cerca() ); ?>" placeholder="<?php esc_attr_e( 'Docente, tema, workshop', 'moi' ); ?>" autocomplete="off">
+						</div>
+						<button class="campo-ricerca-invia" type="submit"><?php esc_html_e( 'Cerca', 'moi' ); ?></button>
+					</div>
 				</div>
 
-				<?php foreach ( array_keys( moi_filtri() ) as $filtro ) : ?>
-					<?php get_template_part( 'template-parts/archivio/filtro-gruppo', null, array( 'filtro' => $filtro ) ); ?>
+				<?php
+				// I gruppi nell'ordine del pannello (vedi sopra). Partono aperti quelli con una voce
+				// scelta; se non ce n'è nessuna, solo il primo, così si capisce subito che cosa sono i chip
+				$ordine_gruppi = array_intersect( array( 'giorni', 'temi', 'aree', 'docenti' ), array_keys( moi_filtri() ) );
+				$con_scelte    = array_filter( $ordine_gruppi, 'moi_filtro_scelto' );
+				$primo         = true;
+				?>
+				<?php foreach ( $ordine_gruppi as $filtro ) : ?>
+					<?php
+					// Il primo gruppo che si stampa davvero (uno senza voci non c'è)
+					$aperto = $con_scelte ? in_array( $filtro, $con_scelte, true ) : ( $primo && moi_voci_filtro( $filtro ) );
+					if ( moi_voci_filtro( $filtro ) ) {
+						$primo = false;
+					}
+					get_template_part(
+						'template-parts/archivio/filtro-gruppo',
+						null,
+						array(
+							'filtro' => $filtro,
+							'aperto' => $aperto,
+						)
+					);
+					?>
 				<?php endforeach; ?>
 
 			</div>
