@@ -22,6 +22,10 @@
  *   i contatti          il testo della pagina, nell'editor; vuoto, si vede una
  *                       frase di riserva
  *   i social            il menu "Footer · Seguici" (Aspetto > Menu), lo stesso del footer
+ *   i nomi dei team     i campi "Persone" e "Supervisione" di ogni team, in fondo
+ *                       alla pagina italiana (un nome per riga): cliccando la card
+ *                       del team si aprono in una finestra. La pagina inglese li
+ *                       prende da quella italiana
  * Gli altri testi sono qui e nei pezzi, tradotti in languages/en_US.po.
  *
  * CSS: css/redazione.css (la pagina), css/componenti.css (apertura, campo di

@@ -44,7 +44,7 @@ Nella documentazione di WordPress, in inglese, questa coppia si chiama "parent t
 | `page-templates/` | i template a scelta per pagine e articoli |
 | `snippets/` | pezzi di template riusabili (la card, la galleria...) |
 | `css/`, `js/` | lo stile e le interazioni |
-| `acf-json/` | i campi del Workshop, salvati come file |
+| `acf-json/` | i campi del Workshop e delle pagine (Il progetto, Tema, Redazione), salvati come file |
 | `languages/` | la traduzione inglese dei testi fissi dei template |
 | `wpml-config.xml` | le istruzioni per Polylang: cosa si traduce e cosa resta uguale nelle due lingue |
 | `setup/` | lo script che crea i workshop di prova |

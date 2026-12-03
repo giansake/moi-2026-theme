@@ -1,0 +1,388 @@
+{
+    "key": "group_redazione",
+    "title": "Pagina della redazione: i team",
+    "fields": [
+        {
+            "key": "field_moi_redazione_tab_copy",
+            "label": "Team Copy",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_copy_persone",
+            "label": "Persone",
+            "name": "team_copy_persone",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi fa parte del Team Copy: un nome per riga (Nome Cognome). Si leggono nella finestra che si apre cliccando la card del team. Se lo lasci vuoto, e anche la supervisione è vuota, la card non si apre.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 8,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_copy_supervisori",
+            "label": "Supervisione",
+            "name": "team_copy_supervisori",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi segue il Team Copy: uno o più nomi, uno per riga. Nella finestra stanno sopra le persone del team.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_tab_social",
+            "label": "Team Social",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_social_persone",
+            "label": "Persone",
+            "name": "team_social_persone",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi fa parte del Team Social: un nome per riga (Nome Cognome). Si leggono nella finestra che si apre cliccando la card del team. Se lo lasci vuoto, e anche la supervisione è vuota, la card non si apre.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 8,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_social_supervisori",
+            "label": "Supervisione",
+            "name": "team_social_supervisori",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi segue il Team Social: uno o più nomi, uno per riga. Nella finestra stanno sopra le persone del team.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_tab_video",
+            "label": "Team Media",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_video_persone",
+            "label": "Persone",
+            "name": "team_video_persone",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi fa parte del Team Media: un nome per riga (Nome Cognome). Si leggono nella finestra che si apre cliccando la card del team. Se lo lasci vuoto, e anche la supervisione è vuota, la card non si apre.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 8,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_video_supervisori",
+            "label": "Supervisione",
+            "name": "team_video_supervisori",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi segue il Team Media: uno o più nomi, uno per riga. Nella finestra stanno sopra le persone del team.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_tab_motion",
+            "label": "Team Motion",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_motion_persone",
+            "label": "Persone",
+            "name": "team_motion_persone",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi fa parte del Team Motion: un nome per riga (Nome Cognome). Si leggono nella finestra che si apre cliccando la card del team. Se lo lasci vuoto, e anche la supervisione è vuota, la card non si apre.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 8,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_motion_supervisori",
+            "label": "Supervisione",
+            "name": "team_motion_supervisori",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi segue il Team Motion: uno o più nomi, uno per riga. Nella finestra stanno sopra le persone del team.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_tab_web",
+            "label": "Team Web",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_web_persone",
+            "label": "Persone",
+            "name": "team_web_persone",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi fa parte del Team Web: un nome per riga (Nome Cognome). Si leggono nella finestra che si apre cliccando la card del team. Se lo lasci vuoto, e anche la supervisione è vuota, la card non si apre.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 8,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_web_supervisori",
+            "label": "Supervisione",
+            "name": "team_web_supervisori",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi segue il Team Web: uno o più nomi, uno per riga. Nella finestra stanno sopra le persone del team.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_tab_supervisori",
+            "label": "Team Supervisori",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_redazione_supervisori_persone",
+            "label": "Persone",
+            "name": "team_supervisori_persone",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi fa parte del Team Supervisori: un nome per riga (Nome Cognome). Si leggono nella finestra che si apre cliccando la card del team. Se lo lasci vuoto, e anche la supervisione è vuota, la card non si apre.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 8,
+            "new_lines": "",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_supervisori_supervisori",
+            "label": "Supervisione",
+            "name": "team_supervisori_supervisori",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Chi segue il Team Supervisori: uno o più nomi, uno per riga. Nella finestra stanno sopra le persone del team.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": "",
+            "allow_in_bindings": false
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/template-redazione.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Le persone e la supervisione di ognuno dei sei team della pagina \"Redazione\" (template \"MOI Redazione\"). Si scrivono solo nella pagina italiana: quella inglese le prende da lì.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1796342400
+}

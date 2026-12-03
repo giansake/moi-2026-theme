@@ -15,6 +15,7 @@
    Indice
    1. Le sezioni
    2. Card team
+   2b. La finestra di un team
    3. La redazione al lavoro: la foto di gruppo
    4. Come lavoriamo
    5. Contatti
@@ -122,31 +123,150 @@
   transition: transform var(--moi-durata-media) var(--moi-curva);
 }
 
-/* Solo quando è un link. Col mouse e con la tastiera: nome sottolineato e
-   il movimento dei simboli dei temi (di Giada e Aldin): metà misura e un
-   quarto di giro. Mentre si preme: fondo giallo, modulo fermo */
+/* Quando la card è un bottone (apre la finestra del team) perde l'aspetto
+   del bottone di sistema: larga quanto la colonna, testo a sinistra */
+button.card-team {
+  width: 100%;
+  border: 0;
+  text-align: left;
+}
+
+/* Solo quando fa qualcosa (bottone o link, .card-team-attiva). Col mouse e
+   con la tastiera: nome sottolineato e il movimento dei simboli dei temi
+   (di Giada e Aldin): metà misura e un quarto di giro. Mentre si preme:
+   fondo giallo, modulo fermo */
 @media (hover: hover) {
-  a.card-team:hover .card-team-nome {
+  .card-team-attiva:hover .card-team-nome {
     text-decoration: underline;
     text-underline-offset: 0.25rem;
   }
-  a.card-team:hover .card-team-simbolo {
+  .card-team-attiva:hover .card-team-simbolo {
     transform: scale(var(--moi-simbolo-scala)) rotate(90deg);
   }
 }
-a.card-team:focus-visible .card-team-nome {
+.card-team-attiva:focus-visible .card-team-nome {
   text-decoration: underline;
   text-underline-offset: 0.25rem;
 }
-a.card-team:focus-visible .card-team-simbolo {
+.card-team-attiva:focus-visible .card-team-simbolo {
   transform: scale(var(--moi-simbolo-scala)) rotate(90deg);
 }
-a.card-team:active {
+.card-team-attiva:active {
   background-color: var(--moi-premuto);
 }
-a.card-team:active .card-team-simbolo,
-.movimento-fermo a.card-team .card-team-simbolo {
+.card-team-attiva:active .card-team-simbolo,
+.movimento-fermo .card-team-attiva .card-team-simbolo {
   transform: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   2b. LA FINESTRA DI UN TEAM (template-parts/redazione/team-persone.php)
+   Si apre cliccando una card: chi segue il team e chi ne fa parte.
+   È una "modal" di Bootstrap; il velo dietro è quello di tutto il sito
+   (css/base.css). Angoli dritti come le card, il fondo e i colori della
+   pagina (nel modo scuro bordeaux con i testi chiari).
+   -------------------------------------------------------------------------- */
+
+/* Larga al massimo 640px, con 16px dai bordi dello schermo sul telefono */
+.team-finestra .modal-dialog {
+  --bs-modal-width: var(--moi-colonna-lettura);
+  --bs-modal-margin: var(--moi-spazio-m);
+}
+
+.team-finestra-contenuto {
+  border: 0;
+  border-radius: 0;
+  background-color: var(--moi-sfondo);
+  box-shadow: var(--moi-ombra-card);
+  color: var(--moi-titolo);
+}
+
+/* La testa: il modulo (48px, poi 64px), il nome e che cosa fa, "Chiudi" in
+   alto a destra. Una linea la separa dai nomi */
+.team-finestra-testa {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--moi-spazio-m);
+  padding: var(--moi-spazio-l);
+  border-bottom: var(--moi-bordo-sottile) solid var(--moi-linea);
+}
+.team-finestra-simbolo {
+  flex-shrink: 0;
+  width: var(--moi-spazio-xxl);
+  height: var(--moi-spazio-xxl);
+}
+.team-finestra-testi {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Il nome come il titolo di una sezione (24/32, poi più grande), sotto che
+   cosa fa nel colore del testo secondario */
+.team-finestra-titolo {
+  margin: 0;
+  font: var(--moi-tipo-titolo-sezione);
+  letter-spacing: var(--moi-spaziatura-titoli);
+}
+.team-finestra-testo {
+  margin: var(--moi-spazio-xs) 0 0;
+  color: var(--moi-testo-secondario);
+  font: var(--moi-tipo-corpo);
+}
+
+/* "Chiudi" non si stringe e resta allineato alla prima riga del nome */
+.team-finestra-chiudi {
+  flex-shrink: 0;
+  margin: calc(-1 * var(--moi-spazio-s)) calc(-1 * var(--moi-spazio-s)) 0 0;
+}
+
+/* Il corpo: scorre lui se i nomi sono tanti (modal-dialog-scrollable) */
+.team-finestra-corpo {
+  padding: var(--moi-spazio-l);
+}
+
+/* Un gruppo di nomi: l'etichetta piccola, maiuscola e spaziata, come
+   l'occhiello di una pagina; tra un gruppo e l'altro 24px */
+.team-finestra-gruppo + .team-finestra-gruppo {
+  margin-top: var(--moi-spazio-l);
+}
+.team-finestra-etichetta {
+  margin: 0 0 var(--moi-spazio-s);
+  color: var(--moi-testo-secondario);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+/* I nomi: uno per riga, 16/24, senza puntini. La supervisione in grassetto */
+.team-finestra-nomi {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--moi-tipo-corpo);
+}
+.team-finestra-supervisori {
+  font: var(--moi-tipo-corpo-forte);
+}
+
+/* Da tablet in su: modulo di 64px, più spazio dentro e, con più di cinque
+   nomi, due colonne (un nome non si spezza tra le due) */
+@media (min-width: 768px) {
+  .team-finestra-testa,
+  .team-finestra-corpo {
+    padding: var(--moi-spazio-xl);
+  }
+  .team-finestra-simbolo {
+    width: var(--moi-spazio-3xl);
+    height: var(--moi-spazio-3xl);
+  }
+  .team-finestra-nomi-tanti {
+    columns: 2;
+    column-gap: var(--moi-spazio-l);
+  }
+  .team-finestra-nomi-tanti li {
+    break-inside: avoid;
+  }
 }
 
 

@@ -1093,6 +1093,17 @@ msgstr "Spotted a mistake, or want to add a detail to a story? During the worksh
 msgid "Canali social di MOI 2026"
 msgstr "MOI 2026 social channels"
 
+#: template-parts/redazione/team-persone.php
+msgid "Supervisione"
+msgstr "Supervision"
+
+#: template-parts/redazione/team-persone.php
+#, php-format
+msgid "Il team · %s persona"
+msgid_plural "Il team · %s persone"
+msgstr[0] "The team · %s person"
+msgstr[1] "The team · %s people"
+
 #~ msgid "Workshop"
 #~ msgstr "Workshop"
 
