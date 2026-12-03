@@ -75,13 +75,10 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<?php // Solo decorazione (alt vuoto). Telefono e tablet: striscia di moduli 390 × 72; desktop: MOI in moduli 640 × 220 ?>
-		<picture class="pagina-intestazione-sfondo">
-			<source media="(min-width: 1200px)" srcset="<?php echo esc_url( $cartella_img . '/moi-in-moduli.png' ); ?>" width="640" height="220">
-			<img class="pagina-intestazione-campo"
-				src="<?php echo esc_url( $cartella_img . '/intestazione-campo-mobile.png' ); ?>"
-				alt="" width="390" height="72">
-		</picture>
+		<?php // L'illustrazione a moduli (solo decorazione, animata): inc/intestazione-moduli.php ?>
+		<div class="pagina-intestazione-illustrazione">
+			<?php get_template_part( 'inc/intestazione-moduli', null, array( 'variante' => 'moi', 'seme' => 2 ) ); ?>
+		</div>
 	</section>
 
 	<?php // 3. IL TEMA IN BREVE: tre riquadri verde acqua (uno sotto l'altro, da desktop tre colonne) ?>

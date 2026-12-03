@@ -5,7 +5,7 @@
  *
  * COSA FA: la pagina "Archivio" delle edizioni di Matter of Identity, dalle tavole Figma
  * «05 · ARCHIVIO · desktop» e «06 · Archivio delle edizioni» (chiaro e DARK BORDEAUX). Dall'alto:
- *   1. Apertura bordeaux: occhiello, titolo H1 "Archivio" e il campo di moduli animato
+ *   1. Apertura bordeaux: occhiello, titolo H1 "Archivio", frase e il campo di moduli animato (inc/intestazione-moduli.php)
  *   2. Edizione in corso (riquadro bianco): anno, tema, date e "Vai all'edizione" (pagina Il progetto)
  *   3. Le edizioni passate, dalla più recente: anno, tema e il link al sito di quell'anno
  *      (il 2025 ha due siti, Milano e Roma)
@@ -66,15 +66,16 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 <main class="wrapper template-archivio p-0" id="content" tabindex="-1">
 
 	<?php // 1. APERTURA: titolo a sinistra, campo modulare animato accanto ?>
-	<section class="pagina-intestazione archivio-apertura d-flex flex-column flex-md-row align-items-md-center" aria-labelledby="archivio-titolo">
+	<section class="pagina-intestazione archivio-apertura position-relative overflow-hidden" aria-labelledby="archivio-titolo">
 		<div class="pagina-intestazione-testi">
-			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'Matter of Identity', 'moi' ); ?></p>
-			<h1 class="pagina-intestazione-titolo archivio-titolo" id="archivio-titolo"><?php esc_html_e( 'Archivio', 'moi' ); ?></h1>
+			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'Matter of Identity · dal 2018', 'moi' ); ?></p>
+			<h1 class="pagina-intestazione-titolo" id="archivio-titolo"><?php esc_html_e( 'Archivio', 'moi' ); ?></h1>
+			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Tutte le edizioni di MOI, dalla più recente. Ogni anno ha avuto il suo tema e la sua identità: apri il sito di un’edizione per rileggerla.', 'moi' ); ?></p>
 		</div>
-		<picture class="archivio-illustrazione" aria-hidden="true">
-			<source media="(min-width: 1200px)" srcset="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/intestazione-campo.png' ); ?>" width="480" height="320">
-			<img class="pagina-intestazione-campo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/img/intestazione-campo-mobile.png' ); ?>" alt="" width="480" height="320">
-		</picture>
+		<?php // L'illustrazione a moduli (solo decorazione, animata): inc/intestazione-moduli.php ?>
+		<div class="pagina-intestazione-illustrazione">
+			<?php get_template_part( 'inc/intestazione-moduli', null, array( 'variante' => 'campo', 'seme' => 11 ) ); ?>
+		</div>
 	</section>
 
 	<?php // 2 e 3. LE EDIZIONI: un elenco, la prima è quella in corso ?>

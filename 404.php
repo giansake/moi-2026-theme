@@ -19,16 +19,15 @@ $cartella_img = get_stylesheet_directory_uri() . '/img';
 
 	<?php // INTESTAZIONE: occhiello, titolo (l'unico H1), frase; i moduli sono solo decorazione ?>
 	<section class="pagina-intestazione position-relative overflow-hidden">
-		<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'MOI 2026 · Errore 404', 'moi' ); ?></p>
-		<h1 class="pagina-intestazione-titolo"><?php esc_html_e( 'Questa pagina non c’è', 'moi' ); ?></h1>
-		<p class="pagina-intestazione-intro"><?php esc_html_e( 'L’indirizzo è sbagliato oppure la pagina è stata spostata. Cerca un racconto o riparti da una di queste pagine.', 'moi' ); ?></p>
-
-		<picture class="pagina-intestazione-sfondo">
-			<source media="(min-width: 1200px)" srcset="<?php echo esc_url( $cartella_img . '/intestazione-campo.png' ); ?>" width="480" height="320">
-			<img class="pagina-intestazione-campo"
-				src="<?php echo esc_url( $cartella_img . '/intestazione-campo-mobile.png' ); ?>"
-				alt="" width="390" height="72">
-		</picture>
+		<div class="pagina-intestazione-testi">
+			<p class="pagina-intestazione-occhiello"><?php esc_html_e( 'MOI 2026 · Errore 404', 'moi' ); ?></p>
+			<h1 class="pagina-intestazione-titolo"><?php esc_html_e( 'Questa pagina non c’è', 'moi' ); ?></h1>
+			<p class="pagina-intestazione-intro"><?php esc_html_e( 'L’indirizzo è sbagliato oppure la pagina è stata spostata. Cerca un racconto o riparti da una di queste pagine.', 'moi' ); ?></p>
+		</div>
+		<?php // L'illustrazione a moduli (solo decorazione, animata): inc/intestazione-moduli.php ?>
+		<div class="pagina-intestazione-illustrazione">
+			<?php get_template_part( 'inc/intestazione-moduli', null, array( 'variante' => 'campo', 'seme' => 5 ) ); ?>
+		</div>
 	</section>
 
 	<?php // RICERCA: lo stesso campo dell'header (classi campo-ricerca), cerca solo nei racconti ?>

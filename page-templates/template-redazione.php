@@ -64,13 +64,10 @@ $passi = array(
 			<h1 class="pagina-intestazione-titolo" id="redazione-titolo"><?php esc_html_e( 'Redazione', 'moi' ); ?></h1>
 			<p class="pagina-intestazione-intro"><?php esc_html_e( 'Tra i tavoli dei workshop ci sono idee, gesti e voci da raccogliere. La redazione di MOI 2026 le racconta con testi, fotografie, video e animazioni. Qui incontri i team che danno forma a queste storie.', 'moi' ); ?></p>
 		</div>
-		<?php // I moduli: solo decorazione (alt vuoto). Telefono e tablet: striscia 390 × 72; desktop: campo 480 × 320 ?>
-		<picture class="pagina-intestazione-sfondo">
-			<source media="(min-width: 1200px)" srcset="<?php echo esc_url( $cartella_img . '/intestazione-campo.png' ); ?>" width="480" height="320">
-			<img class="pagina-intestazione-campo"
-				src="<?php echo esc_url( $cartella_img . '/intestazione-campo-mobile.png' ); ?>"
-				alt="" width="390" height="72">
-		</picture>
+		<?php // L'illustrazione a moduli (solo decorazione, animata): inc/intestazione-moduli.php ?>
+		<div class="pagina-intestazione-illustrazione">
+			<?php get_template_part( 'inc/intestazione-moduli', null, array( 'variante' => 'campo', 'seme' => 3 ) ); ?>
+		</div>
 	</section>
 
 	<?php // Le sezioni seguono direttamente l’apertura. ?>
