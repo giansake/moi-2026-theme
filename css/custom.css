@@ -96,10 +96,13 @@ html[data-tema="scuro"] :is(.home-sezione-sabbia, .pagina-sezione-sabbia, .pagin
   color: #f9f1f2;
 }
 
-/* Il footer nel tema scuro sta sul bordeaux della pagina, così la barra NABA (bordeaux profondo)
-   si stacca sotto come nel tema chiaro */
+/* Tema scuro: il footer è bordeaux profondo (più scuro della pagina, così si stacca);
+   la barra NABA sotto è ancora più scura, come nel tema chiaro scende di un tono */
 html[data-tema="scuro"] .piede {
-  background-color: #561317;
+  background-color: var(--moi-bordeaux-profondo);
+}
+html[data-tema="scuro"] .piede-legale {
+  background-color: #2b0809;
 }
 /* …tranne la fascia della Home, che sta sul fondo della pagina: nel tema scuro il bordeaux del fondo */
 html[data-tema="scuro"] .template-home > .separatore-moduli {
@@ -305,6 +308,7 @@ html {
    e un'ombra nera piena che lo stacca dal fondo (anche in cima alla pagina, sopra le intestazioni
    bordeaux profondo); quando la pagina scende l'ombra si allunga un poco */
 html[data-tema="scuro"] .testata {
+  background-color: var(--moi-bordeaux-profondo); /* più scuro della pagina, come il footer */
   box-shadow: 0 1px 0 rgba(249, 241, 242, 0.16), 0 6px 24px rgba(0, 0, 0, 0.5);
 }
 html[data-tema="scuro"] .header-scorrimento {
@@ -1834,6 +1838,19 @@ a.filtro-chip:focus-visible {
   padding: 24px 16px 32px;
 }
 
+/* L'apertura sta su una fascia larga tutta la pagina (chiaro: rosa chiaro; scuro: bordeaux profondo)
+   (l'ombra piena di 100vmax allarga il fondo, clip-path la taglia solo sopra e sotto),
+   così il testo del racconto, sul bordeaux, si stacca come un piano diverso */
+.articolo-apertura {
+  --apertura-fondo: #f9f1f2; /* chiaro: rosa chiaro, il testo sotto resta sul bianco */
+  background-color: var(--apertura-fondo);
+  box-shadow: 0 0 0 100vmax var(--apertura-fondo);
+  clip-path: inset(0 -100vmax);
+}
+html[data-tema="scuro"] .articolo-apertura {
+  --apertura-fondo: var(--moi-bordeaux-profondo);
+}
+
 /* Il campo di moduli: una finestra alta 240px sul disegno intero (1296 × 288),
    che parte dall'angolo in alto a sinistra; quello che non entra si taglia */
 .articolo-campo {
@@ -2574,6 +2591,68 @@ a.filtro-chip:focus-visible {
     width: 100%;
     padding: 64px 0 80px;
   }
+}
+
+/* TAG IN FONDO AL RACCONTO: Tema (chip), Redazione (crediti), "Tutti i racconti".
+   48px sopra; le etichette maiuscole bordeaux, 16px sotto ognuna */
+.articolo-tag {
+  padding-top: 48px;
+  color: var(--moi-bordeaux);
+}
+.articolo-tag-etichetta {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* Il tema è una pillola con il contorno bordeaux 2px, alta almeno 64px */
+.articolo-tag-tema {
+  display: inline-flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0 32px;
+  margin-bottom: 48px;
+  border: 2px solid var(--moi-bordeaux);
+  border-radius: 999px;
+  color: var(--moi-bordeaux);
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+/* Stati come gli altri controlli: hover arancio, premuto giallo, testo bordeaux */
+@media (hover: hover) {
+  .articolo-tag-tema:hover {
+    background-color: var(--moi-arancio);
+    border-color: var(--moi-arancio);
+    color: #561317;
+  }
+}
+.articolo-tag-tema:active {
+  background-color: var(--moi-giallo);
+  border-color: var(--moi-giallo);
+  color: #561317;
+}
+/* Tema scuro: la pillola è piena, chiara, con il testo bordeaux */
+html[data-tema="scuro"] .articolo-tag-tema {
+  background-color: #f9f1f2;
+  border-color: #f9f1f2;
+  color: #561317;
+}
+/* I crediti: una riga per voce, 22px */
+.articolo-tag-credito {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+/* "Tutti i racconti": link sottolineato, 72px sotto i crediti */
+.articolo-tag-tutti {
+  display: inline-block;
+  margin-top: 72px;
+  color: var(--moi-bordeaux);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 

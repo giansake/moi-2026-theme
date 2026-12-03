@@ -405,10 +405,20 @@ $ordine_temi = array(
 					</section>
 				<?php endif; ?>
 
-				<?php // I crediti, se non sono già nella didascalia della foto ?>
-				<?php if ( $voci_crediti && ! $copertina ) : ?>
-					<p class="articolo-didascalia articolo-colonna"><?php echo esc_html( implode( ' · ', $voci_crediti ) ); ?></p>
-				<?php endif; ?>
+				<?php // I TAG IN FONDO: il tema (chip), chi ha fatto il racconto (crediti) e il link a tutti i racconti ?>
+				<footer class="articolo-tag articolo-colonna">
+					<?php if ( $tema ) : ?>
+						<p class="articolo-tag-etichetta"><?php esc_html_e( 'Tema', 'moi' ); ?></p>
+						<a class="articolo-tag-tema" href="<?php echo esc_url( get_term_link( $tema ) ); ?>"><?php echo esc_html( $tema->name ); ?></a>
+					<?php endif; ?>
+					<?php if ( $voci_crediti ) : ?>
+						<p class="articolo-tag-etichetta"><?php esc_html_e( 'Redazione', 'moi' ); ?></p>
+						<?php foreach ( $voci_crediti as $voce ) : ?>
+							<p class="articolo-tag-credito"><?php echo esc_html( $voce ); ?></p>
+						<?php endforeach; ?>
+					<?php endif; ?>
+					<a class="articolo-tag-tutti" href="<?php echo esc_url( get_post_type_archive_link( 'workshop' ) ); ?>"><?php esc_html_e( 'Tutti i racconti', 'moi' ); ?></a>
+				</footer>
 
 			</div>
 			<?php else : ?>

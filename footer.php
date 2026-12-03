@@ -43,7 +43,8 @@ $menu_o_riserva = function ( $posizione, $riserva ) {
 		<div class="piede-moi">
 			<p class="piede-marchio">MOI 2026</p>
 			<p class="piede-nome">Matter of Identity</p>
-			<p class="piede-info"><?php esc_html_e( 'Intensive workshop · 30 nov – 4 dic 2026 · NABA Milano', 'moi' ); ?></p>
+			<?php // Una riga per voce: la frase tradotta si divide dove c'è " · " ?>
+			<p class="piede-info"><?php echo implode( '<br>', array_map( 'esc_html', explode( ' · ', __( 'Intensive workshop · 30 nov – 4 dic 2026 · NABA Milano', 'moi' ) ) ) ); ?></p>
 		</div>
 
 		<?php // Esplora: le pagine principali del sito ?>
