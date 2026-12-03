@@ -2838,15 +2838,18 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   opacity: var(--opacita-giorno);
 }
 
-/* «Oggi»: etichetta gialla con testo bordeaux vero (7.9:1), 12/16 grassetto maiuscolo,
-   in alto a destra: così i titoli dei cinque giorni restano tutti alla stessa altezza */
+/* «Oggi»: etichetta chiara con testo bordeaux (14:1) e un pallino che pulsa (è adesso),
+   12/16 grassetto maiuscolo, in alto a destra: i titoli dei cinque giorni restano alla stessa altezza */
 .card-giorno-etichetta {
   top: 24px;
   right: 24px;
   z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 2px 8px;
   border-radius: 4px;
-  background-color: var(--moi-giallo);
+  background-color: #f9f1f2;
   color: #561317;
   font-size: 12px;
   font-weight: 700;
@@ -2889,10 +2892,39 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   transition: transform 0.3s var(--moi-curva);
 }
 
-/* Oggi: fondo giallo tenue e contorno giallo di 2px, si riconosce senza leggere */
+/* Il pallino di «Oggi»: 8px, colore del testo dell'etichetta, un'onda che si allarga ogni 2 secondi */
+.card-giorno-etichetta::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: giorno-oggi-pulsa 2s ease-out infinite;
+}
+@keyframes giorno-oggi-pulsa {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 50%, transparent); }
+  100% { box-shadow: 0 0 0 6px transparent; }
+}
+.movimento-fermo .card-giorno-etichetta::before {
+  animation: none;
+}
+
+/* Oggi (tema chiaro): la card si inverte, fondo bordeaux e testo chiaro (14:1), moduli più vivi;
+   si riconosce a colpo d'occhio tra le cinque card rosa, senza bisogno del giallo */
 .card-giorno-oggi {
-  background-color: var(--moi-sole);
-  box-shadow: inset 0 0 0 2px var(--moi-giallo);
+  background-color: #561317;
+  color: #f9f1f2;
+  --opacita-giorno: 0.85;
+}
+/* Se oggi è lunedì i moduli bordeaux sparirebbero sul fondo bordeaux: diventano chiari */
+.card-giorno-oggi.card-giorno-1 {
+  --colore-giorno: #f9f1f2;
+  --opacita-giorno: 0.35;
+}
+/* L'azione resta un'etichetta chiara con testo bordeaux */
+.card-giorno-oggi .card-giorno-vai {
+  background-color: #f9f1f2;
+  color: #561317;
 }
 
 /* Mouse sopra o tastiera: il nome si sottolinea, la freccia avanza, il pattern scende di 8px */
@@ -2941,10 +2973,19 @@ html[data-tema="scuro"] .card-giorno-vai {
   background-color: var(--moi-bordeaux-profondo);
   color: #f9f1f2;
 }
-/* Oggi nel tema scuro: contorno giallo di 2px sopra il filo chiaro */
+/* Oggi nel tema scuro: la card diventa corallo con testo bordeaux profondo (5.4:1),
+   come le sezioni in evidenza dello scuro; moduli bordeaux profondo al 35% */
 html[data-tema="scuro"] .card-giorno-oggi {
-  background-color: #6b1f24;
-  box-shadow: inset 0 0 0 2px var(--moi-giallo), 0 12px 32px rgba(0, 0, 0, 0.5);
+  background-color: #ef5457;
+  color: #3d0d10;
+  --colore-giorno: #3d0d10;
+  --opacita-giorno: 0.35;
+}
+/* «Oggi» e l'azione nel tema scuro: etichette bordeaux profondo con testo chiaro (14:1) */
+html[data-tema="scuro"] .card-giorno-oggi .card-giorno-etichetta,
+html[data-tema="scuro"] .card-giorno-oggi .card-giorno-vai {
+  background-color: #3d0d10;
+  color: #f9f1f2;
 }
 /* Premuto nel tema scuro: giallo con testo bordeaux vero */
 html[data-tema="scuro"] a.card-giorno:active {
@@ -3368,7 +3409,8 @@ html[data-tema="scuro"] a.card-giorno:active {
   gap: 12px;
 }
 
-/* Il numero del passo: modulo 32px giallo con la cifra bordeaux, come un tassello del poster */
+/* Il numero del passo: modulo 32px bordeaux con la cifra gialla (8.3:1), come un tassello del poster;
+   sul fondo sabbia il giallo pieno quasi spariva, il bordeaux invece si stacca bene */
 .temi-passo-numero {
   display: inline-flex;
   align-items: center;
@@ -3376,8 +3418,8 @@ html[data-tema="scuro"] a.card-giorno:active {
   width: 32px;
   height: 32px;
   border-radius: 4px;
-  background-color: var(--moi-giallo);
-  color: #561317;
+  background-color: #561317;
+  color: var(--moi-giallo);
   font-weight: 800;
 }
 
@@ -3490,12 +3532,23 @@ html[data-tema="scuro"] a.card-giorno:active {
    a destra l'illustrazione a moduli animata (inc/intestazione-moduli.php).
    Telefono e tablet: testi sopra, illustrazione sotto in una striscia che arriva ai bordi. */
 
-/* Fondo bordeaux e testi chiari (14:1): 48px sopra, 16px ai lati, 32px sotto, 24px tra testi e illustrazione */
+/* Tema chiaro: fondo bianco e testi bordeaux (14:1); un'ombra morbida sotto la stacca dalla sezione
+   bianca che segue (position e z-index la fanno stare sopra la sezione dopo).
+   48px sopra, 16px ai lati, 32px sotto, 24px tra illustrazione e testi */
 .pagina-intestazione {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 24px;
   padding: 48px 16px 32px;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgba(86, 19, 23, 0.10), 0 1px 0 rgba(86, 19, 23, 0.08);
+  color: var(--moi-bordeaux);
+}
+/* Tema scuro: resta com'era, fondo bordeaux profondo e testi chiari, senza ombra */
+html[data-tema="scuro"] .pagina-intestazione {
+  box-shadow: none;
   background-color: var(--moi-bordeaux);
   color: var(--moi-bianco);
 }
@@ -3515,12 +3568,16 @@ html[data-tema="scuro"] a.card-giorno:active {
   line-height: 16px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--moi-giallo);
+  color: var(--moi-bordeaux);
   margin: 0;
+}
+/* Nel tema scuro l'occhiello torna giallo (8.3:1 sul bordeaux) */
+html[data-tema="scuro"] .pagina-intestazione-occhiello {
+  color: var(--moi-giallo);
 }
 
 /* Il titolo della pagina (l'unico H1): 40/48, extra grassetto, maiuscolo, righe bilanciate;
-   sempre chiaro sul bordeaux (la regola generale dei titoli lo farebbe inchiostro) */
+   stesso colore del testo dell'intestazione (bordeaux nel chiaro, chiaro nello scuro) */
 .pagina-intestazione-titolo {
   font-size: 40px;
   font-weight: 800;
@@ -3528,7 +3585,7 @@ html[data-tema="scuro"] a.card-giorno:active {
   letter-spacing: -0.5px;
   text-transform: uppercase;
   text-wrap: balance;
-  color: var(--moi-bianco);
+  color: inherit;
   margin: 0;
 }
 
@@ -3541,8 +3598,10 @@ html[data-tema="scuro"] a.card-giorno:active {
   margin: 0;
 }
 
-/* L'illustrazione (telefono): striscia alta 120px che arriva ai due bordi dello schermo */
+/* L'illustrazione (telefono e tablet): sta sopra i testi (order -1), così è la prima cosa che si vede
+   e il titolo resta subito sotto; striscia alta 120px che arriva ai due bordi dello schermo */
 .pagina-intestazione-illustrazione {
+  order: -1;
   height: 120px;
   margin: 0 -16px;
 }
@@ -3551,10 +3610,10 @@ html[data-tema="scuro"] a.card-giorno:active {
   width: 100%;
   height: 100%;
 }
-/* La scritta MOI (Il progetto) non si taglia: intera, larga quanto la colonna */
+/* La scritta MOI (Il progetto) non si taglia: intera, larga quanto la colonna, 8px di stacco sotto */
 .edizione-apertura .pagina-intestazione-illustrazione {
   height: auto;
-  margin: 8px 0 0;
+  margin: 0 0 8px;
 }
 .edizione-apertura .intestazione-moduli {
   height: auto;
@@ -4102,7 +4161,12 @@ a.card-team:is(:hover, :active) {
   padding: 24px;
   border-radius: 8px;
   background-color: var(--moi-tenue);
+  box-shadow: 0 8px 24px rgba(86, 19, 23, 0.10), 0 1px 2px rgba(86, 19, 23, 0.08); /* ombra morbida sotto: si stacca dal bianco */
   color: var(--moi-bordeaux);
+}
+/* Tema scuro: filo chiaro e ombra nera, come le altre card */
+html[data-tema="scuro"] .edizione-idea {
+  box-shadow: 0 0 0 1px rgba(249, 241, 242, 0.2), 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 /* Il numero "01": quadratino verde acqua 48px, angoli 8, 24/32 extra grassetto #561317 (5.4:1),
@@ -4276,7 +4340,7 @@ html[data-tema="scuro"] .pagina-sezione-rosa .edizione-testo summary {
   }
   .edizione-apertura .pagina-intestazione-illustrazione {
     max-width: 640px;
-    margin: 8px 0 0;
+    margin: 0 0 8px;
   }
   /* Indice e sezioni: 32px ai lati, sezioni 48px sopra e sotto */
   .pagina-indice {
@@ -4316,6 +4380,7 @@ html[data-tema="scuro"] .pagina-sezione-rosa .edizione-testo summary {
   /* L'illustrazione occupa tutta la colonna destra, alta 320px (il campo si taglia dal lato sinistro) */
   .pagina-intestazione-illustrazione,
   .edizione-apertura .pagina-intestazione-illustrazione {
+    order: 0;
     height: 320px;
     max-width: none;
     margin: 0;
@@ -4433,8 +4498,9 @@ html[data-tema="scuro"] .pagina-sezione-rosa .edizione-testo summary {
   letter-spacing: -0.5px;
 }
 
-/* Il tema: 18/24 extra grassetto maiuscolo, righe bilanciate */
-.archivio-tema {
+/* Il tema di ogni anno: 18/24 extra grassetto maiuscolo, righe bilanciate.
+   Solo dentro le caselle degli anni: .archivio-tema è anche il <main> della pagina di un tema */
+.archivio-edizione .archivio-tema {
   font-size: 18px;
   font-weight: 800;
   line-height: 24px;
@@ -4442,10 +4508,10 @@ html[data-tema="scuro"] .pagina-sezione-rosa .edizione-testo summary {
   text-wrap: balance;
 }
 
-/* L'edizione in corso: contorno di 2px e fondo giallo tenue, è la casella più importante */
+/* L'edizione in corso: bordo di 2px e fondo sabbia (#dbcdc9, testo bordeaux 10:1); nel tema scuro resta bordeaux */
 .archivio-in-corso {
   border-width: 2px;
-  background-color: var(--moi-sole);
+  background-color: var(--moi-sabbia);
 }
 
 /* "EDIZIONE IN CORSO": 12/16 grassetto maiuscolo, quadrato giallo di 16px accanto */
@@ -4751,7 +4817,7 @@ html[data-tema="scuro"] .archivio-edizione-2018 .anno-onda { fill: #8a76ea; }
     font-size: 56px;
     line-height: 64px;
   }
-  .archivio-tema {
+  .archivio-edizione .archivio-tema {
     font-size: 24px;
     line-height: 32px;
   }
