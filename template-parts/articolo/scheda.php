@@ -4,13 +4,14 @@
  *
  * Dall'alto in basso, ognuna solo se c'è:
  *   la copertina       sempre 16:9; se manca resta un riquadro grigio
- *   la galleria        fino a 12 immagini (snippets/galleria-workshop.php)
  *   il video
  *   i docenti          nome e due righe su di loro
  *   dove e quando      il luogo e le date
  *   il tema e le aree  sono link: portano all'elenco dei racconti già filtrato
  *   la redazione       chi ha scritto e fotografato
  * In fondo, il link a tutti i racconti.
+ * Le foto della galleria non sono qui: stanno dentro il racconto
+ * (template-parts/articolo/corpo.php, la coppia e la pellicola).
  *
  * Tutto arriva dai campi del gruppo "Workshop", letti con get_field() e
  * the_field(), e dalle tassonomie del workshop.
@@ -44,8 +45,6 @@ $aree      = moi_termini_del_workshop( 'area' );
 			<figcaption><?php echo esc_html( $copertina['caption'] ); ?></figcaption>
 		<?php endif; ?>
 	</figure>
-
-	<?php get_template_part( 'snippets/galleria-workshop' ); ?>
 
 	<?php if ( $video ) : ?>
 		<div class="articolo-video">

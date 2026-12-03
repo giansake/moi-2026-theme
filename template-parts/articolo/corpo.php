@@ -12,12 +12,24 @@
  *   Linea orizzontale (hr)    diventa la "pausa", una fascia di moduli
  *   Immagine con didascalia   diventa la foto larga quanto il testo
  *
- * Si usa dentro il Loop. CSS: css/articolo.css, punto 3 "Corpo"
+ * LE FOTO DELLA GALLERIA entrano nel racconto (idea di Loveth Redaelli):
+ * moi_impaginazione_racconto() (inc/tag-template.php, punto 8) divide il
+ * testo in blocchi e la galleria in due, e qui si stampano in quest'ordine:
+ *   prima      i primi blocchi del racconto
+ *   coppia     due foto affiancate (template-parts/articolo/coppia.php),
+ *              solo con una galleria e un racconto abbastanza lunghi
+ *   mezzo      i blocchi di mezzo
+ *   pellicola  le altre foto, da scorrere (template-parts/articolo/pellicola.php)
+ *   ultimo     l'ultimo blocco chiude il racconto
+ *
+ * Si usa dentro il Loop. CSS: css/articolo.css, punti 3 "Corpo",
+ * 3a "Coppia di foto", 3b "Pellicola" e 3c "Visore"
  */
 
 defined( 'ABSPATH' ) || exit;
 
 $descrizione = get_field( 'descrizione' );
+$pezzi       = moi_impaginazione_racconto();
 
 /*
  * TEMPO DI LETTURA: contiamo le parole e le battute (i caratteri)
@@ -45,10 +57,28 @@ $battute      = mb_strlen( $testo_pulito );
 		</span>
 	</p>
 
-	<div class="articolo-testo"><?php the_field( 'descrizione' ); ?></div>
+	<?php // I blocchi sono l'HTML dell'editor: wp_kses_post() lascia passare solo i tag di un articolo ?>
+	<div class="articolo-testo"><?php echo wp_kses_post( implode( "\n", $pezzi['prima'] ) ); ?></div>
+
+	<?php if ( $pezzi['coppia'] ) : ?>
+		<?php get_template_part( 'template-parts/articolo/coppia', null, array( 'immagini' => $pezzi['coppia'] ) ); ?>
+	<?php endif; ?>
+
+	<?php if ( $pezzi['mezzo'] ) : ?>
+		<div class="articolo-testo"><?php echo wp_kses_post( implode( "\n", $pezzi['mezzo'] ) ); ?></div>
+	<?php endif; ?>
 
 <?php else : ?>
 
 	<p class="articolo-vuoto"><?php esc_html_e( 'Il racconto di questo workshop non è ancora stato scritto.', 'moi' ); ?></p>
 
+<?php endif; ?>
+
+<?php // La pellicola c'è anche se il racconto non è ancora scritto: le foto arrivano prima del testo ?>
+<?php if ( $pezzi['pellicola'] ) : ?>
+	<?php get_template_part( 'template-parts/articolo/pellicola', null, array( 'immagini' => $pezzi['pellicola'] ) ); ?>
+<?php endif; ?>
+
+<?php if ( $pezzi['ultimo'] ) : ?>
+	<div class="articolo-testo"><?php echo wp_kses_post( implode( "\n", $pezzi['ultimo'] ) ); ?></div>
 <?php endif; ?>

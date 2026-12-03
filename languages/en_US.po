@@ -843,6 +843,65 @@ msgstr "Teacher, theme, workshop"
 msgid "Principale"
 msgstr "Main"
 
+#: template-parts/articolo/pellicola.php
+msgid "carosello"
+msgstr "carousel"
+
+#: template-parts/articolo/pellicola.php
+msgid "foto"
+msgstr "photo"
+
+#: template-parts/articolo/pellicola.php
+msgid "Foto del workshop, %d immagine"
+msgid_plural "Foto del workshop, %d immagini"
+msgstr[0] "Workshop photos, %d image"
+msgstr[1] "Workshop photos, %d images"
+
+#: template-parts/articolo/pellicola.php
+msgid "Dal workshop · %d foto"
+msgid_plural "Dal workshop · %d foto"
+msgstr[0] "From the workshop · %d photo"
+msgstr[1] "From the workshop · %d photos"
+
+#. translators: 1: numero della foto, 2: numero di foto
+#: template-parts/articolo/pellicola.php
+msgid "%1$d di %2$d"
+msgstr "%1$d of %2$d"
+
+#. translators: %s: "3 di 12"
+#: template-parts/articolo/pellicola.php
+msgid "Foto %s, ingrandisci"
+msgstr "Photo %s, enlarge"
+
+#: template-parts/articolo/pellicola.php
+msgid "Foto precedente"
+msgstr "Previous photo"
+
+#: template-parts/articolo/pellicola.php
+msgid "Foto successiva"
+msgstr "Next photo"
+
+#. translators: %d: numero della foto
+#: template-parts/articolo/pellicola.php
+msgid "Vai alla foto %d"
+msgstr "Go to photo %d"
+
+#: template-parts/articolo/pellicola.php
+msgid "Scorri le foto · seleziona una foto per ingrandirla"
+msgstr "Scroll through the photos · select one to enlarge it"
+
+#: template-parts/articolo/pellicola.php
+msgid "Foto della galleria"
+msgstr "Gallery photos"
+
+#: template-parts/articolo/pellicola.php
+msgid "Precedente"
+msgstr "Previous"
+
+#: template-parts/articolo/pellicola.php
+msgid "Successiva"
+msgstr "Next"
+
 #~ msgid "Workshop"
 #~ msgstr "Workshop"
 

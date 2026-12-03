@@ -17,6 +17,7 @@
  * 5. I workshop suggeriti
  * 6. Le pagine dei temi
  * 7. Le pagine "Il progetto" e "Archivio"
+ * 8. Il racconto impaginato con le foto
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -542,4 +543,122 @@ function moi_numero_in_lettere( $numero ) {
 	);
 
 	return isset( $lettere[ $numero ] ) ? $lettere[ $numero ] : (string) $numero;
+}
+
+
+
+/* -------------------------------------------------------------------------
+ * 8. Il racconto impaginato con le foto
+ *
+ * L'idea è di Loveth Redaelli (ramo loveth-redaelli): le foto della
+ * galleria entrano nel racconto. Se la galleria ha almeno
+ * MOI_COPPIA_FOTO_MINIME foto e il racconto almeno MOI_COPPIA_BLOCCHI_MINIMI
+ * blocchi, le prime due foto escono dalla galleria e stanno affiancate tra
+ * i paragrafi ("coppia"); le altre vanno nella pellicola, prima dell'ultimo
+ * blocco del racconto.
+ * ---------------------------------------------------------------------- */
+
+// Le due soglie: cambiale qui per avere la coppia di foto più o meno spesso
+if ( ! defined( 'MOI_COPPIA_FOTO_MINIME' ) ) {
+	define( 'MOI_COPPIA_FOTO_MINIME', 4 );
+}
+if ( ! defined( 'MOI_COPPIA_BLOCCHI_MINIMI' ) ) {
+	define( 'MOI_COPPIA_BLOCCHI_MINIMI', 5 );
+}
+
+
+/**
+ * Divide il testo del racconto (HTML dell'editor) nei suoi blocchi:
+ * un paragrafo, una citazione, un elenco, una linea, una foto. Un titoletto
+ * resta attaccato al blocco che viene dopo, così non resta mai da solo.
+ *
+ * get_field( 'descrizione' ) arriva già con i suoi <p>: SCF li aggiunge.
+ *
+ * @param string $html Il testo del campo "descrizione".
+ * @return string[] I blocchi, ognuno con il suo HTML.
+ */
+function moi_racconto_a_blocchi( $html ) {
+	$html = trim( (string) $html );
+	if ( '' === $html ) {
+		return array();
+	}
+	if ( ! class_exists( 'DOMDocument' ) ) {
+		return array( $html );
+	}
+
+	// DOMDocument legge l'HTML; gli errori (tag che non conosce) li teniamo per noi
+	$documento    = new DOMDocument();
+	$stato_errori = libxml_use_internal_errors( true );
+	$documento->loadHTML( '<?xml encoding="utf-8" ?><div id="moi-racconto">' . $html . '</div>', LIBXML_HTML_NODEFDTD );
+	libxml_clear_errors();
+	libxml_use_internal_errors( $stato_errori );
+
+	$radice = $documento->getElementById( 'moi-racconto' );
+	if ( ! $radice ) {
+		return array( $html );
+	}
+
+	$blocchi   = array();
+	$titoletto = '';
+	foreach ( $radice->childNodes as $nodo ) {
+		$pezzo = trim( $documento->saveHTML( $nodo ) );
+		if ( '' === $pezzo ) {
+			continue;
+		}
+		if ( in_array( strtolower( $nodo->nodeName ), array( 'h2', 'h3', 'h4', 'h5', 'h6' ), true ) ) {
+			$titoletto .= $pezzo . "\n";
+			continue;
+		}
+		$blocchi[] = $titoletto . $pezzo;
+		$titoletto = '';
+	}
+	if ( $titoletto ) {
+		$blocchi[] = $titoletto;
+	}
+
+	return $blocchi;
+}
+
+
+/**
+ * Il racconto del workshop nel Loop, diviso nei pezzi che il template stampa
+ * uno dopo l'altro (template-parts/articolo/corpo.php):
+ *
+ *   prima      i primi blocchi (2, o 3 se i blocchi sono almeno 6)
+ *   coppia     due foto affiancate, solo se ci sono abbastanza blocchi e foto
+ *   mezzo      i blocchi di mezzo
+ *   pellicola  le foto della galleria che restano
+ *   ultimo     l'ultimo blocco, dopo la pellicola (se i blocchi sono almeno 3)
+ *
+ * I blocchi sono HTML; le foto sono le immagini del campo "galleria".
+ *
+ * @return array
+ */
+function moi_impaginazione_racconto() {
+	$blocchi = moi_racconto_a_blocchi( get_field( 'descrizione' ) );
+	$foto    = get_field( 'galleria' );
+	$foto    = is_array( $foto ) ? array_values( $foto ) : array();
+	$quanti  = count( $blocchi );
+
+	// La coppia: le prime due foto, se la galleria e il racconto sono abbastanza lunghi
+	$coppia = array();
+	if ( $quanti >= MOI_COPPIA_BLOCCHI_MINIMI && count( $foto ) >= MOI_COPPIA_FOTO_MINIME ) {
+		$coppia = array_slice( $foto, 0, 2 );
+		$foto   = array_slice( $foto, 2 );
+	}
+
+	// L'ultimo blocco chiude il racconto dopo la pellicola
+	$ultimo = $quanti >= 3 ? array_slice( $blocchi, -1 ) : array();
+	$resto  = $ultimo ? array_slice( $blocchi, 0, -1 ) : $blocchi;
+
+	// Senza coppia, tutto il resto sta in "prima": non serve dividerlo
+	$quanti_prima = $coppia ? ( $quanti >= 6 ? 3 : 2 ) : count( $resto );
+
+	return array(
+		'prima'     => array_slice( $resto, 0, $quanti_prima ),
+		'coppia'    => $coppia,
+		'mezzo'     => array_slice( $resto, $quanti_prima ),
+		'pellicola' => $foto,
+		'ultimo'    => $ultimo,
+	);
 }

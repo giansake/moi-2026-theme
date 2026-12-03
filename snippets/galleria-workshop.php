@@ -1,10 +1,13 @@
 <?php
 /**
  * GALLERIA DEL WORKSHOP: il campo "galleria" (tipo Galleria di SCF).
- * Si usa nella scheda di un workshop (template-parts/articolo/scheda.php).
  * get_field( 'galleria' ) restituisce un elenco di immagini, nell'ordine
  * scelto in bacheca trascinandole. Ogni immagine ha url, alt e sizes.
  * Le immagini stanno su due colonne (classi di Bootstrap).
+ *
+ * È l'esempio più semplice di come si legge una galleria. La pagina di un
+ * workshop ora usa la pellicola di Loveth (template-parts/articolo/pellicola.php):
+ * questo file non lo stampa più nessuno, resta per esercitarsi.
  * CSS: css/articolo.css, punto 4 "Scheda"
  */
 

@@ -9,6 +9,9 @@
    1. Pagina: il contenitore, il colore del tema
    2. Apertura: filetto, fascia di moduli, occhiello, titolo, sottotitolo, metadati
    3. Corpo: la colonna di lettura
+   3a. Coppia di foto: due foto della galleria dentro il racconto
+   3b. Pellicola: le foto della galleria da scorrere
+   3c. Visore: una foto a schermo intero
    4. Scheda: le informazioni sotto il racconto
    5. Suggeriti: la colonna di destra
    ========================================================================== */
@@ -299,6 +302,346 @@
   margin: 0;
   font: var(--moi-tipo-lettura);
   color: var(--moi-testo-secondario);
+}
+
+
+/* --------------------------------------------------------------------------
+   3a. COPPIA DI FOTO
+   Due foto della galleria affiancate dentro il racconto, anche sul telefono
+   (template-parts/articolo/coppia.php). Disegno di Loveth Redaelli.
+   -------------------------------------------------------------------------- */
+
+/* Due colonne uguali, 8px tra loro sul telefono e 16px da tablet in su */
+.articolo-coppia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--moi-spazio-s);
+  margin: var(--moi-spazio-xl) 0;
+}
+
+.articolo-coppia-foto {
+  margin: 0;
+}
+
+/* Le foto riempiono la loro colonna, intere (niente ritagli), fondo grigio
+   mentre caricano */
+.articolo-coppia-immagine {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--moi-segnaposto);
+}
+
+.articolo-coppia figcaption {
+  margin: var(--moi-spazio-s) 0 0;
+  font: var(--moi-tipo-piccolo);
+}
+
+@media (min-width: 768px) {
+  .articolo-coppia {
+    gap: var(--moi-spazio-m);
+    margin: var(--moi-spazio-xxl) 0;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3b. PELLICOLA
+   Le foto della galleria in una fila da scorrere, tutte della stessa altezza
+   (template-parts/articolo/pellicola.php, js/articolo.js).
+   Idea, disegno e codice di Loveth Redaelli.
+   -------------------------------------------------------------------------- */
+
+/* La pellicola è larga quanto la colonna del racconto ed è un
+   "contenitore" (container-type): 100cqw è la sua larghezza.
+   --altezza è l'altezza di tutte le foto: la foto più larga del gruppo
+   (--rapporto-max) lascia 24px a destra, dove si vede la prossima;
+   mai più di 380px né del 55% dello schermo */
+.pellicola {
+  container-type: inline-size;
+  margin: var(--moi-spazio-xl) 0;
+  --altezza: min(calc((100cqw - var(--moi-spazio-l)) / var(--rapporto-max)), 23.75rem, 55svh);
+}
+
+/* La testa: "DAL WORKSHOP · 5 FOTO", con un modulo giallo davanti */
+.pellicola-testa {
+  display: flex;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  margin: 0 0 var(--moi-spazio-m);
+  font: var(--moi-tipo-piccolo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+.pellicola-testa::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--moi-giallo);
+}
+
+/* La pista: una fila che scorre in orizzontale e si ferma con una foto
+   allineata a sinistra, sul bordo del testo (scroll-snap). Il rientro a
+   destra lascia arrivare a sinistra anche l'ultima foto.
+   La barra di scorrimento è nascosta */
+.pellicola-pista {
+  display: flex;
+  gap: var(--moi-spazio-s);
+  margin: 0;
+  padding: 0 max(0px, calc(100cqw - var(--altezza) * var(--ultimo))) 0 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.pellicola-pista::-webkit-scrollbar {
+  display: none;
+}
+
+/* "Ferma movimento": la pista salta alla foto senza scivolare */
+.movimento-fermo .pellicola-pista {
+  scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pellicola-pista {
+    scroll-behavior: auto;
+  }
+}
+
+/* Ogni foto: alta --altezza, larga quanto le sue proporzioni (--rapporto,
+   scritto nel template). La cornice ha la forma della foto: niente bande,
+   niente ritagli */
+.pellicola-voce {
+  flex-shrink: 0;
+  width: calc(var(--altezza) * var(--rapporto));
+  height: var(--altezza);
+  scroll-snap-align: start;
+}
+
+/* La cornice: grigia finché la foto non arriva */
+.pellicola-foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--moi-segnaposto);
+}
+.pellicola-immagine {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Foto raggiunta con la tastiera: l'anello sta all'interno, fuori lo
+   taglierebbe la pista */
+.pellicola-foto:focus-visible {
+  outline-offset: calc(-1 * var(--moi-focus-spessore));
+}
+
+/* I comandi: frecce e contatore su una riga, i moduli sotto sul telefono
+   e in fondo a destra da tablet in su */
+.pellicola-comandi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  margin-top: var(--moi-spazio-m);
+}
+.pellicola-comandi[hidden] {
+  display: none;
+}
+
+/* Le frecce: quadrate 44px, facili da toccare. Come i bottoni del sito:
+   arancio col mouse, giallo mentre si premono */
+.pellicola-passo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: var(--moi-bordo-sottile) solid var(--moi-bordo);
+  border-radius: var(--moi-raggio-controllo);
+  background-color: var(--moi-sfondo);
+  color: var(--moi-testo);
+  font: var(--moi-tipo-corpo-forte);
+  transition:
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    border-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
+}
+@media (hover: hover) {
+  .pellicola-passo:hover {
+    border-color: var(--moi-hover);
+    background-color: var(--moi-hover);
+    color: var(--moi-su-colore);
+  }
+}
+.pellicola-passo:active {
+  border-color: var(--moi-premuto);
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+
+/* Il contatore "03 / 12": numeri a larghezza fissa, così non ballano */
+.pellicola-conta {
+  min-width: 4rem;
+  margin: 0;
+  font: var(--moi-tipo-piccolo-forte);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pellicola-adesso {
+  font-size: 1.125rem;
+}
+
+/* La fila dei moduli: tutta la riga sotto le frecce sul telefono */
+.pellicola-moduli {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--moi-spazio-xs);
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .pellicola-moduli {
+    flex-basis: auto;
+    margin-left: auto;
+  }
+}
+
+/* Ogni modulo è un bottone da 24px (l'area da toccare) con dentro un
+   quadrato di 8px; quello della foto attuale è giallo, 16px, bordato */
+.pellicola-modulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.pellicola-modulo::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--moi-testo);
+  opacity: 0.35;
+  transition:
+    width var(--moi-durata-breve) var(--moi-curva),
+    height var(--moi-durata-breve) var(--moi-curva),
+    opacity var(--moi-durata-breve) var(--moi-curva);
+}
+.pellicola-modulo[aria-current="true"]::before {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--moi-testo);
+  background-color: var(--moi-premuto);
+  opacity: 1;
+}
+@media (hover: hover) {
+  .pellicola-modulo:hover::before {
+    opacity: 1;
+  }
+}
+
+/* La nota sotto: piccola, come le didascalie */
+.pellicola-nota {
+  margin: var(--moi-spazio-s) 0 0;
+  font: var(--moi-tipo-piccolo);
+  color: var(--moi-testo-secondario);
+}
+
+
+/* --------------------------------------------------------------------------
+   3c. VISORE
+   La foto della pellicola a schermo intero (<dialog class="visore">).
+   È scuro in tutti e due i modi: fondo inchiostro, testo bianco.
+   -------------------------------------------------------------------------- */
+
+.visore {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--moi-spazio-m);
+  border: 0;
+  background-color: var(--moi-inchiostro);
+  color: var(--moi-bianco);
+}
+
+/* Aperto: la foto prende tutto lo spazio libero, i comandi stanno in fondo */
+.visore[open] {
+  display: flex;
+  flex-direction: column;
+}
+.visore::backdrop {
+  background-color: var(--moi-inchiostro);
+}
+
+/* La foto: intera (contain), centrata, mai più grande dello spazio */
+.visore-figura {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 0;
+}
+.visore-immagine {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  object-fit: contain;
+}
+.visore-didascalia {
+  margin-top: var(--moi-spazio-s);
+  font: var(--moi-tipo-piccolo);
+}
+
+/* I comandi: Precedente e Successiva a sinistra, Chiudi in fondo a destra */
+.visore-comandi {
+  display: flex;
+  gap: var(--moi-spazio-s);
+  margin-top: var(--moi-spazio-m);
+}
+.visore-chiudi {
+  margin-left: auto;
+}
+
+/* Bottoni alti 44px, bordo bianco; arancio col mouse, giallo premuti,
+   con il testo inchiostro */
+.visore-bottone {
+  min-height: 2.75rem;
+  padding: 0 var(--moi-spazio-m);
+  border: var(--moi-bordo-sottile) solid var(--moi-bianco);
+  border-radius: var(--moi-raggio-controllo);
+  background-color: transparent;
+  color: var(--moi-bianco);
+  font: var(--moi-tipo-piccolo-forte);
+}
+@media (hover: hover) {
+  .visore-bottone:hover {
+    border-color: var(--moi-arancio);
+    background-color: var(--moi-arancio);
+    color: var(--moi-inchiostro);
+  }
+}
+.visore-bottone:active {
+  border-color: var(--moi-giallo);
+  background-color: var(--moi-giallo);
+  color: var(--moi-inchiostro);
+}
+.visore-bottone:focus-visible {
+  outline-color: var(--moi-bianco);
 }
 
 
