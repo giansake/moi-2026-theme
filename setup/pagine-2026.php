@@ -1,6 +1,6 @@
 <?php
 /**
- * LE PAGINE "IL PROGETTO" E "ARCHIVIO".
+ * LE PAGINE "IL PROGETTO", "ARCHIVIO" E "REDAZIONE".
  *
  * - "Il progetto" (/il-progetto/) e "The project" (/en/the-project/)
  *   prendono il template "MOI Progetto"; se il loro contenuto è vuoto ci
@@ -8,6 +8,9 @@
  *   poi in bacheca
  * - "Archivio" (/archivio/) e "Archive" (/en/archive/) prendono il
  *   template "MOI Archivio": le edizioni stanno in inc/edizione.php, punto 7
+ * - "Redazione" (/redazione/) e "Editorial team" (/en/editorial-team/)
+ *   prendono il template "MOI Redazione" (i contenuti sono in bacheca: vedi
+ *   page-templates/template-redazione.php)
  * - "Crediti" (/crediti/) e "Credits" (/en/credits/): se sono vuote, chi ha
  *   fatto che cosa (sempre da setup/progetto-testi.json, "crediti")
  *
@@ -34,6 +37,8 @@ $pagine = array(
 	'the-project' => 'page-templates/template-progetto.php',
 	'archivio'    => 'page-templates/template-archivio.php',
 	'archive'     => 'page-templates/template-archivio.php',
+	'redazione'      => 'page-templates/template-redazione.php',
+	'editorial-team' => 'page-templates/template-redazione.php',
 );
 
 foreach ( $pagine as $indirizzo => $template ) {

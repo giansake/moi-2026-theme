@@ -4,7 +4,7 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 
 ## Codice
 - Bootstrap 5.2 è disponibile: usare prima le sue classi (griglia, spaziature, card, badge, nav), poi CSS nostro
-- Il CSS del tema è diviso per argomento e lo carica inc/file.php in quest'ordine: css/token.css (le variabili), css/base.css (la pagina), css/componenti.css (i pezzi usati in più pagine), css/testata.css (la barra in alto, il menu, la ricerca), css/piede.css (il footer), poi il file della pagina (css/home.css e css/splash.css solo nella Home, css/archivio.css solo nell'elenco dei racconti, css/articolo.css solo nel singolo workshop, css/tema.css solo nella pagina di un tema)
+- Il CSS del tema è diviso per argomento e lo carica inc/file.php in quest'ordine: css/token.css (le variabili), css/base.css (la pagina), css/componenti.css (i pezzi usati in più pagine), css/testata.css (la barra in alto, il menu, la ricerca), css/piede.css (il footer), poi il file della pagina (css/home.css e css/splash.css solo nella Home, css/archivio.css solo nell'elenco dei racconti, css/articolo.css solo nel singolo workshop, css/tema.css solo nella pagina di un tema, css/redazione.css solo nella pagina "Redazione")
 - css/custom.css e js/custom.js sono per prove e aggiunte, nella sezione della propria coppia: si caricano per ultimi e vincono
 - Colori, testi, spazi, ombre e durate: sempre una variabile di css/token.css, mai un esadecimale; se manca, la si aggiunge lì
 - Nei componenti si usano i ruoli (--moi-testo, --moi-sfondo, --moi-bordo, --moi-card-testo...), non la palette: così il modo scuro funziona da solo

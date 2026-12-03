@@ -1,0 +1,260 @@
+/* ==========================================================================
+   MOI 2026 · redazione.css
+   La pagina "REDAZIONE": chi racconta i workshop.
+   Template: page-templates/template-redazione.php e template-parts/redazione/.
+   Si carica solo nelle pagine con il template "MOI Redazione" (inc/file.php).
+   L'apertura, il campo di moduli, i bottoni e "Torna su" stanno in
+   css/componenti.css.
+
+   Design: Loveth, Figma "04 · Redazione". Le fasce si alternano: apertura
+   bordeaux, team sabbia, metodo bordeaux, contatti sabbia. Nel modo scuro:
+   inchiostro, bordeaux, inchiostro, bordeaux (token.css, punto 2).
+
+   Tutti i valori arrivano da token.css.
+
+   Indice
+   1. Le sezioni
+   2. Card team
+   3. La redazione al lavoro: la foto di gruppo
+   4. Come lavoriamo
+   5. Contatti
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. LE SEZIONI
+   -------------------------------------------------------------------------- */
+
+/* Spazio sopra e sotto (32, 48, 64px) e i margini ai lati (16, 32, 64px) */
+.redazione-sezione {
+  padding: var(--moi-sezione-spazio) var(--moi-margine);
+  color: var(--moi-titolo);
+}
+
+/* Sabbia nel modo chiaro, il bordeaux della pagina nel modo scuro */
+.redazione-fascia {
+  background-color: var(--moi-redazione-fascia-sfondo);
+}
+
+/* Titolo e frase in cima a una sezione */
+.redazione-intestazione {
+  display: flex;
+  flex-direction: column;
+  gap: var(--moi-titolo-testo);
+  margin-bottom: var(--moi-testo-contenuto);
+}
+
+/* Il titolo: 24/32, poi 28/36 e 32/40, come i titoli delle sezioni della Home */
+.redazione-titolo {
+  margin: 0;
+  color: inherit;
+  font: var(--moi-tipo-titolo-sezione);
+  letter-spacing: var(--moi-spaziatura-titoli);
+}
+
+/* La frase sotto il titolo: 16/24, poi 20/32, righe non troppo lunghe */
+.redazione-intro {
+  max-width: var(--moi-colonna-stretta);
+  margin: 0;
+  font: var(--moi-tipo-sommario);
+}
+
+/* La barra in alto resta sopra la pagina: chi arriva da un link #team
+   vede il titolo della sezione, non lo trova sotto la barra */
+.redazione [id] {
+  scroll-margin-top: calc(var(--moi-testata-altezza) + var(--moi-spazio-m));
+}
+
+/* Le griglie: lo spazio tra le card cresce con lo schermo */
+.redazione-team,
+.redazione-passi {
+  --bs-gutter-x: var(--moi-griglia-spazio);
+  --bs-gutter-y: var(--moi-griglia-spazio);
+  margin-bottom: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. CARD TEAM (template-parts/card/team.php)
+   Come la card dei workshop: bianca, angoli vivi, l'ombra; il nome e che
+   cosa fa a sinistra, il modulo a destra (88px, poi 112px).
+   -------------------------------------------------------------------------- */
+
+.card-team {
+  display: flex;
+  align-items: center;
+  gap: var(--moi-spazio-m);
+  height: 100%;
+  padding: var(--moi-spazio-m);
+  background-color: var(--moi-card-sfondo);
+  box-shadow: var(--moi-ombra-card);
+  text-decoration: none;
+  transition: background-color var(--moi-durata-breve) var(--moi-curva);
+}
+
+/* Il testo resta bordeaux anche nel modo scuro e al passaggio del mouse */
+.card-team,
+.card-team:hover {
+  color: var(--moi-card-testo);
+}
+
+.card-team-testi {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--moi-spazio-xs);
+  min-width: 0;
+}
+
+/* Il nome: 18/24 in grassetto */
+.card-team-nome {
+  font: var(--moi-tipo-titolo-piccolo);
+}
+
+.card-team-testo {
+  font: var(--moi-tipo-corpo);
+}
+
+.card-team-simbolo {
+  flex-shrink: 0;
+  width: var(--moi-team-simbolo);
+  height: var(--moi-team-simbolo);
+  transition: transform var(--moi-durata-media) var(--moi-curva);
+}
+
+/* Solo quando è un link. Col mouse e con la tastiera: nome sottolineato e
+   il movimento dei simboli dei temi (di Giada e Aldin): metà misura e un
+   quarto di giro. Mentre si preme: fondo giallo, modulo fermo */
+@media (hover: hover) {
+  a.card-team:hover .card-team-nome {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  a.card-team:hover .card-team-simbolo {
+    transform: scale(var(--moi-simbolo-scala)) rotate(90deg);
+  }
+}
+a.card-team:focus-visible .card-team-nome {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+a.card-team:focus-visible .card-team-simbolo {
+  transform: scale(var(--moi-simbolo-scala)) rotate(90deg);
+}
+a.card-team:active {
+  background-color: var(--moi-premuto);
+}
+a.card-team:active .card-team-simbolo,
+.movimento-fermo a.card-team .card-team-simbolo {
+  transform: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. LA REDAZIONE AL LAVORO: LA FOTO DI GRUPPO
+   -------------------------------------------------------------------------- */
+
+.redazione-foto .redazione-titolo {
+  margin-bottom: var(--moi-testo-contenuto);
+}
+
+.redazione-foto-figura {
+  max-width: 82rem;
+  margin: 0;
+}
+
+/* 16:9, ritagliata al centro */
+.redazione-foto-immagine {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background-color: var(--moi-segnaposto);
+}
+
+.redazione-foto-didascalia {
+  margin-top: var(--moi-spazio-s);
+  color: var(--moi-testo-secondario);
+  font: var(--moi-tipo-piccolo);
+}
+
+/* Il promemoria per chi modifica (chi visita non lo vede): un riquadro
+   basso tratteggiato, non un 16:9 vuoto che sembra un errore */
+.redazione-foto-vuota {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  margin: 0;
+  padding: var(--moi-spazio-l);
+  border: var(--moi-bordo-campo) dashed currentColor;
+  font: var(--moi-tipo-corpo);
+  text-align: center;
+}
+.redazione-foto-vuota-etichetta {
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. COME LAVORIAMO
+   Sul fondo dell'apertura: bordeaux con il testo bianco (scuro: inchiostro).
+   Ogni passo: il modulo 96px, il titolo, una frase.
+   -------------------------------------------------------------------------- */
+
+.redazione-metodo {
+  background-color: var(--moi-apertura-sfondo);
+  color: var(--moi-apertura-testo);
+}
+
+.redazione-passo-modulo {
+  display: block;
+  width: var(--moi-passo-modulo);
+  height: var(--moi-passo-modulo);
+  margin-bottom: var(--moi-spazio-l);
+}
+
+.redazione-passo-titolo {
+  margin: 0 0 var(--moi-spazio-s);
+  color: inherit;
+  font: var(--moi-tipo-titolo-piccolo);
+}
+
+.redazione-passo-testo {
+  margin: 0;
+  font: var(--moi-tipo-corpo);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. CONTATTI
+   Il testo scritto in bacheca, poi i social come bottoni pieni con l'icona
+   -------------------------------------------------------------------------- */
+
+.redazione-contenuto {
+  max-width: var(--moi-colonna-stretta);
+  margin-top: var(--moi-titolo-testo);
+  font: var(--moi-tipo-corpo);
+}
+.redazione-contenuto > :last-child {
+  margin-bottom: 0;
+}
+.redazione-contenuto a {
+  color: inherit;
+  text-underline-offset: 0.25rem;
+}
+
+.redazione-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--moi-spazio-s);
+  margin: var(--moi-testo-contenuto) 0 0;
+}
+
+/* L'icona a sinistra del nome, 8px di spazio */
+.redazione-social-bottone {
+  gap: var(--moi-spazio-s);
+}

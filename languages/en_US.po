@@ -937,6 +937,130 @@ msgstr "%d suggestion: up and down arrows to choose, Enter to open."
 msgid "%d suggerimenti: frecce su e giù per scegliere, Invio per aprire."
 msgstr "%d suggestions: up and down arrows to choose, Enter to open."
 
+#: page-templates/template-redazione.php
+msgid "MOI 2026 · Chi racconta"
+msgstr "MOI 2026 · Who tells the stories"
+
+#: page-templates/template-redazione.php
+msgid "Tra i tavoli dei workshop ci sono idee, gesti e voci da raccogliere. La redazione di MOI 2026 le racconta con testi, fotografie, video e animazioni. Qui incontri i team che danno forma a queste storie."
+msgstr "Around the workshop tables there are ideas, gestures and voices to collect. The MOI 2026 editorial team tells them through texts, photographs, videos and animations. Here you meet the teams who give these stories their shape."
+
+#: template-parts/redazione/team.php
+msgid "I team"
+msgstr "The teams"
+
+#: template-parts/redazione/team.php
+msgid "Sei team, modi diversi di raccontare la stessa settimana. Esplora i loro contributi e incontra le persone che lavorano a MOI."
+msgstr "Six teams, different ways of telling the same week. Explore their work and meet the people behind MOI."
+
+#: template-parts/redazione/team.php
+msgid "Team Copy"
+msgstr "Copy team"
+
+#: template-parts/redazione/team.php
+msgid "Interviste e racconti"
+msgstr "Interviews and stories"
+
+#: template-parts/redazione/team.php
+msgid "Team Social"
+msgstr "Social team"
+
+#: template-parts/redazione/team.php
+msgid "Storie e contenuti social"
+msgstr "Stories and social content"
+
+#: template-parts/redazione/team.php
+msgid "Team Media"
+msgstr "Media team"
+
+#: template-parts/redazione/team.php
+msgid "Riprese e montaggio"
+msgstr "Filming and editing"
+
+#: template-parts/redazione/team.php
+msgid "Team Motion"
+msgstr "Motion team"
+
+#: template-parts/redazione/team.php
+msgid "Animazioni e identità in movimento"
+msgstr "Animation and identity in motion"
+
+#: template-parts/redazione/team.php
+msgid "Team Web"
+msgstr "Web team"
+
+#: template-parts/redazione/team.php
+msgid "Progetto e sviluppo del sito"
+msgstr "Website design and development"
+
+#: template-parts/redazione/team.php
+msgid "Team Supervisori"
+msgstr "Supervisors"
+
+#: template-parts/redazione/team.php
+msgid "Coordinamento e revisione"
+msgstr "Coordination and review"
+
+#: template-parts/redazione/foto.php
+msgid "La redazione al lavoro"
+msgstr "The editorial team at work"
+
+#: template-parts/redazione/foto.php
+msgid "La redazione di MOI 2026 al lavoro"
+msgstr "The MOI 2026 editorial team at work"
+
+#: template-parts/redazione/foto.php
+msgid "Solo per chi modifica"
+msgstr "Editors only"
+
+#: template-parts/redazione/foto.php
+msgid "Aggiungi la foto di gruppo come immagine in evidenza della pagina, con testo alternativo e didascalia."
+msgstr "Add the group photo as the page’s featured image, with alt text and a caption."
+
+#: template-parts/redazione/metodo.php
+msgid "Come lavoriamo"
+msgstr "How we work"
+
+#: template-parts/redazione/metodo.php
+msgid "Il racconto comincia in aula, tra una domanda e un gesto. Poi passa attraverso la scrittura, la scelta delle immagini e la revisione."
+msgstr "A story starts in the classroom, between a question and a gesture. Then it goes through writing, choosing the images and review."
+
+#: template-parts/redazione/metodo.php
+msgid "In aula"
+msgstr "In the classroom"
+
+#: template-parts/redazione/metodo.php
+msgid "Osserviamo ciò che accade: una prova, un confronto, un dettaglio. Raccogliamo appunti, immagini e domande."
+msgstr "We watch what happens: a test, a discussion, a detail. We gather notes, images and questions."
+
+#: template-parts/redazione/metodo.php
+msgid "Intervista e riprese"
+msgstr "Interviews and filming"
+
+#: template-parts/redazione/metodo.php
+msgid "Le interviste danno spazio alle voci dei workshop. Fotografie e riprese ne seguono i gesti, i passaggi e le persone."
+msgstr "Interviews give room to the voices of the workshops. Photos and footage follow their gestures, steps and people."
+
+#: template-parts/redazione/metodo.php
+msgid "Revisione e pubblicazione"
+msgstr "Review and publishing"
+
+#: template-parts/redazione/metodo.php
+msgid "Testi e immagini vengono messi in relazione. La revisione serve a rendere il racconto chiaro e a curare attribuzioni e crediti."
+msgstr "Texts and images are brought together. Review makes the story clear and takes care of attributions and credits."
+
+#: template-parts/redazione/contatti.php
+msgid "Contatti"
+msgstr "Contact"
+
+#: template-parts/redazione/contatti.php
+msgid "Hai notato un errore o vuoi aggiungere un dettaglio a un racconto? Durante la settimana dei workshop puoi segnalarlo alla redazione."
+msgstr "Spotted a mistake, or want to add a detail to a story? During the workshop week you can tell the editorial team."
+
+#: template-parts/redazione/contatti.php
+msgid "Canali social di MOI 2026"
+msgstr "MOI 2026 social channels"
+
 #~ msgid "Workshop"
 #~ msgstr "Workshop"
 

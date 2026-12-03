@@ -18,6 +18,8 @@
  *               "80 workshop" (facoltativo; non sono link)
  *   lato        un pezzo di template-parts da mettere a destra, per esempio
  *               'template-parts/componenti/moi-moduli' (facoltativo)
+ *   lato_argomenti  gli argomenti per quel pezzo, per esempio
+ *               array( 'seme' => 3 ) per il campo di moduli (facoltativo)
  *
  * CSS: css/componenti.css, punto 14 "Apertura di una pagina"
  */
@@ -29,6 +31,7 @@ $titolo    = isset( $args['titolo'] ) ? $args['titolo'] : get_the_title();
 $testo     = isset( $args['testo'] ) ? $args['testo'] : '';
 $pillole   = ! empty( $args['pillole'] ) ? (array) $args['pillole'] : array();
 $lato      = ! empty( $args['lato'] ) ? $args['lato'] : '';
+$lato_arg  = ! empty( $args['lato_argomenti'] ) ? (array) $args['lato_argomenti'] : array();
 ?>
 <header class="apertura-pagina">
 	<div class="apertura-pagina-dentro">
@@ -55,7 +58,7 @@ $lato      = ! empty( $args['lato'] ) ? $args['lato'] : '';
 
 		<?php if ( $lato ) : ?>
 			<div class="apertura-pagina-lato">
-				<?php get_template_part( $lato ); ?>
+				<?php get_template_part( $lato, null, $lato_arg ); ?>
 			</div>
 		<?php endif; ?>
 

@@ -86,6 +86,7 @@
   --moi-tema-altri-sfondo: #fdeebf;                 /* pagina di un tema: "Gli altri 9 temi", giallo chiaro */
   --moi-apertura-sfondo: var(--moi-bordeaux);       /* l'apertura delle pagine "Il progetto" e "Archivio" */
   --moi-edizione-attuale-sfondo: var(--moi-bordeaux); /* Archivio: la tessera dell'edizione di quest'anno */
+  --moi-redazione-fascia-sfondo: var(--moi-sabbia); /* Redazione: le fasce "I team" e "Contatti" */
 }
 
 /* Modo scuro: pagina bordeaux, testo e bordi sabbia, sezioni inchiostro.
@@ -116,6 +117,7 @@
   --moi-tema-altri-sfondo: var(--moi-inchiostro); /* come le sezioni in evidenza */
   --moi-apertura-sfondo: var(--moi-inchiostro);   /* sul bordeaux della pagina un'apertura bordeaux non si vedrebbe */
   --moi-edizione-attuale-sfondo: var(--moi-inchiostro);
+  --moi-redazione-fascia-sfondo: var(--moi-bordeaux); /* il fondo della pagina: le fasce si alternano con l'inchiostro */
 }
 
 /* Uguali nei due modi: le card restano bianche, hover arancio, premuto giallo */
@@ -313,6 +315,11 @@
   --moi-campo-spazio: 0.5rem;                  /* 8px, tra una casella e l'altra */
   --moi-casella-riga: 4rem;                    /* 64px, quanto è alta almeno la riga di un tema */
   --moi-titolo-tema-larghezza: 45rem;          /* 720px, il nome del tema va a capo qui: "NUOVE / NATURE"; la parola più lunga, L’IMPOSSIBILE, è 697px */
+
+  /* Dentro la pagina "Redazione" */
+  --moi-team-simbolo: 5.5rem;                  /* 88px poi 112px, il modulo nella card di un team */
+  --moi-passo-modulo: 6rem;                    /* 96px, il modulo di un passo di "Come lavoriamo" */
+  --moi-campo-moduli-altezza: 7.5rem;          /* 120px poi 160px e 320px, il campo di moduli nell'apertura */
 }
 
 @media (min-width: 768px) {
@@ -321,6 +328,8 @@
     --moi-margine: var(--moi-spazio-xl);
     --moi-griglia-spazio: var(--moi-spazio-l);
     --moi-simbolo-minimo: 1.5rem;
+    --moi-team-simbolo: 7rem;
+    --moi-campo-moduli-altezza: 10rem;
   }
 }
 
@@ -330,6 +339,7 @@
     --moi-margine: var(--moi-spazio-3xl);
     --moi-apertura-margine: 2.5rem;
     --moi-apertura-distanza: 1rem;
+    --moi-campo-moduli-altezza: 20rem;
   }
 }
 

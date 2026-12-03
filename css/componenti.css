@@ -21,6 +21,7 @@
    14. Apertura di una pagina (template-parts/componenti/apertura-pagina.php)
    15. Griglia dei temi (template-parts/componenti/griglia-temi.php)
    16. Campi che respirano (js/campo.js)
+   17. Campo di moduli (template-parts/componenti/campo-moduli.php)
 
    Le card e le tessere sono link interi e restano uguali nei due modi:
    bianche con il testo bordeaux, anche quando la pagina è scura.
@@ -198,6 +199,27 @@
   height: 1rem;
   -webkit-mask-image: url("../img/icone/freccia.svg");
   mask-image: url("../img/icone/freccia.svg");
+}
+
+/* I social, nei bottoni dei contatti della Redazione: 20px.
+   Disegnati da Loveth Redaelli */
+.icona-instagram,
+.icona-youtube,
+.icona-tiktok {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.icona-instagram {
+  -webkit-mask-image: url("../img/icone/instagram.svg");
+  mask-image: url("../img/icone/instagram.svg");
+}
+.icona-youtube {
+  -webkit-mask-image: url("../img/icone/youtube.svg");
+  mask-image: url("../img/icone/youtube.svg");
+}
+.icona-tiktok {
+  -webkit-mask-image: url("../img/icone/tiktok.svg");
+  mask-image: url("../img/icone/tiktok.svg");
 }
 
 
@@ -1115,3 +1137,93 @@ img.campo-vivo {
   background-image: none;
 }
 
+
+/* --------------------------------------------------------------------------
+   17. CAMPO DI MODULI
+   Il campo che si addensa verso l'angolo in alto a destra, nell'apertura
+   della Redazione. Idea, disegno e movimento di Loveth Redaelli.
+   Telefono e tablet: una striscia sotto i testi, da un bordo all'altro
+   dello schermo (120px, poi 160px). Desktop: a destra dei testi, alto 320px.
+   -------------------------------------------------------------------------- */
+
+.apertura-pagina-lato:has(.campo-moduli) {
+  margin: 0 calc(-1 * var(--moi-margine));
+  max-width: none;
+}
+
+.campo-moduli {
+  display: block;
+  width: 100%;
+  height: var(--moi-campo-moduli-altezza);
+}
+
+@media (min-width: 1200px) {
+  .apertura-pagina-lato:has(.campo-moduli) {
+    margin: 0;
+  }
+}
+
+/* Ogni modulo cresce e gira attorno al proprio centro */
+.campo-modulo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* L'entrata: entrano prima i grandi vicino all'angolo (--d, il ritardo),
+   piccoli e girati all'indietro; arrivano un po' più grandi, si schiacciano
+   e si assestano. La polvere compare e basta. Poi, ogni tanto, qualche
+   modulo gira di un quarto (--pausa). Una volta sola, poi stanno fermi;
+   con "Ferma movimento" sono già al loro posto */
+@keyframes campo-modulo-entra {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-90deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.15) rotate(8deg);
+  }
+  78% {
+    transform: scale(0.95) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes campo-modulo-polvere {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes campo-modulo-gira {
+  0%, 88% {
+    transform: rotate(0deg);
+  }
+  96% {
+    transform: rotate(98deg);
+  }
+  100% {
+    transform: rotate(90deg);
+  }
+}
+
+.campo-modulo {
+  animation: campo-modulo-entra var(--moi-durata-lunga) var(--moi-curva) var(--d, 0ms) both;
+}
+.campo-modulo-polvere {
+  animation-name: campo-modulo-polvere;
+  animation-duration: var(--moi-durata-media);
+}
+.campo-modulo-gira {
+  animation:
+    campo-modulo-entra var(--moi-durata-lunga) var(--moi-curva) var(--d, 0ms) both,
+    campo-modulo-gira var(--pausa, 6s) var(--moi-curva) 2.4s infinite;
+}

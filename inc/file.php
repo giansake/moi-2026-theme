@@ -19,6 +19,7 @@
  *   css/tema.css              SOLO nella pagina di un tema (template "MOI Tema")
  *   css/progetto.css          SOLO nella pagina "Il progetto" (template "MOI Progetto")
  *   css/edizioni.css          SOLO nella pagina "Archivio" (template "MOI Archivio")
+ *   css/redazione.css         SOLO nella pagina "Redazione" (template "MOI Redazione")
  *   css/custom.css            prove e aggiunte: sempre per ultimo
  *
  *   js/child-theme.min.js     JS di Bootstrap (menu, finestre, pannelli), NON si modifica
@@ -106,6 +107,10 @@ function moi_file() {
 
 	if ( is_page_template( 'page-templates/template-archivio.php' ) ) {
 		$fogli[] = 'edizioni';
+	}
+
+	if ( is_page_template( 'page-templates/template-redazione.php' ) ) {
+		$fogli[] = 'redazione';
 	}
 
 	foreach ( $fogli as $foglio ) {
