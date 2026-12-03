@@ -51,8 +51,8 @@ $edizioni = array(
 		'anno' => '2025',
 		'tema' => 'Between what is and what could be',
 		'siti' => array(
-			array( 'citta' => __( 'Milano', 'moi' ), 'colore' => 'arancio', 'url' => 'https://workshop.naba.it/milano/' ),
-			array( 'citta' => __( 'Roma', 'moi' ), 'colore' => 'verde-acqua', 'url' => 'https://workshop.naba.it/roma/' ),
+			array( 'citta' => __( 'Milano', 'moi' ), 'colore' => 'arancio', 'url' => 'https://workshop.naba.it/2025/milano/' ),
+			array( 'citta' => __( 'Roma', 'moi' ), 'colore' => 'verde-acqua', 'url' => 'https://workshop.naba.it/2025/roma/' ),
 		),
 	),
 	array( 'anno' => '2024', 'tema' => __( 'Le intelligenze multiple', 'moi' ), 'siti' => array( array( 'citta' => '', 'url' => 'https://workshop.naba.it/2024/' ) ) ),

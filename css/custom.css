@@ -5187,6 +5187,278 @@ html[data-tema="scuro"] .archivio-edizione-2018 .anno-onda { fill: #8a76ea; }
 }
 
 
+/* ---- 2 e 3 BIS. LE EDIZIONI A BLOCCHI ----
+   Le edizioni non sono più righe ma blocchi in griglia: 1 per riga sul telefono, 2 sul tablet,
+   3 sul desktop. Dentro ogni blocco, dall'alto: icona · anno · tema (e date) · bottoni in fondo.
+   Restano icone, bottoni "Apri il sito", bollini delle città e "Vai all'edizione" di prima.
+   Tema chiaro: blocchi bianchi con il contorno bordeaux di 1px e testo bordeaux (14:1); il 2026 è
+   bordeaux con testo chiaro. Tema scuro: come prima, superfici #6b1f24, niente bianco.
+   Movimento: quello delle righe di prima (ARCHIVIO · MOVIMENTO, qui sotto): entrata dall'alto
+   dal 2026 al 2018 e, col mouse, il blocco bordeaux che scorre da sinistra. */
+
+/* La griglia: 16px tra i blocchi, 24px dal tablet, 32px dal desktop; blocchi alti uguali per riga */
+.archivio-edizioni {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .archivio-edizioni {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+@media (min-width: 1200px) {
+  .archivio-edizioni {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+/* Il blocco: una colonna, niente contorno, angoli 8px, 24px dentro; il bottone va sempre in fondo */
+.archivio-edizione,
+.archivio-edizione:not(.archivio-edizione-una) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 0;
+  padding: 24px;
+  border: 1px solid #561317;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #561317;
+}
+/* L'anno sotto l'icona, con 8px in più di aria; il tema occupa la riga intera */
+.archivio-edizione .archivio-icona {
+  margin-bottom: 8px;
+}
+.archivio-edizione .archivio-edizione-testi {
+  width: 100%;
+}
+.archivio-edizione-testi:empty {
+  display: none;
+}
+/* I bottoni in fondo al blocco, almeno 16px sotto il testo; uno per riga sul telefono,
+   affiancati dal tablet se c'è spazio (2025: Milano e Roma) */
+.archivio-edizione .archivio-siti,
+.archivio-edizione .archivio-vai {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.archivio-edizione .archivio-vai {
+  padding-top: 12px;
+}
+.archivio-edizione .archivio-siti {
+  flex-direction: row !important; /* vince su flex-column di Bootstrap: il blocco è già stretto */
+  flex-wrap: wrap;
+}
+.archivio-edizione .archivio-siti > li {
+  flex: 1 1 140px;
+}
+/* L'edizione in corso: un margine sopra il bottone giallo, così non tocca le date */
+.archivio-in-corso .archivio-vai {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* L'edizione in corso: bordeaux con testo chiaro (13:1); "Edizione in corso" in giallo */
+.archivio-edizione.archivio-in-corso {
+  background-color: #561317;
+  color: #f9f1f2;
+}
+.archivio-in-corso .archivio-in-corso-etichetta {
+  color: var(--moi-giallo);
+}
+/* Le icone con il fondo bianco hanno il filo chiaro sul bordeaux */
+.archivio-in-corso .archivio-icona .anno-fondo {
+  stroke: rgba(249, 241, 242, 0.3);
+}
+
+/* Col mouse (o con la tastiera dentro) scorre il blocco bordeaux delle righe di prima e il testo
+   diventa chiaro: anche "Vai all'edizione" del 2026, che è già bordeaux, fa scorrere un bordeaux
+   profondo. Il bottone del sito sul bordeaux: bordo chiaro e testo chiaro (regole di prima) */
+.archivio-edizione.archivio-in-corso::before {
+  background-color: var(--moi-bordeaux-profondo);
+}
+/* Testo chiaro sul blocco che scorre (il colore bordeaux qui sopra vincerebbe su quello di prima) */
+@media (hover: hover) {
+  .archivio-edizione:hover,
+  .archivio-edizione:not(.archivio-edizione-una):hover {
+    color: #fff;
+  }
+}
+.archivio-edizione:focus-within,
+.archivio-edizione:not(.archivio-edizione-una):focus-within {
+  color: #fff;
+}
+/* Premuto: il blocco diventa arancio e il testo torna bordeaux */
+.archivio-edizione:active,
+.archivio-edizione:not(.archivio-edizione-una):active {
+  color: #561317;
+}
+
+/* Tema scuro: blocchi #6b1f24 con il filo chiaro (come prima), testo chiaro; 2026 bordeaux
+   profondo con il contorno giallo. Col mouse il testo resta chiaro, il bottone arancio */
+html[data-tema="scuro"] .archivio-edizione,
+html[data-tema="scuro"] .archivio-edizione:not(.archivio-edizione-una) {
+  border: 1px solid rgba(249, 241, 242, 0.24);
+  background-color: #6b1f24;
+  color: #f9f1f2;
+}
+html[data-tema="scuro"] .archivio-edizione.archivio-in-corso {
+  border: 2px solid var(--moi-giallo);
+  background-color: var(--moi-bordeaux-profondo);
+}
+/* Sul blocco corallo che scorre il testo diventa bordeaux profondo (5.4:1), come le righe di prima */
+@media (hover: hover) {
+  html[data-tema="scuro"] .archivio-edizione:hover,
+  html[data-tema="scuro"] .archivio-edizione:not(.archivio-edizione-una):hover {
+    color: #3d0d10;
+  }
+}
+html[data-tema="scuro"] .archivio-edizione:focus-within,
+html[data-tema="scuro"] .archivio-edizione:not(.archivio-edizione-una):focus-within {
+  color: #3d0d10;
+}
+
+/* Quando il mouse (o la tastiera) è su un altro anno, il 2026 si deseleziona: diventa un blocco
+   bianco come gli altri, con contorno e testo bordeaux, e "Edizione in corso" bordeaux (il giallo
+   sul bianco non si legge). Così è evidente un solo blocco alla volta. Il bottone resta giallo */
+.archivio-edizioni:has(.archivio-edizione:not(.archivio-in-corso):hover) .archivio-edizione.archivio-in-corso,
+.archivio-edizioni:has(.archivio-edizione:not(.archivio-in-corso):focus-within) .archivio-edizione.archivio-in-corso {
+  background-color: #fff;
+  color: #561317;
+}
+.archivio-edizioni:has(.archivio-edizione:not(.archivio-in-corso):hover) .archivio-in-corso .archivio-in-corso-etichetta,
+.archivio-edizioni:has(.archivio-edizione:not(.archivio-in-corso):focus-within) .archivio-in-corso .archivio-in-corso-etichetta {
+  color: #561317;
+}
+/* Il passaggio di colore: 0.3s, la stessa curva del blocco che scorre */
+.archivio-edizione.archivio-in-corso {
+  transition: background-color 0.3s var(--moi-curva), color 0.3s var(--moi-curva), border-color 0.3s var(--moi-curva);
+}
+/* Tema scuro: il 2026 deselezionato prende la superficie degli altri anni, filo chiaro al posto del giallo */
+html[data-tema="scuro"] .archivio-edizioni:has(.archivio-edizione:not(.archivio-in-corso):hover) .archivio-edizione.archivio-in-corso,
+html[data-tema="scuro"] .archivio-edizioni:has(.archivio-edizione:not(.archivio-in-corso):focus-within) .archivio-edizione.archivio-in-corso {
+  border-color: rgba(249, 241, 242, 0.24);
+  background-color: #6b1f24;
+  color: #f9f1f2;
+}
+html[data-tema="scuro"] .archivio-edizioni:has(.archivio-edizione:not(.archivio-in-corso):hover) .archivio-in-corso .archivio-in-corso-etichetta {
+  color: var(--moi-giallo);
+}
+
+
+/* STATO PREMUTO E BOTTONI, ACCESSIBILE
+   - Premere non colora tutto il blocco: resta bordeaux come al passaggio del mouse (testo chiaro
+     14:1). Risponde solo il bottone che si preme.
+   - Ogni bottone è un link a sé (2025: Milano e Roma si cliccano separatamente) e ha i suoi stati:
+     sul blocco bordeaux è un contorno chiaro; col mouse sopra si riempie (Milano arancio 5.3:1,
+     Roma verde acqua 5.8:1, "Apri il sito" chiaro 12.6:1, sempre con testo bordeaux e nome
+     sottolineato); premuto diventa giallo con testo bordeaux (7.8:1) e un filo bordeaux di 2px. */
+.archivio-edizione:active::before {
+  background-color: #561317;
+}
+.archivio-edizione.archivio-in-corso:active::before {
+  background-color: var(--moi-bordeaux-profondo);
+}
+.archivio-edizione:active,
+.archivio-edizione:not(.archivio-edizione-una):active,
+.archivio-edizione.archivio-in-corso:active {
+  color: #fff;
+}
+/* Il bottone sotto il mouse si riempie (solo lui, non l'altro) */
+@media (hover: hover) {
+  .archivio-edizione a.archivio-sito:hover,
+  .archivio-edizione:hover a.archivio-sito:hover {
+    border-color: #f9f1f2;
+    background-color: #f9f1f2;
+    color: #561317;
+    text-decoration: none;
+  }
+  .archivio-edizione a.archivio-sito:hover .archivio-sito-nome {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .archivio-edizione:hover a.archivio-sito:has(.archivio-bollino-arancio):hover {
+    border-color: var(--moi-arancio);
+    background-color: var(--moi-arancio);
+  }
+  .archivio-edizione:hover a.archivio-sito:has(.archivio-bollino-verde-acqua):hover {
+    border-color: var(--moi-verde-acqua);
+    background-color: var(--moi-verde-acqua);
+  }
+}
+/* Sul bottone pieno del suo colore il bollino della città diventa chiaro, se no sparisce */
+.archivio-edizione a.archivio-sito:hover .archivio-bollino,
+.archivio-edizione a.archivio-sito:active .archivio-bollino {
+  color: #f9f1f2;
+}
+/* Premuto: giallo, testo bordeaux, filo bordeaux di 2px (dentro, così il bottone non cresce) */
+.archivio-edizione a.archivio-sito:active,
+.archivio-edizione:hover a.archivio-sito:active,
+html[data-tema="scuro"] .archivio-edizione a.archivio-sito:active {
+  border-color: var(--moi-giallo);
+  background-color: var(--moi-giallo);
+  box-shadow: inset 0 0 0 2px #561317;
+  color: #561317;
+}
+/* Tastiera: anello di 3px staccato di 2px, chiaro sul blocco bordeaux */
+.archivio-edizione a.archivio-sito:focus-visible {
+  outline: 3px solid #f9f1f2;
+  outline-offset: 2px;
+}
+/* Tema scuro: il blocco che scorre è corallo e resta corallo anche premuto (testo bordeaux
+   profondo 4.8:1); il bottone sotto il mouse si riempie come nel chiaro */
+html[data-tema="scuro"] .archivio-edizione:active,
+html[data-tema="scuro"] .archivio-edizione:not(.archivio-edizione-una):active {
+  color: #3d0d10;
+}
+@media (hover: hover) {
+  html[data-tema="scuro"] .archivio-edizione:hover a.archivio-sito:hover {
+    border-color: #f9f1f2;
+    background-color: #f9f1f2;
+    color: #561317;
+  }
+}
+/* Tema scuro: niente arancio o verde pieni sul corallo (si scontrano e il bottone si confonde col
+   blocco). Il bottone sotto il mouse è chiaro con testo bordeaux (12.6:1, e 3.3:1 di stacco dal
+   corallo); il colore della città resta solo nel bollino, che non diventa bianco */
+html[data-tema="scuro"] .archivio-edizione a.archivio-sito:hover .archivio-bollino-arancio,
+html[data-tema="scuro"] .archivio-edizione a.archivio-sito:active .archivio-bollino-arancio {
+  color: var(--moi-arancio);
+}
+html[data-tema="scuro"] .archivio-edizione a.archivio-sito:hover .archivio-bollino-verde-acqua,
+html[data-tema="scuro"] .archivio-edizione a.archivio-sito:active .archivio-bollino-verde-acqua {
+  color: var(--moi-verde-acqua);
+}
+html[data-tema="scuro"] .archivio-edizione a.archivio-sito:focus-visible {
+  outline-color: #3d0d10;
+}
+
+/* LA SCIA TRA LE EDIZIONI (js/custom.js): il blocco bordeaux cresce dal lato da cui entra il
+   mouse e si ritira verso il lato da cui esce, come la scia del menu. data-scia dice il lato:
+   sinistra/destra = cresce in larghezza, sopra/sotto = cresce in altezza. 0.3s, curva del menu.
+   archivio-scia-subito: cambio di lato senza animazione, mentre il blocco è nascosto */
+.archivio-con-scia .archivio-edizione[data-scia="sinistra"]::before { transform: scaleX(0); transform-origin: left center; }
+.archivio-con-scia .archivio-edizione[data-scia="destra"]::before { transform: scaleX(0); transform-origin: right center; }
+.archivio-con-scia .archivio-edizione[data-scia="sopra"]::before { transform: scaleY(0); transform-origin: center top; }
+.archivio-con-scia .archivio-edizione[data-scia="sotto"]::before { transform: scaleY(0); transform-origin: center bottom; }
+@media (hover: hover) {
+  .archivio-con-scia .archivio-edizione[data-scia]:hover::before {
+    transform: none;
+  }
+}
+.archivio-con-scia .archivio-edizione[data-scia]:focus-within::before,
+.archivio-con-scia .archivio-edizione[data-scia]:active::before {
+  transform: none;
+}
+.archivio-con-scia .archivio-scia-subito::before {
+  transition: none;
+}
+
 /* ---- 4. FASCIA ROSA: i racconti di quest'anno ---- */
 
 /* Testo e bottone: 16px tra i due (sul telefono uno sotto l'altro) */

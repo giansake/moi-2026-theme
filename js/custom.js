@@ -1433,3 +1433,45 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('pointerdown', function (e) { if (!form.contains(e.target)) chiudi(); });
   });
 });
+
+/* ARCHIVIO · LA SCIA TRA LE EDIZIONI (come la scia del menu)
+   Il blocco bordeaux dietro un'edizione entra dal lato da cui arriva il mouse (sopra, sotto,
+   sinistra, destra) ed esce verso il lato da cui il mouse se ne va: passando da un blocco
+   all'altro sembra che il colore viaggi nella griglia, in su, in giù e di lato.
+   Il lato si scrive in data-scia sul blocco; il CSS (custom.css, "LA SCIA TRA LE EDIZIONI")
+   sceglie da lì da dove cresce e dove si ritira. Con la tastiera entra da sinistra. */
+document.addEventListener('DOMContentLoaded', function () {
+  var griglia = document.querySelector('.archivio-edizioni');
+  if (!griglia) return;
+  griglia.classList.add('archivio-con-scia');
+
+  // Il lato del blocco più vicino al punto in cui il mouse entra o esce
+  function latoVicino(blocco, x, y) {
+    var r = blocco.getBoundingClientRect();
+    var distanze = { sinistra: x - r.left, destra: r.right - x, sopra: y - r.top, sotto: r.bottom - y };
+    return Object.keys(distanze).reduce(function (a, b) { return distanze[a] <= distanze[b] ? a : b; });
+  }
+
+  // Cambia il lato senza animare: mentre il blocco è nascosto, il passaggio da "piatto in
+  // orizzontale" a "piatto in verticale" non deve vedersi
+  function latoSubito(blocco, lato) {
+    blocco.classList.add('archivio-scia-subito');
+    blocco.setAttribute('data-scia', lato);
+    void blocco.offsetWidth; // il browser registra il lato prima di animare
+    blocco.classList.remove('archivio-scia-subito');
+  }
+
+  griglia.querySelectorAll('.archivio-edizione').forEach(function (blocco) {
+    blocco.setAttribute('data-scia', 'sinistra');
+    blocco.addEventListener('mouseenter', function (e) {
+      latoSubito(blocco, latoVicino(blocco, e.clientX, e.clientY));
+    });
+    // In uscita il blocco è pieno: cambiare il lato non si vede, poi si ritira verso quel lato
+    blocco.addEventListener('mouseleave', function (e) {
+      blocco.setAttribute('data-scia', latoVicino(blocco, e.clientX, e.clientY));
+    });
+    blocco.addEventListener('focusin', function () {
+      if (!blocco.matches(':hover')) latoSubito(blocco, 'sinistra');
+    });
+  });
+});
