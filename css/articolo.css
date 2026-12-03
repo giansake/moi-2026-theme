@@ -21,15 +21,16 @@
    1. PAGINA
    -------------------------------------------------------------------------- */
 
-/* Il contenitore: tiene il contenuto lontano dai bordi dello schermo, come
-   nel resto del sito (16, 32, 64px), e sugli schermi grandi non lo lascia
-   allargare oltre 1296px, tenendolo al centro. Si usa al posto di
-   "container" di Bootstrap, che ha margini diversi dai nostri */
+/* Il contenitore: tiene il contenuto lontano dai bordi dello schermo con
+   gli stessi margini della barra in alto (16, 32, 48px,
+   --moi-testata-margine), così il titolo parte sotto "MOI 2026" e i
+   Suggeriti finiscono sotto l'ultimo bottone. Come la barra, va da un bordo
+   all'altro: le righe del racconto restano corte lo stesso
+   (.articolo-colonna). Si usa al posto di "container" di Bootstrap, che ha
+   margini diversi dai nostri */
 .articolo-contenitore {
   width: 100%;
-  max-width: calc(var(--moi-pagina-larghezza) + 2 * var(--moi-margine));
-  margin-inline: auto;
-  padding-inline: var(--moi-margine);
+  padding-inline: var(--moi-testata-margine);
 }
 
 /* Il colore del tema: una riga per tema. La classe sta su <main> e la
@@ -57,24 +58,24 @@
    aperte; la riga con "vh" è per i browser che non lo conoscono */
 .articolo-apertura {
   display: flex;
-  min-height: 70vh;
-  min-height: 70svh;
-  padding: calc(var(--moi-apertura-margine) - var(--moi-filetto)) 0 var(--moi-apertura-margine);
-  border-top: var(--moi-filetto) solid var(--moi-tema, var(--moi-bordo));
-}
-
-/* Dentro: la fascia sta in alto e i testi scendono in fondo */
-.apertura-dentro {
-  display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: var(--moi-spazio-xxl);
+  min-height: 70vh;
+  min-height: 70svh;
+  /* Niente spazio in alto: la fascia di moduli tocca il filetto, subito sotto la barra */
+  padding: 0 0 var(--moi-apertura-margine);
+  border-top: var(--moi-filetto) solid var(--moi-tema, var(--moi-bordo));
 }
 
-/* La fascia di moduli è una griglia di 54 colonne per 12 righe. Sul telefono
-   se ne vede solo il pezzo in alto a sinistra, 15 colonne per 10 righe:
-   l'immagine è più larga del suo riquadro, che taglia quello che avanza.
-   Così i moduli restano grandi e non vengono mai tagliati a metà */
+/* La fascia sta in alto, larga quanto la finestra, e i testi (nel
+   contenitore, .apertura-dentro) scendono in fondo */
+
+/* La fascia di moduli è una griglia di 54 colonne per 12 righe e va da un
+   bordo all'altro della finestra: i moduli crescono con lo schermo. Sul
+   telefono se ne vede solo il pezzo in alto a sinistra, 15 colonne per 10
+   righe: l'immagine è più larga del suo riquadro, che taglia quello che
+   avanza. Così i moduli restano grandi e non vengono mai tagliati a metà */
 .apertura-fascia {
   --colonne: 15;
   --righe: 10;

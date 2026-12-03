@@ -52,12 +52,13 @@ foreach ( moi_termini_del_workshop( 'area' ) as $area ) {
 }
 ?>
 <header class="articolo-apertura">
-	<div class="articolo-contenitore apertura-dentro">
 
-		<?php // La fascia è solo una decorazione: i lettori di schermo la saltano ?>
-		<div class="apertura-fascia" data-campo="apertura" aria-hidden="true">
-			<img src="<?php echo esc_url( get_stylesheet_directory_uri() . $fascia ); ?>" alt="" width="1296" height="288" decoding="async">
-		</div>
+	<?php // La fascia è solo una decorazione: i lettori di schermo la saltano. Va da un bordo all'altro della finestra, fuori dal contenitore ?>
+	<div class="apertura-fascia" data-campo="apertura" aria-hidden="true">
+		<img src="<?php echo esc_url( get_stylesheet_directory_uri() . $fascia ); ?>" alt="" width="1296" height="288" decoding="async">
+	</div>
+
+	<div class="articolo-contenitore apertura-dentro">
 
 		<div class="apertura-testi">
 
