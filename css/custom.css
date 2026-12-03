@@ -308,7 +308,6 @@ html {
    e un'ombra nera piena che lo stacca dal fondo (anche in cima alla pagina, sopra le intestazioni
    bordeaux profondo); quando la pagina scende l'ombra si allunga un poco */
 html[data-tema="scuro"] .testata {
-  background-color: var(--moi-bordeaux-profondo); /* più scuro della pagina, come il footer */
   box-shadow: 0 1px 0 rgba(249, 241, 242, 0.16), 0 6px 24px rgba(0, 0, 0, 0.5);
 }
 html[data-tema="scuro"] .header-scorrimento {
