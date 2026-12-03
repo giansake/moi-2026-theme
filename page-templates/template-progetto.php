@@ -160,7 +160,7 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 				<li class="col">
 					<?php
 					// La stessa card dei temi della Home (card-tema): il simbolo gira al passaggio del mouse,
-					// il nome si sottolinea, premuta diventa gialla con il simbolo "premuto"; fondo sabbia come in Home
+					// il nome si sottolinea, la freccia avanza, premuta diventa gialla con il simbolo "premuto"; fondo sabbia come in Home
 					?>
 					<a class="card-tema d-flex h-100" href="<?php echo esc_url( $link_tema ); ?>">
 						<img class="card-tema-simbolo simbolo-riposo flex-shrink-0" src="<?php echo esc_url( $cartella_img . '/tema-' . sprintf( '%02d', $numero ) . '.svg' ); ?>"
@@ -168,6 +168,8 @@ $pagina_archivio   = moi_pagina( 'archivio' );
 						<img class="card-tema-simbolo simbolo-premuto flex-shrink-0" src="<?php echo esc_url( $cartella_img . '/tema-' . sprintf( '%02d', $numero ) . '-premuto.svg' ); ?>"
 							alt="" width="32" height="32">
 						<span class="card-tema-nome"><?php echo esc_html( $tema ); ?></span>
+						<?php // La freccia a quadratini dell'identità: dice "porta a un'altra pagina" (solo decorazione) ?>
+						<span class="card-tema-freccia flex-shrink-0" aria-hidden="true"><?php echo file_get_contents( get_stylesheet_directory() . '/img/icona-link-interno.svg' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- SVG del tema ?></span>
 					</a>
 				</li>
 			<?php endforeach; ?>

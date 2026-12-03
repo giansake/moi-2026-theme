@@ -140,7 +140,8 @@ $passi = array(
 				</figure>
 			<?php else : ?>
 				<?php // Promemoria solo per chi modifica: chi visita non lo vede ?>
-				<p class="pagina-foto-vuota d-flex align-items-center justify-content-center mb-0">
+				<p class="pagina-foto-vuota d-flex flex-column align-items-center justify-content-center mb-0">
+					<span class="pagina-foto-vuota-etichetta"><?php esc_html_e( 'Solo per chi modifica', 'moi' ); ?></span>
 					<?php esc_html_e( 'Aggiungi la foto di gruppo come immagine in evidenza della pagina, con testo alternativo e didascalia.', 'moi' ); ?>
 				</p>
 			<?php endif; ?>

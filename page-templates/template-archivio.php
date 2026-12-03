@@ -10,7 +10,8 @@
  *   3. Le edizioni passate, dalla più recente: anno, tema e il link al sito di quell'anno
  *      (il 2025 ha due siti, Milano e Roma)
  *   4. Fascia rosa: "I racconti di quest'anno sono nella pagina Racconti" con il bottone
- * Tema scuro: l'elenco resta su un pannello bianco, apertura e fascia sono bordeaux.
+ * Ogni edizione è una casella con un contorno, sul fondo della pagina (niente pannello bianco dietro):
+ * icona dell'identità di quell'anno, anno, tema, siti. Tema scuro: caselle bordeaux, niente bianco.
  * Solo link, niente filtri: la pagina si capisce senza leggere (anno grande, freccia dritta = questo sito,
  * freccia obliqua = sito esterno, quadrato giallo = in corso).
  *
@@ -33,6 +34,14 @@ $icona_esterno = file_get_contents( $cartella_img . '/icona-link-esterno.svg' );
 $icona_interno = file_get_contents( $cartella_img . '/icona-link-interno.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 $icona_corso   = file_get_contents( $cartella_img . '/icona-in-corso.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 $bollino       = file_get_contents( $cartella_img . '/bollino-citta.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+// L'icona di ogni edizione (img/anno-2018.svg ... anno-2026.svg): un piccolo disegno che ricorda
+// l'identità visiva di quell'anno, ridisegnato con forme semplici (non è il logo dell'edizione).
+// Stampata nella pagina, così nel tema scuro i fondi bianchi diventano scuri (custom.css)
+$icona_anno = function ( $anno ) use ( $cartella_img ) {
+	$file = $cartella_img . '/anno-' . $anno . '.svg';
+	return file_exists( $file ) ? file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+};
 
 // Le edizioni passate, dalla più recente. Il tema c'è solo se il sito di quell'anno lo dichiara:
 // 2023–2019 hanno solo il nome «Matter of Identity», il 2018 si chiamava «NABA Rivista».
@@ -84,7 +93,9 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 		<ol class="archivio-edizioni list-unstyled mb-0">
 
 			<?php // --i: posizione nell'elenco, per l'entrata a cascata dall'alto (custom.css, ARCHIVIO · MOVIMENTO) ?>
-			<li class="archivio-edizione archivio-in-corso d-flex flex-column flex-md-row align-items-md-center" style="--i: 0;">
+			<li class="archivio-edizione archivio-in-corso" style="--i: 0;">
+				<?php // L'icona dell'edizione: un modulo dell'identità 2026 (solo decorazione) ?>
+				<span class="archivio-icona" aria-hidden="true"><?php echo $icona_anno( '2026' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG del tema ?></span>
 				<p class="archivio-anno mb-0">2026</p>
 				<div class="archivio-edizione-testi">
 					<p class="archivio-in-corso-etichetta d-flex align-items-center mb-0">
@@ -102,7 +113,9 @@ $archivio_workshop = get_post_type_archive_link( 'workshop' );
 
 			<?php foreach ( $edizioni as $posizione => $edizione ) : ?>
 				<?php // Un solo sito: sul telefono anno e bottone stanno sulla stessa riga (classe archivio-edizione-una) ?>
-				<li class="archivio-edizione d-flex flex-column flex-md-row align-items-md-center<?php echo 1 === count( $edizione['siti'] ) ? ' archivio-edizione-una' : ''; ?>" style="--i: <?php echo (int) $posizione + 1; ?>;">
+				<li class="archivio-edizione archivio-edizione-<?php echo esc_attr( $edizione['anno'] ); ?><?php echo 1 === count( $edizione['siti'] ) ? ' archivio-edizione-una' : ''; ?>" style="--i: <?php echo (int) $posizione + 1; ?>;">
+					<?php // L'icona dell'edizione: ricorda l'identità visiva di quell'anno (solo decorazione) ?>
+					<span class="archivio-icona" aria-hidden="true"><?php echo $icona_anno( $edizione['anno'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG del tema ?></span>
 					<p class="archivio-anno mb-0"><?php echo esc_html( $edizione['anno'] ); ?></p>
 					<div class="archivio-edizione-testi">
 						<?php if ( $edizione['tema'] ) : ?>

@@ -301,13 +301,14 @@ html {
 .header-scorrimento {
   box-shadow: 0 8px 28px rgba(35, 31, 32, 0.2);
 }
-/* TEMA SCURO: l'header bordeaux sta sul fondo bordeaux, quindi ha sempre un filo chiaro
-   sotto e, quando la pagina scende, un'ombra nera piena che lo stacca */
+/* TEMA SCURO: l'header bordeaux sta sul fondo bordeaux, quindi ha sempre un filo chiaro sotto
+   e un'ombra nera piena che lo stacca dal fondo (anche in cima alla pagina, sopra le intestazioni
+   bordeaux profondo); quando la pagina scende l'ombra si allunga un poco */
 html[data-tema="scuro"] .testata {
-  box-shadow: 0 1px 0 rgba(249, 241, 242, 0.16);
+  box-shadow: 0 1px 0 rgba(249, 241, 242, 0.16), 0 6px 24px rgba(0, 0, 0, 0.5);
 }
 html[data-tema="scuro"] .header-scorrimento {
-  box-shadow: 0 1px 0 rgba(249, 241, 242, 0.2), 0 8px 28px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 1px 0 rgba(249, 241, 242, 0.2), 0 10px 32px rgba(0, 0, 0, 0.6);
 }
 
 /* La barra: logo a sinistra, azioni a destra; alta 60px sul telefono, 16px ai lati */
@@ -1313,6 +1314,13 @@ p.piede-lingue,
 .filtro-chip[aria-current="true"] {
   background-color: var(--moi-bordeaux);
   color: var(--moi-bianco);
+}
+/* Tema scuro: il chip scelto è giallo con testo bordeaux vero (7.9:1). Senza questa regola
+   fondo e testo diventavano tutti e due bordeaux (vedi «TEMA SCURO · TESTO SU GIALLO E ARANCIO») */
+html[data-tema="scuro"] .filtro-chip[aria-current="true"] {
+  border-color: var(--moi-giallo);
+  background-color: var(--moi-giallo);
+  color: #561317;
 }
 
 /* Mouse sopra: arancio; premuto: giallo; il testo resta bordeaux (bianco su arancio non basta) */
@@ -2787,7 +2795,7 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   scroll-snap-type: x mandatory;
   scroll-padding-left: 16px;
   margin: 0 -16px;
-  padding: 0 16px;
+  padding: 4px 16px 8px; /* 4px sopra e 8px sotto: l'anello del focus e l'ombra non si tagliano */
   scrollbar-width: none;
 }
 
@@ -2802,47 +2810,73 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   scroll-snap-align: start;
 }
 
-/* La card del giorno: riquadro rosa tenue con angoli 8px (si stacca dal fondo bianco),
-   alta 288px, testi a 24px dal bordo */
+/* La card del giorno: riquadro rosa tenue con angoli 8px, alta 288px, 24px dentro.
+   Dall'alto: etichetta «Oggi», titolo (giorno e data), in fondo l'azione; il pattern sta dietro.
+   Ogni giorno ha il suo colore di moduli (--colore-giorno): dal bordeaux del lunedì al giallo del venerdì */
 .card-giorno {
   height: 288px;
+  gap: 4px;
   padding: 24px;
   border-radius: 8px;
   background-color: var(--moi-tenue);
+  --colore-giorno: #561317;
+  --opacita-giorno: 0.45;
 }
+.card-giorno-2 { --colore-giorno: #e43a5c; }
+.card-giorno-3 { --colore-giorno: #ef5457; }
+.card-giorno-4 { --colore-giorno: #f38023; }
+.card-giorno-5 { --colore-giorno: #fab516; }
 
-/* Il pattern occupa la metà bassa della card, sotto i testi, appoggiato al fondo;
-   al passaggio del mouse si abbassa di poco (vedi sotto) */
+/* Il pattern: metà bassa della card, appoggiato al fondo; colore e trasparenza vengono dal giorno */
 .card-giorno-pattern {
   width: 100%;
   height: 55%;
-  object-fit: cover;
-  object-position: left bottom;
   transition: transform 0.4s var(--moi-curva);
 }
+.card-giorno-moduli {
+  fill: var(--colore-giorno);
+  opacity: var(--opacita-giorno);
+}
 
-/* Il nome del giorno: 36px, grassetto */
+/* «Oggi»: etichetta gialla con testo bordeaux vero (7.9:1), 12/16 grassetto maiuscolo,
+   in alto a destra: così i titoli dei cinque giorni restano tutti alla stessa altezza */
+.card-giorno-etichetta {
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: var(--moi-giallo);
+  color: #561317;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Il nome del giorno: 36/44 extra grassetto (il livello più alto della card) */
 .card-giorno-nome {
   font-size: 36px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 44px;
 }
 
-/* La data sotto il giorno ("30 novembre"): 14/20 grassetto, 8px sopra */
+/* La data sotto il giorno ("30 novembre"): 18/24 grassetto, secondo livello */
 .card-giorno-data {
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 20px;
-  margin-top: 8px;
+  line-height: 24px;
+  margin-top: 4px;
 }
 
-/* "32 racconti →": 14/20 grassetto sotto la data, su un'etichetta bianca
-   così si legge anche quando il pattern ci passa dietro */
+/* "32 racconti →": l'azione, sempre in fondo alla card (margin-top: auto) su un'etichetta bianca
+   alta 32px, così si legge anche sopra il pattern */
 .card-giorno-vai {
   align-self: flex-start;
-  margin-top: 12px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  margin-top: auto;
+  padding: 6px 12px;
+  border-radius: 8px;
   background-color: var(--moi-bianco);
   font-size: 14px;
   font-weight: 700;
@@ -2850,18 +2884,25 @@ html[data-tema="scuro"] .home-copertina-titolo img {
 }
 
 /* La freccia scorre di 4px a destra quando la card è sotto il mouse o la tastiera */
-.card-giorno-vai span {
+.card-giorno-freccia {
   display: inline-block;
   transition: transform 0.3s var(--moi-curva);
+}
+
+/* Oggi: fondo giallo tenue e contorno giallo di 2px, si riconosce senza leggere */
+.card-giorno-oggi {
+  background-color: var(--moi-sole);
+  box-shadow: inset 0 0 0 2px var(--moi-giallo);
 }
 
 /* Mouse sopra o tastiera: il nome si sottolinea, la freccia avanza, il pattern scende di 8px */
 a.card-giorno:hover .card-giorno-nome,
 a.card-giorno:focus-visible .card-giorno-nome {
   text-decoration: underline;
+  text-underline-offset: 6px;
 }
-a.card-giorno:hover .card-giorno-vai span,
-a.card-giorno:focus-visible .card-giorno-vai span {
+a.card-giorno:hover .card-giorno-freccia,
+a.card-giorno:focus-visible .card-giorno-freccia {
   transform: translateX(4px);
 }
 a.card-giorno:hover .card-giorno-pattern,
@@ -2877,16 +2918,45 @@ a.card-giorno:active {
 /* Movimento fermo (vedi GENERALE): il pattern e la freccia restano al loro posto */
 .movimento-fermo a.card-giorno:hover .card-giorno-pattern,
 .movimento-fermo a.card-giorno:focus-visible .card-giorno-pattern,
-.movimento-fermo a.card-giorno:hover .card-giorno-vai span,
-.movimento-fermo a.card-giorno:focus-visible .card-giorno-vai span {
+.movimento-fermo a.card-giorno:hover .card-giorno-freccia,
+.movimento-fermo a.card-giorno:focus-visible .card-giorno-freccia {
   transform: none;
+}
+
+/* TEMA SCURO: la card è una superficie un gradino più chiara del fondo, con il filo chiaro
+   e l'ombra delle altre card; testo chiaro (12:1). I moduli diventano più presenti (75%)
+   e il lunedì, bordeaux, diventa chiaro: sul fondo scuro non si vedrebbe */
+html[data-tema="scuro"] .card-giorno {
+  background-color: #6b1f24;
+  box-shadow: 0 0 0 1px rgba(249, 241, 242, 0.2), 0 12px 32px rgba(0, 0, 0, 0.5);
+  color: #f9f1f2;
+  --opacita-giorno: 0.75;
+}
+html[data-tema="scuro"] .card-giorno-1 {
+  --colore-giorno: #f9f1f2;
+  --opacita-giorno: 0.4;
+}
+/* L'azione nel tema scuro: etichetta bordeaux profondo con testo chiaro (14:1) */
+html[data-tema="scuro"] .card-giorno-vai {
+  background-color: var(--moi-bordeaux-profondo);
+  color: #f9f1f2;
+}
+/* Oggi nel tema scuro: contorno giallo di 2px sopra il filo chiaro */
+html[data-tema="scuro"] .card-giorno-oggi {
+  background-color: #6b1f24;
+  box-shadow: inset 0 0 0 2px var(--moi-giallo), 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+/* Premuto nel tema scuro: giallo con testo bordeaux vero */
+html[data-tema="scuro"] a.card-giorno:active {
+  background-color: var(--moi-giallo);
+  color: #561317;
 }
 
 /* Tablet: la fila arriva ai bordi con 32px di spazio */
 @media (min-width: 768px) {
   .home-giorni-lista {
     margin: 0 -32px;
-    padding: 0 32px;
+    padding: 4px 32px 8px;
     scroll-padding-left: 32px;
   }
 }
@@ -2896,7 +2966,7 @@ a.card-giorno:active {
   .home-giorni-lista {
     overflow-x: visible;
     margin: 0;
-    padding: 0;
+    padding: 4px 0 8px;
   }
   .home-giorni-voce {
     width: auto;
@@ -3106,12 +3176,45 @@ a.card-giorno:active {
   text-decoration: underline;
 }
 
-/* Tablet: simbolo sopra il nome, nome sempre su due righe (a capo fisso, vedi template) */
+/* La freccia a quadratini (20px, del colore del testo) spinta in fondo a destra:
+   dice che la card porta alla pagina del tema. Stati:
+   riposo al 64% (non ruba la scena al nome) · mouse e tastiera piena e avanti di 4px ·
+   premuto piena, ferma (la card è gialla, testo bordeaux vero) */
+.card-tema-freccia {
+  display: inline-flex;
+  margin-left: auto;
+  opacity: 0.64;
+  transition: transform 0.3s var(--moi-curva), opacity 0.2s var(--moi-curva);
+}
+.card-tema-freccia svg {
+  width: 20px;
+  height: 20px;
+}
+.card-tema:hover .card-tema-freccia,
+.card-tema:focus-visible .card-tema-freccia {
+  opacity: 1;
+  transform: translateX(4px);
+}
+.card-tema:active .card-tema-freccia {
+  opacity: 1;
+  transform: none;
+}
+.movimento-fermo .card-tema:hover .card-tema-freccia,
+.movimento-fermo .card-tema:focus-visible .card-tema-freccia {
+  transform: none;
+}
+
+/* Tablet: simbolo sopra il nome, nome sempre su due righe (a capo fisso, vedi template);
+   la freccia va in basso a destra */
 @media (min-width: 768px) and (max-width: 1199.98px) {
   .card-tema {
     flex-direction: column;
     align-items: flex-start;
     padding: 24px 16px;
+  }
+  .card-tema-freccia {
+    align-self: flex-end;
+    margin-top: auto;
   }
   .card-tema-riga {
     display: block;
@@ -3887,13 +3990,25 @@ a.card-team:is(:hover, :active) {
   line-height: 20px;
 }
 
-/* Promemoria per chi modifica: riquadro 16:9 tratteggiato */
+/* Promemoria per chi modifica (chi visita non lo vede): riquadro basso tratteggiato con l'etichetta
+   «Solo per chi modifica», non un 16:9 vuoto che sembra un errore */
 .pagina-foto-vuota {
-  aspect-ratio: 16 / 9;
+  gap: 8px;
   padding: 24px;
-  border: 2px dashed var(--moi-grigio-chiaro);
+  border: 2px dashed currentColor;
   border-radius: 8px;
+  font-size: 16px;
+  line-height: 24px;
   text-align: center;
+  opacity: 0.8;
+}
+/* "Solo per chi modifica": l'etichetta che dice che il riquadro non lo vede chi visita */
+.pagina-foto-vuota-etichetta {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 
@@ -4107,6 +4222,12 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
 .pagina-sezione-rosa .pagina-bottone-pieno {
   border-color: #fff;
 }
+/* Tema scuro: il bianco puro diventa il chiaro rosato del sistema (#f9f1f2), come gli altri bottoni principali */
+html[data-tema="scuro"] .pagina-sezione-rosa .pagina-bottone-pieno,
+html[data-tema="scuro"] .pagina-sezione-rosa .edizione-testo summary {
+  border-color: #f9f1f2;
+  background-color: #f9f1f2;
+}
 
 /* Le firme del testo: 14/20 grassetto, 16px sotto il titolo */
 .edizione-firme {
@@ -4231,51 +4352,229 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
 /* ---- 1. APERTURA: la stessa intestazione delle altre pagine (sezione PAGINE · INTESTAZIONE) ---- */
 
 
-/* ---- 2 e 3. LE EDIZIONI ---- */
+/* ---- 2 e 3. LE EDIZIONI ----
+   Ogni edizione è una casella con un contorno, direttamente sul fondo della pagina
+   (niente pannello bianco dietro). Dentro, sempre nello stesso ordine e nella stessa colonna:
+   icona dell'identità di quell'anno · anno · tema (e date) · siti. Le colonne sono fisse,
+   così i temi stanno tutti allineati e l'occhio scende lungo gli anni senza zig-zag. */
 
-/* L'elenco: 16px ai lati e 40px sopra e sotto; sempre su fondo bianco con testo bordeaux,
-   anche nel tema scuro (in Figma è un pannello bianco sul bordeaux) */
+/* L'elenco: 16px ai lati e 40px sopra e sotto, largo al massimo 1200px */
 .archivio-elenco {
   padding: 40px 16px;
 }
 .archivio-edizioni {
-  max-width: 1312px;
-  margin: 0 auto;
-  border-radius: 8px;
-  background-color: #fff;
-  color: #561317;
-}
-
-/* Le edizioni una sotto l'altra, 12px tra i riquadri (il pannello è sempre bianco, anche in scuro) */
-.archivio-edizioni {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-/* Ogni edizione è una casella: contorno bordeaux di 1px (8.7:1 sul bianco), angoli 8px,
-   16px dentro, 8px tra le parti (telefono: una sotto l'altra). Il contorno dice
-   "questo anno è un blocco a sé" e mostra dove finisce l'area che si può cliccare */
+/* Telefono: griglia a due righe. Riga 1: icona, anno e (se c'è un solo sito) il bottone a destra.
+   Riga 2: tema e date. Riga 3: i siti, se sono più di uno (2025: Milano e Roma).
+   Contorno bordeaux di 1px (8.7:1), angoli 8px, 16px dentro, 12px tra le parti */
 .archivio-edizione {
   position: relative;
-  isolation: isolate; /* il blocco colorato sta dietro ai testi ma dentro la riga */
-  gap: 8px 24px;
+  isolation: isolate; /* il blocco colorato del passaggio del mouse sta dietro ai testi ma dentro la casella */
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icona anno siti"
+    "testi testi testi";
+  align-items: center;
+  gap: 12px 16px;
   padding: 16px;
   border: 1px solid #561317;
   border-radius: 8px;
+  color: #561317;
   overflow: hidden;
   transition: color 0.2s var(--moi-curva);
 }
+/* Più siti (o l'edizione in corso): i bottoni vanno sotto, su tutta la larghezza */
+.archivio-edizione:not(.archivio-edizione-una) {
+  grid-template-areas:
+    "icona anno anno"
+    "testi testi testi"
+    "siti siti siti";
+}
+.archivio-icona { grid-area: icona; }
+.archivio-anno { grid-area: anno; }
+.archivio-edizione-testi { grid-area: testi; min-width: 0; }
+.archivio-siti,
+.archivio-vai { grid-area: siti; }
+/* Le righe senza tema non lasciano una riga vuota */
+.archivio-edizione-testi:empty {
+  display: none;
+}
 
-/* L'edizione in corso: contorno di 2px, è la casella più importante */
+/* L'icona dell'edizione: quadrato di 40px con angoli arrotondati (li ha già il disegno) */
+.archivio-icona {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+.archivio-icona svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Le icone con il fondo bianco hanno un filo bordeaux leggero, se no sul fondo chiaro non hanno bordo */
+.archivio-icona .anno-fondo {
+  stroke: rgba(86, 19, 23, 0.2);
+  stroke-width: 2;
+}
+
+/* L'anno: 40/48 extra grassetto, cifre larghe uguali (gli anni stanno in colonna) */
+.archivio-anno {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 48px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+/* Il tema: 18/24 extra grassetto maiuscolo, righe bilanciate */
+.archivio-tema {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* L'edizione in corso: contorno di 2px e fondo giallo tenue, è la casella più importante */
 .archivio-in-corso {
   border-width: 2px;
+  background-color: var(--moi-sole);
+}
+
+/* "EDIZIONE IN CORSO": 12/16 grassetto maiuscolo, quadrato giallo di 16px accanto */
+.archivio-in-corso-etichetta {
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.archivio-in-corso-etichetta svg {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+/* Il tema dell'edizione in corso: 32/40 extra grassetto maiuscolo, 4px sopra e sotto */
+.archivio-in-corso-tema {
+  margin: 4px 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 40px;
+  text-transform: uppercase;
+  color: inherit;
+}
+/* Le date: 16/24 grassetto */
+.archivio-in-corso-date {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* "Vai all'edizione": bottone giallo con testo bordeaux (7.9:1), alto 56px, angoli 8px,
+   freccia dritta a destra; sul telefono largo quanto la casella */
+.archivio-vai {
+  gap: 24px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: var(--moi-giallo);
+  color: #561317;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  text-decoration: none;
+  transition: background-color 0.2s var(--moi-curva);
+}
+
+/* I bottoni dei siti: in colonna sul telefono, 8px tra uno e l'altro */
+.archivio-siti {
+  gap: 8px;
+}
+/* Un sito: riquadro con bordo bordeaux leggero, alto almeno 48px, angoli 8px,
+   nome 16/24 extra grassetto, freccia obliqua a destra. Fondo trasparente: prende quello della casella */
+.archivio-sito {
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid rgba(86, 19, 23, 0.32);
+  border-radius: 8px;
+  background-color: transparent;
+  color: #561317;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 24px;
+  text-decoration: none;
+  transition: background-color 0.2s var(--moi-curva), border-color 0.2s var(--moi-curva);
+}
+/* La freccia del link: 20px, del colore del testo, spinta in fondo a destra */
+.archivio-sito > svg,
+.archivio-vai > svg {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  color: currentColor;
+}
+/* Il bollino della città (28 × 36): arancio Milano, verde acqua Roma */
+.archivio-bollino {
+  display: inline-flex;
+  width: 22px;
+  height: 28px;
+}
+.archivio-bollino svg {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.archivio-bollino-arancio {
+  color: var(--moi-arancio);
+}
+.archivio-bollino-verde-acqua {
+  color: var(--moi-verde-acqua);
+}
+/* Sito non ancora scritto: niente link, bordo tratteggiato */
+.archivio-sito-vuoto {
+  border-style: dashed;
+  font-weight: 700;
+}
+
+/* Mouse sopra: il nome si sottolinea; premuto giallo con testo bordeaux vero */
+a.archivio-sito:hover,
+.archivio-vai:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+a.archivio-sito:hover {
+  color: inherit;
+}
+.archivio-vai:hover {
+  color: #561317;
+}
+a.archivio-sito:active,
+.archivio-vai:active {
+  border-color: var(--moi-giallo);
+  background-color: var(--moi-giallo);
+  color: #561317;
+}
+/* Tastiera: contorno di 3px staccato di 2px, del colore del testo (giallo sul blocco colorato) */
+a.archivio-sito:focus-visible,
+.archivio-vai:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
 }
 
 /* ---- ARCHIVIO · MOVIMENTO (12 principi dell'animazione) ----
-   1) COME IL MENU: al passaggio del mouse dietro la riga scorre un blocco bordeaux #561317 (nel tema scuro corallo #ef5457, perché il bordeaux si confonderebbe con il fondo) che si
-      riempie da sinistra a destra in 0.3s (stessa curva del menu); testo bianco (su bordeaux 14:1; su corallo 3.2:1, che basta per anno e tema grandi e in grassetto).
-      Premuta (clic): il blocco diventa arancio, testo bordeaux vero. Anche l'edizione in corso torna bianca quando non è attiva. */
+   1) COME IL MENU: al passaggio del mouse (o con la tastiera dentro la casella) dietro la riga
+      scorre un blocco bordeaux che si riempie da sinistra a destra in 0.3s (stessa curva del menu);
+      testo bianco (14:1). Nel tema scuro il blocco è corallo e il testo bordeaux profondo (5.4:1).
+      Premuta: il blocco diventa arancio, testo bordeaux vero. */
 .archivio-edizione::before {
   content: "";
   position: absolute;
@@ -4300,9 +4599,16 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
 .archivio-edizione:focus-within {
   color: #fff;
 }
-/* Tema scuro: il blocco è corallo, il testo resta bianco */
-html[data-tema="scuro"] .archivio-edizione::before {
-  background-color: #ef5457;
+/* Sul blocco bordeaux i bottoni dei siti restano leggibili: testo bianco e bordo chiaro */
+@media (hover: hover) {
+  .archivio-edizione:hover .archivio-sito {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+  }
+}
+.archivio-edizione:focus-within .archivio-sito {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
 }
 .archivio-edizione:active::before {
   transform: scaleX(1);
@@ -4311,16 +4617,13 @@ html[data-tema="scuro"] .archivio-edizione::before {
 .archivio-edizione:active {
   color: #561317;
 }
-/* Anche l'edizione in corso (riquadro bianco) si colora come le altre: blocco bordeaux, testo bianco */
 
-/* 2) ENTRATA DALL'ALTO, A RITROSO NEL TEMPO: le righe scendono una dopo l'altra, dal 2026 al 2018,
-   come se il tempo scorresse all'indietro.
-   - Staging e timing: una riga ogni 110ms (--i), così l'occhio legge l'ordine degli anni.
-   - Slow in / slow out e follow-through: scendono di 24px con una curva che supera di poco
-     l'arrivo e si assesta (cubic-bezier con valore oltre 1).
-   - Overlapping action: l'anno arriva per primo, tema e bottoni lo seguono con 80ms di ritardo.
-   - Squash & stretch leggero: la riga parte un po' schiacciata in altezza (scaleY .96) e torna piena.
-   Con «riduci movimento» del sistema o «Ferma movimento» le righe sono già al loro posto. */
+/* 2) ENTRATA DALL'ALTO, A RITROSO NEL TEMPO: le caselle scendono una dopo l'altra, dal 2026 al 2018.
+   - Staging e timing: una casella ogni 110ms (--i), così l'occhio legge l'ordine degli anni.
+   - Slow in / slow out e follow-through: scendono di 24px con una curva che supera di poco l'arrivo.
+   - Overlapping action: icona e anno arrivano per primi, tema e bottoni li seguono con 80ms di ritardo.
+   - Squash & stretch leggero: la casella parte un po' schiacciata in altezza (scaleY .96).
+   Con «riduci movimento» del sistema o «Ferma movimento» le caselle sono già al loro posto. */
 @keyframes archivio-scende {
   from {
     opacity: 0;
@@ -4337,7 +4640,7 @@ html[data-tema="scuro"] .archivio-edizione::before {
     animation-delay: calc(var(--i, 0) * 110ms);
     transform-origin: top;
   }
-  .archivio-edizione > :not(.archivio-anno) {
+  .archivio-edizione > :not(.archivio-anno):not(.archivio-icona) {
     animation: archivio-scende 0.75s var(--moi-curva-rimbalzo) both;
     animation-delay: calc(var(--i, 0) * 110ms + 80ms);
   }
@@ -4350,184 +4653,117 @@ html[data-tema="scuro"] .archivio-edizione::before {
   transition: none;
 }
 
-/* L'anno: 40/48 grassetto, cifre tutte larghe uguali (gli anni stanno in colonna) */
-.archivio-anno {
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 48px;
-  font-variant-numeric: tabular-nums;
+/* TEMA SCURO: niente bianco. Le caselle sono superfici un gradino più chiare del fondo (#6b1f24)
+   con il filo chiaro; testo chiaro (12:1). L'edizione in corso ha il fondo bordeaux profondo
+   e il contorno giallo di 2px. I bottoni dei siti hanno il fondo della pagina e il filo chiaro */
+html[data-tema="scuro"] .archivio-edizione {
+  border-color: rgba(249, 241, 242, 0.24);
+  background-color: #6b1f24;
+  color: #f9f1f2;
 }
-
-/* Il tema accanto all'anno: 18/24 extra grassetto maiuscolo, come FANTASIA dell'edizione in corso */
-.archivio-edizione-testi {
-  flex: 1 1 auto;
-}
-.archivio-tema {
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 24px;
-  text-transform: uppercase;
-}
-
-/* L'edizione in corso: riquadro bordeaux con testo chiaro, angoli di 8px, 24px dentro.
-   Nel tema scuro ha lo stesso bordeaux della pagina, come in Figma */
-.archivio-in-corso {
-  padding: 24px;
-  border-bottom: 0;
-  border-radius: 8px;
-  background-color: #561317;
-  color: #fff;
-}
-
-/* "EDIZIONE IN CORSO": 14/20 grassetto maiuscolo, quadrato giallo di 16px accanto */
-.archivio-in-corso-etichetta {
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 20px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.archivio-in-corso-etichetta svg {
-  width: 16px;
-  height: 16px;
-}
-
-/* Il tema dell'edizione in corso: 32/40 extra grassetto maiuscolo */
-.archivio-in-corso-tema {
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 40px;
-  text-transform: uppercase;
-}
-
-/* Le date: 18/24 grassetto */
-.archivio-in-corso-date {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 24px;
-}
-
-/* "Vai all'edizione": bottone giallo con testo bordeaux (7.9:1), alto 56px, angoli di 8px,
-   freccia dritta a destra; sul telefono largo quanto il riquadro */
-.archivio-vai {
-  gap: 24px;
-  min-height: 56px;
-  padding: 12px 16px;
-  border-radius: 8px;
-  background-color: var(--moi-giallo);
-  color: #561317;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 24px;
-  text-decoration: none;
-  transition: background-color 0.2s var(--moi-curva);
-}
-
-/* Telefono, edizione con un solo sito: griglia a due colonne, anno a sinistra e bottone
-   a destra sulla stessa riga, il tema (se c'è) sotto su tutta la larghezza: la lista si accorcia */
-@media (max-width: 767.98px) {
-  .archivio-edizione-una {
-    display: grid !important;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-  .archivio-edizione-una .archivio-anno {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .archivio-edizione-una .archivio-siti {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .archivio-edizione-una .archivio-edizione-testi {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-  .archivio-edizione-una .archivio-sito {
-    min-width: 0;
-  }
-}
-
-/* I bottoni dei siti: in colonna sul telefono, 8px tra uno e l'altro */
-.archivio-siti {
-  gap: 8px;
-}
-
-/* Un sito: riquadro bianco con bordo rosato, alto almeno 56px, angoli di 8px,
-   nome 18/24 extra grassetto, freccia obliqua bordeaux a destra */
-.archivio-sito {
-  gap: 12px;
-  min-height: 56px;
-  min-width: 184px;
-  padding: 8px 16px;
-  border: 1px solid #e8dcdf;
-  border-radius: 8px;
-  background-color: #fff;
-  color: #231f20;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 24px;
-  text-decoration: none;
-  transition: background-color 0.2s var(--moi-curva), border-color 0.2s var(--moi-curva);
-}
-
-/* La freccia del link: 20px, bordeaux, spinta in fondo a destra */
-.archivio-sito > svg,
-.archivio-vai > svg {
-  width: 20px;
-  height: 20px;
-  margin-left: auto;
-  color: #561317;
-}
-
-/* Il bollino della città (36 × 46): arancio Milano, verde acqua Roma */
-.archivio-bollino {
-  display: inline-flex;
-  width: 28px;
-  height: 36px;
-}
-.archivio-bollino svg {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-}
-.archivio-bollino-arancio {
-  color: var(--moi-arancio);
-}
-.archivio-bollino-verde-acqua {
-  color: var(--moi-verde-acqua);
-}
-
-/* Sito non ancora scritto: niente link, testo grigio inchiostro (6.2:1), bordo tratteggiato */
-.archivio-sito-vuoto {
-  border-style: dashed;
-  color: rgba(35, 31, 32, 0.72);
-  font-weight: 700;
-}
-
-/* Mouse sopra: il nome si sottolinea (come le card dei temi); premuto giallo; testo sempre bordeaux */
-a.archivio-sito:hover,
-.archivio-vai:hover {
-  color: #561317;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-a.archivio-sito:active,
-.archivio-vai:active {
+html[data-tema="scuro"] .archivio-in-corso {
   border-color: var(--moi-giallo);
+  background-color: var(--moi-bordeaux-profondo);
+}
+html[data-tema="scuro"] .archivio-sito {
+  border-color: rgba(249, 241, 242, 0.32);
+  background-color: #561317;
+  color: #f9f1f2;
+}
+html[data-tema="scuro"] a.archivio-sito:active {
   background-color: var(--moi-giallo);
   color: #561317;
 }
-
-/* Tastiera: contorno bordeaux di 3px staccato di 2px (giallo sul riquadro bordeaux) */
-a.archivio-sito:focus-visible {
-  outline: 3px solid #561317;
-  outline-offset: 2px;
+html[data-tema="scuro"] .archivio-edizione::before {
+  background-color: #ef5457;
 }
-.archivio-vai:focus-visible {
-  outline: 3px solid var(--moi-giallo);
-  outline-offset: 3px;
+@media (hover: hover) {
+  html[data-tema="scuro"] .archivio-edizione:hover {
+    color: #3d0d10;
+  }
+  html[data-tema="scuro"] .archivio-edizione:hover .archivio-sito {
+    color: #f9f1f2;
+  }
+}
+html[data-tema="scuro"] .archivio-edizione:focus-within {
+  color: #3d0d10;
+}
+html[data-tema="scuro"] .archivio-edizione:focus-within .archivio-sito {
+  color: #f9f1f2;
+}
+/* Le icone con il fondo bianco diventano scure (stessi colori dell'edizione, più chiari) */
+html[data-tema="scuro"] .archivio-icona .anno-fondo { fill: #2a2a2a; stroke: rgba(249, 241, 242, 0.24); }
+html[data-tema="scuro"] .archivio-edizione-2025 .anno-fondo { fill: #1b2a6b; }
+html[data-tema="scuro"] .archivio-edizione-2025 .anno-segno { fill: #a9bcff; }
+html[data-tema="scuro"] .archivio-edizione-2024 .anno-segno { fill: #ffffff; }
+html[data-tema="scuro"] .archivio-edizione-2022 .anno-fondo { fill: #2d0d22; }
+html[data-tema="scuro"] .archivio-edizione-2022 .anno-segno { fill: #e05bb0; }
+html[data-tema="scuro"] .archivio-edizione-2018 .anno-fondo { fill: #241a52; }
+html[data-tema="scuro"] .archivio-edizione-2018 .anno-segno { fill: #ffffff; }
+html[data-tema="scuro"] .archivio-edizione-2018 .anno-onda { fill: #8a76ea; }
+
+/* TABLET (da 768px): una riga sola per edizione. Colonne fisse: icona 48 · anno 128 · tema · siti */
+@media (min-width: 768px) {
+  .archivio-elenco {
+    padding: 48px 32px;
+  }
+  .archivio-edizione,
+  .archivio-edizione:not(.archivio-edizione-una) {
+    grid-template-columns: 48px 128px minmax(0, 1fr) auto;
+    grid-template-areas: "icona anno testi siti";
+    gap: 16px 24px;
+    min-height: 104px;
+    padding: 20px 24px;
+  }
+  .archivio-edizione-testi:empty {
+    display: block;
+  }
+  .archivio-icona {
+    width: 48px;
+    height: 48px;
+  }
+  .archivio-anno {
+    font-size: 48px;
+    line-height: 56px;
+  }
+  .archivio-vai {
+    flex-shrink: 0;
+  }
+}
+
+/* DESKTOP (da 1200px): anno 56/64, temi 24/32, edizione in corso 40/48; 32px tra le colonne */
+@media (min-width: 1200px) {
+  .archivio-elenco {
+    padding: 80px 64px;
+  }
+  .archivio-edizione,
+  .archivio-edizione:not(.archivio-edizione-una) {
+    grid-template-columns: 56px 160px minmax(0, 1fr) auto;
+    column-gap: 32px;
+    min-height: 120px;
+    padding: 24px 32px;
+  }
+  .archivio-icona {
+    width: 56px;
+    height: 56px;
+  }
+  .archivio-anno {
+    font-size: 56px;
+    line-height: 64px;
+  }
+  .archivio-tema {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .archivio-in-corso-tema {
+    font-size: 40px;
+    line-height: 48px;
+  }
+  .archivio-sito {
+    min-width: 184px;
+    min-height: 56px;
+    font-size: 18px;
+  }
 }
 
 
@@ -4546,7 +4782,8 @@ a.archivio-sito:focus-visible {
 }
 
 /* "Leggi i racconti": bottone bordeaux pieno con testo bianco, alto 48px, angoli di 16px.
-   Nel tema scuro (fascia bordeaux) diventa bianco con testo bordeaux */
+   Nel tema scuro (fascia bordeaux) è chiaro rosato #f9f1f2 con testo bordeaux, come il bottone
+   principale di tutte le pagine (pagina-bottone-pieno): niente bianco puro */
 .archivio-racconti-bottone {
   display: inline-flex;
   align-items: center;
@@ -4564,7 +4801,7 @@ a.archivio-sito:focus-visible {
 }
 html[data-tema="scuro"] .archivio-racconti-bottone,
 html[data-tema="scuro"] .archivio-racconti-bottone:hover {
-  background-color: #fff;
+  background-color: #f9f1f2;
   color: #561317;
 }
 /* Mouse sopra: sottolineato, colori invariati (il colore va ripetuto, se no Bootstrap lo fa blu) */
@@ -4581,61 +4818,6 @@ html[data-tema="scuro"] .archivio-racconti-bottone:active {
 .archivio-racconti-bottone:focus-visible {
   outline: 3px solid var(--moi-bordeaux);
   outline-offset: 2px;
-}
-
-
-/* ---- TABLET (da 768px) ---- */
-@media (min-width: 768px) {
-  /* Elenco: 32px ai lati, 48px sopra e sotto */
-  .archivio-elenco {
-    padding: 48px 32px;
-  }
-  /* Ogni edizione su una riga: anno, testi, bottoni a destra; 24px dentro */
-  .archivio-edizione {
-    padding: 24px;
-  }
-  /* L'anno resta largo quanto serve, non va a capo */
-  .archivio-anno {
-    flex-shrink: 0;
-    font-size: 48px;
-    line-height: 56px;
-  }
-  /* Il bottone giallo non è più largo quanto il riquadro */
-  .archivio-vai {
-    flex-shrink: 0;
-  }
-}
-
-
-/* ---- DESKTOP (da 1200px) ---- */
-@media (min-width: 1200px) {
-  /* Elenco: 64px ai lati, 80px sopra e sotto */
-  .archivio-elenco {
-    padding: 80px 64px;
-  }
-  /* Anno 56/64 come in Figma, edizione in corso con tema 40/48 */
-  .archivio-anno {
-    font-size: 56px;
-    line-height: 64px;
-  }
-  .archivio-in-corso-tema {
-    font-size: 40px;
-    line-height: 48px;
-  }
-  /* Il tema 24/32 */
-  .archivio-tema {
-    font-size: 24px;
-    line-height: 32px;
-  }
-  /* Righe più raccolte: è il pannello bianco a essere largo al massimo 1200px (al centro),
-     e ogni riga lo occupa tutto, così il blocco del passaggio del mouse arriva ai bordi del bianco;
-     48px tra anno, tema e bottoni */
-  .archivio-edizioni {
-    max-width: 1200px;
-  }
-  .archivio-edizione {
-    column-gap: 48px;
-  }
 }
 
 
@@ -6484,7 +6666,7 @@ html[data-tema="scuro"] .bottone-pieno {
 }
 
 /* IL RIQUADRO: card bianca dei team, dei passi e dei giorni, 24px dentro.
-   Resta bianco anche nel tema scuro (Figma F7): dentro tornano i colori del tema chiaro */
+   Nel tema scuro diventa una superficie bordeaux (vedi «TEMA SCURO · NIENTE BIANCO NEI COMPONENTI F7») */
 .riquadro,
 .tessera-tema,
 .bottone-chiaro {
@@ -6552,7 +6734,7 @@ html[data-tema="scuro"] .bottone-pieno {
   padding: 8px 0;
   font-size: 16px;
   font-weight: 700;
-  color: #561317;
+  color: var(--moi-bordeaux);
   text-decoration: none;
 }
 .riquadro-link:hover {
@@ -6668,6 +6850,48 @@ html[data-tema="scuro"] .bottone-pieno {
 /* Il colore della lingua: arancio per l'italiano, verde acqua per l'inglese */
 .filtro-lingua-ita .filtro-lingua-unita i { background-color: #f38023; }
 .filtro-lingua-eng .filtro-lingua-unita i { background-color: #1ebaab; }
+
+/* TEMA SCURO · NIENTE BIANCO NEI COMPONENTI F7 (3 dicembre 2026): riquadri, tessere dei temi,
+   bottone chiaro e filtro lingua diventano superfici un gradino più chiare del fondo (#6b1f24),
+   come le card-tema della Home e di Il progetto: testo chiaro (12:1), bordo chiaro al 40%.
+   Gli stati restano quelli dell'identità: mouse sopra arancio o sottolineato, premuto e scelto giallo,
+   sempre con il testo bordeaux vero */
+html[data-tema="scuro"] :is(.riquadro, .tessera-tema, .bottone-chiaro, .filtro-lingua-chip) {
+  --moi-bordeaux: #f9f1f2;
+  --moi-inchiostro: #f9f1f2;
+  --moi-bianco: #6b1f24;
+  border-color: rgba(249, 241, 242, 0.4);
+  background-color: #6b1f24;
+  color: #f9f1f2;
+}
+html[data-tema="scuro"] .riquadro-rosa {
+  background-color: #712d46;
+}
+html[data-tema="scuro"] .tessera-tema-sole {
+  background-color: var(--moi-bordeaux-profondo);
+  box-shadow: inset 0 0 0 2px var(--moi-giallo);
+}
+html[data-tema="scuro"] .tessera-tema:hover,
+html[data-tema="scuro"] .tessera-tema:focus {
+  color: #f9f1f2;
+}
+html[data-tema="scuro"] :is(.tessera-tema:active, .bottone-chiaro:hover, .bottone-chiaro:active, .filtro-lingua-chip[aria-pressed="true"]) {
+  color: #561317;
+}
+html[data-tema="scuro"] .bottone-chiaro:hover {
+  border-color: var(--moi-arancio);
+  background-color: var(--moi-arancio);
+}
+html[data-tema="scuro"] :is(.tessera-tema:active, .bottone-chiaro:active, .filtro-lingua-chip[aria-pressed="true"]) {
+  border-color: var(--moi-giallo);
+  background-color: var(--moi-giallo);
+}
+/* I quadratini neutri del filtro lingua ("Tutti") diventano chiari, se no sul fondo scuro spariscono */
+html[data-tema="scuro"] .filtro-lingua-chip:not([aria-pressed="true"]) .filtro-lingua-unita i {
+  background-color: #f9f1f2;
+}
+html[data-tema="scuro"] .filtro-lingua-ita:not([aria-pressed="true"]) .filtro-lingua-unita i { background-color: #f38023; }
+html[data-tema="scuro"] .filtro-lingua-eng:not([aria-pressed="true"]) .filtro-lingua-unita i { background-color: #1ebaab; }
 
 /* TEMA · le card nascoste dal filtro lingua (js/custom.js) */
 .tema-griglia > [hidden] {
@@ -6845,10 +7069,6 @@ html[data-tema="scuro"] .bottone-pieno {
 /* Revisione identità: moduli astratti, archivio e contrasto — 2 dicembre 2026. */
 .pagina-modulo { display: block; width: 96px; height: 96px; margin-block-end: 24px; }
 .card-team-simbolo { width: 112px; height: 112px; object-fit: contain; }
-.archivio-in-corso { background-color: #fff; color: #561317; }
-.archivio-in-corso-tema { color: inherit; text-decoration: none; }
-.archivio-in-corso-etichetta svg { color: inherit; }
-.archivio-edizione:focus-within a.archivio-sito:focus-visible { outline-color: var(--moi-giallo); }
 html[data-tema="scuro"] .campo-ricerca-testo::-webkit-search-cancel-button {
  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' stroke='%23f9f1f2' stroke-width='2'/%3E%3C/svg%3E");
 }

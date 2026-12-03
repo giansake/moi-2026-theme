@@ -168,7 +168,7 @@ $testi_apertura = array(
 						<?php echo $pattern; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG del tema ?>
 
 						<?php if ( $e_oggi ) : ?>
-							<span class="card-giorno-etichetta position-relative"><?php esc_html_e( 'Oggi', 'moi' ); ?></span>
+							<span class="card-giorno-etichetta position-absolute"><?php esc_html_e( 'Oggi', 'moi' ); ?></span>
 						<?php endif; ?>
 
 						<h3 class="card-giorno-titolo position-relative m-0">
@@ -236,6 +236,8 @@ $testi_apertura = array(
 								<span class="card-tema-riga"><?php echo esc_html( $resto ); ?></span>
 							<?php endif; ?>
 						</span>
+						<?php // La freccia a quadratini dell'identità: dice "porta a un'altra pagina" (solo decorazione) ?>
+						<span class="card-tema-freccia flex-shrink-0" aria-hidden="true"><?php echo file_get_contents( get_stylesheet_directory() . '/img/icona-link-interno.svg' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- SVG del tema ?></span>
 					</a>
 				</li>
 			<?php endforeach; ?>
