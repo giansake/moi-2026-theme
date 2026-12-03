@@ -8,6 +8,7 @@ Tema MOI, costruito sul tema base Understrap (Bootstrap 5.2), per il sito Matter
 - css/custom.css e js/custom.js sono per prove e aggiunte, nella sezione della propria coppia: si caricano per ultimi e vincono
 - Colori, testi, spazi, ombre e durate: sempre una variabile di css/token.css, mai un esadecimale; se manca, la si aggiunge lì
 - Nei componenti si usano i ruoli (--moi-testo, --moi-sfondo, --moi-bordo, --moi-card-testo...), non la palette: così il modo scuro funziona da solo
+- Il modo scuro lo sceglie il bottone luna/sole nella barra: mette data-modo="scuro" su <html>. Per provare un colore nel modo scuro si scrive [data-modo="scuro"] .mia-classe, mai @media (prefers-color-scheme: dark)
 - Testi sempre in rem, con i ruoli tipografici: font: var(--moi-tipo-corpo)
 - Mobile first; media query in px come Bootstrap: 768px (tablet), 1200px (desktop), 1024px solo per la copertina della Home
 - Il design system (colori, tipografia, spazi, componenti, accessibilità) è in docs/design-system.md

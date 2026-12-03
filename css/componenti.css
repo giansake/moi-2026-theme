@@ -175,6 +175,17 @@
   mask-composite: subtract;
 }
 
+/* La luna e il sole del bottone "Modo scuro" nella barra (luna: si passa allo
+   scuro; sole: si torna al chiaro). Disegnati da Loveth Redaelli */
+.icona-luna {
+  -webkit-mask-image: url("../img/icone/luna.svg");
+  mask-image: url("../img/icone/luna.svg");
+}
+.icona-sole {
+  -webkit-mask-image: url("../img/icone/sole.svg");
+  mask-image: url("../img/icone/sole.svg");
+}
+
 /* La "x" che toglie un filtro */
 .icona-chiudi {
   -webkit-mask-image: url("../img/icone/chiudi.svg");

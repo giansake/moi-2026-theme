@@ -205,7 +205,7 @@
    3. I BOTTONI E LE LINGUE
    -------------------------------------------------------------------------- */
 
-/* A destra della barra: lente, lingue, "Menu". 16px tra uno e l'altro, 8px dal desktop */
+/* A destra della barra: lente, modo scuro, lingue, "Menu". 16px tra uno e l'altro, 8px dal desktop */
 .testata-azioni {
   display: flex;
   align-items: center;
@@ -240,6 +240,15 @@
 .testata-bottone-icona {
   width: var(--moi-bersaglio);
   padding: 0;
+}
+
+/* Il bottone del modo: la luna nel modo chiaro, il sole nel modo scuro */
+.testata-modo .icona-sole,
+[data-modo="scuro"] .testata-modo .icona-luna {
+  display: none;
+}
+[data-modo="scuro"] .testata-modo .icona-sole {
+  display: inline-block;
 }
 
 /* "Menu" serve solo sotto i 1200px */

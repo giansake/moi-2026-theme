@@ -89,28 +89,33 @@
 }
 
 /* Modo scuro: pagina bordeaux, testo e bordi sabbia, sezioni inchiostro.
-   Parte da solo quando il computer o il telefono è impostato sul tema scuro. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --moi-sfondo: var(--moi-bordeaux);
-    --moi-testo: var(--moi-sabbia);
-    --moi-titolo: var(--moi-sabbia);
-    --moi-testo-secondario: #c4b2ae;
-    --moi-bordo: var(--moi-sabbia);
-    --moi-linea: #7a3a3f;
-    --moi-focus: var(--moi-sabbia);
-    --moi-sezione-sfondo: var(--moi-inchiostro);
-    --moi-sezione-testo: var(--moi-sabbia);
-    --moi-pieno-sfondo: var(--moi-sabbia);          /* chiari: sul bordeaux e sull'inchiostro un controllo scuro sparirebbe */
-    --moi-pieno-testo: var(--moi-inchiostro);
-    --moi-pannello-sfondo: var(--moi-inchiostro);
-    --moi-chip-scelto-sfondo: var(--moi-giallo);    /* giallo: un filtro bordeaux sulla pagina bordeaux non si vedrebbe */
-    --moi-chip-scelto-testo: var(--moi-bordeaux);
-    --moi-tema-elenco-sfondo: #4a1014;              /* un bordeaux più scuro della pagina */
-    --moi-tema-altri-sfondo: var(--moi-inchiostro); /* come le sezioni in evidenza */
-    --moi-apertura-sfondo: var(--moi-inchiostro);   /* sul bordeaux della pagina un'apertura bordeaux non si vedrebbe */
-    --moi-edizione-attuale-sfondo: var(--moi-inchiostro);
-  }
+   Vale quando <html> ha data-modo="scuro". Lo mette un pezzetto di JS nella
+   <head> (inc/impostazioni.php, punto 4): la scelta fatta col bottone
+   luna/sole della barra, oppure, se non c'è, il modo del computer o del
+   telefono. Senza JavaScript il sito resta chiaro. */
+:root {
+  color-scheme: light;
+}
+:root[data-modo="scuro"] {
+  color-scheme: dark;
+  --moi-sfondo: var(--moi-bordeaux);
+  --moi-testo: var(--moi-sabbia);
+  --moi-titolo: var(--moi-sabbia);
+  --moi-testo-secondario: #c4b2ae;
+  --moi-bordo: var(--moi-sabbia);
+  --moi-linea: #7a3a3f;
+  --moi-focus: var(--moi-sabbia);
+  --moi-sezione-sfondo: var(--moi-inchiostro);
+  --moi-sezione-testo: var(--moi-sabbia);
+  --moi-pieno-sfondo: var(--moi-sabbia);          /* chiari: sul bordeaux e sull'inchiostro un controllo scuro sparirebbe */
+  --moi-pieno-testo: var(--moi-inchiostro);
+  --moi-pannello-sfondo: var(--moi-inchiostro);
+  --moi-chip-scelto-sfondo: var(--moi-giallo);    /* giallo: un filtro bordeaux sulla pagina bordeaux non si vedrebbe */
+  --moi-chip-scelto-testo: var(--moi-bordeaux);
+  --moi-tema-elenco-sfondo: #4a1014;              /* un bordeaux più scuro della pagina */
+  --moi-tema-altri-sfondo: var(--moi-inchiostro); /* come le sezioni in evidenza */
+  --moi-apertura-sfondo: var(--moi-inchiostro);   /* sul bordeaux della pagina un'apertura bordeaux non si vedrebbe */
+  --moi-edizione-attuale-sfondo: var(--moi-inchiostro);
 }
 
 /* Uguali nei due modi: le card restano bianche, hover arancio, premuto giallo */

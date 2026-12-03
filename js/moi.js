@@ -10,6 +10,7 @@
    3. Menu del telefono
    4. Movimento: il bottone "Ferma movimento"
    5. Torna su
+   6. Modo chiaro e scuro: il bottone luna/sole
    ========================================================================== */
 
 // Tutto il codice sta qui dentro: parte quando la pagina è pronta.
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
   menuDelTelefono();
   fermaMovimento();
   tornaSu();
+  modoChiaroScuro();
 
 
   /* ------------------------------------------------------------------------
@@ -328,6 +330,65 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('scroll', aggiorna, { passive: true });
     window.addEventListener('resize', aggiorna);
     aggiorna();
+  }
+
+
+
+  /* ------------------------------------------------------------------------
+     6. MODO CHIARO E SCURO: IL BOTTONE LUNA/SOLE
+     Il bottone sta nella barra in alto (template-parts/testata/azioni.php).
+     Il modo lo dice data-modo su <html> ("chiaro" o "scuro"): all'apertura
+     della pagina lo mette già un pezzetto di JS nella <head>
+     (inc/impostazioni.php, punto 4). Qui: il bottone cambia modo e ricorda
+     la scelta; finché non si è scelto, il sito segue il modo del sistema
+     anche se cambia mentre la pagina è aperta (per esempio al tramonto).
+     ------------------------------------------------------------------------ */
+  function modoChiaroScuro() {
+    var bottone = document.querySelector('.testata-modo');
+    var pagina = document.documentElement;
+    var sistema = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function metti(modo) {
+      pagina.setAttribute('data-modo', modo);
+      if (bottone) {
+        // aria-pressed="true": il modo scuro è acceso
+        bottone.setAttribute('aria-pressed', modo === 'scuro' ? 'true' : 'false');
+      }
+    }
+
+    function sceltaSalvata() {
+      try {
+        return window.localStorage.getItem('moi-modo');
+      } catch (errore) {
+        return null;
+      }
+    }
+
+    // Il sistema cambia modo: lo seguiamo solo se non c'è una scelta
+    sistema.addEventListener('change', function (evento) {
+      if (!sceltaSalvata()) {
+        metti(evento.matches ? 'scuro' : 'chiaro');
+      }
+    });
+
+    if (!bottone) {
+      return;
+    }
+
+    // Nel template il bottone è nascosto: senza JS non farebbe nulla
+    bottone.hidden = false;
+    metti(pagina.getAttribute('data-modo') === 'scuro' ? 'scuro' : 'chiaro');
+
+    // Clic: l'altro modo, e il browser se lo ricorda
+    bottone.addEventListener('click', function () {
+      var modo = pagina.getAttribute('data-modo') === 'scuro' ? 'chiaro' : 'scuro';
+      metti(modo);
+      try {
+        window.localStorage.setItem('moi-modo', modo);
+      } catch (errore) {
+        // Navigazione privata: la scelta vale solo per questa pagina
+      }
+    });
   }
 
 });

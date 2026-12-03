@@ -902,6 +902,10 @@ msgstr "Previous"
 msgid "Successiva"
 msgstr "Next"
 
+#: template-parts/testata/azioni.php
+msgid "Modo scuro"
+msgstr "Dark mode"
+
 #~ msgid "Workshop"
 #~ msgstr "Workshop"
 

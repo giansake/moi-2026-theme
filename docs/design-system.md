@@ -172,10 +172,10 @@ La splash della Home segue la stessa regola: con `.movimento-fermo` è un'immagi
 
 ### Light e dark mode
 
-Stessi ruoli, due modi (Figma: collezione **MOI26 Tokens**, modi *Light* e *Dark*). Oggi il sito usa solo Light.
+Stessi ruoli, due modi (Figma: collezione **MOI26 Tokens**, modi *Light* e *Dark*). Il modo lo sceglie chi legge con il bottone luna/sole nella barra in alto (`.testata-modo`, l'idea è di **Loveth**); finché non sceglie, il sito segue il sistema.
 Il rosa (carta) non si usa mai come sfondo o testo: al suo posto la sabbia.
 
-| Ruolo | Light (oggi) | Dark | Contrasto |
+| Ruolo | Light | Dark | Contrasto |
 |---|---|---|---|
 | Sfondo pagina | bianco | bordeaux | - |
 | Testo, bordi, anello focus | bordeaux | sabbia | 14 : 1 · 10.7 : 1 |
@@ -184,7 +184,7 @@ Il rosa (carta) non si usa mai come sfondo o testo: al suo posto la sabbia.
 | Linee | `#e8dcdf` | `#7a3a3f` | - |
 | Card, hover, premuto, colori dei temi | uguali nei due modi | | |
 
-Quando si attiverà il dark: `@media (prefers-color-scheme: dark)` che cambia solo i valori delle variabili `--moi-*`, mai le regole dei componenti.
+Come funziona: uno script nella `<head>` (`inc/impostazioni.php`, punto 4) mette `data-modo="chiaro"` o `"scuro"` su `<html>` prima che la pagina si disegni: la scelta salvata (`localStorage` `moi-modo`) oppure il modo del sistema. In `css/token.css` il blocco `:root[data-modo="scuro"]` cambia solo i valori delle variabili `--moi-*`, mai le regole dei componenti. Il bottone (`js/moi.js`, punto 6) cambia l'attributo, salva la scelta e dice il suo stato con `aria-pressed`. Senza JavaScript il sito resta chiaro e il bottone non si vede.
 
 ### Stati dei simboli dei temi
 
@@ -202,7 +202,7 @@ Il rosa insieme al bordeaux si usa **solo** per lo stato premuto: sul giallo men
 
 | Componente Figma | File | Classi principali | Misure chiave |
 |---|---|---|---|
-| 3 Organismi/Header/Desktop · /Mobile | `header.php`, `template-parts/testata/` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem) |
+| 3 Organismi/Header/Desktop · /Mobile | `header.php`, `template-parts/testata/` | `.testata` `.testata-barra` `.testata-logo` `.testata-voci` `.testata-lingue` `.testata-bottone` `.testata-modo` | barra 60px (3.75rem) → 72px (4.5rem) da 1200; lati 16 → 32 → 48px; bottoni 44px (2.75rem); a destra: lente, luna/sole (modo scuro, `aria-pressed`, icone `luna` e `sole` di **Loveth**), lingue (Menu sul telefono) |
 | 3 Organismi/Navigazione/Menu desktop · 1 Atomi/Navigazione/Voce di menu | `template-parts/testata/menu.php` + `js/moi.js` | `.testata-menu` `.testata-voci` | voce alta 40px (2.5rem), padding 8/12px, gap 16px; hover e focus: un solo rettangolo arancio che scorre tra le voci (300 ms); attuale: blocco giallo che sale dal basso (300 ms) |
 | 3 Organismi/Navigazione/Menu mobile aperto | `template-parts/testata/menu-mobile.php` + `js/moi.js` | `.menu-mobile` (offcanvas di Bootstrap) `.bottone-chiudi` `.menu-mobile-voci` `.menu-mobile-lingue` | voce 56px (3.5rem), rientro 24px; attuale: barra 4px |
 | 2 Molecole/Campo di ricerca | `template-parts/testata/cerca.php` + `js/moi.js` | `.cerca` (modal di Bootstrap) `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | campo e bottone 56px (3.5rem), bordo 2px, raggio 8px; la lente apre una finestra che scende dall'alto, con il velo dietro |
