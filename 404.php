@@ -11,7 +11,6 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$cartella_img = get_stylesheet_directory_uri() . '/img';
 ?>
 
 <?php // id="content": qui arriva il link "Vai al contenuto" (tabindex -1 per ricevere il focus) ?>

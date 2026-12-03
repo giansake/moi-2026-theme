@@ -602,7 +602,7 @@ document.addEventListener('DOMContentLoaded', function () {
       campo.parentNode.insertBefore(velo, campo.nextSibling);
       veliInAttesa.push({ campo: campo, velo: velo, lato: lato });
     };
-    document.querySelectorAll('.home-copertina-campo, .pagina-intestazione-campo, .team-pattern img, .team-metodo-macchia')
+    document.querySelectorAll('.home-copertina-campo, .team-pattern img, .team-metodo-macchia')
       .forEach(function (campo) {
         if (campo.complete) copriCampo(campo);
         else campo.addEventListener('load', function () { copriCampo(campo); chiediControllo(); }, { once: true });
