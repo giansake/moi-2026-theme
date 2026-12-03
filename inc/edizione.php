@@ -352,7 +352,7 @@ function moi_edizioni() {
 				),
 				array(
 					'citta'     => 'roma',
-					'indirizzo' => 'https://workshop.naba.it/2025/roma/',
+					'indirizzo' => 'https://workshop.naba.it/roma/',
 				),
 			),
 		),
