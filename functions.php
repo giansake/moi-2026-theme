@@ -170,7 +170,8 @@ add_action( 'after_setup_theme', 'moi_setup' );
 function moi_voci_principali() {
 	$voci = array(
 		array( __( 'Racconti', 'moi' ), get_post_type_archive_link( 'workshop' ) ),
-		array( __( 'Temi', 'moi' ), home_url( '/#temi' ) ),
+		// Temi: la pagina /temi/ (template MOI Temi); se non c'è ancora, la sezione della homepage
+		array( __( 'Temi', 'moi' ), moi_pagina( 'temi' ) ? moi_pagina( 'temi' ) : home_url( '/#temi' ) ),
 		array( __( 'Il progetto', 'moi' ), moi_pagina( 'il-progetto' ) ),
 		array( __( 'Redazione', 'moi' ), moi_pagina( 'redazione' ) ),
 		array( __( 'Archivio', 'moi' ), moi_pagina( 'archivio' ) ),
@@ -248,23 +249,45 @@ function moi_contenuti() {
 		)
 	);
 
-	// Tipo: da definire con il tema dell'anno. Indirizzo: /tipo/nome-del-tipo/
+	// Area: il campo del workshop (Animazione e motion, Moda e abito, Performance e corpo...).
+	// Nel codice resta 'tipo', così indirizzi e filtri già scritti non cambiano. Indirizzo: /tipo/nome-dell-area/
 	register_taxonomy(
 		'tipo',
 		'workshop',
 		array(
 			'labels'            => array(
-				'name'          => 'Tipi',
-				'singular_name' => 'Tipo',
-				'all_items'     => 'Tutti i tipi',
-				'edit_item'     => 'Modifica tipo',
-				'add_new_item'  => 'Aggiungi tipo',
+				'name'          => 'Aree',
+				'singular_name' => 'Area',
+				'all_items'     => 'Tutte le aree',
+				'edit_item'     => 'Modifica area',
+				'add_new_item'  => 'Aggiungi area',
 			),
 			'public'            => true,
 			'hierarchical'      => true,
 			'show_in_rest'      => true,
 			'show_admin_column' => true,
 			'rewrite'           => array( 'slug' => 'tipo' ),
+		)
+	);
+
+	// Giorno: i giorni della settimana dei workshop (30 nov - 4 dic). Un workshop su più giorni li ha tutti.
+	// Lo slug è la data (2026-11-30), così i giorni escono in ordine. Indirizzo: /giorno/2026-11-30/
+	register_taxonomy(
+		'giorno',
+		'workshop',
+		array(
+			'labels'            => array(
+				'name'          => 'Giorni',
+				'singular_name' => 'Giorno',
+				'all_items'     => 'Tutti i giorni',
+				'edit_item'     => 'Modifica giorno',
+				'add_new_item'  => 'Aggiungi giorno',
+			),
+			'public'            => true,
+			'hierarchical'      => true,
+			'show_in_rest'      => true,
+			'show_admin_column' => true,
+			'rewrite'           => array( 'slug' => 'giorno' ),
 		)
 	);
 
@@ -297,13 +320,13 @@ function moi_attivazione() {
 }
 add_action( 'after_switch_theme', 'moi_attivazione' );
 
-// Elenchi di workshop (archivio, tipo, tema): tutti in una pagina, in ordine alfabetico.
+// Elenchi di workshop (archivio, area, tema, giorno): tutti in una pagina, in ordine alfabetico.
 // La ricerca no: lì l'ordine lo decide WordPress (prima i titoli che contengono le parole cercate).
 function moi_tutti_i_workshop( $query ) {
 	if ( is_admin() || ! $query->is_main_query() || $query->is_search() ) {
 		return;
 	}
-	if ( $query->is_post_type_archive( 'workshop' ) || $query->is_tax( array( 'tipo', 'tema' ) ) ) {
+	if ( $query->is_post_type_archive( 'workshop' ) || $query->is_tax( array( 'tipo', 'tema', 'giorno' ) ) ) {
 		$query->set( 'posts_per_page', -1 );
 		$query->set( 'orderby', 'title' );
 		$query->set( 'order', 'ASC' );
@@ -311,8 +334,80 @@ function moi_tutti_i_workshop( $query ) {
 }
 add_action( 'pre_get_posts', 'moi_tutti_i_workshop' );
 
+// I DOCENTI DEI WORKSHOP, per il filtro «Docente» dell'archivio: slug del nome => nome e ID dei workshop.
+// I nomi stanno nel ripetitore "docenti" (campo "nome", chiavi docenti_0_nome, docenti_1_nome...):
+// per averli tutti insieme si leggono in una volta dalla tabella dei campi, solo dei workshop pubblicati.
+// Lo stesso nome scritto in due workshop diventa un solo docente. In ordine alfabetico.
+function moi_docenti_dei_workshop() {
+	global $wpdb;
+	static $docenti = null;
+	if ( null !== $docenti ) {
+		return $docenti;
+	}
+	$righe   = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT pm.post_id, pm.meta_value FROM {$wpdb->postmeta} pm
+			INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+			WHERE pm.meta_key LIKE %s AND p.post_type = 'workshop' AND p.post_status = 'publish' AND pm.meta_value <> ''",
+			$wpdb->esc_like( 'docenti_' ) . '%' . $wpdb->esc_like( '_nome' )
+		)
+	);
+	$docenti = array();
+	foreach ( $righe as $riga ) {
+		$nome = trim( $riga->meta_value );
+		$slug = sanitize_title( $nome );
+		if ( ! isset( $docenti[ $slug ] ) ) {
+			$docenti[ $slug ] = array(
+				'nome' => $nome,
+				'ids'  => array(),
+			);
+		}
+		$docenti[ $slug ]['ids'][] = (int) $riga->post_id;
+	}
+	uasort(
+		$docenti,
+		function ( $a, $b ) {
+			return strcasecmp( remove_accents( $a['nome'] ), remove_accents( $b['nome'] ) );
+		}
+	);
+	return $docenti;
+}
+
+// ?docente=nome-cognome e ?ordina=recenti sono parametri che WordPress deve leggere dall'indirizzo
+function moi_parametri_archivio( $parametri ) {
+	$parametri[] = 'docente';
+	$parametri[] = 'ordina';
+	return $parametri;
+}
+add_filter( 'query_vars', 'moi_parametri_archivio' );
+
+// FILTRO DOCENTE e ORDINE dell'archivio (anche nelle pagine di tema, area e giorno e nella ricerca):
+// con ?docente=... restano solo i workshop di quel docente; con ?ordina=recenti i più nuovi in cima
+// (senza: ordine alfabetico, come prima).
+function moi_docente_e_ordine( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+	$archivio = $query->is_post_type_archive( 'workshop' ) || $query->is_tax( array( 'tipo', 'tema', 'giorno' ) )
+		|| ( $query->is_search() && 'workshop' === $query->get( 'post_type' ) );
+	if ( ! $archivio ) {
+		return;
+	}
+	$docente = sanitize_title( (string) $query->get( 'docente' ) );
+	if ( $docente ) {
+		$docenti = moi_docenti_dei_workshop();
+		// Docente sconosciuto: nessun racconto (array( 0 ) non corrisponde a niente)
+		$query->set( 'post__in', isset( $docenti[ $docente ] ) ? $docenti[ $docente ]['ids'] : array( 0 ) );
+	}
+	if ( 'recenti' === $query->get( 'ordina' ) ) {
+		$query->set( 'orderby', 'date' );
+		$query->set( 'order', 'DESC' );
+	}
+}
+add_action( 'pre_get_posts', 'moi_docente_e_ordine', 20 );
+
 // RICERCA NEI RACCONTI: oltre a titolo e testo, trova anche i nomi dei docenti
-// (ripetitore "docenti", campo "nome") e i nomi di temi e tipi.
+// (ripetitore "docenti", campo "nome") e i nomi di temi e aree.
 // Ogni parola cercata deve comparire in almeno uno di questi posti (come la ricerca normale).
 function moi_cerca_docenti_e_temi( $search, $query ) {
 	global $wpdb;
@@ -356,7 +451,7 @@ add_filter( 'posts_search', 'moi_cerca_docenti_e_temi', 10, 2 );
 
 // Le pagine di un tipo o di un tema usano lo stesso template dell'archivio workshop.
 function moi_template_tipo( $template ) {
-	if ( is_tax( array( 'tipo', 'tema' ) ) ) {
+	if ( is_tax( array( 'tipo', 'tema', 'giorno' ) ) ) {
 		return get_stylesheet_directory() . '/archive-workshop.php';
 	}
 	return $template;

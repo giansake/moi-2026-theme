@@ -238,7 +238,7 @@ Il rosa insieme al bordeaux si usa **solo** qui, nello stato premuto su giallo: 
 | 2 Molecole/Campo di ricerca | `header.php` + `js/custom.js` | `.testata-ricerca` `.campo-ricerca` `.campo-ricerca-testo` `.campo-ricerca-invia` | si apre **allungandosi dalla lente** verso sinistra (0,3 s, curva del brand): il menu resta visibile e al massimo si sposta un po'. Larga 360px (22,5rem) sul tablet e 400px (25rem) su desktop; sul telefono scende sotto l'header a tutta larghezza; campo e bottone 44px (2,75rem); focus 3px staccato di 2px; etichetta `visually-hidden` |
 | 3 Organismi/Footer | `footer.php` | `.piede` `.piede-fascia` `.piede-colonne` `.piede-titolo` `.piede-elenco` `.piede-ferma` `.piede-legale` | fascia 72px (4.5rem); padding 40/16 → 48/32 → 48/64px |
 | 3 Organismi/Evidenza/Copertina | `page-templates/template-home.php` | `.home-copertina` `.home-copertina-titolo` `.home-copertina-workshop` | da 768px poster in scala: `--u: calc(100cqw / 834)` (tablet), `/ 1440` (desktop) |
-| 2 Molecole/Card/Giorno | `template-home.php` | `.card-giorno` `.card-giorno-pattern` `.card-giorno-nome` `.card-giorno-link` | alta 288px (18rem), padding 24px |
+| 2 Molecole/Card/Giorno | `template-home.php` | `.card-giorno` `.card-giorno-pattern` `.card-giorno-nome` `.card-giorno-data` `.card-giorno-vai` | alta 288px (18rem), padding 24px |
 | 2 Molecole/Card/Workshop | `template-home.php`, `snippets/card-workshop.php` | `.card-racconto` `.card-racconto-immagine` `.card-racconto-barra` `.card-racconto-titolo` `.card-racconto-docenti` `.card-racconto-simbolo` | immagine 240px (15rem), barra 96px (6rem), bordo 1px; sotto il titolo **solo i docenti** (2 o più: separati da virgola, una riga con i puntini) |
 | 1 Atomi/Etichetta tema (tessera) | `template-home.php` | `.card-tema` `.card-tema-simbolo` `.card-tema-nome` | simbolo 32px (2rem); mobile nome accanto, tablet su 2 righe, desktop 18px (1.125rem) con il nome **centrato in altezza sul quadratino** (`align-items: center` + `text-box: trim-both cap alphabetic`: si centra il corpo delle maiuscole); hover: simbolo al 70% mentre ruota di un quarto; premuto: fondo giallo |
 | 1 Atomi/Simbolo tema | `template-home.php` | `.simbolo-riposo` `.simbolo-premuto` | 96px (6rem) nella card, 32px (2rem) nella tessera; 3 stati |
@@ -260,7 +260,7 @@ Stati dei controlli (uguali ovunque):
 | Pagina | File | Regole |
 |---|---|---|
 | Articolo | `single-workshop.php` | occhiello → H1 → sottotitolo → firma → “Come vuoi leggerlo?” (`role="tablist"`) → corpo in colonna 680px (42.5rem), 20/32px (1.25/2rem) → racconti vicini |
-| Archivio e risultati | `archive-workshop.php`, `snippets/card-workshop.php`; ricerca: `search.php` (carica lo stesso template, cerca solo nei racconti) | filtri a chip alti 44px: ogni chip è un link (`?tema=…`, `?tipo=…`), il filtro lavora sul server e la pagina si ricarica, quindi niente `aria-live`; il chip scelto ha `aria-current="true"` e la “x” per toglierlo; il numero nel chip = quanti racconti si vedono scegliendolo (con 0 il chip è spento, non è un link); senza JavaScript il pannello dei filtri resta aperto; con zero risultati frase chiara + “Togli i filtri” |
+| Archivio e risultati | `archive-workshop.php`, `snippets/card-workshop.php`; ricerca: `search.php` (carica lo stesso template, cerca solo nei racconti) | filtri a chip alti 44px in quattro gruppi comprimibili (Area, Giorno, Docente, Tema): ogni chip è un link (`?tipo=…` per l'area, `?giorno=2026-12-01`, `?docente=nome-cognome`, `?tema=…`); accanto al numero di racconti «Ordina: A–Z · Più recenti» (`?ordina=recenti`), il filtro lavora sul server e la pagina si ricarica, quindi niente `aria-live`; il chip scelto ha `aria-current="true"` e la “x” per toglierlo; il numero nel chip = quanti racconti si vedono scegliendolo (con 0 il chip è spento, non è un link); senza JavaScript il pannello dei filtri resta aperto; con zero risultati frase chiara + “Togli i filtri” |
 | Pagina del tema | stesso template dell’archivio (tassonomia `tema`) | header del tema generato dal simbolo del tema (campo di moduli che crescono una volta sola, fermi con “riduci movimento”), H1 = nome del tema, stessa griglia |
 | Chi siamo · Redazione | pagina WordPress (da creare) | indice con ancore, 6 team (icona + nome), foto con alt, sezione sull’uso dell’AI |
 
@@ -348,7 +348,7 @@ Stati dei controlli (uguali ovunque):
 
 | Cosa | Regola |
 |---|---|
-| Card dei giorni | giorno + data (“Lunedì · 30 nov”), **non sono link** finché non c’è un elenco per giorno |
+| Card dei giorni | giorno + data (“Lunedì · 30 novembre”) + «N racconti →»: dal 3 dicembre **sono link** all’archivio filtrato per giorno (vedi sezione 41) |
 | Pagina non trovata | `404.php`: intestazione bordeaux, ricerca nei racconti, 4 link per ripartire |
 | Anteprima nei social e descrizione | `functions.php` → `moi_anteprima()`: meta description, Open Graph (titolo, frase, immagine: copertina del workshop o campo del poster) |
 | Pagine leggere | via jQuery, CSS dei blocchi, global styles ed emoji (`moi_alleggerisci()`); font solo `local()` finché non ci sono i .woff2 con licenza |
@@ -908,3 +908,84 @@ Al posto dei collage di moduli, tre icone su misura con lo stesso linguaggio di 
 ## 36. Allineamento del testo sul telefono (2 dicembre 2026)
 
 Regola: tutto il testo da leggere è **a bandiera a sinistra**, mai giustificato; centrato solo dentro i bottoni e nel contatore delle foto; a destra solo la data della copertina (Figma). Controllate da mobile (375px) Home, Il progetto, Redazione, pagine dei team, Archivio, Racconti, pagina del tema, articolo, ricerca e 404: nessun testo centrato o giustificato. Un solo margine sinistro per tutto il sito, **16px**: le fasce delle pagine dei team erano a 24px, ora sono allineate al resto.
+
+
+## 37. Filtri per area e per giorno, gruppi comprimibili (3 dicembre 2026)
+
+- **Area:** la tassonomia `tipo` (già registrata, vuota) ora si chiama «Area» in admin e nel pannello. Lo slug resta `tipo`, così indirizzi e codice esistenti non cambiano. Le aree (Animazione e motion, Moda e abito, Performance e corpo…) e la loro assegnazione ai workshop vanno inserite dall'admin.
+- **Giorno:** tassonomia nuova `giorno` in `functions.php`, con 5 termini: Lunedì 30 nov … Venerdì 4 dic, slug = data (`2026-11-30`), così escono in ordine. Un workshop su più giorni li riceve tutti. Il campo testo «date» resta per la card. Per ora nessun workshop ha un giorno: il gruppo compare quando almeno uno è assegnato.
+- **Ordine dei gruppi:** Area, Giorno, Tema. Ogni numero nei chip tiene conto di tutti gli altri filtri attivi.
+- **Gruppi comprimibili** (`.archivio-gruppo`): ogni gruppo è una riga tra due linee bordeaux. Il titolo è un `button` dentro l'`h3`, largo quanto la riga e alto almeno 60px, con `aria-expanded` e `aria-controls`. A destra c'è la parola «Mostra» o «Chiudi» scritta per esteso, accanto a un cerchio con + o −. Al passaggio del mouse il cerchio si riempie di bordeaux. Da chiuso, il filtro scelto compare accanto al nome (« · Giovedì 3 dic»). Si apre da solo il gruppo con un filtro scelto. Senza JavaScript i chip si vedono sempre e «Mostra/Chiudi» resta nascosto.
+
+## 38. Pagina Temi (3 dicembre 2026)
+
+Prima la voce «Temi» del menu portava alla sezione `#temi` della homepage, sotto la copertina «Matter of Identity»: sembrava la home e la funzione non si capiva. Ora c'è una pagina a sé, `/temi/` (template `page-templates/template-temi.php`, «MOI Temi»):
+- **Intestazione come la Redazione:** fondo bordeaux, occhiello «MOI 2026 · Dieci strade», H1 «Temi», una frase che dice cosa fare («Scegline uno per leggere i racconti dei suoi workshop»), campo di moduli decorativo. Niente copertina.
+- **I dieci temi:** gli stessi riquadri della homepage (`card-tema`), con sotto al nome quanti racconti ha il tema (`.card-tema-racconti`, 14/20 normale, non si sottolinea con il nome).
+- Menu (`moi_voci_principali()`) e pagina 404 portano a `/temi/`; se la pagina non esiste tornano a `/#temi`. La sezione dei temi resta anche nella homepage.
+
+
+## 39. Filtro Docente e Ordina (3 dicembre 2026)
+
+- **Docente:** quarto gruppo comprimibile, tra Giorno e Tema. I nomi vengono dal ripetitore «docenti» di ogni workshop pubblicato (`moi_docenti_dei_workshop()` in `functions.php`), in ordine alfabetico. Lo stesso nome scritto in due workshop diventa un solo chip. Il chip porta a `?docente=nome-cognome`. I nomi segnaposto dei workshop non pubblicati (come «Tizio Caio») non compaiono.
+- **Ordina:** sulla riga del numero di racconti, a destra: «Ordina: A–Z · Più recenti». Sono due link, quindi funzionano anche senza JavaScript, e tengono i filtri attivi. Quello in uso ha `aria-current`, è in grassetto e ha un quadratino giallo di 8px davanti. L'ordine predefinito resta A–Z. «Ordina» non c'è nella ricerca (lì l'ordine è per pertinenza) né quando c'è un solo racconto.
+
+## 40. Filtri senza filetti, pagina Temi più chiara, caselle dell'Archivio (3 dicembre 2026)
+
+**Filtri: ogni gruppo è un riquadro, non una riga tra due filetti.**
+- Ogni gruppo è un riquadro bianco sul grigio del pannello, con angoli di 8px e 8px tra un riquadro e l'altro. È lo sfondo comune a dire che quei chip vanno insieme (Gestalt, regione comune).
+- Il bottone del titolo è alto 64px e occupa tutto il riquadro.
+- **Ordine secondo il percorso di chi visita:** Giorno, Tema, Area, Docente. Durante la settimana la prima domanda è «cosa c'è oggi?». Il Docente va per ultimo: è la lista più lunga e si trova anche con la ricerca (legge di Hick).
+- **Da chiuso, sotto il nome** c'è cosa contiene il gruppo («26 docenti», grigio 14/20) oppure il filtro scelto (bordeaux grassetto). Riconoscere è più facile che ricordare.
+- **Apertura:** si aprono i gruppi con un filtro scelto. Se non c'è nessun filtro, si apre il primo, così si vede subito cosa sono i chip (svelamento progressivo, ma senza nascondere tutto).
+
+**Pagina Temi**
+- Sotto l'intestazione: H2 «Scegli un tema» e due passi numerati in moduli gialli di 32px («Scegli il tema che ti incuriosisce» · «Leggi i racconti dei suoi workshop»). Dicono cosa fare e cosa succede dopo il clic.
+- **Riquadri grandi `card-tema-grande`**, una colonna sul telefono e due da 768px:
+  - simbolo 48px e nome 20/28;
+  - «Tra i workshop» con due titoli veri del tema, che fanno capire cosa c'è dentro prima di cliccare;
+  - in fondo l'azione «Vedi i N racconti →».
+- Tutto il riquadro è un solo link, con contorno bordeaux di 1px (legge di Fitts).
+- Stati: hover con il testo sottolineato, la freccia che si sposta di 4px e il simbolo che gira; premuto giallo; focus con un anello di 3px.
+
+**Archivio**
+- Ogni anno è una casella con un contorno bordeaux di 1px e angoli di 8px; tra una casella e l'altra ci sono 12px.
+- L'edizione in corso ha un contorno di 2px. Il pannello resta bianco anche nel tema scuro.
+
+## 41. Giorni in Home, aree e giorni assegnati ai workshop (3 dicembre 2026)
+
+**Home · Giorno per giorno.** La sezione torna in fondo alla Home, dopo «Ultimi racconti», con il titolo visibile «Giorno per giorno».
+- Cinque card `a.card-giorno`: nome del giorno 36/44, data per esteso («30 novembre») e un'etichetta bianca «32 racconti →».
+- Ogni card porta all'archivio filtrato su quel giorno: `/workshop/?giorno=2026-11-30#archivio`. È lo stesso filtro «Giorno» dei racconti, quindi Home e archivio parlano la stessa lingua.
+- Il numero viene dal termine «giorno». Se un giorno non ha racconti, la card resta un `div` senza link (nessuna promessa falsa).
+- Stati: hover e tastiera con il nome sottolineato, la freccia che avanza di 4px e il pattern che scende di 8px; premuto giallo. Con «Ferma movimento» non si sposta niente.
+- Telefono e tablet: la fila scorre col dito. Desktop: cinque card affiancate.
+
+**Giorni dei workshop.** Assegnati agli 80 workshop dal timetable ufficiale (Starter kit, `timetable.pdf`). Sono 5 termini, nomi per esteso («Lunedì 30 novembre»): lunedì 32, martedì 46, mercoledì 36, giovedì 44, venerdì 30 racconti. Un workshop sta in tutti i giorni in cui si svolge (turni di 2 giorni, calendari speciali, team su tutta la settimana).
+
+**Aree (architettura dell'informazione).** La tassonomia `tipo` (etichetta «Area») ora ha 15 aree. I temi dicono *di che idea parla* un workshop, le aree *che cosa si fa*: sono due modi diversi di cercare, per questo stanno in due gruppi.
+- **Etichette nella lingua di chi sceglie un workshop**: discipline e mestieri, non concetti («Tipografia e lettering», non «Segno»).
+- **Due parole per area**, una più stretta e una più larga, così l'area copre i casi vicini senza crescere di numero.
+- **Modello a faccette** (database), non gerarchico: un workshop ha 1 o 2 aree; nessuna sotto-area.
+- **15 aree, sotto il limite che si scorre a colpo d'occhio** in un gruppo comprimibile; nessuna area è vuota, la più piccola ha 3 workshop.
+
+| Area | Workshop |
+|---|---|
+| Design e spazi | 15 |
+| Arte e fotografia | 13 |
+| Moda e abito | 10 |
+| Performance e teatro | 10 |
+| Editoria e scrittura | 9 |
+| Illustrazione e fumetto | 7 |
+| Tecnologia e dati | 7 |
+| Materiali e artigianato | 6 |
+| Natura e sostenibilità | 6 |
+| Brand e comunicazione | 5 |
+| Cinema e video | 5 |
+| Suono e musica | 4 |
+| Animazione e motion | 3 |
+| Carriera e professione | 3 |
+| Tipografia e lettering | 3 |
+
+La classificazione è una proposta fatta dai titoli e dai testi dei workshop: va riletta dalla redazione. Si corregge da WordPress, nella scheda del workshop, riquadro «Aree».
+

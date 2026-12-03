@@ -763,6 +763,30 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // GRUPPI DEI FILTRI (Giorno, Tema, Area, Docente): il titolo di ogni gruppo è un bottone che apre
+  // o comprime i suoi chip. Si aprono da soli i gruppi con un filtro scelto (data-scelto="si");
+  // se non c'è nessun filtro si apre il primo, così si vede subito che cosa sono i chip.
+  // Senza JS tutti i chip restano visibili e il segno +/– nascosto.
+  var gruppiFiltri = document.querySelectorAll('.archivio-gruppo');
+  var nessunoScelto = !document.querySelector('.archivio-gruppo[data-scelto="si"]');
+  gruppiFiltri.forEach(function (gruppo, posizione) {
+    var bottoneGruppo = gruppo.querySelector('.archivio-gruppo-bottone');
+    var chipGruppo = gruppo.querySelector('.archivio-chip');
+
+    // Apre o chiude: aria-expanded cambia anche la parola "Mostra/Chiudi" e il segno (vedi custom.css)
+    var mostraGruppo = function (aperto) {
+      bottoneGruppo.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+      chipGruppo.hidden = !aperto;
+    };
+
+    mostraGruppo(gruppo.dataset.scelto === 'si' || (nessunoScelto && posizione === 0));
+    gruppo.querySelector('.archivio-gruppo-azione').hidden = false;
+
+    bottoneGruppo.addEventListener('click', function () {
+      mostraGruppo(bottoneGruppo.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+
 
   /* ------------------------------------------------------------------------
      COPPIA 5 · Singolo workshop

@@ -50,13 +50,14 @@ add_action( 'rest_api_init', function () {
    'q' => array( 'type'=>'string', 'required'=>true, 'minLength'=>2, 'maxLength'=>80, 'sanitize_callback'=>'sanitize_text_field', 'validate_callback'=>function ( $value ) { return is_string( $value ) && mb_strlen( trim( $value ) ) >= 2 && mb_strlen( $value ) <= 80; } ),
    'tema' => array( 'type'=>'string', 'sanitize_callback'=>'sanitize_title' ),
    'tipo' => array( 'type'=>'string', 'sanitize_callback'=>'sanitize_title' ),
+   'giorno' => array( 'type'=>'string', 'sanitize_callback'=>'sanitize_title' ),
   ),
   'callback' => function ( $request ) {
    $term = trim( $request['q'] );
    if ( mb_strlen( $term ) < 2 ) return rest_ensure_response( array( 'items'=>array(), 'total'=>0 ) );
    $args = array( 'post_type'=>'workshop', 'post_status'=>'publish', 'has_password'=>false, 's'=>$term, 'posts_per_page'=>6, 'ignore_sticky_posts'=>true );
    $tax = array();
-   foreach ( array( 'tema', 'tipo' ) as $name ) if ( $request[$name] ) $tax[] = array( 'taxonomy'=>$name, 'field'=>'slug', 'terms'=>$request[$name] );
+   foreach ( array( 'tema', 'tipo', 'giorno' ) as $name ) if ( $request[$name] ) $tax[] = array( 'taxonomy'=>$name, 'field'=>'slug', 'terms'=>$request[$name] );
    if ( $tax ) $args['tax_query'] = $tax;
    $query = new WP_Query( $args ); $items = array();
    foreach ( $query->posts as $post ) {

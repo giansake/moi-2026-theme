@@ -54,7 +54,7 @@ $cartella_img = get_stylesheet_directory_uri() . '/img';
 		<h2 class="visually-hidden"><?php esc_html_e( 'Riparti da qui', 'moi' ); ?></h2>
 		<ul class="pagina-404-strade list-unstyled d-flex flex-wrap mb-0">
 			<li><a class="home-racconti-tutti" href="<?php echo esc_url( get_post_type_archive_link( 'workshop' ) ); ?>"><?php esc_html_e( 'Tutti i racconti', 'moi' ); ?> <span aria-hidden="true">→</span></a></li>
-			<li><a class="home-racconti-tutti" href="<?php echo esc_url( home_url( '/#temi' ) ); ?>"><?php esc_html_e( 'I 10 temi', 'moi' ); ?> <span aria-hidden="true">→</span></a></li>
+			<li><a class="home-racconti-tutti" href="<?php echo esc_url( moi_pagina( 'temi' ) ? moi_pagina( 'temi' ) : home_url( '/#temi' ) ); ?>"><?php esc_html_e( 'I 10 temi', 'moi' ); ?> <span aria-hidden="true">→</span></a></li>
 			<li><a class="home-racconti-tutti" href="<?php echo esc_url( home_url( '/il-progetto/' ) ); ?>"><?php esc_html_e( 'Il progetto', 'moi' ); ?> <span aria-hidden="true">→</span></a></li>
 			<li><a class="home-racconti-tutti" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'moi' ); ?> <span aria-hidden="true">→</span></a></li>
 		</ul>

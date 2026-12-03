@@ -159,7 +159,7 @@ html[data-tema="scuro"] .articolo-video-file {
 html[data-tema="scuro"] :is(.apertura-entra:active, .apertura-entra:hover,
   .articolo-visore-bottone:active, .articolo-visore-bottone:hover,
   .articolo-slider-passo:hover, .articolo-slider-passo:active,
-  .card-racconto:active .card-racconto-barra, .card-tema:active, .filtri-interruttore:active, .filtri-interruttore:hover,
+  .card-racconto:active .card-racconto-barra, .card-tema:active, a.card-giorno:active, .filtri-interruttore:active, .filtri-interruttore:hover,
   .menu-mobile-voci a:active, .pagina-indice-voci a:active, .pagina-indice-voci a:hover,
   a.card-team:active, .pagina-bottone:active, .pagina-bottone:hover,
   .team-altro:active, .team-altro:hover,
@@ -1164,6 +1164,46 @@ p.piede-lingue,
   color: var(--moi-inchiostro-60);
 }
 
+/* Conteggio a sinistra e "Ordina" a destra sulla stessa riga; se non ci stanno, l'ordine va sotto */
+.archivio-riga-conteggio {
+  gap: 8px 24px;
+}
+
+/* "Ordina: A–Z · Più recenti": 14/20, 8px tra le voci; l'etichetta in grigio */
+.archivio-ordina {
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.archivio-ordina-etichetta {
+  color: var(--moi-inchiostro-60);
+}
+
+/* Le voci: bordeaux, sottolineate al passaggio; quella in uso grassetto, senza sottolineatura e con il quadratino giallo prima */
+.archivio-ordina-voce {
+  color: var(--moi-bordeaux);
+  text-decoration: none;
+}
+.archivio-ordina-voce:hover {
+  text-decoration: underline;
+}
+.archivio-ordina-voce[aria-current="true"] {
+  font-weight: 700;
+}
+.archivio-ordina-voce[aria-current="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  background-color: var(--moi-giallo);
+}
+.archivio-ordina-voce:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
 /* Barra a pannello chiuso: bottone "Filtri", filtri attivi e "Togli i filtri" in fila
    (vanno a capo se non ci stanno), centrati in altezza, 8px tra loro */
 .archivio-barra {
@@ -1470,16 +1510,112 @@ a.filtro-chip:focus-visible {
   color: var(--moi-inchiostro);
 }
 
-/* Gruppi (Tema, Tipo): titolo 20/28 extra grassetto, 16px sopra i chip, 24px tra un gruppo e l'altro */
-.archivio-gruppo + .archivio-gruppo {
-  margin-top: 24px;
+/* Gruppi (Giorno, Tema, Area, Docente): ogni gruppo è un riquadro bianco sul grigio del pannello,
+   angoli 8px, 8px tra un riquadro e l'altro. Niente filetti: è il fondo comune a dire
+   "questi chip vanno insieme" (Gestalt, regione comune) e il riquadro intero si tocca come un bottone */
+.archivio-gruppo {
+  border-radius: 8px;
+  background-color: var(--moi-bianco);
 }
+.archivio-gruppo + .archivio-gruppo {
+  margin-top: 8px;
+}
+
+/* Il titolo del gruppo: 20/28 extra grassetto, senza margini (lo spazio lo dà il bottone) */
 .archivio-gruppo-titolo {
-  margin: 0 0 16px;
+  margin: 0;
   font-size: 20px;
   font-weight: 800;
   line-height: 28px;
   color: var(--moi-inchiostro);
+}
+
+/* Il bottone occupa tutta la riga: nome a sinistra, "Mostra/Chiudi" e il segno a destra, area di tocco alta 60px */
+.archivio-gruppo-bottone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.archivio-gruppo-bottone:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+/* Sotto il nome, su una riga a sé: cosa contiene il gruppo («26 docenti», grigio 14/20)
+   o il filtro scelto (bordeaux grassetto). Si vede solo a gruppo chiuso: da aperto lo dicono i chip */
+.archivio-gruppo-nome {
+  display: flex;
+  flex-direction: column;
+}
+.archivio-gruppo-sotto {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--moi-inchiostro-60);
+}
+.archivio-gruppo-scelto {
+  font-weight: 700;
+  color: var(--moi-bordeaux);
+}
+.archivio-gruppo-bottone[aria-expanded="true"] .archivio-gruppo-sotto {
+  display: none;
+}
+
+/* "Mostra" o "Chiudi" scritto per esteso, 14/20 grassetto bordeaux, con il cerchio +/– sempre accanto */
+.archivio-gruppo-azione {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--moi-bordeaux);
+}
+.archivio-gruppo-azione[hidden] {
+  display: none;
+}
+
+/* Una sola parola alla volta: "Chiudi" se il gruppo è aperto, "Mostra" se è chiuso */
+.archivio-gruppo-bottone[aria-expanded="true"] .archivio-gruppo-mostra,
+.archivio-gruppo-bottone[aria-expanded="false"] .archivio-gruppo-chiudi {
+  display: none;
+}
+
+/* Il segno: + da chiuso, – da aperto (la linea verticale si schiaccia); con il movimento fermo cambia subito */
+.archivio-gruppo-segno-verticale {
+  transform-origin: 12px 12px;
+  transition: transform 0.2s var(--moi-curva);
+}
+.archivio-gruppo-bottone[aria-expanded="true"] .archivio-gruppo-segno-verticale {
+  transform: scaleY(0);
+}
+
+/* Passandoci sopra il cerchio si riempie di bordeaux e il segno diventa bianco */
+.archivio-gruppo-bottone:hover .archivio-gruppo-segno {
+  fill: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+.archivio-gruppo-bottone:hover .archivio-gruppo-segno circle {
+  stroke: var(--moi-bordeaux);
+}
+
+/* I chip dentro il riquadro, 16px dai bordi; il gruppo chiuso li nasconde (hidden, lo mette JS) */
+.archivio-gruppo .archivio-chip {
+  padding: 0 16px 16px;
+}
+.archivio-gruppo .archivio-chip[hidden] {
+  display: none !important;
 }
 
 /* I chip vanno a capo, 8px tra uno e l'altro */
@@ -2675,13 +2811,14 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   background-color: var(--moi-tenue);
 }
 
-/* Il pattern occupa la metà bassa della card, sotto i testi, appoggiato al fondo
-   (la card non è un link: niente animazione) */
+/* Il pattern occupa la metà bassa della card, sotto i testi, appoggiato al fondo;
+   al passaggio del mouse si abbassa di poco (vedi sotto) */
 .card-giorno-pattern {
   width: 100%;
   height: 55%;
   object-fit: cover;
   object-position: left bottom;
+  transition: transform 0.4s var(--moi-curva);
 }
 
 /* Il nome del giorno: 36px, grassetto */
@@ -2691,12 +2828,58 @@ html[data-tema="scuro"] .home-copertina-titolo img {
   line-height: 44px;
 }
 
-/* La data sotto il giorno ("30 nov"): 14/20 grassetto, 8px sopra */
+/* La data sotto il giorno ("30 novembre"): 14/20 grassetto, 8px sopra */
 .card-giorno-data {
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
   margin-top: 8px;
+}
+
+/* "32 racconti →": 14/20 grassetto sotto la data, su un'etichetta bianca
+   così si legge anche quando il pattern ci passa dietro */
+.card-giorno-vai {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: var(--moi-bianco);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+/* La freccia scorre di 4px a destra quando la card è sotto il mouse o la tastiera */
+.card-giorno-vai span {
+  display: inline-block;
+  transition: transform 0.3s var(--moi-curva);
+}
+
+/* Mouse sopra o tastiera: il nome si sottolinea, la freccia avanza, il pattern scende di 8px */
+a.card-giorno:hover .card-giorno-nome,
+a.card-giorno:focus-visible .card-giorno-nome {
+  text-decoration: underline;
+}
+a.card-giorno:hover .card-giorno-vai span,
+a.card-giorno:focus-visible .card-giorno-vai span {
+  transform: translateX(4px);
+}
+a.card-giorno:hover .card-giorno-pattern,
+a.card-giorno:focus-visible .card-giorno-pattern {
+  transform: translateY(8px);
+}
+
+/* Premuto: fondo giallo come le altre card della Home */
+a.card-giorno:active {
+  background-color: var(--moi-giallo);
+}
+
+/* Movimento fermo (vedi GENERALE): il pattern e la freccia restano al loro posto */
+.movimento-fermo a.card-giorno:hover .card-giorno-pattern,
+.movimento-fermo a.card-giorno:focus-visible .card-giorno-pattern,
+.movimento-fermo a.card-giorno:hover .card-giorno-vai span,
+.movimento-fermo a.card-giorno:focus-visible .card-giorno-vai span {
+  transform: none;
 }
 
 /* Tablet: la fila arriva ai bordi con 32px di spazio */
@@ -3049,6 +3232,143 @@ html[data-tema="scuro"] .home-copertina-titolo img {
 .movimento-fermo .torna-su-parte rect {
   transform: none;
   opacity: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   PAGINE · Temi (page-templates/template-temi.php)
+   Intestazione come la Redazione (pagina-intestazione-...), riquadri come la homepage (card-tema).
+   -------------------------------------------------------------------------- */
+
+/* La fascia dei temi: al massimo 1200px al centro, come le altre pagine */
+.temi-pagina > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* I due passi: sotto il titolo, 16px tra loro (in fila da 768px, 32px); 16/24 inchiostro */
+.temi-passi {
+  gap: 16px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--moi-inchiostro);
+}
+@media (min-width: 768px) {
+  .temi-passi {
+    gap: 32px;
+  }
+}
+.temi-passo {
+  gap: 12px;
+}
+
+/* Il numero del passo: modulo 32px giallo con la cifra bordeaux, come un tassello del poster */
+.temi-passo-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background-color: var(--moi-giallo);
+  color: #561317;
+  font-weight: 800;
+}
+
+/* Il riquadro del tema: bianco, contorno bordeaux 1px, angoli 8px, 24px dentro e 16px tra le parti.
+   Tutto il riquadro è il link: è grande e si colpisce facilmente (legge di Fitts) */
+.card-tema-grande {
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--moi-bordeaux);
+  border-radius: 8px;
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+  text-decoration: none;
+}
+
+/* Simbolo 48px accanto al nome; il nome 20/28 extra grassetto, la cosa che si legge per prima */
+.card-tema-grande-testa {
+  gap: 16px;
+}
+.card-tema-grande .card-tema-simbolo {
+  width: 48px;
+  height: 48px;
+}
+.card-tema-grande-nome {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 28px;
+  text-wrap: balance;
+}
+
+/* "Tra i workshop" e due titoli veri: dicono cosa si trova dentro prima del clic.
+   Etichetta 12/16 maiuscola grigia, titoli 14/20 inchiostro, al massimo due righe ciascuno */
+.card-tema-grande-esempi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card-tema-grande-etichetta {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--moi-inchiostro-60);
+}
+.card-tema-grande-esempio {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--moi-inchiostro);
+}
+
+/* "Vedi i 13 racconti →": l'azione, in fondo al riquadro, separata da 16px; 16/24 grassetto bordeaux */
+.card-tema-grande-vai {
+  padding-top: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Mouse sopra o tastiera: l'azione si sottolinea, la freccia avanza di 4px, il simbolo gira come nella home */
+.card-tema-grande:hover .card-tema-grande-vai,
+.card-tema-grande:focus-visible .card-tema-grande-vai {
+  text-decoration: underline;
+}
+.card-tema-grande-vai span {
+  transition: transform 0.2s var(--moi-curva);
+}
+.card-tema-grande:hover .card-tema-grande-vai span,
+.card-tema-grande:focus-visible .card-tema-grande-vai span {
+  transform: translateX(4px);
+}
+.card-tema-grande:hover .card-tema-simbolo,
+.card-tema-grande:focus-visible .card-tema-simbolo {
+  transform: scale(0.7) rotate(90deg);
+}
+.card-tema-grande:focus-visible {
+  outline: 3px solid var(--moi-bordeaux);
+  outline-offset: 2px;
+}
+
+/* Premuto: fondo giallo e simbolo bordeaux e rosa, come i riquadri della home */
+.card-tema-grande:active {
+  background-color: var(--moi-giallo);
+  color: #561317;
+}
+.card-tema-grande:active .simbolo-riposo {
+  display: none;
+}
+.card-tema-grande:active .simbolo-premuto {
+  display: block;
 }
 
 
@@ -3839,20 +4159,30 @@ html[data-tema="scuro"] .pagina-sezione-rosa {
   color: #561317;
 }
 
-/* Ogni edizione: 16px dentro, 8px tra le parti (telefono: una sotto l'altra), angoli 8px.
-   Niente filetti né spazi tra le righe (in scuro lo spazio mostrerebbe il fondo come una riga):
-   le separa il loro margine interno; solo sotto l'edizione in corso 8px */
+/* Le edizioni una sotto l'altra, 12px tra i riquadri (il pannello è sempre bianco, anche in scuro) */
+.archivio-edizioni {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Ogni edizione è una casella: contorno bordeaux di 1px (8.7:1 sul bianco), angoli 8px,
+   16px dentro, 8px tra le parti (telefono: una sotto l'altra). Il contorno dice
+   "questo anno è un blocco a sé" e mostra dove finisce l'area che si può cliccare */
 .archivio-edizione {
   position: relative;
   isolation: isolate; /* il blocco colorato sta dietro ai testi ma dentro la riga */
   gap: 8px 24px;
   padding: 16px;
+  border: 1px solid #561317;
   border-radius: 8px;
   overflow: hidden;
   transition: color 0.2s var(--moi-curva);
 }
+
+/* L'edizione in corso: contorno di 2px, è la casella più importante */
 .archivio-in-corso {
-  margin-bottom: 8px;
+  border-width: 2px;
 }
 
 /* ---- ARCHIVIO · MOVIMENTO (12 principi dell'animazione) ----

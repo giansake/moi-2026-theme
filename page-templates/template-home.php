@@ -270,6 +270,61 @@ $testi_apertura = array(
 	<?php endif; ?>
 
 
+	<?php
+	/*
+	 * GIORNO PER GIORNO (Figma «Pagina · Home», sezione Giorno per giorno): cinque card, una per giorno,
+	 * con nome, data, quanti racconti ci sono e il pattern di moduli del giorno (giorno-1.svg ... giorno-5.svg).
+	 * Ogni card porta all'archivio filtrato su quel giorno (?giorno=2026-11-30): è lo stesso filtro «Giorno» dei racconti.
+	 * Telefono e tablet: le card scorrono in orizzontale con il dito. Desktop (da 1200px): le cinque card affiancate.
+	 * La chiave è lo slug del termine "giorno" (tassonomia in functions.php).
+	 */
+	$giorni = array(
+		'2026-11-30' => array( __( 'Lunedì', 'moi' ), __( '30 novembre', 'moi' ) ),
+		'2026-12-01' => array( __( 'Martedì', 'moi' ), __( '1 dicembre', 'moi' ) ),
+		'2026-12-02' => array( __( 'Mercoledì', 'moi' ), __( '2 dicembre', 'moi' ) ),
+		'2026-12-03' => array( __( 'Giovedì', 'moi' ), __( '3 dicembre', 'moi' ) ),
+		'2026-12-04' => array( __( 'Venerdì', 'moi' ), __( '4 dicembre', 'moi' ) ),
+	);
+	?>
+	<section class="home-sezione home-giorni" aria-labelledby="home-giorni-titolo">
+		<h2 class="home-sezione-titolo" id="home-giorni-titolo"><?php esc_html_e( 'Giorno per giorno', 'moi' ); ?></h2>
+
+		<ul class="home-giorni-lista list-unstyled d-flex">
+			<?php $numero = 0; ?>
+			<?php foreach ( $giorni as $slug_giorno => $giorno ) : ?>
+				<?php
+				++$numero;
+				// Quanti racconti ha il giorno: se ancora nessuno, la card resta senza link
+				$termine_giorno = get_term_by( 'slug', $slug_giorno, 'giorno' );
+				$quanti         = $termine_giorno ? (int) $termine_giorno->count : 0;
+				$tag_card       = $quanti ? 'a' : 'div';
+				$link_card      = $quanti ? ' href="' . esc_url( add_query_arg( 'giorno', $slug_giorno, get_post_type_archive_link( 'workshop' ) ) . '#archivio' ) . '"' : '';
+				?>
+				<li class="home-giorni-voce flex-shrink-0">
+					<<?php echo $tag_card . $link_card; // phpcs:ignore WordPress.Security.EscapeOutput -- link già passato da esc_url ?> class="card-giorno d-flex flex-column position-relative overflow-hidden">
+
+						<?php // Il pattern del giorno: giorno-1.svg ... giorno-5.svg, solo decorazione ?>
+						<img class="card-giorno-pattern position-absolute bottom-0 start-0"
+							src="<?php echo esc_url( $cartella_img . '/giorno-' . $numero . '.svg' ); ?>"
+							alt="" width="248" height="288" loading="lazy">
+
+						<h3 class="card-giorno-nome position-relative m-0"><?php echo esc_html( $giorno[0] ); ?></h3>
+						<p class="card-giorno-data position-relative mb-0"><?php echo esc_html( $giorno[1] ); ?></p>
+						<?php if ( $quanti ) : ?>
+							<p class="card-giorno-vai position-relative mb-0">
+								<?php
+								/* translators: %d: numero di racconti del giorno */
+								echo esc_html( sprintf( _n( '%d racconto', '%d racconti', $quanti, 'moi' ), $quanti ) );
+								?>
+								<span aria-hidden="true">→</span>
+							</p>
+						<?php endif; ?>
+
+					</<?php echo $tag_card; // phpcs:ignore WordPress.Security.EscapeOutput -- solo 'a' o 'div' ?>>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</section>
 
 
 	<?php

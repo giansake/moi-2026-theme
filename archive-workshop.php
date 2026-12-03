@@ -2,14 +2,14 @@
 /**
  * ARCHIVIO DEI RACCONTI (workshop) con i filtri, PAGINA DEL TEMA e RISULTATI DELLA RICERCA.
  * Un solo template per tre pagine con la stessa griglia di card:
- *   /workshop/                     tutti i racconti, con i filtri (Tema, Tipo) e il campo di ricerca
- *   /workshop/?tema=mondi-possibili  stessi racconti filtrati (anche /tipo/nome-del-tipo/)
+ *   /workshop/                     tutti i racconti, con i filtri (Area, Giorno, Tema) e il campo di ricerca
+ *   /workshop/?tema=mondi-possibili  stessi racconti filtrati (anche ?tipo=area, ?giorno=2026-12-01)
  *   /tema/mondi-possibili/         pagina del tema (F7): apertura, workshop con filtro lingua, altri 9 temi
  *   /?s=moda&post_type=workshop    risultati della ricerca (search.php carica questo file)
  * functions.php manda qui le pagine di un tema e di un tipo e mette tutti i racconti
  * in una pagina sola, in ordine alfabetico.
  *
- * I FILTRI funzionano senza JavaScript: ogni chip è un link con ?tema=... o ?tipo=...
+ * I FILTRI funzionano senza JavaScript: ogni chip è un link con ?tema=..., ?tipo=... (area) o ?giorno=...
  * (parametri che WordPress conosce già: la domanda la fa lui). Un solo valore per gruppo.
  * JavaScript (js/custom.js, sezione COPPIA 4 · ARCHIVIO) apre e chiude il pannello.
  * Dal prototipo Figma: "Pagina · Ricerca" desktop e mobile, 1 Atomi/Filtro/Chip,
@@ -59,7 +59,7 @@ if ( 'tema' === $modo ) {
 	}
 }
 
-// Il filtro attivo di un gruppo ('tema' o 'tipo'), letto dall'indirizzo: un termine oppure null.
+// Il filtro attivo di un gruppo ('tema', 'tipo' = area o 'giorno'), letto dall'indirizzo: un termine oppure null.
 // Se nell'indirizzo ce ne sono più di uno (tema=a,b) vale il primo.
 $filtro_attivo = function ( $tassonomia ) {
 	$valore = get_query_var( $tassonomia );
@@ -72,8 +72,27 @@ $filtro_attivo = function ( $tassonomia ) {
 };
 $attivi = array(
 	'tema' => ( 'tema' === $modo ) ? null : $filtro_attivo( 'tema' ),
-	'tipo' => $filtro_attivo( 'tipo' ),
+	'tipo'   => $filtro_attivo( 'tipo' ),
+	'giorno' => $filtro_attivo( 'giorno' ),
 );
+
+// Il docente non è una tassonomia ma un nome nel ripetitore "docenti" (vedi moi_docenti_dei_workshop()
+// in functions.php): ogni docente diventa un oggetto con slug, name e term_id come i termini,
+// così chip, link e barra dei filtri attivi lo trattano come gli altri.
+$docenti_filtro = array();
+foreach ( moi_docenti_dei_workshop() as $slug_docente => $docente ) {
+	$docenti_filtro[ $slug_docente ] = (object) array(
+		'slug'    => $slug_docente,
+		'name'    => $docente['nome'],
+		'term_id' => $slug_docente,
+		'ids'     => $docente['ids'],
+	);
+}
+$docente_scelto    = sanitize_title( (string) get_query_var( 'docente' ) );
+$attivi['docente'] = isset( $docenti_filtro[ $docente_scelto ] ) ? $docenti_filtro[ $docente_scelto ] : null;
+
+// L'ordine dei racconti: alfabetico (nessun parametro) o più recenti (?ordina=recenti, vedi functions.php)
+$ordina = ( 'recenti' === get_query_var( 'ordina' ) ) ? 'recenti' : '';
 $quanti_attivi = count( array_filter( $attivi ) );
 
 // L'indirizzo della pagina senza filtri: la ricerca tiene la parola cercata
@@ -91,33 +110,50 @@ if ( 'ricerca' === $modo ) {
 	$indirizzo_base = get_post_type_archive_link( 'workshop' );
 }
 
-// L'indirizzo con i filtri dati (slug o null): finisce con #archivio,
+// L'indirizzo con i filtri dati (tassonomia => slug, i null si tolgono): finisce con #archivio,
 // così dopo il clic la pagina riparte dal titolo e dai risultati
-$indirizzo_filtri = function ( $tema, $tipo ) use ( $indirizzo_base ) {
-	$parametri = array_filter(
-		array(
-			'tema' => $tema,
-			'tipo' => $tipo,
-		)
-	);
-	return add_query_arg( $parametri, $indirizzo_base ) . '#archivio';
+// L'ordine scelto resta anche cambiando i filtri.
+$indirizzo_filtri = function ( $scelta ) use ( $indirizzo_base, $ordina ) {
+	$scelta['ordina'] = $ordina;
+	return add_query_arg( array_filter( $scelta ), $indirizzo_base ) . '#archivio';
 };
 
 // I gruppi di filtri: nome visibile e termini con il numero di racconti.
 // Il numero di ogni chip dice quanti racconti si vedono scegliendolo,
-// tenendo conto della ricerca, del tema della pagina e dell'altro filtro attivo.
-$gruppi = array();
+// tenendo conto della ricerca, del tema della pagina e degli altri filtri attivi.
+// Ordine nel pannello, dal percorso di chi visita: durante la settimana la prima domanda è
+// "cosa c'è oggi?" (Giorno), poi l'idea del workshop (Tema), il campo (Area, la tassonomia 'tipo'),
+// infine il Docente: la lista più lunga, che si trova anche scrivendo il nome nella ricerca.
+$gruppi = array( 'giorno' => __( 'Giorno', 'moi' ) );
 if ( 'tema' !== $modo ) {
 	$gruppi['tema'] = __( 'Tema', 'moi' );
 }
-$gruppi['tipo'] = __( 'Tipo', 'moi' );
+$gruppi['tipo']    = __( 'Area', 'moi' );
+$gruppi['docente'] = __( 'Docente', 'moi' );
+
+// Cosa contiene il gruppo, detto a gruppo chiuso: "5 giorni", "10 temi", "26 docenti"
+$contenuto_gruppo = function ( $tassonomia, $quanti ) {
+	$parole = array(
+		/* translators: %s: numero di giorni */
+		'giorno'  => _n( '%s giorno', '%s giorni', $quanti, 'moi' ),
+		/* translators: %s: numero di temi */
+		'tema'    => _n( '%s tema', '%s temi', $quanti, 'moi' ),
+		/* translators: %s: numero di aree */
+		'tipo'    => _n( '%s area', '%s aree', $quanti, 'moi' ),
+		/* translators: %s: numero di docenti */
+		'docente' => _n( '%s docente', '%s docenti', $quanti, 'moi' ),
+	);
+	return sprintf( $parole[ $tassonomia ], number_format_i18n( $quanti ) );
+};
 
 $filtri = array();
 foreach ( $gruppi as $tassonomia => $nome_gruppo ) {
-	$termini = get_terms(
+	$termini = ( 'docente' === $tassonomia ) ? array_values( $docenti_filtro ) : get_terms(
 		array(
 			'taxonomy'   => $tassonomia,
 			'hide_empty' => true,
+			// I giorni in ordine di data (lo slug è 2026-11-30), gli altri per nome
+			'orderby'    => ( 'giorno' === $tassonomia ) ? 'slug' : 'name',
 		)
 	);
 	if ( ! $termini || is_wp_error( $termini ) ) {
@@ -146,9 +182,17 @@ foreach ( $gruppi as $tassonomia => $nome_gruppo ) {
 	if ( 'ricerca' === $modo ) {
 		$domanda['s'] = get_search_query( false );
 	}
-	$altro = ( 'tema' === $tassonomia ) ? 'tipo' : 'tema';
-	$fisso = ( 'tema' === $altro && $tema_pagina ) ? $tema_pagina : $attivi[ $altro ];
-	if ( $fisso ) {
+	// Gli altri gruppi restano come sono: il tema della pagina e i filtri attivi
+	foreach ( $attivi as $altro => $termine_altro ) {
+		$fisso = ( 'tema' === $altro && $tema_pagina ) ? $tema_pagina : $termine_altro;
+		if ( $altro === $tassonomia || ! $fisso ) {
+			continue;
+		}
+		// Il docente scelto: solo i suoi workshop
+		if ( 'docente' === $altro ) {
+			$domanda['post__in'] = $fisso->ids;
+			continue;
+		}
 		$domanda['tax_query'][] = array(
 			'taxonomy' => $altro,
 			'field'    => 'term_id',
@@ -158,7 +202,15 @@ foreach ( $gruppi as $tassonomia => $nome_gruppo ) {
 	$id_racconti = get_posts( $domanda );
 
 	$conteggi = array();
-	if ( $id_racconti ) {
+	if ( $id_racconti && 'docente' === $tassonomia ) {
+		// Per ogni docente: quanti dei suoi workshop restano con gli altri filtri
+		foreach ( $docenti_filtro as $slug_docente => $docente ) {
+			$quanti = count( array_intersect( $docente->ids, $id_racconti ) );
+			if ( $quanti ) {
+				$conteggi[ $slug_docente ] = $quanti;
+			}
+		}
+	} elseif ( $id_racconti ) {
 		foreach ( wp_get_object_terms( $id_racconti, $tassonomia, array( 'fields' => 'all_with_object_id' ) ) as $legame ) {
 			$conteggi[ $legame->term_id ] = isset( $conteggi[ $legame->term_id ] ) ? $conteggi[ $legame->term_id ] + 1 : 1;
 		}
@@ -184,12 +236,12 @@ $totale = (int) $wp_query->found_posts;
 
 // Il link di un chip: se il filtro è già attivo lo toglie, altrimenti lo mette (al posto dell'altro dello stesso gruppo)
 $indirizzo_chip = function ( $tassonomia, $termine ) use ( $attivi, $indirizzo_filtri ) {
-	$scelta                = array(
-		'tema' => $attivi['tema'] ? $attivi['tema']->slug : null,
-		'tipo' => $attivi['tipo'] ? $attivi['tipo']->slug : null,
-	);
+	$scelta = array();
+	foreach ( $attivi as $nome => $attivo ) {
+		$scelta[ $nome ] = $attivo ? $attivo->slug : null;
+	}
 	$scelta[ $tassonomia ] = ( $attivi[ $tassonomia ] && $attivi[ $tassonomia ]->term_id === $termine->term_id ) ? null : $termine->slug;
-	return $indirizzo_filtri( $scelta['tema'], $scelta['tipo'] );
+	return $indirizzo_filtri( $scelta );
 };
 
 // La "x" dei chip attivi: due linee bordeaux (o bianche sul bordeaux), solo decorazione
@@ -433,12 +485,37 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 				<div class="archivio-descrizione"><?php echo wp_kses_post( term_description( $tema_pagina ) ); ?></div>
 			<?php endif; ?>
 
-			<p class="archivio-conteggio">
-				<?php
-				/* translators: %s: numero di racconti */
-				echo esc_html( sprintf( _n( '%s racconto', '%s racconti', $totale, 'moi' ), number_format_i18n( $totale ) ) );
-				?>
-			</p>
+			<?php // Quanti racconti e, accanto, l'ordine (non nella ricerca: lì l'ordine è per pertinenza) ?>
+			<div class="archivio-riga-conteggio d-flex flex-wrap align-items-baseline justify-content-between">
+				<p class="archivio-conteggio">
+					<?php
+					/* translators: %s: numero di racconti */
+					echo esc_html( sprintf( _n( '%s racconto', '%s racconti', $totale, 'moi' ), number_format_i18n( $totale ) ) );
+					?>
+				</p>
+				<?php if ( 'ricerca' !== $modo && $totale > 1 ) : ?>
+					<?php
+					// I due ordini: link che tengono i filtri attivi; quello in uso ha aria-current
+					$scelta_attuale = array();
+					foreach ( $attivi as $nome_attivo => $attivo ) {
+						$scelta_attuale[ $nome_attivo ] = $attivo ? $attivo->slug : null;
+					}
+					$ordini = array(
+						''        => __( 'A–Z', 'moi' ),
+						'recenti' => __( 'Più recenti', 'moi' ),
+					);
+					?>
+					<nav class="archivio-ordina d-flex align-items-baseline" aria-label="<?php esc_attr_e( 'Ordina i racconti', 'moi' ); ?>">
+						<span class="archivio-ordina-etichetta" aria-hidden="true"><?php esc_html_e( 'Ordina:', 'moi' ); ?></span>
+						<?php foreach ( $ordini as $valore_ordine => $nome_ordine ) : ?>
+							<?php $scelta_attuale['ordina'] = $valore_ordine; ?>
+							<a class="archivio-ordina-voce"
+								href="<?php echo esc_url( add_query_arg( array_filter( $scelta_attuale ), $indirizzo_base ) . '#archivio' ); ?>"
+								<?php echo ( $valore_ordine === $ordina ) ? 'aria-current="true"' : ''; ?>><?php echo esc_html( $nome_ordine ); ?></a>
+						<?php endforeach; ?>
+					</nav>
+				<?php endif; ?>
+			</div>
 
 			<?php if ( $con_filtri ) : ?>
 				<?php // Pannello chiuso: il bottone "Filtri" (lo mostra JS) e i filtri attivi, ognuno con la sua "x" ?>
@@ -470,7 +547,7 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 								<?php endif; ?>
 							<?php endforeach; ?>
 						</ul>
-						<a class="archivio-togli" href="<?php echo esc_url( $indirizzo_filtri( null, null ) ); ?>"><?php esc_html_e( 'Togli i filtri', 'moi' ); ?></a>
+						<a class="archivio-togli" href="<?php echo esc_url( $indirizzo_filtri( array() ) ); ?>"><?php esc_html_e( 'Togli i filtri', 'moi' ); ?></a>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
@@ -501,7 +578,7 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 				</div>
 
 				<?php if ( $quanti_attivi ) : ?>
-					<a class="archivio-togli d-inline-block" href="<?php echo esc_url( $indirizzo_filtri( null, null ) ); ?>"><?php esc_html_e( 'Togli i filtri', 'moi' ); ?></a>
+					<a class="archivio-togli d-inline-block" href="<?php echo esc_url( $indirizzo_filtri( array() ) ); ?>"><?php esc_html_e( 'Togli i filtri', 'moi' ); ?></a>
 				<?php endif; ?>
 
 				<?php // Il campo di ricerca (componente Figma "Campo di ricerca"): cerca nei racconti tenendo i filtri attivi ?>
@@ -530,11 +607,39 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 					<?php endif; ?>
 				</form>
 
-				<?php // Un gruppo per tassonomia: titolo e chip ?>
+				<?php
+				/*
+				 * Un gruppo per tassonomia: titolo e chip. Il titolo è un bottone che comprime o apre i chip
+				 * (vedi js/custom.js, COPPIA 4). Senza JavaScript i chip si vedono sempre e il segno +/– resta nascosto.
+				 * Con JS si aprono i gruppi con un filtro scelto; se non c'è nessun filtro, il primo gruppo.
+				 * Sotto il nome, a gruppo chiuso: il filtro scelto («Moda e abito») o cosa c'è dentro («26 docenti»).
+				 * Ogni gruppo è un riquadro bianco sul grigio del pannello: niente filetti (vedi custom.css).
+				 */
+				?>
 				<?php foreach ( $filtri as $tassonomia => $gruppo ) : ?>
-					<div class="archivio-gruppo">
-						<h3 class="archivio-gruppo-titolo"><?php echo esc_html( $gruppo['nome'] ); ?></h3>
-						<ul class="archivio-chip list-unstyled d-flex flex-wrap m-0">
+					<div class="archivio-gruppo" data-scelto="<?php echo $attivi[ $tassonomia ] ? 'si' : 'no'; ?>">
+						<h3 class="archivio-gruppo-titolo">
+							<button class="archivio-gruppo-bottone" type="button" aria-expanded="true" aria-controls="archivio-gruppo-<?php echo esc_attr( $tassonomia ); ?>">
+								<span class="archivio-gruppo-nome">
+									<?php echo esc_html( $gruppo['nome'] ); ?>
+									<?php if ( $attivi[ $tassonomia ] ) : ?>
+										<span class="archivio-gruppo-sotto archivio-gruppo-scelto"><?php echo esc_html( $attivi[ $tassonomia ]->name ); ?></span>
+									<?php else : ?>
+										<span class="archivio-gruppo-sotto"><?php echo esc_html( $contenuto_gruppo( $tassonomia, count( $gruppo['conteggi'] ) ) ); ?></span>
+									<?php endif; ?>
+								</span>
+								<span class="archivio-gruppo-azione" aria-hidden="true" hidden>
+									<span class="archivio-gruppo-mostra"><?php esc_html_e( 'Mostra', 'moi' ); ?></span>
+									<span class="archivio-gruppo-chiudi"><?php esc_html_e( 'Chiudi', 'moi' ); ?></span>
+									<svg class="archivio-gruppo-segno" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+										<circle cx="12" cy="12" r="11"/>
+										<path d="M7 12H17"/>
+										<path class="archivio-gruppo-segno-verticale" d="M12 7V17"/>
+									</svg>
+								</span>
+							</button>
+						</h3>
+						<ul class="archivio-chip list-unstyled d-flex flex-wrap m-0" id="archivio-gruppo-<?php echo esc_attr( $tassonomia ); ?>">
 							<?php foreach ( $gruppo['termini'] as $termine ) : ?>
 								<?php
 								$scelto = $attivi[ $tassonomia ] && $attivi[ $tassonomia ]->term_id === $termine->term_id;
@@ -628,7 +733,7 @@ $icona_togli = '<svg class="filtro-chip-togli" width="16" height="16" viewBox="0
 					</p>
 					<?php if ( $quanti_attivi ) : ?>
 						<p class="archivio-vuoto-testo"><?php esc_html_e( 'Prova a togliere un filtro o a sceglierne un altro.', 'moi' ); ?></p>
-						<a class="archivio-togli" href="<?php echo esc_url( $indirizzo_filtri( null, null ) ); ?>"><?php esc_html_e( 'Togli i filtri', 'moi' ); ?></a>
+						<a class="archivio-togli" href="<?php echo esc_url( $indirizzo_filtri( array() ) ); ?>"><?php esc_html_e( 'Togli i filtri', 'moi' ); ?></a>
 					<?php else : ?>
 						<?php if ( 'ricerca' === $modo ) : ?>
 							<p class="archivio-vuoto-testo"><?php esc_html_e( 'Prova con un’altra parola, per esempio il titolo di un workshop.', 'moi' ); ?></p>
