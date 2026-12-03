@@ -989,3 +989,67 @@ Prima la voce «Temi» del menu portava alla sezione `#temi` della homepage, sot
 
 La classificazione è una proposta fatta dai titoli e dai testi dei workshop: va riletta dalla redazione. Si corregge da WordPress, nella scheda del workshop, riquadro «Aree».
 
+## 42. Copertine animate, giorni in alto, Archivio leggibile, tema scuro senza bianco (3 dicembre 2026)
+
+**Una sola copertina per le pagine** (Redazione, Temi, Il progetto, Archivio, 404): `pagina-intestazione`.
+- Desktop (da 1200px): due colonne uguali, testi a sinistra e illustrazione a destra, centrati in altezza; alta almeno 440px, 80px sopra e sotto, 64px ai lati. H1 64/72.
+- Telefono e tablet: testi sopra, illustrazione sotto in una striscia che arriva ai bordi (120px telefono, 160px tablet).
+- Archivio ora ha occhiello e frase come le altre pagine.
+
+**Illustrazione a moduli** (`inc/intestazione-moduli.php`, classi `intestazione-moduli`, `intestazione-modulo`). È un SVG dentro la pagina, fatto con i 13 moduli dell'identità. Così ogni modulo si anima da solo e i colori restano giusti nel tema scuro. Solo decorazione (`aria-hidden`).
+- `campo`: moduli grandi vicino all'angolo in alto a destra, polvere lontano. Un `seme` diverso per pagina: Redazione 3, 404 5, Temi 7, Archivio 11.
+- `moi` (Il progetto): la scritta MOI in moduli, molto più grande di prima (tutta la colonna destra), con la polvere intorno.
+- **Movimento, i 12 principi:**
+  - staging: prima la massa, poi l'onda;
+  - anticipation: il modulo parte piccolo e girato di −90°;
+  - squash & stretch ed exaggeration: arriva al 115%, poi 95%, poi si assesta;
+  - follow-through e overlapping action: ritardi sovrapposti, la polvere per ultima;
+  - slow in / slow out: curva MOI;
+  - arcs: crescita e rotazione insieme;
+  - secondary action: a lettura iniziata, alcuni moduli simmetrici girano di un quarto ogni 5–12,5s;
+  - le lettere di MOI cadono, si allungano cadendo e si schiacciano toccando terra.
+- Con «Ferma movimento» o «riduci movimento» tutto è fermo al suo posto.
+
+**Home · Giorno per giorno sale subito dopo la copertina.** Durante la settimana la prima domanda è «cosa c'è oggi?».
+- Gerarchia della card: «Oggi» (etichetta gialla in alto a destra, `aria-current="date"`), poi il titolo H3 con il giorno 36/44 e la data 18/24, poi in fondo l'azione «N racconti →».
+- Il giorno in corso ha il fondo giallo tenue e un contorno giallo di 2px.
+- Il pattern è stampato nella pagina (`card-giorno-moduli`, colore `--colore-giorno`).
+- Tema scuro: superficie #6b1f24 con filo chiaro e ombra; moduli al 75%; il lunedì ha i moduli chiari.
+
+**Card dei temi** (`card-tema`, Home e Il progetto): freccia a quadratini dell'identità a destra (`card-tema-freccia`).
+- Stati: a riposo al 64%; mouse e tastiera piena e avanti di 4px; premuta ferma sulla card gialla.
+- Tablet: la freccia va in basso a destra.
+
+**Archivio**
+- Niente pannello bianco dietro: le caselle stanno sul fondo della pagina.
+- Griglia fissa: icona · anno · tema · siti. Tablet 48 · 128 · 1fr · auto; desktop 56 · 160 · 1fr · auto, 32px tra le colonne. 16px tra le caselle, alte almeno 120px su desktop.
+- Telefono: icona e anno sulla prima riga (con il bottone, se c'è un solo sito), poi il tema, poi i siti.
+- **Icone degli anni** (`img/anno-2018.svg … anno-2026.svg`): piccoli disegni ridisegnati che ricordano l'identità di ogni edizione (è un test, non sono i loghi):
+
+  | Anno | Icona |
+  |---|---|
+  | 2026 | modulo stella |
+  | 2025 | righe blu |
+  | 2024 | forme geometriche nere |
+  | 2023 | raggi pop |
+  | 2022 | pillole magenta e verdi |
+  | 2021 | triangolo su grigio |
+  | 2020 | onde rosa su blu notte |
+  | 2019 | archi viola su verde acqua |
+  | 2018 | barre e onda viola |
+
+- Edizione in corso: fondo giallo tenue e contorno di 2px.
+- **Tema scuro, niente bianco:** caselle #6b1f24 con filo chiaro e testo chiaro. Edizione in corso bordeaux profondo con contorno giallo. Bottoni dei siti bordeaux con filo chiaro. Le icone a fondo bianco diventano scure. Passaggio del mouse corallo con testo #3d0d10.
+
+**Tema scuro, ovunque**
+- L'header ha sempre il filo chiaro e un'ombra nera piena, anche in cima alla pagina.
+- Niente bianco puro nei componenti F7: `riquadro`, `tessera-tema`, `bottone-chiaro` e `filtro-lingua-chip` diventano superfici #6b1f24. I bottoni principali sono chiaro rosato #f9f1f2.
+- Corretti tre errori di leggibilità:
+  - il chip del filtro scelto era bordeaux su bordeaux; ora è giallo;
+  - `riquadro-link` era bordeaux su bordeaux;
+  - il bottone «Leggi i racconti» era bianco puro.
+
+**Controllo di tutte le pagine** (3 dicembre 2026): 19 indirizzi, chiaro e scuro, 1440 e 390px.
+- Controllati: immagini rotte, `alt`, id doppi, un solo H1, link senza nome, scorrimento orizzontale, contrasto WCAG del testo, fondi bianchi nel tema scuro.
+- Restano solo falsi allarmi: la voce attiva del menu ha il giallo in un `::before`, che il controllo non legge.
+
