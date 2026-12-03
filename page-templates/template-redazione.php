@@ -63,7 +63,7 @@ $persone_team = array(
 		array( 'Alessandro Somaini', '' ),
 		array( 'Arianna Pomi', '' ),
 		array( 'Alessia Pilo', 'alessiapiloo' ),
-		array( 'Desirée Petté', '' ),
+		array( 'Desirée Petté', 'desireedangelis_' ),
 		array( 'Sarah Maria Spadone', 'sarahspadonee' ),
 	),
 	'motion'      => array(
@@ -77,11 +77,11 @@ $persone_team = array(
 	),
 	'web'         => array(
 		array( 'Esmeralda Balliu', '' ),
-		array( 'Alaa Eddine Chkih', '' ),
+		array( 'Alaa Eddine Chkih', '444.wayaladin._' ),
 		array( 'Giada Trezzi', '' ),
 		array( 'Giorgia De Salvo', '' ),
 		array( 'Loveth Redaelli', 'loveth_redaelli' ),
-		array( 'Nicolò Carimati', '' ),
+		array( 'Nicolò Carimati', 'nico.carimati' ),
 	),
 	'supervisori' => array(
 		array( 'Gabriele Ruscelli', '' ),
