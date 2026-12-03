@@ -5,7 +5,7 @@
    Viene caricato in fondo alla pagina, dopo il JS di Bootstrap.
 
    Indice
-   1. Menu: il rettangolo che scorre tra le voci
+   1. Menu: la scia arancio tra le voci e il giallo della voce scelta
    2. Ricerca
    3. Menu del telefono
    4. Movimento: il bottone "Ferma movimento"
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Bootstrap (finestre e pannelli): il tema base lo mette dentro "understrap"
   var bootstrap = window.understrap || window.bootstrap || {};
 
-  rettangoloDelMenu();
+  sciaDelMenu();
   ricerca();
   menuDelTelefono();
   fermaMovimento();
@@ -28,113 +28,233 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
   /* ------------------------------------------------------------------------
-     1. MENU: IL RETTANGOLO CHE SCORRE
-     Dietro le voci del menu c'è un solo rettangolo arancio (CSS:
-     css/testata.css, ".testata-voci::before"). Qui gli diciamo dietro quale
-     voce stare: quella sotto il mouse, o quella raggiunta con il Tab.
+     1. MENU: LA SCIA ARANCIO E IL GIALLO DELLA VOCE SCELTA
+     Movimento di Loveth Redaelli (ramo loveth-redaelli). CSS:
+     css/testata.css, "La scia arancio".
+
+     LA SCIA: dietro le voci c'è un solo blocco arancio (uno <span> che
+     creiamo qui). Segue il mouse o il Tab da una voce all'altra. Qui
+     calcoliamo solo dove vanno i suoi due bordi (--scia-sinistra e
+     --scia-destra) e in che verso viaggia; il movimento lo fa il CSS.
+     Se c'è la pagina in cui ci si trova, il suo giallo si stacca e diventa
+     la scia; quando il mouse esce, la scia torna lì e ridiventa gialla.
+
+     IL CLIC: la voce scelta si riempie di giallo da sinistra e la pagina
+     attuale si svuota, mentre il browser apre la pagina nuova.
      ------------------------------------------------------------------------ */
-  function rettangoloDelMenu() {
+  function sciaDelMenu() {
     var voci = document.querySelector('.testata-voci');
     if (!voci) {
       return;
     }
 
-    // La voce che ha il rettangolo dietro in questo momento (nessuna = nascosto)
-    var accesa = null;
+    var scia = document.createElement('span');
+    scia.className = 'testata-voci-scia';
+    scia.setAttribute('aria-hidden', 'true');
+    voci.appendChild(scia);
+    // Da adesso l'arancio lo porta la scia, non più ogni voce da sola
+    voci.classList.add('con-scia');
 
-    // Da adesso le voci non si colorano più da sole: ci pensa il rettangolo
-    voci.classList.add('sfondo-scorrevole');
+    var attuale = voci.querySelector('[aria-current]'); // la pagina in cui ci si trova
+    var visibile = false;
+    var chiusura = null;   // il timer della scia che si richiude
+    var ritorno = null;    // il timer della scia che torna sulla pagina attuale
+    var ultimaSinistra = null;
+    var sottoIlMouse = null;
+    var colTab = null;
+    var destinazione = null;
+    var ultimoX = null;    // dove era il mouse l'ultima volta (decide il lato)
 
-    // Misura la voce accesa e passa al CSS posizione e larghezza del rettangolo
-    function misura() {
-      if (!accesa) {
-        return;
-      }
+    function bordi(voce) {
       var lista = voci.getBoundingClientRect();
-      var voce = accesa.getBoundingClientRect();
-      voci.style.setProperty('--sfondo-x', (voce.left - lista.left) + 'px');
-      voci.style.setProperty('--sfondo-l', voce.width + 'px');
+      var box = voce.getBoundingClientRect();
+      return { sinistra: box.left - lista.left, destra: lista.right - box.right };
     }
 
-    // Porta il rettangolo dietro una voce
-    function accendi(voce) {
-      var eraNascosto = !accesa;
-
-      if (accesa) {
-        accesa.classList.remove('voce-accesa');
-      }
-      accesa = voce;
-      accesa.classList.add('voce-accesa');
-
-      // Se era nascosto compare già al suo posto: per un attimo fermiamo lo
-      // scorrimento, lo spostiamo, e poi lo facciamo ripartire
-      if (eraNascosto) {
-        voci.classList.add('sfondo-fermo');
-      }
-      misura();
-      if (eraNascosto) {
-        voci.getBoundingClientRect(); // il browser applica subito la nuova posizione
-        voci.classList.remove('sfondo-fermo');
-      }
-
-      voci.classList.add('sfondo-visibile');
+    function metti(b) {
+      scia.style.setProperty('--scia-sinistra', b.sinistra + 'px');
+      scia.style.setProperty('--scia-destra', b.destra + 'px');
+      ultimaSinistra = b.sinistra;
     }
 
-    // Nasconde il rettangolo
-    function spegni() {
-      if (!accesa) {
+    // Mette la scia su una voce all'istante, senza viaggio. "aperta": già
+    // aperta del tutto e gialla (quando prende il posto del giallo della
+    // pagina attuale: poi, partendo, diventa arancio)
+    function piazza(voce, aperta) {
+      scia.classList.add('scia-subito');
+      scia.classList.remove('scia-verso-destra', 'scia-verso-sinistra');
+      metti(bordi(voce));
+      if (aperta) {
+        scia.classList.add('scia-visibile', 'scia-ritorno');
+      }
+      scia.getBoundingClientRect(); // il browser registra la posizione prima del viaggio
+      scia.classList.remove('scia-subito');
+    }
+
+    // Porta la scia su una voce. "fermo": solo misure nuove, senza viaggio (la finestra è cambiata)
+    function porta(voce, fermo) {
+      window.clearTimeout(chiusura);
+      window.clearTimeout(ritorno);
+      chiusura = null;
+      ritorno = null;
+      scia.classList.remove('scia-ritorno');
+      voci.classList.remove('scia-torna');
+
+      // Prima entrata con una pagina attuale: il giallo si stacca dalla sua voce e parte da lì
+      if (!visibile && attuale && !fermo) {
+        piazza(attuale, true);
+        voci.classList.add('scia-in-viaggio');
+        visibile = true;
+      }
+
+      destinazione = voce;
+      var b = bordi(voce);
+
+      if (!visibile && !fermo) {
+        // Prima entrata senza pagina attuale: si apre dal lato da cui arriva il mouse
+        var box = voce.getBoundingClientRect();
+        scia.style.setProperty('--scia-origine', ultimoX !== null && ultimoX > box.left + box.width / 2 ? 'right' : 'left');
+      }
+      if (!visibile || fermo) {
+        scia.classList.remove('scia-verso-destra', 'scia-verso-sinistra');
+      } else {
+        // Il bordo davanti guida il viaggio
+        var versoDestra = b.sinistra > ultimaSinistra;
+        scia.classList.toggle('scia-verso-destra', versoDestra);
+        scia.classList.toggle('scia-verso-sinistra', !versoDestra);
+      }
+      metti(b);
+      visibile = true;
+      scia.classList.add('scia-visibile');
+      scia.classList.remove('scia-ritorno');
+    }
+
+    function nascondi() {
+      destinazione = null;
+      if (!visibile || chiusura !== null || ritorno !== null) {
         return;
       }
-      accesa.classList.remove('voce-accesa');
-      accesa = null;
-      voci.classList.remove('sfondo-visibile');
+
+      // Con una pagina attuale la scia torna sulla sua voce, ridiventa gialla
+      // e lascia il posto al giallo fisso, senza che si veda il passaggio
+      if (attuale) {
+        porta(attuale);
+        destinazione = null;
+        scia.classList.add('scia-ritorno');
+        voci.classList.add('scia-torna');
+        ritorno = window.setTimeout(function () {
+          ritorno = null;
+          visibile = false;
+          scia.classList.add('scia-subito');
+          scia.classList.remove('scia-visibile', 'scia-ritorno');
+          voci.classList.add('scia-consegna');
+          voci.classList.remove('scia-in-viaggio', 'scia-torna');
+          scia.getBoundingClientRect();
+          scia.classList.remove('scia-subito');
+          voci.classList.remove('scia-consegna');
+        }, 450);
+        return;
+      }
+
+      // Senza pagina attuale si richiude verso il lato da cui esce il mouse
+      var box = scia.getBoundingClientRect();
+      var centro = box.left + box.width / 2;
+      scia.style.setProperty('--scia-origine', ultimoX !== null && ultimoX > centro ? 'right' : 'left');
+      scia.classList.remove('scia-visibile');
+      chiusura = window.setTimeout(function () {
+        visibile = false;
+        chiusura = null;
+      }, 250);
     }
 
-    // Il mouse entra in una voce: il rettangolo la raggiunge (sul touch no)
+    // Comanda l'ultima cosa successa: il mouse, oppure il Tab
+    function aggiorna(voce) {
+      var dove = voce || sottoIlMouse || colTab;
+      if (dove) {
+        porta(dove);
+      } else {
+        nascondi();
+      }
+    }
+
+    // Il mouse (sul touch no: lì non c'è "sopra")
     voci.addEventListener('pointerover', function (evento) {
-      var voce = evento.target.closest('a');
-      if (voce && evento.pointerType !== 'touch') {
-        accendi(voce);
-      }
-    });
-
-    // Il mouse esce dal menu: il rettangolo sparisce,
-    // oppure torna sulla voce che ha il focus della tastiera
-    voci.addEventListener('pointerleave', function () {
-      var conTastiera = voci.querySelector('a:focus-visible');
-      if (conTastiera) {
-        accendi(conTastiera);
-      } else {
-        spegni();
-      }
-    });
-
-    // Il Tab arriva su una voce: il rettangolo la raggiunge
-    voci.addEventListener('focusin', function (evento) {
-      if (evento.target.matches('a:focus-visible')) {
-        accendi(evento.target);
-      }
-    });
-
-    // Il Tab esce dal menu: il rettangolo sparisce, oppure torna sotto il mouse.
-    // Se il Tab passa a un'altra voce non facciamo nulla: ci pensa "focusin".
-    voci.addEventListener('focusout', function (evento) {
-      if (evento.relatedTarget && voci.contains(evento.relatedTarget)) {
+      if (evento.pointerType === 'touch') {
         return;
       }
-      var sottoIlMouse = voci.querySelector('a:hover');
-      if (sottoIlMouse) {
-        accendi(sottoIlMouse);
-      } else {
-        spegni();
+      ultimoX = evento.clientX;
+      sottoIlMouse = evento.target.closest('a');
+      aggiorna(sottoIlMouse);
+    });
+    voci.addEventListener('pointerout', function (evento) {
+      if (evento.pointerType === 'touch') {
+        return;
+      }
+      ultimoX = evento.clientX;
+      var verso = evento.relatedTarget;
+      sottoIlMouse = verso && voci.contains(verso) ? verso.closest('a') : null;
+      aggiorna(sottoIlMouse);
+    });
+
+    // La tastiera
+    voci.addEventListener('focusin', function (evento) {
+      var voce = evento.target.closest('a');
+      colTab = voce && voce.matches(':focus-visible') ? voce : null;
+      aggiorna(colTab);
+    });
+    voci.addEventListener('focusout', function () {
+      colTab = null;
+      aggiorna();
+    });
+
+    // Il clic su una voce (Ctrl, Cmd e Maiuscolo aprono un'altra scheda: lì
+    // niente). Da qui la vecchia pagina non c'è più: uscendo, la scia non ci
+    // torna, si richiude
+    function azzeraScelta() {
+      voci.classList.remove('scelta-fatta');
+      voci.querySelectorAll('.voce-scelta').forEach(function (voce) {
+        voce.classList.remove('voce-scelta');
+      });
+      attuale = voci.querySelector('[aria-current]');
+    }
+    voci.addEventListener('click', function (evento) {
+      var voce = evento.target.closest('a');
+      if (!voce || evento.metaKey || evento.ctrlKey || evento.shiftKey) {
+        return;
+      }
+      azzeraScelta();
+      voce.classList.add('voce-scelta');
+      voci.classList.add('scelta-fatta');
+      attuale = null;
+    });
+    // Tornando indietro col browser la pagina arriva dalla memoria: si azzera
+    window.addEventListener('pageshow', function (evento) {
+      if (evento.persisted) {
+        azzeraScelta();
       }
     });
 
-    // Se le voci cambiano misura (finestra ridimensionata, font appena arrivato) si misura di nuovo
-    window.addEventListener('resize', misura);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(misura);
+    // Finestra o font cambiati: si misura di nuovo, senza viaggio.
+    // Se il menu sparisce (sotto i 1200px) si azzera tutto
+    function rimisura() {
+      if (!voci.getBoundingClientRect().width) {
+        window.clearTimeout(chiusura);
+        chiusura = null;
+        visibile = false;
+        sottoIlMouse = null;
+        colTab = null;
+        destinazione = null;
+        ultimaSinistra = null;
+        scia.classList.remove('scia-visibile', 'scia-verso-destra', 'scia-verso-sinistra');
+        voci.classList.remove('scia-in-viaggio');
+      } else if (destinazione) {
+        porta(destinazione, true);
+      }
     }
+    if (window.ResizeObserver) {
+      new window.ResizeObserver(rimisura).observe(voci);
+    }
+    window.addEventListener('resize', rimisura);
   }
 
 

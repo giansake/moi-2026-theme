@@ -382,7 +382,11 @@
 :root {
   --moi-curva: cubic-bezier(0.66, 0, 0.34, 1);
   --moi-durata-breve: 200ms;     /* card in hover, cambi di colore */
-  --moi-durata-menu: 300ms;      /* il rettangolo che scorre tra le voci del menu */
+  --moi-durata-menu: 300ms;      /* il giallo che riempie una voce del menu */
+  --moi-scia-apertura: 250ms;    /* la scia arancio del menu che si apre e si chiude (di Loveth) */
+  --moi-scia-testa: 220ms;       /* ...il suo bordo davanti, in viaggio tra le voci */
+  --moi-scia-coda: 380ms;        /* ...e la coda, che arriva dopo: la scia si allunga e si ricompatta */
+  --moi-scia-ritardo: 40ms;      /* ...e parte un attimo dopo */
   --moi-durata-media: 400ms;     /* simboli, pattern dei giorni */
   --moi-durata-lunga: 600ms;     /* torna su */
   --moi-durata-apertura: 1200ms; /* fascia del tema, una volta sola */

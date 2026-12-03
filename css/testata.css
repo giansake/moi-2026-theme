@@ -95,9 +95,11 @@
 }
 
 /* Le voci in fila, a 16px una dall'altra.
-   La lista fa da riferimento al rettangolo che scorre. */
+   La lista fa da riferimento alla scia arancio (isolation: la scia sta
+   dietro alle voci ma dentro la lista). */
 .testata-voci {
   position: relative;
+  isolation: isolate;
   display: flex;
   gap: var(--moi-spazio-m);
   width: fit-content;
@@ -106,100 +108,144 @@
   list-style: none;
 }
 
-/* Una voce: alta 40px, spazio interno 8/12px, testo 14/20 grassetto.
-   Sta sopra al rettangolo che scorre (z-index). */
+/* Una voce: alta 40px, spazio interno 8/12px, testo 14/20 grassetto */
 .testata-voci a {
   position: relative;
-  z-index: 1;
+  isolation: isolate;
   display: flex;
   align-items: center;
   min-height: 2.5rem;
   padding: var(--moi-spazio-s) 0.75rem;
+  overflow: hidden;
   border-radius: var(--moi-raggio-voce);
   color: var(--moi-testo);
   font: var(--moi-tipo-piccolo-forte);
   text-decoration: none;
   white-space: nowrap;
-  transition: color var(--moi-durata-breve) var(--moi-curva);
-}
-
-/* IL RETTANGOLO CHE SCORRE. È uno solo per tutte le voci: è disegnato dietro
-   la lista e JS (js/moi.js) gli dice dove andare e quanto è largo, con
-   --sfondo-x e --sfondo-l. Compare sulla voce dove passa il mouse, o dove
-   arriva il Tab, e scivola da una voce all'altra. */
-.testata-voci::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--sfondo-l, 0);
-  height: 100%;
-  border-radius: var(--moi-raggio-voce);
-  background-color: var(--moi-hover);
-  opacity: 0;
-  transform: translateX(var(--sfondo-x, 0));
   transition:
-    transform var(--moi-durata-menu) var(--moi-curva),
-    width var(--moi-durata-menu) var(--moi-curva),
-    opacity var(--moi-durata-breve) var(--moi-curva);
-  pointer-events: none;
-}
-.testata-voci.sfondo-visibile::before {
-  opacity: 1;
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    color var(--moi-durata-breve) var(--moi-curva);
 }
 
-/* Quando compare è già al suo posto: non arriva scivolando da dove era prima */
-.testata-voci.sfondo-fermo::before {
-  transition: none;
-}
-
-/* La voce che ha il rettangolo dietro: testo bordeaux, che sull'arancio si
-   legge bene nel modo chiaro e nel modo scuro */
-.testata-voci .voce-accesa {
+/* Sull'arancio e sul giallo il testo è bordeaux, nel modo chiaro e nello scuro */
+.testata-voci a:hover,
+.testata-voci a:focus-visible,
+.testata-voci .voce-scelta,
+.testata-voci [aria-current] {
   color: var(--moi-su-colore);
 }
 
 /* Finché JS non è partito ogni voce si colora da sola: arancio col mouse
    (solo dove c'è un mouse) e con il Tab. Quando parte, JS mette la classe
-   "sfondo-scorrevole" sulla lista e da lì ci pensa il rettangolo. */
+   "con-scia" sulla lista e l'arancio lo porta la scia */
 @media (hover: hover) {
-  .testata-voci:not(.sfondo-scorrevole) a:hover {
+  .testata-voci:not(.con-scia) a:hover {
     background-color: var(--moi-hover);
-    color: var(--moi-su-colore);
   }
 }
-.testata-voci:not(.sfondo-scorrevole) a:focus-visible {
+.testata-voci:not(.con-scia) a:focus-visible {
   background-color: var(--moi-hover);
-  color: var(--moi-su-colore);
 }
 
-/* Mentre si preme: giallo */
-.testata-voci a:active {
-  background-color: var(--moi-premuto);
-  color: var(--moi-su-colore);
-}
-
-/* LA PAGINA IN CUI CI SI TROVA (aria-current): testo bordeaux e, dietro,
-   un blocco giallo che sale dal basso quando la pagina si apre */
-.testata-voci [aria-current] {
-  color: var(--moi-su-colore);
-}
-.testata-voci [aria-current]::before {
+/* LA PAGINA IN CUI CI SI TROVA (aria-current) e la voce appena cliccata:
+   dietro, un blocco giallo che si riempie da sinistra a destra.
+   Movimento di Loveth (ramo loveth-redaelli). Al clic su un'altra voce,
+   mentre la pagina nuova si apre, quella scelta si riempie e la pagina
+   attuale si svuota (js/moi.js, punto 1) */
+.testata-voci a::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: var(--moi-raggio-voce);
   background-color: var(--moi-premuto);
-  transform-origin: bottom;
-  animation: voce-attuale var(--moi-durata-menu) var(--moi-curva) backwards;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--moi-durata-menu) var(--moi-curva);
 }
-@keyframes voce-attuale {
-  from {
-    transform: scaleY(0);
-  }
+.testata-voci a:active::before,
+.testata-voci .voce-scelta::before,
+.testata-voci [aria-current]::before {
+  transform: scaleX(1);
+}
+.testata-voci.scelta-fatta [aria-current]:not(.voce-scelta)::before {
+  transform: scaleX(0);
 }
 
+/* LA SCIA ARANCIO (di Loveth): un solo blocco arancio, creato da js/moi.js,
+   viaggia dietro alle voci seguendo il mouse o il Tab. JS gli dice solo
+   dove sono i suoi due bordi (--scia-sinistra, --scia-destra, misurati dai
+   bordi della lista); il movimento lo fa il CSS:
+   - il bordo davanti parte subito (220ms), la coda arriva dopo (380ms,
+     40ms di ritardo): in viaggio il blocco si allunga, all'arrivo si
+     ricompatta. Per questo qui si animano left e right, non transform:
+     è l'unico posto del tema
+   - entrando nel menu si apre dal lato da cui arriva il mouse, uscendo si
+     richiude verso il lato da cui esce (--scia-origine)
+   - se c'è la pagina attuale, il suo giallo si stacca e diventa la scia;
+     uscendo, la scia torna lì e ridiventa gialla
+   Con "Ferma movimento" niente transizioni: cambia solo il colore. */
+.testata-voci-scia {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--scia-sinistra, 0);
+  right: var(--scia-destra, 100%);
+  z-index: -1;
+  border-radius: var(--moi-raggio-voce);
+  background-color: var(--moi-hover);
+  transform: scaleX(0);
+  transform-origin: var(--scia-origine, left);
+  pointer-events: none;
+  transition:
+    transform var(--moi-scia-apertura) var(--moi-curva),
+    background-color var(--moi-durata-breve) var(--moi-curva);
+}
+.testata-voci-scia.scia-visibile {
+  transform: scaleX(1);
+}
+
+/* In viaggio verso destra il bordo destro guida e il sinistro segue; verso sinistra il contrario */
+.testata-voci-scia.scia-verso-destra {
+  transition:
+    transform var(--moi-scia-apertura) var(--moi-curva),
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    right var(--moi-scia-testa) var(--moi-curva),
+    left var(--moi-scia-coda) var(--moi-curva) var(--moi-scia-ritardo);
+}
+.testata-voci-scia.scia-verso-sinistra {
+  transition:
+    transform var(--moi-scia-apertura) var(--moi-curva),
+    background-color var(--moi-durata-breve) var(--moi-curva),
+    left var(--moi-scia-testa) var(--moi-curva),
+    right var(--moi-scia-coda) var(--moi-curva) var(--moi-scia-ritardo);
+}
+
+/* Il ritorno sulla pagina attuale: la scia ridiventa gialla */
+.testata-voci-scia.scia-ritorno {
+  background-color: var(--moi-premuto);
+}
+
+/* Un salto senza movimento (la partenza dal giallo, la fine del ritorno) */
+.testata-voci-scia.scia-subito,
+.testata-voci.scia-consegna [aria-current]::before {
+  transition: none;
+}
+
+/* Un solo blocco colorato: mentre la scia viaggia, il giallo fisso della
+   pagina attuale si spegne subito (è la scia a esserne partita) */
+.testata-voci.scia-in-viaggio [aria-current]::before {
+  transform: scaleX(0);
+  transition: none;
+}
+
+/* Quando la pagina attuale resta senza colore dietro (la scia è altrove,
+   o si è scelta un'altra voce) il suo testo torna come le altre voci: nel
+   modo scuro il bordeaux sul bordeaux della pagina non si vedrebbe. Mentre
+   la scia ritorna (scia-torna) il colore dietro c'è di nuovo */
+.testata-voci.scia-in-viaggio:not(.scia-torna) [aria-current]:not(:hover):not(:focus-visible),
+.testata-voci.scelta-fatta [aria-current]:not(.voce-scelta):not(:hover):not(:focus-visible) {
+  color: var(--moi-testo);
+}
 
 /* --------------------------------------------------------------------------
    3. I BOTTONI E LE LINGUE
