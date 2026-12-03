@@ -1813,6 +1813,10 @@ a.filtro-chip:focus-visible {
 .articolo {
   color: var(--moi-inchiostro);
 }
+/* La fascia dell'apertura parte subito sotto il menu: niente spazio sopra (lo metteva .wrapper) */
+.articolo.wrapper {
+  padding-top: 0;
+}
 
 /* Le due larghezze massime, centrate nella pagina */
 .articolo-larga {
