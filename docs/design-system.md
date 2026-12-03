@@ -293,7 +293,7 @@ Stati dei controlli (uguali ovunque):
 |---|---|---|
 | Primary Menu | header (desktop) e menu mobile; la voce "Temi" porta alla pagina "Temi" e resta segnata nelle pagine dei temi (pagina madre) | `moi_voci_principali()` |
 | Footer · Esplora | footer, colonna Esplora | le voci del Primary Menu |
-| Footer · Seguici | footer, colonna Seguici (social) | la colonna non si vede |
+| Footer · Seguici | footer, colonna Seguici (social); davanti a ogni voce l'icona del social (24px, a 8px), riconosciuta dall'indirizzo: Instagram, YouTube, TikTok (`moi_icona_social()` in `inc/menu.php`, icone di Loveth in `img/icone/`); un altro link resta solo testo | la colonna non si vede |
 | Footer · Accessibilità | footer | Dichiarazione di accessibilità, se la pagina esiste |
 | Footer · Legale | riga legale | Privacy, Cookie, Crediti (solo quelli che esistono) |
 

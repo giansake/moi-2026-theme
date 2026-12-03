@@ -15,6 +15,8 @@
  *
  * Se una posizione è vuota il tema mette le sue voci di riserva (in fondo a
  * questo file). Solo "Seguici" non ne ha: senza menu la colonna non c'è.
+ * Le voci di "Seguici" hanno davanti l'icona del loro social (punto 3.4),
+ * che il tema riconosce dall'indirizzo del link.
  *
  * Template: template-parts/testata/menu.php e menu-mobile.php,
  *           template-parts/piede/colonne.php e legale.php
@@ -22,7 +24,7 @@
  * Indice
  * 1. Le posizioni dei menu del footer
  * 2. Stampare un menu
- * 3. Il menu della bacheca: tre ritocchi
+ * 3. Il menu della bacheca: i ritocchi (e le icone dei social)
  * 4. Le voci di riserva
  */
 
@@ -145,7 +147,7 @@ function moi_dentro_i_racconti() {
 
 
 /* -------------------------------------------------------------------------
- * 3. Il menu della bacheca: tre ritocchi (valgono per tutti i menu del tema)
+ * 3. Il menu della bacheca: quattro ritocchi (i primi tre valgono per tutti i menu del tema)
  * ---------------------------------------------------------------------- */
 
 // 1. Il selettore di lingua di Polylang non esce in mezzo alle voci: le lingue
@@ -197,6 +199,30 @@ function moi_voce_senza_id( $id, $voce, $args ) {
 	return moi_menu_del_tema( $args ) ? '' : $id;
 }
 add_filter( 'nav_menu_item_id', 'moi_voce_senza_id', 10, 3 );
+
+// 4. "Seguici": davanti al nome di ogni social la sua icona, come nel footer
+// di Loveth (ramo loveth-redaelli). Il social si riconosce dall'indirizzo del
+// link, così la redazione cambia gli indirizzi dalla bacheca e l'icona resta.
+// Un link che non è di questi tre resta solo testo.
+// Icone: img/icone/, classi .icona-instagram... in css/componenti.css, punto 2
+// CSS: css/piede.css, punto 5
+function moi_icona_social( $titolo, $voce, $args ) {
+	if ( empty( $args->theme_location ) || 'footer-seguici' !== $args->theme_location ) {
+		return $titolo;
+	}
+
+	$sito   = (string) wp_parse_url( $voce->url, PHP_URL_HOST );
+	$social = array( 'instagram', 'youtube', 'tiktok' );
+
+	foreach ( $social as $nome ) {
+		if ( false !== strpos( $sito, $nome ) ) {
+			return '<span class="icona icona-' . $nome . '" aria-hidden="true"></span><span class="piede-social-nome">' . $titolo . '</span>';
+		}
+	}
+
+	return $titolo;
+}
+add_filter( 'nav_menu_item_title', 'moi_icona_social', 10, 3 );
 
 
 /* -------------------------------------------------------------------------

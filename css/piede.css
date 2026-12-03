@@ -184,6 +184,17 @@
   min-height: var(--piede-riga);
 }
 
+/* "Seguici": davanti al nome l'icona del social, 24px, a 8px dal nome, come
+   nel footer di Loveth. L'icona prende il colore del testo (bianco sul
+   bordeaux). La mette inc/menu.php (punto 3.4), riconoscendo il link */
+.piede-seguici .piede-elenco a {
+  gap: var(--moi-spazio-s);
+}
+.piede-seguici .icona {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 
 /* --------------------------------------------------------------------------
    6. IL BOTTONE "FERMA MOVIMENTO"
