@@ -295,6 +295,7 @@
   --moi-simbolo-minimo: 1.25rem;               /* 20px poi 24px, il simbolo nell'occhiello di un articolo */
   --moi-simbolo-distanza: 0.75rem;             /* 12px, tra il simbolo di un tema e il suo nome (tessera, occhiello) */
   --moi-tessera-altezza: 8.75rem;              /* 140px, la tessera con il simbolo sopra: c'è posto per un nome su due righe */
+  --moi-tessera-altezza-riga: 6rem;            /* 96px, la tessera con il simbolo accanto (desktop): 24 + due righe da 24 + 24 */
 
   /* Dentro la pagina di un workshop (articolo) */
   --moi-filetto: 0.5rem;                       /* 8px, il filetto del colore del tema sotto la barra in alto */

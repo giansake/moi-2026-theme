@@ -465,15 +465,15 @@
   text-wrap: balance;
 }
 
-/* Desktop: il simbolo a sinistra e il nome accanto, 18/24. La tessera è
-   alta quanto il suo nome: una riga oppure due */
+/* Desktop: il simbolo a sinistra e il nome accanto, 18/24. Tutte le
+   tessere sono alte uguali, con un nome su una riga o su due: riempiono la
+   loro casella della griglia e hanno sempre il posto per due righe */
 @media (min-width: 1200px) {
   .card-tema {
     flex-direction: row;
     align-items: center;
     gap: var(--moi-spazio-m);
-    height: auto;
-    min-height: 0;
+    min-height: var(--moi-tessera-altezza-riga);
   }
   .card-tema-nome {
     font: var(--moi-tipo-titolo-piccolo);
@@ -494,44 +494,6 @@
 .card-tema:active {
   background-color: var(--moi-premuto);
 }
-
-/* RIGA ('forma' => 'riga', nella pagina di un tema): a ogni larghezza il
-   simbolo a sinistra, il nome accanto e la freccia in fondo, a destra.
-   Angoli vivi e un bordo sottile, come nel design della pagina di un tema */
-.card-tema-riga,
-.card-tema-riga.card-tema {
-  flex-direction: row;
-  align-items: center;
-  gap: var(--moi-simbolo-distanza);
-  height: 100%;
-  min-height: var(--moi-casella-riga);
-  padding: var(--moi-spazio-m) var(--moi-spazio-l) var(--moi-spazio-m) var(--moi-spazio-m);
-  border: var(--moi-bordo-sottile) solid var(--moi-card-linea);
-  border-radius: 0;
-}
-
-/* Il nome prende lo spazio che resta: così la freccia va in fondo */
-.card-tema-riga .card-tema-nome {
-  flex: 1;
-  font: var(--moi-tipo-titolo-piccolo);
-}
-
-/* Col mouse sopra (solo dove c'è un mouse) o con il Tab la freccia avanza di 4px */
-.card-tema-riga .icona-freccia {
-  transition: transform var(--moi-durata-breve) var(--moi-curva);
-}
-@media (hover: hover) {
-  .card-tema-riga:hover .icona-freccia {
-    transform: translateX(var(--moi-passo-freccia));
-  }
-}
-.card-tema-riga:focus-visible .icona-freccia {
-  transform: translateX(var(--moi-passo-freccia));
-}
-.movimento-fermo .card-tema-riga .icona-freccia {
-  transform: none;
-}
-
 
 /* --------------------------------------------------------------------------
    8. SIMBOLO DEL TEMA

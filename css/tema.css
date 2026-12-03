@@ -47,18 +47,15 @@
   font: var(--moi-tipo-corpo);
 }
 
-/* Le due sezioni hanno i loro fondi: rosa appena accennato per i workshop,
-   giallo chiaro per gli altri temi (nel modo scuro bordeaux scuro e inchiostro) */
+/* I workshop del tema stanno su un rosa appena accennato (nel modo scuro
+   bordeaux scuro). Gli altri temi sono la griglia dei temi della Home, con
+   il suo fondo sabbia (css/componenti.css, punto 15) */
 .tema-racconti {
   background-color: var(--moi-tema-elenco-sfondo);
 }
-.tema-altri {
-  background-color: var(--moi-tema-altri-sfondo);
-}
 
 /* La griglia di Bootstrap con lo spazio tra le card del design: 16px, poi 24px */
-.tema-griglia,
-.tema-altri-lista {
+.tema-griglia {
   --bs-gutter-x: var(--moi-griglia-spazio);
   --bs-gutter-y: var(--moi-griglia-spazio);
   margin-bottom: 0;

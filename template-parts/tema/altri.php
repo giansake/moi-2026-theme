@@ -1,60 +1,40 @@
 <?php
 /**
- * PAGINA DI UN TEMA · GLI ALTRI TEMI: una riga per ogni altro tema, con il
- * suo simbolo e una freccia. Ogni riga porta alla pagina di quel tema.
+ * PAGINA DI UN TEMA · GLI ALTRI TEMI: la griglia dei temi della Home, con
+ * il movimento dei simboli di Giada e Aldin, senza il tema della pagina.
  * Nella pagina "Temi" ci sono tutti e dieci.
  *
- * Quante righe affiancate (classi di Bootstrap): 1 sul telefono, 2 sul
- * tablet, 3 sul desktop.
+ * Non c'è una griglia nuova: è il pezzo comune
+ * template-parts/componenti/griglia-temi.php. Qui si scelgono solo i testi
+ * e quale tema lasciare fuori.
  *
  * Riceve da page-templates/template-tema.php:
  *   tema   il tema della pagina (null nella pagina "Temi")
  *
- * Riga: template-parts/card/tema.php con 'forma' => 'riga'
- * CSS: css/tema.css, punto 4 "Gli altri temi"
+ * CSS: css/componenti.css, punto 15 "Griglia dei temi"
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$tema = isset( $args['tema'] ) ? $args['tema'] : null;
-
-// I temi da mostrare: tutti, tranne quello della pagina
-$temi = array_keys( moi_temi() );
-if ( $tema ) {
-	$temi = array_values( array_diff( $temi, array( $tema->slug ) ) );
-}
+$tema   = isset( $args['tema'] ) ? $args['tema'] : null;
+$quanti = count( moi_temi() ) - ( $tema ? 1 : 0 );
 
 if ( $tema ) {
 	/* translators: %d: quanti sono gli altri temi */
-	$titolo = sprintf( _n( 'L’altro tema', 'Gli altri %d temi', count( $temi ), 'moi' ), count( $temi ) );
+	$titolo = sprintf( _n( 'L’altro tema', 'Gli altri %d temi', $quanti, 'moi' ), $quanti );
 } else {
 	/* translators: %d: quanti sono i temi */
-	$titolo = sprintf( _n( 'Il tema', 'I %d temi', count( $temi ), 'moi' ), count( $temi ) );
+	$titolo = sprintf( _n( 'Il tema', 'I %d temi', $quanti, 'moi' ), $quanti );
 }
-?>
-<section class="tema-sezione tema-altri" aria-labelledby="tema-altri-titolo">
-	<div class="tema-contenitore">
 
-		<h2 class="tema-sezione-titolo" id="tema-altri-titolo"><?php echo esc_html( $titolo ); ?></h2>
-
-		<p class="tema-sezione-intro"><?php esc_html_e( 'Ogni tema raccoglie i workshop che guardano l’identità dallo stesso punto.', 'moi' ); ?></p>
-
-		<ul class="tema-altri-lista row row-cols-1 row-cols-md-2 row-cols-xl-3 list-unstyled">
-			<?php foreach ( $temi as $slug ) : ?>
-				<li class="col">
-					<?php
-					get_template_part(
-						'template-parts/card/tema',
-						null,
-						array(
-							'slug'  => $slug,
-							'forma' => 'riga',
-						)
-					);
-					?>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-
-	</div>
-</section>
+get_template_part(
+	'template-parts/componenti/griglia-temi',
+	null,
+	array(
+		'titolo'  => $titolo,
+		'testo'   => __( 'Ogni tema raccoglie i workshop che guardano l’identità dallo stesso punto.', 'moi' ),
+		'id'      => 'temi',
+		'classe'  => 'tema-altri',
+		'escludi' => $tema ? $tema->slug : '',
+	)
+);

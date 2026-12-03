@@ -8,12 +8,11 @@
  *   get_template_part( 'template-parts/card/tema', null, array( 'slug' => 'mondi-possibili' ) );
  *
  *   slug    il tema, come è scritto in inc/edizione.php, punto 3
- *   forma   'tessera' (di solito: nella Home) oppure 'riga' (nella pagina
- *           di un tema, "Gli altri 9 temi")
  *
- * Tessera. Telefono e tablet: il simbolo sopra, il nome sotto.
+ * Telefono e tablet: il simbolo sopra, il nome sotto.
  * Desktop: il simbolo a sinistra, il nome accanto.
- * Riga: sempre il simbolo a sinistra, il nome accanto e una freccia in fondo.
+ * Le tessere sono tutte alte uguali, anche con un nome su due righe.
+ * Le mette in fila template-parts/componenti/griglia-temi.php.
  *
  * CSS: css/componenti.css, punto 7 "Tessera tema"
  */
@@ -21,16 +20,14 @@
 defined( 'ABSPATH' ) || exit;
 
 $slug  = ! empty( $args['slug'] ) ? $args['slug'] : '';
-$riga  = isset( $args['forma'] ) && 'riga' === $args['forma'];
 $temi  = moi_temi();
-$class = $riga ? 'card-tema card-tema-riga' : 'card-tema';
 
 // Un tema che negli elenchi non c'è: non si stampa nulla
 if ( ! isset( $temi[ $slug ] ) ) {
 	return;
 }
 ?>
-<a class="<?php echo esc_attr( $class ); ?>" href="<?php echo esc_url( moi_link_tema( $slug ) ); ?>">
+<a class="card-tema" href="<?php echo esc_url( moi_link_tema( $slug ) ); ?>">
 	<?php
 	get_template_part(
 		'template-parts/componenti/simbolo-tema',
@@ -42,7 +39,4 @@ if ( ! isset( $temi[ $slug ] ) ) {
 	);
 	?>
 	<span class="card-tema-nome"><?php echo esc_html( $temi[ $slug ]['nome'] ); ?></span>
-	<?php if ( $riga ) : ?>
-		<?php moi_icona( 'freccia' ); ?>
-	<?php endif; ?>
 </a>
