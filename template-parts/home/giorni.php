@@ -6,8 +6,8 @@
  * Desktop: stanno tutte e cinque affiancate.
  * I giorni arrivano da inc/edizione.php, punto 2: qui si fa solo il giro.
  *
- * La sezione non ha un titolo che si vede: quello nascosto serve a chi usa
- * un lettore di schermo per sapere che cosa sta per sentire.
+ * Il titolo "Giorno per giorno" si vede, come nel design di Loveth: è la
+ * prima domanda di chi arriva durante la settimana, "che cosa c'è oggi?".
  *
  * Card: template-parts/card/giorno.php
  * CSS: css/home.css, punto 3 "Giorno per giorno"
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <section class="home-sezione home-giorni" aria-labelledby="home-giorni-titolo">
 
-	<h2 class="visually-hidden" id="home-giorni-titolo"><?php esc_html_e( 'Giorno per giorno', 'moi' ); ?></h2>
+	<h2 class="home-sezione-titolo" id="home-giorni-titolo"><?php esc_html_e( 'Giorno per giorno', 'moi' ); ?></h2>
 
 	<ul class="home-giorni-lista">
 		<?php foreach ( array_keys( moi_giorni() ) as $slug ) : ?>

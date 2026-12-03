@@ -120,6 +120,50 @@
   --moi-redazione-fascia-sfondo: var(--moi-bordeaux); /* il fondo della pagina: le fasce si alternano con l'inchiostro */
 }
 
+/* La card di un giorno nella Home (design di Loveth): rosa tenue con i
+   moduli del giorno, "Oggi" invertita. I moduli hanno un colore per giorno,
+   dal bordeaux del lunedì al giallo del venerdì, e una trasparenza.
+   Nel modo scuro (blocco sotto) la card è un gradino più chiara della
+   pagina, con un filo chiaro e l'ombra; "Oggi" diventa corallo */
+:root {
+  --moi-giorno-chiaro: #f9f1f2;                 /* il quasi bianco rosato dei testi su bordeaux */
+  --moi-giorno-profondo: #3d0d10;               /* il bordeaux profondo dei testi su corallo */
+  --moi-giorno-sfondo: #f7f1f3;                 /* rosa tenue */
+  --moi-giorno-testo: var(--moi-bordeaux);
+  --moi-giorno-ombra: none;
+  --moi-giorno-opacita: 0.45;                   /* i moduli dietro i testi */
+  --moi-giorno-azione-sfondo: var(--moi-bianco); /* "32 racconti →" */
+  --moi-giorno-azione-testo: var(--moi-bordeaux);
+  --moi-giorno-1: var(--moi-bordeaux);          /* il colore dei moduli, giorno per giorno */
+  --moi-giorno-2: var(--moi-corallo);
+  --moi-giorno-3: var(--moi-salmone-scuro);
+  --moi-giorno-4: var(--moi-arancio);
+  --moi-giorno-5: var(--moi-giallo);
+  --moi-giorno-oggi-sfondo: var(--moi-bordeaux);
+  --moi-giorno-oggi-testo: var(--moi-giorno-chiaro);
+  --moi-giorno-oggi-opacita: 0.85;
+  --moi-giorno-oggi-moduli: var(--moi-giorno-chiaro); /* solo se oggi è lunedì: i moduli bordeaux sparirebbero sul bordeaux */
+  --moi-giorno-oggi-moduli-opacita: 0.35;
+  --moi-giorno-oggi-etichetta-sfondo: var(--moi-giorno-chiaro); /* "Oggi" e l'azione della card di oggi */
+  --moi-giorno-oggi-etichetta-testo: var(--moi-bordeaux);
+}
+:root[data-modo="scuro"] {
+  --moi-giorno-sfondo: #6b1f24;
+  --moi-giorno-testo: var(--moi-giorno-chiaro);
+  --moi-giorno-ombra: 0 0 0 1px rgba(249, 241, 242, 0.2), 0 12px 32px rgba(0, 0, 0, 0.5);
+  --moi-giorno-opacita: 0.75;
+  --moi-giorno-azione-sfondo: var(--moi-giorno-profondo);
+  --moi-giorno-azione-testo: var(--moi-giorno-chiaro);
+  --moi-giorno-1: var(--moi-giorno-chiaro);     /* il lunedì bordeaux sul fondo scuro non si vedrebbe */
+  --moi-giorno-oggi-sfondo: var(--moi-salmone-scuro);
+  --moi-giorno-oggi-testo: var(--moi-giorno-profondo);
+  --moi-giorno-oggi-opacita: 0.35;
+  --moi-giorno-oggi-moduli: var(--moi-giorno-profondo); /* oggi: tutti i moduli bordeaux profondo */
+  --moi-giorno-oggi-moduli-opacita: 0.35;
+  --moi-giorno-oggi-etichetta-sfondo: var(--moi-giorno-profondo);
+  --moi-giorno-oggi-etichetta-testo: var(--moi-giorno-chiaro);
+}
+
 /* Uguali nei due modi: le card restano bianche, hover arancio, premuto giallo */
 :root {
   --moi-card-sfondo: var(--moi-bianco);
@@ -299,6 +343,11 @@
   --moi-card-minima: 16.25rem;                 /* 260px, sotto questa larghezza una card dell'elenco va a capo */
   --moi-card-giorno-larghezza: 15.5rem;        /* 248px, la card di un giorno quando scorrono in fila */
   --moi-card-giorno-altezza: 18rem;            /* 288px */
+  --moi-giorno-pattern-altezza: 55%;           /* il pattern occupa la metà bassa della card */
+  --moi-giorno-azione-altezza: 2rem;           /* 32px, l'etichetta "32 racconti →" */
+  --moi-giorno-azione-rientro: 0.75rem;        /* 12px ai lati, dentro l'etichetta */
+  --moi-giorno-pallino: 0.5rem;                /* 8px, il pallino di "Oggi" */
+  --moi-giorno-onda: 0.375rem;                 /* 6px, quanto si allarga l'onda del pallino */
   --moi-simbolo-piccolo: 2rem;                 /* 32px, il simbolo nella tessera di un tema */
   --moi-simbolo-minimo: 1.25rem;               /* 20px poi 24px, il simbolo nell'occhiello di un articolo */
   --moi-simbolo-distanza: 0.75rem;             /* 12px, tra il simbolo di un tema e il suo nome (tessera, occhiello) */
@@ -398,7 +447,7 @@
   /* Di quanto si spostano le cose (il segno meno = verso l'alto) */
   --moi-salita-card: -0.125rem;     /* 2px, la card di un racconto col mouse sopra */
   --moi-salita-freccia: -0.1875rem; /* 3px, i quadratini di "Torna su" col mouse sopra */
-  --moi-salita-pattern: -0.375rem;  /* 6px, il pattern nella card di un giorno */
+  --moi-discesa-pattern: 0.5rem;    /* 8px, il pattern nella card di un giorno scende col mouse sopra */
   --moi-salita-volo: -2rem;         /* 32px, i quadratini di "Torna su" al clic */
   --moi-passo-freccia: 0.25rem;     /* 4px, la freccia della riga di un tema col mouse sopra */
 }

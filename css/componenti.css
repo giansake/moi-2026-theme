@@ -382,85 +382,189 @@
 
 /* --------------------------------------------------------------------------
    6. CARD GIORNO
+   Design di Loveth (ramo loveth-redaelli). Template:
+   template-parts/card/giorno.php. I colori sono in token.css ("La card di
+   un giorno nella Home"), e cambiano da soli nel modo scuro.
    -------------------------------------------------------------------------- */
 
-/* La card: alta 288px, i testi a 24px dal bordo. Dietro ai testi c'è il
-   pattern del giorno, che non esce mai dalla card */
+/* La card: rosa tenue con gli angoli di 8px, alta 288px, 24px dentro.
+   Dall'alto: "Oggi", il titolo (giorno e data), in fondo l'azione; il
+   pattern sta dietro e non esce mai dalla card. Ogni giorno ha il colore
+   dei suoi moduli (--giorno-colore, --giorno-opacita) */
 .card-giorno {
+  --giorno-colore: var(--moi-giorno-1);
+  --giorno-opacita: var(--moi-giorno-opacita);
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: var(--moi-spazio-xs);
   height: var(--moi-card-giorno-altezza);
   padding: var(--moi-spazio-l);
   overflow: hidden;
-  background-color: var(--moi-card-sfondo);
+  border-radius: var(--moi-raggio-controllo);
+  background-color: var(--moi-giorno-sfondo);
+  box-shadow: var(--moi-giorno-ombra);
   text-decoration: none;
+  transition: background-color var(--moi-durata-breve) var(--moi-curva);
 }
+.card-giorno-2 { --giorno-colore: var(--moi-giorno-2); }
+.card-giorno-3 { --giorno-colore: var(--moi-giorno-3); }
+.card-giorno-4 { --giorno-colore: var(--moi-giorno-4); }
+.card-giorno-5 { --giorno-colore: var(--moi-giorno-5); }
 
-/* Il testo resta bordeaux anche nel modo scuro e al passaggio del mouse */
+/* Il testo resta del colore della card anche al passaggio del mouse */
 .card-giorno,
 .card-giorno:hover {
-  color: var(--moi-card-testo);
+  color: var(--moi-giorno-testo);
 }
 
-/* Il pattern riempie la card partendo dall'angolo in alto a sinistra */
+/* Il pattern: la metà bassa della card, appoggiato al fondo (lo dice
+   preserveAspectRatio nel template); colore e trasparenza del giorno */
 .card-giorno-pattern {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
+  height: var(--moi-giorno-pattern-altezza);
+  transition: transform var(--moi-durata-media) var(--moi-curva);
+}
+.card-giorno-moduli {
+  fill: var(--giorno-colore);
+  opacity: var(--giorno-opacita);
+}
+
+/* Il titolo: il nome del giorno 36/44 extra grassetto, sotto la data per
+   esteso 18/24 grassetto, a 4px. Stanno sopra il pattern */
+.card-giorno-titolo {
+  position: relative;
+  margin: 0;
+}
+.card-giorno-nome {
+  display: block;
+  font: var(--moi-tipo-nome-giorno);
+}
+.card-giorno-data {
+  display: block;
+  margin-top: var(--moi-spazio-xs);
+  font: var(--moi-tipo-titolo-piccolo);
+}
+
+/* "Oggi": in alto a destra (così i titoli dei cinque giorni restano tutti
+   alla stessa altezza), 12/16 grassetto maiuscolo, con un pallino che
+   pulsa: è adesso */
+.card-giorno-etichetta {
+  position: absolute;
+  top: var(--moi-spazio-l);
+  right: var(--moi-spazio-l);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--moi-spazio-xs);
+  padding: 0.125rem var(--moi-spazio-s);
+  border-radius: var(--moi-raggio-voce);
+  background-color: var(--moi-giorno-oggi-etichetta-sfondo);
+  color: var(--moi-giorno-oggi-etichetta-testo);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+.card-giorno-etichetta::before {
+  content: "";
+  width: var(--moi-giorno-pallino);
+  height: var(--moi-giorno-pallino);
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: giorno-oggi-pulsa 2s ease-out infinite;
+}
+@keyframes giorno-oggi-pulsa {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 50%, transparent); }
+  100% { box-shadow: 0 0 0 var(--moi-giorno-onda) transparent; }
+}
+
+/* "32 racconti →": l'azione, sempre in fondo alla card (margin-top: auto),
+   su un'etichetta alta 32px, così si legge anche sopra il pattern */
+.card-giorno-vai {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--moi-giorno-azione-altezza);
+  margin-top: auto;
+  padding: 0 var(--moi-giorno-azione-rientro);
+  border-radius: var(--moi-raggio-controllo);
+  background-color: var(--moi-giorno-azione-sfondo);
+  color: var(--moi-giorno-azione-testo);
+  font: var(--moi-tipo-piccolo-forte);
+}
+.card-giorno-freccia {
+  display: inline-block;
   transition: transform var(--moi-durata-media) var(--moi-curva);
 }
 
-/* Il nome del giorno: 36/44, sopra il pattern */
-.card-giorno-nome {
-  position: relative;
-  font: var(--moi-tipo-nome-giorno);
+/* OGGI: la card si inverte (bordeaux con il testo chiaro; nel modo scuro
+   corallo con il testo bordeaux profondo) e i moduli sono più vivi: si
+   riconosce a colpo d'occhio tra le cinque. L'azione è un'etichetta come "Oggi" */
+.card-giorno-oggi {
+  --giorno-opacita: var(--moi-giorno-oggi-opacita);
+  background-color: var(--moi-giorno-oggi-sfondo);
+}
+.card-giorno-oggi,
+.card-giorno-oggi:hover {
+  color: var(--moi-giorno-oggi-testo);
+}
+.card-giorno-oggi .card-giorno-vai {
+  background-color: var(--moi-giorno-oggi-etichetta-sfondo);
+  color: var(--moi-giorno-oggi-etichetta-testo);
+}
+/* Se oggi è lunedì i moduli bordeaux sparirebbero sul bordeaux: diventano
+   chiari. Nel modo scuro, oggi, tutti i moduli sono bordeaux profondo */
+.card-giorno-oggi.card-giorno-1 {
+  --giorno-colore: var(--moi-giorno-oggi-moduli);
+  --giorno-opacita: var(--moi-giorno-oggi-moduli-opacita);
+}
+:root[data-modo="scuro"] .card-giorno-oggi {
+  --giorno-colore: var(--moi-giorno-oggi-moduli);
 }
 
-/* La data sotto il nome: 16/24, nel colore secondario della card
-   (dalla card dei giorni di Giada e Aldin) */
-.card-giorno-data {
-  position: relative;
-  font: var(--moi-tipo-corpo);
-  color: var(--moi-card-testo-secondario);
-}
-
-/* "Racconti del giorno →": su fondo bianco, così si legge anche dove sotto passa il pattern */
-.card-giorno-link {
-  position: relative;
-  margin-top: var(--moi-spazio-xs);
-  padding: var(--moi-spazio-s) var(--moi-spazio-s) var(--moi-spazio-s) 0;
-  background-color: var(--moi-card-sfondo);
-  font: var(--moi-tipo-piccolo-forte);
-}
-
-/* Col mouse sopra (solo dove c'è un mouse): il pattern sale di 6px e il link si sottolinea */
+/* Col mouse sopra (solo dove c'è un mouse) e con il Tab: il nome si
+   sottolinea, la freccia avanza di 4px, il pattern scende di 8px */
 @media (hover: hover) {
-  .card-giorno:hover .card-giorno-pattern {
-    transform: translateY(var(--moi-salita-pattern));
-  }
-  .card-giorno:hover .card-giorno-link {
+  a.card-giorno:hover .card-giorno-nome {
     text-decoration: underline;
+    text-underline-offset: 0.375rem;
+  }
+  a.card-giorno:hover .card-giorno-freccia {
+    transform: translateX(var(--moi-spazio-xs));
+  }
+  a.card-giorno:hover .card-giorno-pattern {
+    transform: translateY(var(--moi-discesa-pattern));
   }
 }
-
-/* Lo stesso con il Tab */
-.card-giorno:focus-visible .card-giorno-pattern {
-  transform: translateY(var(--moi-salita-pattern));
-}
-.card-giorno:focus-visible .card-giorno-link {
+a.card-giorno:focus-visible .card-giorno-nome {
   text-decoration: underline;
+  text-underline-offset: 0.375rem;
+}
+a.card-giorno:focus-visible .card-giorno-freccia {
+  transform: translateX(var(--moi-spazio-xs));
+}
+a.card-giorno:focus-visible .card-giorno-pattern {
+  transform: translateY(var(--moi-discesa-pattern));
 }
 
-/* Con il movimento fermo il pattern resta al suo posto */
-.movimento-fermo .card-giorno:hover .card-giorno-pattern,
-.movimento-fermo .card-giorno:focus-visible .card-giorno-pattern {
+/* Mentre si preme: giallo come le altre card, con il testo bordeaux */
+a.card-giorno:active {
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+
+/* Con il movimento fermo il pattern e la freccia restano al loro posto e
+   il pallino di "Oggi" non pulsa */
+.movimento-fermo a.card-giorno .card-giorno-pattern,
+.movimento-fermo a.card-giorno .card-giorno-freccia {
   transform: none;
+}
+.movimento-fermo .card-giorno-etichetta::before {
+  animation: none;
 }
 
 

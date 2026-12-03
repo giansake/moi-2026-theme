@@ -74,37 +74,43 @@ function moi_elenco( $tassonomia ) {
  * 2. I giorni
  *
  * La settimana di workshop: da lunedì 30 novembre a venerdì 4 dicembre 2026.
- * Per ogni giorno: il nome, il numero del giorno, il mese per esteso e
+ * Per ogni giorno: la data (anno-mese-giorno: dice quale card è "Oggi"
+ * nella Home), il nome, il numero del giorno, il mese per esteso e
  * abbreviato. Con questi pezzi il tema scrive "30 nov" e "1–2 dicembre".
  * ---------------------------------------------------------------------- */
 
 function moi_giorni() {
 	return array(
 		'lunedi'    => array(
+			'data'       => '2026-11-30',
 			'nome'       => __( 'Lunedì', 'moi' ),
 			'numero'     => 30,
 			'mese'       => __( 'novembre', 'moi' ),
 			'mese_breve' => __( 'nov', 'moi' ),
 		),
 		'martedi'   => array(
+			'data'       => '2026-12-01',
 			'nome'       => __( 'Martedì', 'moi' ),
 			'numero'     => 1,
 			'mese'       => __( 'dicembre', 'moi' ),
 			'mese_breve' => __( 'dic', 'moi' ),
 		),
 		'mercoledi' => array(
+			'data'       => '2026-12-02',
 			'nome'       => __( 'Mercoledì', 'moi' ),
 			'numero'     => 2,
 			'mese'       => __( 'dicembre', 'moi' ),
 			'mese_breve' => __( 'dic', 'moi' ),
 		),
 		'giovedi'   => array(
+			'data'       => '2026-12-03',
 			'nome'       => __( 'Giovedì', 'moi' ),
 			'numero'     => 3,
 			'mese'       => __( 'dicembre', 'moi' ),
 			'mese_breve' => __( 'dic', 'moi' ),
 		),
 		'venerdi'   => array(
+			'data'       => '2026-12-04',
 			'nome'       => __( 'Venerdì', 'moi' ),
 			'numero'     => 4,
 			'mese'       => __( 'dicembre', 'moi' ),

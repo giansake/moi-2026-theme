@@ -1104,6 +1104,10 @@ msgid_plural "Il team · %s persone"
 msgstr[0] "The team · %s person"
 msgstr[1] "The team · %s people"
 
+#: template-parts/card/giorno.php
+msgid "Oggi"
+msgstr "Today"
+
 #~ msgid "Workshop"
 #~ msgstr "Workshop"
 
