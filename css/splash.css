@@ -68,7 +68,7 @@
 /* Un clic in qualunque punto entra nel sito: il puntatore è quello dei link */
 @media (pointer: fine) {
   .splash {
-    cursor: url("../img/icone/cursore-link.svg") 16 16, pointer;
+    cursor: url("../img/icone/cursore-link.svg") 4 3, pointer;
   }
 }
 

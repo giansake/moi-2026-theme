@@ -136,13 +136,14 @@ p {
    6. PUNTATORE DEL MOUSE
    -------------------------------------------------------------------------- */
 
-/* Il puntatore è una casella del poster MOI (solo con un mouse vero, non sul
-   touch): di base il modulo "Cornice" bordeaux, su link e bottoni il modulo
-   "Più con angoli" arancio. Nei campi di testo resta il cursore di testo.
+/* Il puntatore è la solita freccia, nei colori MOI (solo con un mouse vero,
+   non sul touch): di base bordeaux con il bordo bianco, su link e bottoni
+   arancio con il bordo bordeaux. La punta è nel punto 4,3 del disegno.
+   Nei campi di testo resta il cursore di testo.
    Se l'immagine manca, compare il puntatore normale. */
 @media (pointer: fine) {
   body {
-    cursor: url("../img/icone/cursore.svg") 12 12, auto;
+    cursor: url("../img/icone/cursore.svg") 4 3, auto;
   }
   a,
   button,
@@ -154,7 +155,7 @@ p {
   input[type="button"],
   input[type="checkbox"],
   input[type="radio"] {
-    cursor: url("../img/icone/cursore-link.svg") 16 16, pointer;
+    cursor: url("../img/icone/cursore-link.svg") 4 3, pointer;
   }
   input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
   textarea,
