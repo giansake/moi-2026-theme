@@ -98,14 +98,12 @@
   }
 }
 
-/* Desktop: la fascia intera, stretta come in local: fascia e testi nella
-   stessa colonna di 1312px al centro, con 24px di respiro sotto la barra */
+/* Desktop: la fascia intera, da un bordo all'altro della finestra e
+   attaccata alla barra (4 dic: prima era stretta nella colonna di 1312px,
+   con 24px sopra). I testi restano nella colonna al centro */
 @media (min-width: 1200px) {
   .apertura-fascia {
     --colonne: 54;
-    width: calc(100% - 2 * var(--moi-testata-margine));
-    max-width: 1312px;
-    margin: var(--moi-spazio-l) auto 0;
   }
   .articolo-apertura .apertura-dentro {
     max-width: calc(1312px + 2 * var(--moi-testata-margine));

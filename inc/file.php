@@ -27,7 +27,7 @@
  *   js/campo.js               i campi di moduli che respirano (copertina, fascia del footer, aperture)
  *   js/archivio.js            SOLO nell'elenco dei racconti: i filtri
  *   js/tema.js                SOLO nella pagina di un tema: i chip delle lingue
- *   js/articolo.js            SOLO nella pagina di un workshop: la pellicola delle foto e il visore
+ *   js/articolo.js            SOLO nella pagina di un workshop con la galleria o il crittogramma
  *   js/custom.js              il JS per prove e aggiunte
  *
  *   js/splash.js              NON si carica da qui: lo chiede inc/splash.php,
@@ -137,8 +137,9 @@ function moi_file() {
 		wp_enqueue_script( 'moi-tema', $cartella . '/js/tema.js', array( 'moi' ), moi_versione( '/js/tema.js' ), true );
 	}
 
-	// Solo nella pagina di un workshop con la galleria: la pellicola delle foto e il visore
-	if ( is_singular( 'workshop' ) && get_field( 'galleria', get_queried_object_id() ) ) {
+	// Solo nella pagina di un workshop con la galleria (la pellicola delle foto
+	// e il visore) o con il campo "Crittogramma" acceso (il bottone che cifra il racconto)
+	if ( is_singular( 'workshop' ) && ( get_field( 'galleria', get_queried_object_id() ) || get_field( 'crittogramma', get_queried_object_id() ) ) ) {
 		wp_enqueue_script( 'moi-articolo', $cartella . '/js/articolo.js', array( 'moi' ), moi_versione( '/js/articolo.js' ), true );
 	}
 
