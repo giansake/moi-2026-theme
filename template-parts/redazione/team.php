@@ -48,11 +48,11 @@ $nomi_del_campo = function ( $campo ) use ( $pagina_nomi ) {
 // nome e cognome, profilo Instagram (vuoto se la persona non l'ha dato).
 // Valgono finché i campi della pagina sono vuoti
 $persone_team = array(
-	'copy'        => array( array( 'Greta Carrera', '' ), array( 'Elide Alessia Panzeri', '' ), array( 'Aurora Soragna', '' ), array( 'Elena Modelli', '' ), array( 'Asia Scalone', '' ), array( 'Olmo Marini', '' ), array( 'Emma Cometto', '' ), array( 'Michelle Diane Cerin', '' ) ),
-	'social'      => array( array( 'Matilde Tornaboni', '' ), array( 'Martina Oltolini', '' ), array( 'Maria Clara Naranti Alves', '' ), array( 'Alice Andreoli', '' ), array( 'Elena Farina', '' ), array( 'Hiya Bhandari', '' ) ),
-	'video'       => array( array( 'Mirea Turillo', '' ), array( 'Marta Rizzardi', '' ), array( 'Marco Cappai', '' ), array( 'Alessandro Somaini', '' ), array( 'Arianna Pomi', '' ), array( 'Alessia Pilo', 'alessiapiloo' ), array( 'Desirée Petté', 'desireedangelis_' ), array( 'Sarah Maria Spadone', 'sarahspadonee' ) ),
-	'motion'      => array( array( 'Giulia Cozzi', '' ), array( 'Lorenzo Maria Soranno', '' ), array( 'Isabella Pintucci', '' ), array( 'Anna De Noia', '_aikui_' ), array( 'Elena Incasa', '' ), array( 'Elena Pirri', '' ), array( 'Sofia Aleandri', '__.sof.i.a.__' ) ),
-	'web'         => array( array( 'Esmeralda Balliu', '' ), array( 'Alaa Eddine Chkih', '444.wayaladin._' ), array( 'Giada Trezzi', '' ), array( 'Giorgia De Salvo', '' ), array( 'Loveth Redaelli', 'loveth_redaelli' ), array( 'Nicolò Carimati', 'nico.carimati' ) ),
+	'copy'        => array( array( 'Greta Carrera', 'gretaa.carrera' ), array( 'Elide Alessia Panzeri', '' ), array( 'Aurora Soragna', 'aurorasoragna' ), array( 'Elena Modelli', '' ), array( 'Asia Scalone', '' ), array( 'Olmo Marini', 'olmo.nadsat' ), array( 'Emma Cometto', '' ), array( 'Michelle Diane Cerin', 'michi.d.c' ) ),
+	'social'      => array( array( 'Matilde Tornaboni', '_matildetornaboni_' ), array( 'Martina Oltolini', '' ), array( 'Maria Clara Naranti Alves', 'mcl_naranti' ), array( 'Alice Andreoli', '' ), array( 'Elena Farina', 'elenaafarinaa' ), array( 'Hiya Bhandari', 'hiyaaa_.07._' ) ),
+	'video'       => array( array( 'Mirea Turillo', 'miry_tury_' ), array( 'Marta Rizzardi', 'marta.rizzardi' ), array( 'Marco Cappai', 'marcoocappai' ), array( 'Alessandro Somaini', '' ), array( 'Arianna Pomi', '' ), array( 'Alessia Pilo', 'alessiapiloo' ), array( 'Desirée Petté', 'desireedangelis_' ), array( 'Sarah Maria Spadone', 'sarahspadonee' ) ),
+	'motion'      => array( array( 'Giulia Cozzi', 'ccrisalidee' ), array( 'Lorenzo Maria Soranno', '' ), array( 'Isabella Pintucci', '' ), array( 'Anna De Noia', '_aikui_' ), array( 'Elena Incasa', 'elenadsgn' ), array( 'Elena Pirri', 'helpigrfs' ), array( 'Sofia Aleandri', '__.sof.i.a.__' ) ),
+	'web'         => array( array( 'Esmeralda Balliu', 'esmeraldaa.balliu' ), array( 'Alaa Eddine Chkih', '444.wayaladin._' ), array( 'Giada Trezzi', '_giadatrezzi_' ), array( 'Giorgia De Salvo', 'giorgia.de.salvo' ), array( 'Loveth Redaelli', 'loveth_redaelli' ), array( 'Nicolò Carimati', 'nico.carimati' ) ),
 	'supervisori' => array( array( 'Gabriele Ruscelli', '' ), array( 'Ada Senelli', 'adonabynite' ), array( 'Marco Cassini', 'marco.cassini' ), array( 'Giammarco Gaudenzi', 'hapto_studio' ), array( 'Gabriele Sassone', '' ), array( 'Samantha San Felice', 'astarte448' ) ),
 );
 
@@ -63,7 +63,6 @@ $finestre = array();
 
 	<div class="redazione-intestazione">
 		<h2 class="redazione-titolo" id="team-titolo"><?php echo esc_html( moi_testo( 'redazione', 'team_titolo' ) ); ?></h2>
-		<p class="redazione-intro"><?php echo esc_html( moi_testo( 'redazione', 'team_intro' ) ); ?></p>
 	</div>
 
 	<ul class="redazione-team row row-cols-1 row-cols-md-2 row-cols-xl-3 list-unstyled">

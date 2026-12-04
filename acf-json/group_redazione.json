@@ -18,7 +18,8 @@
             },
             "message": "Ogni campo si apre con il testo che oggi si vede sul sito, nella lingua di questa pagina: correggi quello che serve e premi Aggiorna. Un campo lasciato vuoto torna al testo di partenza.",
             "new_lines": "wpautop",
-            "esc_html": 0
+            "esc_html": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_tab_apertura",
@@ -36,7 +37,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_occhiello",
@@ -96,7 +98,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_team_titolo",
@@ -156,7 +159,8 @@
             },
             "message": "Ogni team ha la sua scheda qui accanto: il nome e la descrizione della card, e (nella pagina italiana) le persone e la supervisione che si leggono nella finestra.",
             "new_lines": "wpautop",
-            "esc_html": 0
+            "esc_html": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_tab_copy",
@@ -174,7 +178,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_team_copy_nome",
@@ -276,7 +281,8 @@
             },
             "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
             "new_lines": "wpautop",
-            "esc_html": 0
+            "esc_html": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_tab_social",
@@ -294,7 +300,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_team_social_nome",
@@ -396,7 +403,8 @@
             },
             "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
             "new_lines": "wpautop",
-            "esc_html": 0
+            "esc_html": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_tab_video",
@@ -414,7 +422,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_team_video_nome",
@@ -516,7 +525,8 @@
             },
             "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
             "new_lines": "wpautop",
-            "esc_html": 0
+            "esc_html": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_tab_motion",
@@ -534,7 +544,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_team_motion_nome",
@@ -636,7 +647,8 @@
             },
             "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
             "new_lines": "wpautop",
-            "esc_html": 0
+            "esc_html": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_tab_web",
@@ -654,7 +666,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_team_web_nome",
@@ -756,7 +769,8 @@
             },
             "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
             "new_lines": "wpautop",
-            "esc_html": 0
+            "esc_html": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_tab_supervisori",
@@ -774,7 +788,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_team_supervisori_nome",
@@ -876,7 +891,8 @@
             },
             "message": "Le persone del team e la supervisione si scrivono nella pagina italiana: valgono anche per questa.",
             "new_lines": "wpautop",
-            "esc_html": 0
+            "esc_html": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_tab_foto",
@@ -894,7 +910,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_foto_titolo",
@@ -907,45 +924,6 @@
             "conditional_logic": 0,
             "wrapper": {
                 "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "placeholder": "",
-            "allow_in_bindings": false,
-            "maxlength": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
-            "key": "field_moi_redazione_tab_metodo",
-            "label": "Come lavoriamo",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0,
-            "selected": 0
-        },
-        {
-            "key": "field_moi_redazione_metodo_titolo",
-            "label": "Titolo della sezione",
-            "name": "metodo_titolo",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "40",
                 "class": "",
                 "id": ""
             },
@@ -976,6 +954,75 @@
             "maxlength": "",
             "rows": 2,
             "new_lines": ""
+        },
+        {
+            "key": "field_6b129471df33c",
+            "label": "galleria immagini aggiuntive",
+            "name": "galleria_immagini_aggiuntive",
+            "aria-label": "",
+            "type": "gallery",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min": "",
+            "max": "",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "insert": "append",
+            "preview_size": "medium",
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_tab_metodo",
+            "label": "Come lavoriamo",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_redazione_metodo_titolo",
+            "label": "Titolo della sezione",
+            "name": "metodo_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_moi_redazione_passo_1_titolo",
@@ -1119,7 +1166,8 @@
             },
             "placement": "top",
             "endpoint": 0,
-            "selected": 0
+            "selected": 0,
+            "allow_in_bindings": false
         },
         {
             "key": "field_moi_redazione_contatti_titolo",
@@ -1141,6 +1189,25 @@
             "maxlength": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_6b12945cdf33b",
+            "label": "Immagini aggiuntive",
+            "name": "",
+            "aria-label": "",
+            "type": "accordion",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "open": 0,
+            "multi_expand": 0,
+            "endpoint": 0,
+            "allow_in_bindings": false
         }
     ],
     "location": [
@@ -1148,7 +1215,7 @@
             {
                 "param": "page_template",
                 "operator": "==",
-                "value": "page-templates/template-redazione.php"
+                "value": "page-templates\/template-redazione.php"
             }
         ]
     ],
@@ -1162,7 +1229,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "enable_acf_abilities": false,
+    "enable_acf_abilities": 0,
     "ai_description": "",
-    "modified": 1796428800
+    "modified": 1796379908
 }

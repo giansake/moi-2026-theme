@@ -217,7 +217,7 @@ get_header();
 			array(
 				'occhiello' => moi_testo( 'progetto', 'temi_occhiello' ),
 				'titolo'    => moi_testo( 'progetto', 'temi_titolo' ),
-				'testo'     => moi_testo( 'progetto', 'temi_testo' ),
+				'testo'     => '', // la frase sotto il titolo è stata tolta
 				'id'        => 'temi',
 				'classe'    => 'progetto-temi',
 			)

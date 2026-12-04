@@ -663,139 +663,336 @@ html[data-modo="scuro"] .comese-passo {
 
 
 /* --------------------------------------------------------------------------
-   7b. IL «COME SE» A CARD (4 dic 2026)
-   Il testo completo non è più un blocco unico: ogni passo è una card che si
-   apre (details) e contiene solo il suo pezzo, 2-4 paragrafi. Si legge un
-   pezzo alla volta, si sa prima quanto dura ("Leggi · 1 min") e in fondo
-   "Continua" porta al passo dopo. Una colonna sola: le card aperte non
-   restano sbilanciate.
+   7b. IL «COME SE» COME PILA DI CARD (4 dic 2026)
+   Dalle lezioni: "card stack" (Vox) e "smart brevity" (Axios). Il testo
+   completo non si srotola più: quattro schede in alto, un solo passo per
+   volta sotto, nella stessa card. La pagina resta corta, si sa dove si è
+   (Passo 2 di 4, la barra) e quanto manca.
+   Gradini di lettura nella card:
+     conteggio   12/16 maiuscolo 700   (dove sono)
+     titolo      24/30 nero 800        (di che si parla)
+     in breve    17/26, etichetta 700  (il punto, prima del dettaglio)
+     attacco     19/30 medio 500       (la porta d'ingresso)
+     testo       17/28 normale, righe di 60 caratteri
+     citato      700 (gli appigli), fonti 0,8em più chiare
+   Bottoni e schede: un solo componente, colore del box con bordo bordeaux;
+   al passaggio bordeaux pieno con testo bianco; la scheda scelta resta
+   bordeaux. Area di tocco di almeno 48px.
    -------------------------------------------------------------------------- */
 
-/* Una colonna, a tutte le larghezze */
-.progetto-comese .comese-passi-apribili {
-  grid-template-columns: 1fr;
-}
-
-/* La card intera è il bottone: niente padding sul li, lo mette la testa */
-.progetto-comese .comese-passi-apribili .comese-passo {
-  display: block;
-  padding: 0;
-}
-
-/* La testa: numero a sinistra, titolo, frase e "Leggi" a destra.
-   Niente triangolino di sistema: il segno + / − sta in "Leggi" */
-.progetto-comese .comese-apri-testa {
+/* Le schede: 2 per riga sul telefono, 4 in fila dal tablet */
+.progetto-comese .comese-schede {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  column-gap: var(--moi-spazio-s);
-  row-gap: 4px;
-  padding: var(--moi-spazio-m);
-  cursor: pointer;
-  list-style: none;
-  border-radius: inherit;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--moi-spazio-s);
+  margin-bottom: var(--moi-spazio-s);
 }
-.progetto-comese .comese-apri-testa::-webkit-details-marker {
+.progetto-comese .comese-pila:not(.comese-pila-pronta) .comese-schede {
   display: none;
 }
-.progetto-comese .comese-apri-testa .comese-numero {
-  grid-row: 1 / span 3;
-}
-.progetto-comese .comese-apri-testa > :not(.comese-numero) {
-  grid-column: 2;
-}
-
-/* Il focus da tastiera: un contorno pieno, ben visibile */
-.progetto-comese .comese-apri-testa:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 2px;
-}
-
-/* "Leggi · 1 min": piccolo, in grassetto, con il + che diventa − da aperto */
-.progetto-comese .comese-leggi {
-  margin-top: var(--moi-spazio-s);
-  font-size: 14px;
+.progetto-comese .comese-scheda {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--moi-spazio-s);
+  min-height: 48px;
+  padding: 12px;
+  border: 2px solid #561317;
+  border-radius: var(--moi-raggio-controllo, 8px);
+  background-color: transparent;
+  color: #561317;
+  font-size: 15px;
   line-height: 20px;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
 }
-.progetto-comese .comese-leggi::after {
-  content: " +";
-}
-.progetto-comese .comese-apri[open] .comese-leggi::after {
-  content: " −";
-}
-
-/* Al passaggio del mouse il titolo si sottolinea: si capisce che si apre */
-@media (hover: hover) {
-  .progetto-comese .comese-apri-testa:hover .comese-passo-titolo {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
+.progetto-comese .comese-scheda .comese-numero {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Il pezzo di testo: allineato al titolo, righe di circa 60 caratteri,
-   18/30 (17/28 sul telefono), paragrafi staccati di 16px */
-.progetto-comese .comese-apri-corpo {
-  padding: 0 var(--moi-spazio-m) var(--moi-spazio-l) calc(var(--moi-spazio-m) + 2.5rem + var(--moi-spazio-s));
+.progetto-comese .comese-pila-pronta {
+  display: flex;
+  flex-direction: column;
 }
-.progetto-comese .comese-apri-corpo p {
+
+.progetto-comese .comese-pila-pronta .comese-pannello {
+  order: 2;
+}
+
+/* La card del passo: il box chiaro sul rosa */
+.progetto-comese .comese-pannello {
+  padding: var(--moi-spazio-l) var(--moi-spazio-m);
+  border-radius: var(--moi-raggio-controllo, 8px);
+  background-color: rgb(255 255 255 / 0.55);
+  color: #561317;
+}
+.progetto-comese .comese-pila:not(.comese-pila-pronta) .comese-pannello + .comese-pannello {
+  margin-top: var(--moi-spazio-m);
+}
+.progetto-comese .comese-pannello-conteggio {
+  margin: 0 0 var(--moi-spazio-s);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.progetto-comese .comese-pannello-titolo {
+  margin: 0 0 var(--moi-spazio-m);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 800;
+}
+.progetto-comese .comese-pannello-titolo:focus {
+  outline: none;
+}
+.progetto-comese .comese-pannello-titolo:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.progetto-comese .comese-pannello-breve {
   max-width: 60ch;
-  margin: 0 0 16px;
+  margin: 0 0 var(--moi-spazio-l);
+  padding-bottom: var(--moi-spazio-l);
+  
+  font-size: 17px;
+  line-height: 26px;
+}
+.progetto-comese .comese-pannello-breve strong {
+  margin-right: 4px;
+  font-weight: 800;
+}
+
+/* Il testo del passo */
+.progetto-comese .comese-pannello-testo p {
+  max-width: 60ch;
+  margin: 0 0 20px;
   font-size: 17px;
   line-height: 28px;
   text-wrap: pretty;
 }
-
-/* Le citazioni brevi ("Né io né il mio vicino…"): grassetto, con una linea
-   a sinistra, così l'occhio le trova scorrendo */
-.progetto-comese .comese-apri-corpo .comese-citazione-breve {
-  padding-left: var(--moi-spazio-m);
-  border-left: 4px solid currentColor;
+.progetto-comese .comese-pannello-testo .comese-attacco {
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 500;
+}
+.progetto-comese .comese-detto {
   font-weight: 700;
 }
-
-/* Le fonti tra parentesi: più piccole e leggere, si saltano senza perderle */
+.progetto-comese .comese-pannello-testo .comese-citazione-breve {
+  padding-left: var(--moi-spazio-m);
+  
+  font-weight: 700;
+}
 .progetto-comese .comese-fonte {
   font-size: 0.8em;
-  opacity: 0.8;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.progetto-comese .comese-fonte .comese-detto {
+  font-weight: inherit;
 }
 
-/* "Continua": il bottone vuoto, staccato dal testo */
-.progetto-comese .comese-avanti {
-  margin-top: var(--moi-spazio-s);
+/* Indietro e Continua: in fondo, a destra il passo dopo */
+.progetto-comese .comese-pannello-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--moi-spazio-s);
+  margin-top: var(--moi-spazio-l);
 }
-html[data-modo="scuro"] .progetto-comese .comese-avanti {
+.progetto-comese .comese-avanti {
+  margin-left: auto;
+}
+
+/* UN SOLO STILE per schede e bottoni della sezione (modo chiaro).
+   ".progetto" davanti: il CSS aggiuntivo colora già di bordeaux i .bottone
+   della sezione con la stessa forza, e senza vincerebbe lui sugli stati:
+   riposo colore del box con bordo bordeaux; passaggio bordeaux pieno con
+   testo bianco; premuto bordeaux scuro; scelta bordeaux */
+.progetto-comese .comese-vai {
+  min-height: 48px;
+  border: 2px solid #561317;
+  background-color: transparent;
+  color: #561317;
+}
+.progetto .progetto-comese .comese-vai:hover,
+.progetto .progetto-comese .comese-vai:hover *,
+.progetto .progetto-comese .comese-scheda:hover,
+.progetto .progetto-comese .comese-scheda:hover *,
+.progetto .progetto-comese .comese-scheda[aria-selected="true"],
+.progetto .progetto-comese .comese-scheda[aria-selected="true"] * {
+  border-color: #561317;
+  background-color: #561317;
+  color: #ffffff;
+}
+.progetto .progetto-comese .comese-vai:active,
+.progetto .progetto-comese .comese-scheda:active {
+  border-color: #3d0d10;
+  background-color: #3d0d10;
+  color: #ffffff;
+}
+.progetto .progetto-comese .comese-vai:focus-visible,
+.progetto .progetto-comese .comese-scheda:focus-visible {
+  outline: 3px solid #561317;
+  outline-offset: 3px;
+}
+
+/* Il bottone di sistema fissa anche -webkit-text-fill-color (bordeaux):
+   qui segue sempre il colore del testo, se no al passaggio il testo sparisce */
+.progetto-comese .comese-vai,
+.progetto-comese .comese-vai *,
+.progetto-comese .comese-scheda,
+.progetto-comese .comese-scheda * {
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Modo scuro: niente bianco puro. Riposo trasparente con bordo rosa
+   chiaro; passaggio e scelta rosa chiaro pieno con testo bordeaux */
+html[data-modo="scuro"] .progetto-comese .comese-pannello {
+  background-color: rgb(0 0 0 / 0.18);
+  color: #f9f1f2;
+}
+html[data-modo="scuro"] .progetto-comese .comese-pannello-breve {
+  
+}
+
+html[data-modo="scuro"] .progetto .progetto-comese .comese-vai,
+html[data-modo="scuro"] .progetto .progetto-comese .comese-scheda {
+  border-color: #f9f1f2;
+  background-color: transparent;
+  color: #f9f1f2;
+}
+html[data-modo="scuro"] .progetto .progetto-comese .comese-vai:hover,
+html[data-modo="scuro"] .progetto .progetto-comese .comese-vai:hover *,
+html[data-modo="scuro"] .progetto .progetto-comese .comese-scheda:hover,
+html[data-modo="scuro"] .progetto .progetto-comese .comese-scheda:hover *,
+html[data-modo="scuro"] .progetto .progetto-comese .comese-scheda[aria-selected="true"],
+html[data-modo="scuro"] .progetto .progetto-comese .comese-scheda[aria-selected="true"] * {
   border-color: #f9f1f2;
   background-color: #f9f1f2;
   color: #561317;
 }
-
-/* Sul telefono il testo parte dal bordo della card: più spazio per le righe */
-@media (max-width: 575px) {
-  .progetto-comese .comese-apri-corpo {
-    padding-left: var(--moi-spazio-m);
-  }
+html[data-modo="scuro"] .progetto .progetto-comese .comese-vai:focus-visible,
+html[data-modo="scuro"] .progetto .progetto-comese .comese-scheda:focus-visible {
+  outline-color: #f9f1f2;
 }
 
-/* Dal tablet il testo cresce a 18/30 */
-@media (min-width: 768px) {
-  .progetto-comese .comese-apri-corpo p {
-    font-size: 18px;
-    line-height: 30px;
-  }
-}
-
-/* Quando la card si apre il testo entra morbido (solo senza movimento ridotto) */
+/* Il passo nuovo entra morbido (solo senza movimento ridotto) */
 @media (prefers-reduced-motion: no-preference) {
-  .progetto-comese .comese-apri[open] .comese-apri-corpo {
+  .progetto-comese .comese-pila-pronta .comese-pannello:not([hidden]) {
     animation: comese-apri 0.3s ease-out;
   }
 }
-.movimento-fermo .progetto-comese .comese-apri[open] .comese-apri-corpo {
+.movimento-fermo .progetto-comese .comese-pannello {
   animation: none;
 }
 @keyframes comese-apri {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Dal tablet: quattro schede in fila, card più ariosa, testo 18/30 */
+@media (min-width: 768px) {
+  .progetto-comese .comese-schede {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .progetto-comese .comese-pannello {
+    padding: var(--moi-spazio-xl);
+  }
+  .progetto-comese .comese-pannello-titolo {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  .progetto-comese .comese-pannello-testo p {
+    font-size: 18px;
+    line-height: 30px;
+  }
+  .progetto-comese .comese-pannello-testo .comese-attacco {
+    font-size: 20px;
+    line-height: 32px;
+  }
+}
+
+/* COME SE · BOTTONI CON L'ANIMAZIONE DEL MENU. Il fondo pieno non compare
+   di colpo: un blocco entra da sinistra (scaleX da 0 a 1), con la stessa
+   durata e curva delle voci del menu (css/testata.css). Fermo: bordo e
+   testo bordeaux. Sopra, scelta o col focus: pieno bordeaux, testo chiaro */
+html .progetto .progetto-comese :is(.comese-vai, .comese-scheda):is(*, :hover, [aria-selected], :active),
+html .progetto .progetto-comese :is(.comese-vai, .comese-scheda):is(*, :hover, [aria-selected], :active) * {
+  background-color: transparent;
+}
+.progetto .progetto-comese :is(.comese-vai, .comese-scheda) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+/* Il blocco che entra: dietro il testo, largo zero quando è fermo */
+.progetto .progetto-comese :is(.comese-vai, .comese-scheda)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #561317;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--moi-durata-menu) var(--moi-curva);
+}
+/* Sopra, col focus o scelta: il blocco riempie tutto */
+.progetto .progetto-comese :is(.comese-vai, .comese-scheda):is(:hover, :focus-visible, [aria-selected="true"])::before {
+  transform: scaleX(1);
+}
+/* Premuto: un bordeaux più profondo */
+.progetto .progetto-comese :is(.comese-vai, .comese-scheda):active::before {
+  background-color: #3d0d10;
+}
+/* Scuro: il blocco è rosa chiaro, il testo sopra diventa viola scuro */
+html[data-modo="scuro"] .progetto .progetto-comese :is(.comese-vai, .comese-scheda):is(*, :hover, [aria-selected], :active),
+html[data-modo="scuro"] .progetto .progetto-comese :is(.comese-vai, .comese-scheda):is(*, :hover, [aria-selected], :active) * {
+  background-color: transparent;
+}
+html[data-modo="scuro"] .progetto .progetto-comese :is(.comese-vai, .comese-scheda)::before {
+  background-color: #f9f1f2;
+}
+/* Chi chiede meno movimento: il blocco compare senza scorrere */
+@media (prefers-reduced-motion: reduce) {
+  .progetto .progetto-comese :is(.comese-vai, .comese-scheda)::before { transition: none; }
+}
+.movimento-fermo .progetto .progetto-comese :is(.comese-vai, .comese-scheda)::before { transition: none; }
+
+/* COME SE · BLOCCHI PIÙ CORTI. Da desktop la pila prende tutta la larghezza
+   e ogni scheda si apre su due colonne: a sinistra dove sei (passo, titolo,
+   in breve, bottoni), a destra il testo. Il testo resta sui 60-70 caratteri
+   a riga e il blocco si accorcia di circa metà */
+@media (min-width: 992px) {
+  .progetto .progetto-comese .comese-pannello:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: var(--moi-spazio-xxl, 4rem);
+    align-items: start;
+  }
+  .progetto .progetto-comese .comese-pannello > * {
+    grid-column: 1;
+  }
+  .progetto .progetto-comese .comese-pannello > .comese-pannello-testo {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    max-width: 38rem;
+  }
+  .progetto .progetto-comese .comese-pannello > .comese-pannello-azioni {
+    grid-row: 4;
+    align-self: end;
+  }
+}
+
+/* PROGETTO · SPAZIO TRA TITOLO E FRASE (4 dic 2026)
+   Nel "tema in breve" la frase stava a 8px dal titolo; come nelle altre
+   sezioni, titolo → testo 16px (8px sono già il margine del titolo) */
+.progetto-sezione .progetto-titolo + .progetto-intro {
+  margin-top: var(--moi-spazio-s);
 }

@@ -527,14 +527,17 @@ html[data-modo="scuro"] .team-finestra :focus-visible {
 
 
 /* REDAZIONE · SIMBOLI ANIMATI DEI TEAM (4 dic 2026)
-   Il simbolo è fermo (team-*-quieto.png). Al passaggio del mouse, o col
-   focus da tastiera, l'immagine diventa l'animazione: content prende il
-   file APNG scritto nella variabile --animato del template. Niente
-   rotazione: si muove già l'animazione, resta solo il leggero ingrandimento.
-   Chi chiede meno movimento (sistema o bottone del sito) lo vede sempre fermo */
+   Da fermi sono sei quadrati pieni, tutti in linea (team-*-hd-fermo.png,
+   288px dai .mov: nitidi anche sugli schermi ad alta densità). Al passaggio
+   del mouse, o col focus da tastiera, l'immagine diventa l'animazione
+   (content prende il file scritto in --animato nel template): la parte
+   centrale del .mov, avanti e indietro, senza sparire.
+   Niente rimpicciolimento né rotazione: il simbolo resta grande come la card.
+   Chi chiede meno movimento (sistema o bottone del sito) lo vede fermo */
 .card-team-attiva:hover .card-team-simbolo,
-.card-team-attiva:focus-visible .card-team-simbolo {
-  transform: scale(var(--moi-simbolo-scala));
+.card-team-attiva:focus-visible .card-team-simbolo,
+.card-team-attiva:active .card-team-simbolo {
+  transform: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .card-team-attiva:hover .card-team-simbolo,
@@ -546,8 +549,49 @@ html[data-modo="scuro"] .team-finestra :focus-visible {
   content: normal;
 }
 
-/* Equilibrio: il simbolo del Copy è una stella su un quadrato ruotato, più
-   piccolo degli altri che riempiono il riquadro; lo ingrandiamo un poco */
-.card-team-simbolo-team-copy {
-  scale: 1.25;
+
+/* --------------------------------------------------------------------------
+   3b. LA FOTO DI GRUPPO A TUTTA PAGINA E LE ALTRE DUE FOTO
+   -------------------------------------------------------------------------- */
+
+/* La foto di gruppo esce dai margini e va da un bordo all'altro dello
+   schermo: 100vw di larghezza, margini negativi per centrarla */
+.redazione-foto .redazione-foto-figura {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+}
+/* La didascalia torna dentro i margini della pagina */
+.redazione-foto .redazione-foto-figura > .redazione-foto-didascalia {
+  padding-inline: var(--moi-margine);
+}
+/* 100vw comprende la barra di scorrimento: si taglia l'avanzo, niente
+   scorrimento orizzontale */
+body:has(.redazione-foto-figura) {
+  overflow-x: clip;
+}
+
+/* Le altre due foto, tra "Come lavoriamo" e "Contatti": una sotto l'altra
+   sul telefono, affiancate da 768px. Lo spazio sopra e sotto è quello di
+   ogni sezione (.redazione-sezione) */
+.redazione-altre-foto {
+  display: grid;
+  gap: var(--moi-spazio-m);
+}
+@media (min-width: 768px) {
+  .redazione-altre-foto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.redazione-altra-foto {
+  margin: 0;
+}
+/* Stessa proporzione per tutte e due (4:3), ritagliate al centro */
+.redazione-altra-foto-immagine {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--moi-segnaposto);
 }

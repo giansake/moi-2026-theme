@@ -6,12 +6,10 @@
  *   1. a colpo d'occhio  la frase scelta, grande, e chi la firma
  *   2. in un minuto      il riassunto e il testo in quattro passi numerati,
  *                        ognuno con un titolo e una frase
- *   3. per chi vuole     ogni passo è una card che si apre e contiene il
- *                        suo pezzo di testo, con i minuti; in fondo
- *                        "Continua" porta al passo successivo
- * Il <details> funziona senza JavaScript e Cmd+F trova il testo anche chiuso.
- * Il JS in fondo fa una cosa sola: "Chiudi il testo" in fondo al testo lo
- * chiude e riporta al bottone, così non ci si perde nella pagina.
+ *   3. per chi vuole     una pila di card: quattro schede in alto e un
+ *                        passo alla volta sotto, con il suo pezzo di testo,
+ *                        i minuti e "Continua" / "Indietro" (schede ARIA,
+ *                        frecce della tastiera). Senza JS si vede tutto.
  *
  * Riceve da page-templates/template-progetto.php:
  *   citazione   la frase scelta dal testo
@@ -41,6 +39,9 @@ $scritte = array(
 	'minuti' => '%d min di lettura',
 	'chiudi' => 'Chiudi il testo',
 	'leggi'  => 'Leggi · %d min',
+	'passo'  => 'Passo %1$d di %2$d · %3$d min di lettura',
+	'breve'  => 'In breve',
+	'indietro' => 'Indietro',
 	'avanti' => 'Continua: %s',
 	'fine'   => 'Chiudi il passo',
 );
@@ -59,6 +60,9 @@ if ( function_exists( 'moi_lingua_dei_testi' ) && 'en' === moi_lingua_dei_testi(
 		'minuti' => '%d min read',
 		'chiudi' => 'Close the text',
 		'leggi'  => 'Read · %d min',
+		'passo'  => 'Step %1$d of %2$d · %3$d min read',
+		'breve'  => 'In short',
+		'indietro' => 'Back',
 		'avanti' => 'Next: %s',
 		'fine'   => 'Close this step',
 	);
@@ -122,36 +126,53 @@ if ( count( $paragrafi ) >= 12 ) {
 				<p class="progetto-riassunto"><?php echo esc_html( $riassunto ); ?></p>
 			<?php endif; ?>
 
-			<h3 class="comese-passi-titolo"><?php echo esc_html( $scritte['passi'] ); ?></h3>
-			<ol class="comese-passi<?php echo $pezzi ? ' comese-passi-apribili' : ''; ?>">
-				<?php foreach ( $passi as $numero => $passo ) : ?>
-					<li class="comese-passo">
-						<?php if ( $pezzi ) : ?>
-							<?php // Ogni passo è una card che si apre: si legge un pezzo alla volta, e in fondo si passa al successivo ?>
-							<details class="comese-apri" id="passo-<?php echo esc_attr( $numero + 1 ); ?>">
-								<summary class="comese-apri-testa">
-									<span class="comese-numero" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $numero + 1 ) ); ?></span>
-									<span class="comese-passo-titolo"><?php echo esc_html( $passo[0] ); ?></span>
-									<span class="comese-passo-testo"><?php echo esc_html( $passo[1] ); ?></span>
-									<span class="comese-leggi"><?php echo esc_html( sprintf( $scritte['leggi'], $pezzi[ $numero ]['minuti'] ) ); ?></span>
-								</summary>
-								<div class="comese-apri-corpo">
-									<?php echo wp_kses_post( $pezzi[ $numero ]['html'] ); ?>
-									<?php if ( isset( $passi[ $numero + 1 ] ) ) : ?>
-										<button class="bottone bottone-vuoto comese-avanti" type="button" data-passo="<?php echo esc_attr( $numero + 2 ); ?>"><?php echo esc_html( sprintf( $scritte['avanti'], $passi[ $numero + 1 ][0] ) ); ?></button>
-									<?php else : ?>
-										<button class="bottone bottone-vuoto comese-avanti" type="button"><?php echo esc_html( $scritte['fine'] ); ?></button>
-									<?php endif; ?>
-								</div>
-							</details>
-						<?php else : ?>
+			<h3 class="comese-passi-titolo visually-hidden" id="comese-passi-titolo"><?php echo esc_html( $scritte['passi'] ); ?></h3>
+			<?php if ( $pezzi ) : ?>
+				<?php
+				// La pila di card: le quattro schede in alto, un passo alla volta sotto.
+				// Senza JavaScript si vedono tutti i passi, uno dopo l'altro.
+				$totale = count( $passi );
+				?>
+				<div class="comese-pila" data-comese-pila>
+					<div class="comese-schede" role="tablist" aria-labelledby="comese-passi-titolo">
+						<?php foreach ( $passi as $numero => $passo ) : ?>
+							<button class="comese-scheda" type="button" role="tab" id="scheda-<?php echo esc_attr( $numero + 1 ); ?>" aria-controls="passo-<?php echo esc_attr( $numero + 1 ); ?>" aria-selected="<?php echo 0 === $numero ? 'true' : 'false'; ?>" tabindex="<?php echo 0 === $numero ? '0' : '-1'; ?>">
+								<span class="comese-numero" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $numero + 1 ) ); ?></span>
+								<span class="comese-scheda-titolo"><?php echo esc_html( $passo[0] ); ?></span>
+							</button>
+						<?php endforeach; ?>
+					</div>
+
+					<?php foreach ( $passi as $numero => $passo ) : ?>
+						<section class="comese-pannello" id="passo-<?php echo esc_attr( $numero + 1 ); ?>" role="tabpanel" aria-labelledby="scheda-<?php echo esc_attr( $numero + 1 ); ?>">
+							<p class="comese-pannello-conteggio"><?php echo esc_html( sprintf( $scritte['passo'], $numero + 1, $totale, $pezzi[ $numero ]['minuti'] ) ); ?></p>
+							<h4 class="comese-pannello-titolo" tabindex="-1"><?php echo esc_html( $passo[0] ); ?></h4>
+							<p class="comese-pannello-breve"><strong><?php echo esc_html( $scritte['breve'] ); ?></strong> <?php echo esc_html( $passo[1] ); ?></p>
+							<div class="comese-pannello-testo">
+								<?php echo wp_kses_post( $pezzi[ $numero ]['html'] ); ?>
+							</div>
+							<div class="comese-pannello-azioni">
+								<?php if ( $numero > 0 ) : ?>
+									<button class="bottone bottone-vuoto comese-vai comese-indietro" type="button" data-vai="<?php echo esc_attr( $numero ); ?>">← <?php echo esc_html( $scritte['indietro'] ); ?></button>
+								<?php endif; ?>
+								<?php if ( isset( $passi[ $numero + 1 ] ) ) : ?>
+									<button class="bottone bottone-vuoto comese-vai comese-avanti" type="button" data-vai="<?php echo esc_attr( $numero + 2 ); ?>"><?php echo esc_html( sprintf( $scritte['avanti'], $passi[ $numero + 1 ][0] ) ); ?> →</button>
+								<?php endif; ?>
+							</div>
+						</section>
+					<?php endforeach; ?>
+				</div>
+			<?php else : ?>
+				<ol class="comese-passi">
+					<?php foreach ( $passi as $numero => $passo ) : ?>
+						<li class="comese-passo">
 							<span class="comese-numero" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $numero + 1 ) ); ?></span>
 							<p class="comese-passo-titolo"><?php echo esc_html( $passo[0] ); ?></p>
 							<p class="comese-passo-testo"><?php echo esc_html( $passo[1] ); ?></p>
-						<?php endif; ?>
-					</li>
-				<?php endforeach; ?>
-			</ol>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+			<?php endif; ?>
 
 			<?php // 3. Per chi vuole: il testo completo, con i minuti sul bottone (si sa prima quanto costa aprirlo) ?>
 			<?php if ( ! $pezzi && get_the_content() ) : ?>
@@ -178,32 +199,66 @@ if ( count( $paragrafi ) >= 12 ) {
 	function fermo() {
 		return window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches || document.documentElement.classList.contains( 'movimento-fermo' );
 	}
-	// Porta un titolo al centro dello schermo e gli dà il focus
-	function vai( titolo ) {
-		titolo.scrollIntoView( { block: 'center', behavior: fermo() ? 'auto' : 'smooth' } );
-		titolo.focus( { preventScroll: true } );
-	}
-	// "Chiudi il testo" (testo intero, se non è diviso)
+
+	// "Chiudi il testo" (solo se il testo non si è potuto dividere)
 	document.querySelectorAll( '.comese-chiudi' ).forEach( function ( bottone ) {
 		bottone.addEventListener( 'click', function () {
 			var dettagli = bottone.closest( 'details' );
+			var titolo = dettagli.querySelector( 'summary' );
 			dettagli.open = false;
-			vai( dettagli.querySelector( 'summary' ) );
+			titolo.scrollIntoView( { block: 'center', behavior: fermo() ? 'auto' : 'smooth' } );
+			titolo.focus( { preventScroll: true } );
 		} );
 	} );
-	// "Continua": chiude il passo letto e apre il successivo; l'ultimo chiude e basta
-	document.querySelectorAll( '.comese-avanti' ).forEach( function ( bottone ) {
-		bottone.addEventListener( 'click', function () {
-			var questo = bottone.closest( 'details' );
-			var dopo = bottone.dataset.passo ? document.getElementById( 'passo-' + bottone.dataset.passo ) : null;
-			questo.open = false;
-			if ( dopo ) {
-				dopo.open = true;
-				vai( dopo.querySelector( 'summary' ) );
-			} else {
-				vai( questo.querySelector( 'summary' ) );
+
+	// LA PILA DI CARD: schede accessibili (role tab). Si vede un passo alla
+	// volta; le frecce della tastiera passano da una scheda all'altra,
+	// "Continua" e "Indietro" cambiano passo e portano il focus sul titolo
+	document.querySelectorAll( '[data-comese-pila]' ).forEach( function ( pila ) {
+		var schede = Array.prototype.slice.call( pila.querySelectorAll( '[role="tab"]' ) );
+		var pannelli = Array.prototype.slice.call( pila.querySelectorAll( '[role="tabpanel"]' ) );
+		pila.classList.add( 'comese-pila-pronta' );
+
+		function mostra( indice, dove ) {
+			schede.forEach( function ( scheda, i ) {
+				var attiva = i === indice;
+				scheda.setAttribute( 'aria-selected', attiva ? 'true' : 'false' );
+				scheda.tabIndex = attiva ? 0 : -1;
+				pannelli[ i ].hidden = ! attiva;
+			} );
+			pila.style.setProperty( '--comese-avanzamento', ( ( indice + 1 ) / schede.length * 100 ) + '%' );
+			if ( 'scheda' === dove ) {
+				schede[ indice ].focus();
+			} else if ( 'titolo' === dove ) {
+				var titolo = pannelli[ indice ].querySelector( '.comese-pannello-titolo' );
+				if ( pila.getBoundingClientRect().top < 0 ) {
+					pila.scrollIntoView( { block: 'start', behavior: fermo() ? 'auto' : 'smooth' } );
+				}
+				titolo.focus( { preventScroll: true } );
 			}
+		}
+
+		schede.forEach( function ( scheda, i ) {
+			scheda.addEventListener( 'click', function () {
+				mostra( i );
+			} );
+			scheda.addEventListener( 'keydown', function ( evento ) {
+				var vai = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: schede.length - 1 }[ evento.key ];
+				if ( undefined === vai ) {
+					return;
+				}
+				evento.preventDefault();
+				mostra( ( vai + schede.length ) % schede.length, 'scheda' );
+			} );
 		} );
+
+		pila.querySelectorAll( '.comese-vai' ).forEach( function ( bottone ) {
+			bottone.addEventListener( 'click', function () {
+				mostra( parseInt( bottone.dataset.vai, 10 ) - 1, 'titolo' );
+			} );
+		} );
+
+		mostra( 0 );
 	} );
 }() );
 </script>

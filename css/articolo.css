@@ -763,3 +763,48 @@
 
 /* Le card dei suggeriti sono la "Card racconto", senza la riga dei docenti:
    css/componenti.css, punto 1 (template-parts/card/racconto.php) */
+
+
+/* --------------------------------------------------------------------------
+   4b. SCHEDA IN TRE GRUPPI
+   "Il workshop", "Esplora", "Crediti": ogni gruppo è un blocco con il suo
+   titolo, così l'occhio trova subito il tipo di informazione (prossimità,
+   regione comune). Sul telefono uno sotto l'altro, quando c'è spazio
+   affiancati (minimo 14rem a colonna, quindi 2 o 3 colonne).
+   -------------------------------------------------------------------------- */
+
+/* La griglia dei gruppi: 32px tra le righe, 32px tra le colonne */
+.scheda-gruppi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--moi-spazio-xl);
+  margin-top: var(--moi-spazio-xl);
+}
+
+/* Il gruppo: niente filetti, lo separano lo spazio e il titolo */
+.scheda-gruppo {
+  min-width: 0;
+}
+
+/* Il titolo del gruppo: grassetto, un gradino sopra il testo */
+.scheda-gruppo-titolo {
+  margin: 0 0 var(--moi-spazio-m);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 800;
+}
+
+/* Le etichette dentro il gruppo: la prima non ha spazio sopra */
+.scheda-gruppo .scheda-etichetta {
+  margin-top: var(--moi-spazio-l);
+}
+.scheda-gruppo-titolo + .scheda-etichetta {
+  margin-top: 0;
+}
+
+/* Da tablet in su i due gruppi stanno sempre affiancati, metà e metà */
+@media (min-width: 768px) {
+  .scheda-gruppi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

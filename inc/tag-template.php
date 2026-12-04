@@ -638,7 +638,7 @@ function moi_firma_racconto( $blocco ) {
 	if ( mb_strlen( $testo ) > 80 ) {
 		return '';
 	}
-	if ( preg_match( '/^(?:a cura di|testo di|scritto da|written by|edited by|text by|by)\s+(.+?)\.?$/iu', $testo, $trovato ) ) {
+	if ( preg_match( '/^(?:a cura di|testo di|scritto da|written by|edited by|text by|words by|by)\s+(.+?)\.?$/iu', $testo, $trovato ) ) {
 		return trim( $trovato[1] );
 	}
 	return '';
@@ -652,6 +652,26 @@ function moi_firma_racconto( $blocco ) {
  * @return string
  */
 function moi_autore() {
+	$nome = moi_autore_qui();
+	// La copia inglese spesso non ha la firma: si prende quella della copia italiana (Polylang)
+	if ( '' === $nome && function_exists( 'pll_get_post' ) ) {
+		$italiana = pll_get_post( get_the_ID(), 'it' );
+		if ( $italiana && (int) $italiana !== get_the_ID() ) {
+			$html = (string) get_field( 'descrizione', (int) $italiana );
+			if ( '' !== $html && preg_match_all( '#<p[^>]*>.*?</p>#is', $html, $paragrafi ) ) {
+				$nome = moi_firma_racconto( end( $paragrafi[0] ) );
+			}
+		}
+	}
+	return $nome;
+}
+
+/**
+ * La firma scritta nella copia che si sta guardando. Vuota se non c'è.
+ *
+ * @return string
+ */
+function moi_autore_qui() {
 	$html = trim( (string) get_field( 'descrizione' ) );
 	if ( '' === $html || ! preg_match_all( '#<p[^>]*>.*?</p>#is', $html, $paragrafi ) ) {
 		return '';

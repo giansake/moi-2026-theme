@@ -107,9 +107,43 @@ foreach ( moi_termini_del_workshop( 'area' ) as $area ) {
 				<?php endif; ?>
 			</ul>
 
-			<?php // La firma di chi scrive, come nei giornali: "Testo di" piccolo, il nome in grassetto ?>
-			<?php if ( moi_autore() ) : ?>
-				<p class="apertura-autore"><?php esc_html_e( 'Testo di', 'moi' ); ?> <span class="apertura-autore-nome"><?php echo esc_html( moi_autore() ); ?></span></p>
+			<?php
+			/*
+			 * LA FIRMA E IL TEMPO: "A cura di Nome Cognome · Lettura 3 min", in una
+			 * riga sotto i metadati. Il nome arriva dalla firma del racconto
+			 * (moi_autore) o, se manca, dal campo "crediti". I minuti: le parole
+			 * del racconto diviso 200 (una persona legge circa 200 parole al minuto).
+			 */
+			$firma_en    = function_exists( 'pll_current_language' ) && 'en' === pll_current_language();
+			// Prima la riga di firma dei crediti di questa copia (è nella sua lingua),
+			// poi la firma del racconto (o della copia italiana)
+			$firma_righe = preg_split( '/\R/', trim( wp_strip_all_tags( (string) get_field( 'crediti' ) ) ) );
+			$firma_nome  = '';
+			foreach ( $firma_righe as $firma_riga ) {
+				$firma_nome = moi_firma_racconto( '<p>' . $firma_riga . '</p>' );
+				if ( '' !== $firma_nome ) {
+					break;
+				}
+			}
+			if ( '' === $firma_nome ) {
+				$firma_nome = moi_autore();
+			}
+			$firma_parole = str_word_count( wp_strip_all_tags( (string) get_field( 'descrizione' ) ) );
+			$firma_minuti = $firma_parole ? max( 1, (int) ceil( $firma_parole / 200 ) ) : 0;
+			?>
+			<?php if ( $firma_nome || $firma_minuti ) : ?>
+				<p class="apertura-autore">
+					<?php if ( $firma_nome ) : ?>
+						<?php echo esc_html( $firma_en ? 'Edited by' : 'A cura di' ); ?>
+						<span class="apertura-autore-nome"><?php echo esc_html( $firma_nome ); ?></span>
+					<?php endif; ?>
+					<?php if ( $firma_nome && $firma_minuti ) : ?>
+						<span aria-hidden="true"> · </span>
+					<?php endif; ?>
+					<?php if ( $firma_minuti ) : ?>
+						<?php /* translators: %d: minuti di lettura */ printf( esc_html__( 'Lettura %d min', 'moi' ), (int) $firma_minuti ); ?>
+					<?php endif; ?>
+				</p>
 			<?php endif; ?>
 
 		</div>

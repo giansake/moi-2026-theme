@@ -68,6 +68,46 @@ get_header();
 
 		<?php get_template_part( 'template-parts/redazione/metodo' ); ?>
 
+		<?php
+		/*
+		 * LE ALTRE FOTO: le immagini del campo "galleria immagini aggiuntive"
+		 * (scheda "La foto" della pagina), due affiancate sotto la foto di gruppo.
+		 * La pagina inglese, se non ha foto sue, usa quelle della pagina italiana.
+		 */
+		$altre = get_field( 'galleria_immagini_aggiuntive' );
+		if ( ! $altre && function_exists( 'pll_get_post' ) ) {
+			$italiana = pll_get_post( get_the_ID(), 'it' );
+			if ( $italiana && (int) $italiana !== get_the_ID() ) {
+				$altre = get_field( 'galleria_immagini_aggiuntive', (int) $italiana );
+			}
+		}
+		?>
+		<?php if ( $altre ) : ?>
+			<section class="redazione-sezione redazione-altre" aria-label="<?php esc_attr_e( 'Altre foto della redazione', 'moi' ); ?>">
+			<div class="redazione-altre-foto">
+				<?php foreach ( $altre as $altra ) : ?>
+					<?php $altra_id = is_array( $altra ) ? (int) $altra['ID'] : (int) $altra; ?>
+					<figure class="redazione-altra-foto">
+						<?php
+						echo wp_get_attachment_image(
+							$altra_id,
+							'large',
+							false,
+							array(
+								'class' => 'redazione-altra-foto-immagine',
+								'sizes' => '(min-width: 768px) 50vw, 100vw',
+							)
+						);
+						?>
+						<?php if ( wp_get_attachment_caption( $altra_id ) ) : ?>
+							<figcaption class="redazione-foto-didascalia"><?php echo esc_html( wp_get_attachment_caption( $altra_id ) ); ?></figcaption>
+						<?php endif; ?>
+					</figure>
+				<?php endforeach; ?>
+			</div>
+			</section>
+		<?php endif; ?>
+
 		<?php get_template_part( 'template-parts/redazione/contatti' ); ?>
 
 	</main>

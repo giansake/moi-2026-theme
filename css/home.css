@@ -345,3 +345,11 @@
 .movimento-fermo .stampa-campo {
   display: none;
 }
+
+
+/* HOME · SPAZIO SOTTO "GIORNO PER GIORNO" (4 dic 2026)
+   Regola del sito: titolo → testo 16px, titolo → contenuto 24px.
+   Le card dei giorni toccavano il titolo: ora stanno a 24px */
+.home-giorni-lista {
+  margin-top: var(--moi-spazio-l);
+}

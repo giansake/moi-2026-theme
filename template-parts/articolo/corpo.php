@@ -41,13 +41,6 @@ $minuti       = max( 1, (int) round( $parole / 200 ) );
 ?>
 <?php if ( $testo_pulito ) : ?>
 
-	<?php // Solo i minuti di lettura: dicono a chi legge quanto tempo serve. Le battute erano un dato per chi scrive, non per chi legge ?>
-	<p class="articolo-lettura">
-		<?php
-		/* translators: %d: minuti di lettura */
-		printf( esc_html__( 'Lettura %d min', 'moi' ), (int) $minuti );
-		?>
-	</p>
 
 	<?php // I blocchi sono l'HTML dell'editor: wp_kses_post() lascia passare solo i tag di un articolo ?>
 	<div class="articolo-testo"><?php echo wp_kses_post( implode( "\n", $pezzi['prima'] ) ); ?></div>

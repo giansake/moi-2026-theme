@@ -52,8 +52,9 @@ $file      = '/img/redazione/' . $simbolo . '.svg';
 	<?php // Il modulo: solo decorazione, il nome è scritto accanto ?>
 	<?php if ( $simbolo && file_exists( get_stylesheet_directory() . $file ) ) : ?>
 		<?php // Il simbolo è fermo; al passaggio del mouse parte l'animazione (il file animato è in --animato, vedi css/redazione.css) ?>
+<?php // Fermo: il quadrato pieno (Copy con la sua stella). Al passaggio: l'animazione intera del .mov, in loop ?>
 <?php $simbolo_file = content_url( 'uploads/2026/12/' . ( 'team-video' === $simbolo ? 'team-media' : $simbolo ) ); ?>
-<img class="card-team-simbolo card-team-simbolo-<?php echo esc_attr( $simbolo ); ?>" src="<?php echo esc_url( $simbolo_file . '-quieto.png' ); ?>" style="--animato: url('<?php echo esc_url( $simbolo_file . '.png' ); ?>')" alt="" width="112" height="112" loading="lazy" decoding="async">
+<img class="card-team-simbolo card-team-simbolo-<?php echo esc_attr( $simbolo ); ?>" src="<?php echo esc_url( $simbolo_file . ( 'team-copy' === $simbolo ? '-stella-fermo.png' : '-nitido-fermo.png' ) ); ?>" style="--animato: url('<?php echo esc_url( $simbolo_file . '-nitido.png' ); ?>')" alt="" width="112" height="112" loading="lazy" decoding="async">
 	<?php endif; ?>
 
 <?php if ( $finestra ) : ?>

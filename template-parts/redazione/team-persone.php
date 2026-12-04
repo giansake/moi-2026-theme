@@ -62,7 +62,7 @@ $icona_esterna = file_exists( get_stylesheet_directory() . '/img/icona-link-este
 	<div class="team-finestra-testa d-flex align-items-center">
 		<?php if ( $simbolo && file_exists( get_stylesheet_directory() . $file ) ) : ?>
 			<?php $simbolo_file = content_url( 'uploads/2026/12/' . ( 'team-video' === $simbolo ? 'team-media' : $simbolo ) ); ?>
-<img class="team-finestra-simbolo card-team-simbolo-<?php echo esc_attr( $simbolo ); ?>" src="<?php echo esc_url( $simbolo_file . '-quieto.png' ); ?>" alt="" width="64" height="64" loading="lazy" decoding="async">
+<img class="team-finestra-simbolo card-team-simbolo-<?php echo esc_attr( $simbolo ); ?>" src="<?php echo esc_url( $simbolo_file . ( 'team-copy' === $simbolo ? '-stella-fermo.png' : '-nitido-fermo.png' ) ); ?>" alt="" width="64" height="64" loading="lazy" decoding="async">
 		<?php endif; ?>
 		<div class="flex-grow-1">
 			<h3 class="team-finestra-titolo" id="<?php echo esc_attr( $id ); ?>-titolo"><?php echo esc_html( $nome ); ?></h3>

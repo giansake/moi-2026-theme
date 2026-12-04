@@ -53,8 +53,27 @@ $aree      = moi_termini_del_workshop( 'area' );
 		</div>
 	<?php endif; ?>
 
+	<?php
+	/*
+	 * LA SCHEDA IN TRE GRUPPI, dal più utile al più accessorio:
+	 *   Il workshop  chi lo tiene (con la bio) e dove e quando
+	 *   Esplora      il tema e le aree, come chip che portano ad altri racconti
+	 *   Crediti      chi ha scritto e fotografato
+	 * Ogni gruppo ha un titolo (h2) e le sue voci (h3). Sul telefono stanno
+	 * uno sotto l'altro, da desktop in tre colonne (css/articolo.css, punto 4).
+	 * I titoli dei gruppi non sono ancora nel file .po: si scelgono qui.
+	 */
+	$scheda_en     = function_exists( 'pll_current_language' ) && 'en' === pll_current_language();
+	$scheda_titoli = $scheda_en
+		? array( 'workshop' => 'The workshop', 'esplora' => 'Explore', 'crediti' => 'Credits' )
+		: array( 'workshop' => 'Il workshop', 'esplora' => 'Esplora', 'crediti' => 'Crediti' );
+	?>
+	<div class="scheda-gruppi">
+	<?php if ( have_rows( 'docenti' ) || get_field( 'luogo' ) || moi_date() ) : ?>
+	<section class="scheda-gruppo" aria-labelledby="scheda-workshop">
+		<h2 class="scheda-gruppo-titolo" id="scheda-workshop"><?php echo esc_html( $scheda_titoli['workshop'] ); ?></h2>
 	<?php if ( have_rows( 'docenti' ) ) : ?>
-		<h2 class="scheda-etichetta"><?php esc_html_e( 'Docenti', 'moi' ); ?></h2>
+		<h3 class="scheda-etichetta"><?php esc_html_e( 'Docenti', 'moi' ); ?></h3>
 		<?php
 		/*
 		 * IL RIPETITORE "docenti": un piccolo Loop dentro il Loop.
@@ -75,7 +94,7 @@ $aree      = moi_termini_del_workshop( 'area' );
 	<?php endif; ?>
 
 	<?php if ( get_field( 'luogo' ) || moi_date() ) : ?>
-		<h2 class="scheda-etichetta"><?php esc_html_e( 'Dove e quando', 'moi' ); ?></h2>
+		<h3 class="scheda-etichetta"><?php esc_html_e( 'Dove e quando', 'moi' ); ?></h3>
 		<?php if ( get_field( 'luogo' ) ) : ?>
 			<p class="scheda-riga"><?php the_field( 'luogo' ); ?></p>
 		<?php endif; ?>
@@ -92,8 +111,14 @@ $aree      = moi_termini_del_workshop( 'area' );
 	 * (inc/archivio.php).
 	 */
 	?>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $tema || $aree ) : ?>
+	<section class="scheda-gruppo" aria-labelledby="scheda-esplora">
+		<h2 class="scheda-gruppo-titolo" id="scheda-esplora"><?php echo esc_html( $scheda_titoli['esplora'] ); ?></h2>
 	<?php if ( $tema ) : ?>
-		<h2 class="scheda-etichetta"><?php esc_html_e( 'Tema', 'moi' ); ?></h2>
+		<h3 class="scheda-etichetta"><?php esc_html_e( 'Tema', 'moi' ); ?></h3>
 		<ul class="scheda-voci list-unstyled">
 			<li>
 				<a class="chip" href="<?php echo esc_url( moi_link_tema( $tema->slug ) ); ?>">
@@ -105,7 +130,7 @@ $aree      = moi_termini_del_workshop( 'area' );
 
 	<?php if ( $aree ) : ?>
 		<?php // _n() sceglie da solo tra singolare e plurale: "Area" se ce n'è una, "Aree" se sono di più ?>
-		<h2 class="scheda-etichetta"><?php echo esc_html( _n( 'Area', 'Aree', count( $aree ), 'moi' ) ); ?></h2>
+		<h3 class="scheda-etichetta"><?php echo esc_html( _n( 'Area', 'Aree', count( $aree ), 'moi' ) ); ?></h3>
 		<ul class="scheda-voci list-unstyled">
 			<?php foreach ( $aree as $area ) : ?>
 				<li>
@@ -116,17 +141,11 @@ $aree      = moi_termini_del_workshop( 'area' );
 			<?php endforeach; ?>
 		</ul>
 	<?php endif; ?>
-
-	<?php // Redazione: i crediti del workshop; se mancano, chi ha scritto il testo (la stessa firma dell'apertura) ?>
-	<?php $autore = get_field( 'crediti' ) ? '' : moi_autore(); ?>
-	<?php if ( get_field( 'crediti' ) || $autore ) : ?>
-		<h2 class="scheda-etichetta"><?php esc_html_e( 'Redazione', 'moi' ); ?></h2>
-		<?php if ( get_field( 'crediti' ) ) : ?>
-			<p class="scheda-riga"><?php the_field( 'crediti' ); ?></p>
-		<?php else : ?>
-			<p class="scheda-riga"><?php esc_html_e( 'Testo di', 'moi' ); ?> <?php echo esc_html( $autore ); ?></p>
-		<?php endif; ?>
+	</section>
 	<?php endif; ?>
+
+	<?php $autore = get_field( 'crediti' ) ? '' : moi_autore(); ?>
+	</div>
 
 	<a class="link-azione scheda-tutti" href="<?php echo esc_url( get_post_type_archive_link( 'workshop' ) ); ?>"><?php esc_html_e( 'Tutti i racconti', 'moi' ); ?></a>
 

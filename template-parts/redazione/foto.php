@@ -38,7 +38,7 @@ if ( ! $foto && ! $puo_curare ) {
 				false,
 				array(
 					'class' => 'redazione-foto-immagine',
-					'sizes' => '(min-width: 1200px) 1312px, 100vw',
+					'sizes' => '100vw',
 					'alt'   => $alt ? $alt : __( 'La redazione di MOI 2026 al lavoro', 'moi' ),
 				)
 			);
@@ -53,5 +53,6 @@ if ( ! $foto && ! $puo_curare ) {
 			<?php esc_html_e( 'Aggiungi la foto di gruppo come immagine in evidenza della pagina, con testo alternativo e didascalia.', 'moi' ); ?>
 		</p>
 	<?php endif; ?>
+
 
 </section>
