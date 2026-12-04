@@ -595,3 +595,19 @@
 .menu-mobile-lingue [aria-current] {
   opacity: 1;
 }
+
+/* La barra in alto ha sempre un'ombra sotto, che la stacca dalla pagina
+   mentre si scorre; nel modo scuro è più forte, perché sul bordeaux si veda */
+.testata {
+  box-shadow: 0 2px 12px rgba(35, 31, 32, 0.12);
+}
+html[data-modo="scuro"] .testata {
+  box-shadow: 0 4px 16px rgba(20, 4, 5, 0.55);
+}
+
+/* Modo scuro: il bordo della lingua non scelta era troppo leggero (1,7:1).
+   Con la sabbia al 55% supera 3:1, come chiede l'accessibilità per i bordi
+   dei bottoni */
+html[data-modo="scuro"] .testata-lingue a {
+  border-color: rgba(249, 241, 242, 0.55);
+}

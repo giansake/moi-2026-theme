@@ -509,6 +509,56 @@ function moi_prepara_i_racconti( $query ) {
 }
 add_action( 'pre_get_posts', 'moi_prepara_i_racconti', 20 );
 
+/**
+ * Mescola in modo equilibrato i racconti con la foto e quelli senza: le card
+ * senza foto non finiscono tutte vicine, ma sparse in modo uniforme
+ * nell'elenco. Dentro ciascun gruppo l'ordine scelto (recenti, A-Z) resta.
+ *
+ * @param WP_Post[] $racconti I workshop, già in ordine.
+ * @return WP_Post[]
+ */
+function moi_alterna_foto( $racconti ) {
+	$con   = array();
+	$senza = array();
+	foreach ( $racconti as $racconto ) {
+		if ( get_field( 'copertina', $racconto->ID ) ) {
+			$con[] = $racconto;
+		} else {
+			$senza[] = $racconto;
+		}
+	}
+	if ( ! $con || ! $senza ) {
+		return $racconti;
+	}
+
+	// Ogni posto va al gruppo che è più "indietro" rispetto alla sua quota
+	$totale    = count( $racconti );
+	$in_ordine = array();
+	$c         = 0;
+	$s         = 0;
+	for ( $posto = 1; $posto <= $totale; $posto++ ) {
+		$quota_senza = $posto * count( $senza ) / $totale;
+		if ( $s < count( $senza ) && ( $s < $quota_senza - 0.5 || $c >= count( $con ) ) ) {
+			$in_ordine[] = $senza[ $s++ ];
+		} else {
+			$in_ordine[] = $con[ $c++ ];
+		}
+	}
+	return $in_ordine;
+}
+
+// L'elenco dei racconti esce con le card con e senza foto alternate
+function moi_elenco_equilibrato( $racconti, $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return $racconti;
+	}
+	if ( ! $query->is_post_type_archive( 'workshop' ) && ! $query->is_tax( moi_tassonomie() ) ) {
+		return $racconti;
+	}
+	return moi_alterna_foto( $racconti );
+}
+add_filter( 'the_posts', 'moi_elenco_equilibrato', 10, 2 );
+
 // Gli indirizzi scritti in un altro modo portano a quello giusto.
 function moi_indirizzo_in_ordine() {
 	// La ricerca di WordPress (/?s=parola) non ha una pagina sua: porta

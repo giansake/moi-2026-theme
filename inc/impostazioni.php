@@ -126,6 +126,9 @@ function moi_modo_iniziale() {
 		modo = window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'scuro' : 'chiaro';
 	}
 	document.documentElement.setAttribute( 'data-modo', modo );
+	// Il fondo della pagina subito, prima del CSS: niente lampo bianco nel modo scuro (anche nella splash)
+	document.documentElement.style.backgroundColor = modo === 'scuro' ? '#561317' : '#ffffff';
+	document.documentElement.style.colorScheme = modo === 'scuro' ? 'dark' : 'light';
 } )();";
 
 	wp_print_inline_script_tag( $js, array( 'id' => 'moi-modo' ) );

@@ -15,6 +15,8 @@
    3. Il tema in breve: le tre idee
    4. Il testo
    5. Racconti
+   6. Intervista
+   7. Il «come se»: frase, quattro passi, testo completo
    ========================================================================== */
 
 
@@ -236,4 +238,564 @@
   flex-wrap: wrap;
   gap: var(--moi-spazio-s);
   margin: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   COME IN LOCAL (versione di Loveth)
+   -------------------------------------------------------------------------- */
+
+/* Le idee: al posto del numero, l'icona a moduli, 96px su desktop, 72px sul telefono */
+.card-idea-icona {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+@media (min-width: 1200px) {
+  .card-idea-icona {
+    width: 6rem;
+    height: 6rem;
+  }
+}
+
+/* Il «come se»: la frase grande senza barra, gli autori discreti */
+.progetto-testo .progetto-citazione {
+  padding-left: 0;
+  border-left: 0;
+}
+.progetto-testo .progetto-citazione p {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+}
+.progetto-testo .progetto-autori {
+  font-weight: 400;
+}
+
+/* "Esplora il «come se»": una pillola chiara con il testo bordeaux */
+.progetto-esplora {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0 var(--moi-spazio-l);
+  border-radius: 999px;
+  background-color: #f9f1f2;
+  color: #561317;
+  font: var(--moi-tipo-corpo-forte);
+  list-style: none;
+  cursor: pointer;
+}
+.progetto-esplora::-webkit-details-marker {
+  display: none;
+}
+.progetto-esplora:hover,
+.progetto-esplora:focus-visible {
+  background-color: var(--moi-premuto, #fab516);
+}
+
+/* Desktop: due colonne. A sinistra titolo, frase, autori e pillola; a destra la scena */
+@media (min-width: 1200px) {
+  .progetto-testo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--moi-spazio-xxl, 4rem);
+    align-items: start;
+  }
+  .progetto-testo > * {
+    grid-column: 1;
+  }
+  .progetto-testo > .progetto-riassunto {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+  }
+  .progetto-testo > .progetto-completo {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Modo scuro: il testo completo del «come se» (quando si apre "Esplora")
+   ereditava il bordeaux sul viola, contrasto 1,4:1. Diventa sabbia chiara
+   come il resto della sezione (contrasto oltre 7:1) */
+html[data-modo="scuro"] .progetto-testo .progetto-completo,
+html[data-modo="scuro"] .progetto-testo .progetto-completo :is(p, strong, em, li, h2, h3, h4) {
+  color: #f9f1f2;
+}
+html[data-modo="scuro"] .progetto-testo .progetto-completo a {
+  color: #fab516;
+}
+
+/* --------------------------------------------------------------------------
+   6. INTERVISTA
+   Il video con il rettore, tra "Il tema in breve" e "Il testo": dopo le tre
+   idee si ascolta chi ha pensato l'edizione, poi si legge il testo lungo.
+   Modo chiaro: fondo rosa chiarissimo, un gradino tra il bianco delle idee
+   e il rosa del testo, testi bordeaux. Modo scuro: bordeaux profondo, testi
+   rosa chiaro (mai bianco puro), occhiello giallo.
+   Lo schermo del video è scuro in tutti e due i modi: il video risalta e
+   non abbaglia. Nessuna linea: a separare i pezzi sono lo spazio e i pesi.
+   Telefono: testi sopra, video da un bordo all'altro dello schermo.
+   Tablet: testi sopra, video largo quanto la pagina.
+   Desktop: testi a sinistra (5 colonne su 12), video a destra (7).
+   -------------------------------------------------------------------------- */
+
+/* Il fondo e i colori: chiaro rosa chiarissimo e bordeaux, scuro il contrario */
+.progetto-intervista {
+  background-color: #f9f1f2;
+  color: #561317;
+}
+html[data-modo="scuro"] .progetto-intervista {
+  background-color: #2b0809;
+  color: #f9f1f2;
+}
+
+/* Titolo, frase e occhiello prendono il colore della sezione; nel modo
+   scuro l'occhiello è giallo come nelle aperture */
+.progetto-intervista :is(.progetto-titolo, .progetto-intro, .progetto-occhiello) {
+  color: inherit;
+}
+html[data-modo="scuro"] .progetto-intervista .progetto-occhiello {
+  color: #fab516;
+}
+
+/* La griglia: una colonna, i pezzi staccati di 24px */
+.progetto-intervista-griglia {
+  display: grid;
+  row-gap: var(--moi-spazio-l);
+}
+.progetto-intervista .progetto-intestazione {
+  margin-bottom: 0;
+}
+
+/* Chi parla: il nome in grassetto, il ruolo normale sotto. Niente linea:
+   lo stacca dalla frase uno spazio di 24px e il cambio di peso */
+.progetto-intervista-chi {
+  display: flex;
+  flex-direction: column;
+  margin: var(--moi-spazio-l) 0 0;
+}
+.progetto-intervista-nome {
+  font: var(--moi-tipo-corpo-forte);
+}
+.progetto-intervista-ruolo {
+  font: var(--moi-tipo-piccolo);
+}
+
+/* Il video: niente margini attorno */
+.progetto-intervista-video {
+  margin: 0;
+}
+
+/* Lo schermo: 16:9, fondo quasi nero mentre carica, il video intero dentro.
+   Sul telefono esce dai margini e va da bordo a bordo: più grande possibile */
+.progetto-intervista-schermo {
+  display: block;
+  width: calc(100% + 2 * var(--moi-margine));
+  margin-inline: calc(-1 * var(--moi-margine));
+  aspect-ratio: 16 / 9;
+  background-color: #1c0506;
+  object-fit: contain;
+}
+
+/* Il riquadro vuoto (solo per chi modifica la pagina): la fascia di moduli
+   MOI in basso e una frase al centro, rosa chiaro sullo scuro */
+.progetto-intervista-vuoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--moi-spazio-l);
+  background: #3d0d10 url("../img/pattern/fascia-moduli.svg") left bottom / auto 30% repeat-x;
+  color: #f9f1f2;
+  text-align: center;
+}
+.progetto-intervista-vuoto p {
+  max-width: 24rem;
+  margin: 0;
+  font: var(--moi-tipo-piccolo);
+}
+
+/* La didascalia: piccola, sotto il video, staccata di 8px, nel colore
+   secondario (contrasto 6,8:1 nel chiaro, 12:1 nello scuro) */
+.progetto-intervista-didascalia {
+  margin-top: var(--moi-spazio-s);
+  font: var(--moi-tipo-piccolo);
+  color: #7d4448;
+}
+html[data-modo="scuro"] .progetto-intervista-didascalia {
+  color: #e3cdd0;
+}
+
+/* "Leggi la trascrizione": il bottone vuoto, del colore della sezione */
+.progetto-intervista .progetto-completo > summary {
+  border-color: currentColor;
+  color: inherit;
+}
+.progetto-intervista .progetto-completo-testo {
+  color: inherit;
+}
+
+/* Da tablet in su lo schermo sta dentro i margini, con gli angoli
+   arrotondati come le card */
+@media (min-width: 768px) {
+  .progetto-intervista-schermo {
+    width: 100%;
+    margin-inline: 0;
+    border-radius: var(--moi-raggio-controllo);
+  }
+}
+
+/* Desktop: testi a sinistra in basso, video a destra. La trascrizione,
+   se c'è, prende tutta la riga sotto */
+@media (min-width: 1200px) {
+  .progetto-intervista-griglia {
+    grid-template-columns: 5fr 7fr;
+    column-gap: var(--moi-spazio-xxl, 4rem);
+    align-items: end;
+  }
+  .progetto-intervista-trascrizione {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. IL «COME SE» (4 dic 2026)
+   Il testo dell'edizione a tre livelli: frase scelta (a colpo d'occhio),
+   riassunto e quattro passi numerati (in un minuto), testo completo (per chi
+   vuole). Così chi passa capisce l'idea senza leggere 3000 battute, e chi
+   vuole approfondire sa prima quanto tempo gli serve.
+   Telefono: tutto in colonna. Tablet: i passi due per riga.
+   Desktop: titolo, frase e firma a sinistra (5 colonne), fermi mentre si
+   legge a destra (7 colonne).
+   Colori: il rosa della sezione resta; testi bordeaux nel chiaro (7:1),
+   rosa chiaro nello scuro (8,7:1). Niente linee: a separare sono lo spazio,
+   i numeri e i fondi dei passi.
+   -------------------------------------------------------------------------- */
+
+/* I colori: un solo colore del testo per tutta la sezione */
+.progetto-comese,
+.progetto-comese :is(.progetto-occhiello, .progetto-titolo, .progetto-citazione p, .progetto-autori, .progetto-riassunto, .progetto-completo-testo) {
+  color: #561317;
+}
+html[data-modo="scuro"] .progetto-comese,
+html[data-modo="scuro"] .progetto-comese :is(.progetto-occhiello, .progetto-titolo, .progetto-citazione p, .progetto-autori, .progetto-riassunto, .progetto-completo-testo) {
+  color: #f9f1f2;
+}
+
+/* La sezione non fa più la sua vecchia griglia a due colonne: la griglia
+   ora è dentro, in .comese-griglia */
+.progetto-sezione.progetto-testo.progetto-comese {
+  display: block;
+}
+
+/* La griglia: una colonna, 40px tra la parte "a colpo d'occhio" e il resto */
+.comese-griglia {
+  display: grid;
+  row-gap: var(--moi-spazio-xl);
+}
+
+/* La frase scelta: è il pezzo più grande della sezione, perché è quello
+   che si ricorda. 28/34 sul telefono, 36/44 sul tablet, 44/52 sul desktop,
+   nero 800. Niente linea a sinistra */
+.progetto-comese .progetto-citazione {
+  margin: var(--moi-spazio-l) 0 var(--moi-spazio-m);
+  padding: 0;
+  border: 0;
+}
+.progetto-comese .progetto-citazione p {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 2.125rem;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* Da tablet in su c'è margine: le virgolette escono a sinistra e le
+   parole restano allineate al titolo (l'occhio legge le parole, non il segno) */
+@media (min-width: 768px) {
+  .progetto-comese .progetto-citazione p {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+    text-indent: -0.4em;
+  }
+}
+@media (min-width: 1200px) {
+  .progetto-comese .progetto-citazione p {
+    font-size: 2.75rem;
+    line-height: 3.25rem;
+  }
+}
+
+/* Chi firma: piccolo e in grassetto, come la firma degli articoli */
+.progetto-comese .progetto-autori {
+  margin: 0;
+  font: var(--moi-tipo-piccolo);
+  font-weight: var(--moi-peso-grassetto);
+}
+
+/* Il riassunto: la porta d'ingresso, 16/24 poi 20/32, righe di 640px */
+.progetto-comese .progetto-riassunto {
+  max-width: var(--moi-colonna-lettura);
+  margin: 0 0 var(--moi-spazio-xl);
+  font: var(--moi-tipo-sommario);
+}
+
+/* "IL TESTO IN QUATTRO PASSI": piccolo, maiuscolo, come un occhiello */
+.comese-passi-titolo {
+  margin: 0 0 var(--moi-spazio-m);
+  font: var(--moi-tipo-minimo-forte);
+  letter-spacing: var(--moi-spaziatura-maiuscole);
+  text-transform: uppercase;
+}
+
+/* I passi: una lista numerata vera (i lettori di schermo dicono "1 di 4"),
+   16px tra l'uno e l'altro */
+.comese-passi {
+  display: grid;
+  gap: var(--moi-spazio-m);
+  margin: 0 0 var(--moi-spazio-xl);
+  padding: 0;
+  list-style: none;
+}
+
+/* Un passo: il numero grande a sinistra, titolo e frase a destra, su un
+   fondo appena più chiaro (nello scuro appena più scuro) della sezione */
+.comese-passo {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  column-gap: var(--moi-spazio-m);
+  align-items: baseline;
+  padding: var(--moi-spazio-m);
+  border-radius: var(--moi-raggio-controllo);
+  background-color: rgb(255 255 255 / 0.55);
+}
+html[data-modo="scuro"] .comese-passo {
+  background-color: rgb(0 0 0 / 0.18);
+}
+
+/* Il numero: 24px nero, fa da appiglio per l'occhio che scorre */
+.comese-numero {
+  grid-row: span 2;
+  font: var(--moi-tipo-titolo-piccolo);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Il titolo del passo in grassetto, la frase normale sotto */
+.comese-passo-titolo {
+  margin: 0;
+  font: var(--moi-tipo-corpo-forte);
+}
+.comese-passo-testo {
+  margin: var(--moi-spazio-xs, 4px) 0 0;
+  font: var(--moi-tipo-corpo);
+}
+
+/* I due bottoni (aprire e chiudere il testo) sono pillole rosa chiaro:
+   il testo resta bordeaux in tutti e due i modi (12,6:1) */
+.progetto-comese .comese-completo > summary,
+.progetto-comese .comese-completo > summary *,
+.progetto-comese .comese-chiudi {
+  border-color: #f9f1f2;
+  background-color: #f9f1f2;
+  color: #561317;
+}
+
+/* I minuti di lettura sul bottone: normali, accanto all'azione in grassetto */
+.comese-minuti {
+  font-weight: 400;
+}
+
+/* Il testo completo: la colonna di lettura degli articoli, 18/30 */
+.progetto-comese .progetto-completo-testo {
+  max-width: var(--moi-colonna-lettura);
+  margin-top: var(--moi-spazio-l);
+}
+.progetto-comese .progetto-completo-testo p {
+  margin: 0 0 var(--moi-spazio-l);
+  font-size: 1.125rem;
+  line-height: 1.875rem;
+  text-wrap: pretty;
+}
+
+/* "Chiudi il testo" in fondo al testo */
+.comese-chiudi {
+  margin-top: var(--moi-spazio-s);
+}
+
+/* I passi entrano mentre scorrono nello schermo: salgono di 16px e
+   compaiono. Solo dove il browser lo sa fare e se il movimento non è ridotto */
+@keyframes comese-entra {
+  from { opacity: 0; transform: translateY(var(--moi-spazio-m)); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .comese-passo {
+      animation: comese-entra linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+.movimento-fermo .comese-passo {
+  animation: none;
+}
+
+/* Tablet: i passi due per riga */
+@media (min-width: 768px) {
+  .comese-passi {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Desktop: a sinistra titolo, frase e firma, fermi mentre si legge;
+   a destra riassunto, passi e testo completo */
+@media (min-width: 1200px) {
+  .comese-griglia {
+    grid-template-columns: 5fr 7fr;
+    column-gap: var(--moi-spazio-xxl, 4rem);
+    align-items: start;
+  }
+  .comese-lato {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   7b. IL «COME SE» A CARD (4 dic 2026)
+   Il testo completo non è più un blocco unico: ogni passo è una card che si
+   apre (details) e contiene solo il suo pezzo, 2-4 paragrafi. Si legge un
+   pezzo alla volta, si sa prima quanto dura ("Leggi · 1 min") e in fondo
+   "Continua" porta al passo dopo. Una colonna sola: le card aperte non
+   restano sbilanciate.
+   -------------------------------------------------------------------------- */
+
+/* Una colonna, a tutte le larghezze */
+.progetto-comese .comese-passi-apribili {
+  grid-template-columns: 1fr;
+}
+
+/* La card intera è il bottone: niente padding sul li, lo mette la testa */
+.progetto-comese .comese-passi-apribili .comese-passo {
+  display: block;
+  padding: 0;
+}
+
+/* La testa: numero a sinistra, titolo, frase e "Leggi" a destra.
+   Niente triangolino di sistema: il segno + / − sta in "Leggi" */
+.progetto-comese .comese-apri-testa {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  column-gap: var(--moi-spazio-s);
+  row-gap: 4px;
+  padding: var(--moi-spazio-m);
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+}
+.progetto-comese .comese-apri-testa::-webkit-details-marker {
+  display: none;
+}
+.progetto-comese .comese-apri-testa .comese-numero {
+  grid-row: 1 / span 3;
+}
+.progetto-comese .comese-apri-testa > :not(.comese-numero) {
+  grid-column: 2;
+}
+
+/* Il focus da tastiera: un contorno pieno, ben visibile */
+.progetto-comese .comese-apri-testa:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* "Leggi · 1 min": piccolo, in grassetto, con il + che diventa − da aperto */
+.progetto-comese .comese-leggi {
+  margin-top: var(--moi-spazio-s);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.progetto-comese .comese-leggi::after {
+  content: " +";
+}
+.progetto-comese .comese-apri[open] .comese-leggi::after {
+  content: " −";
+}
+
+/* Al passaggio del mouse il titolo si sottolinea: si capisce che si apre */
+@media (hover: hover) {
+  .progetto-comese .comese-apri-testa:hover .comese-passo-titolo {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Il pezzo di testo: allineato al titolo, righe di circa 60 caratteri,
+   18/30 (17/28 sul telefono), paragrafi staccati di 16px */
+.progetto-comese .comese-apri-corpo {
+  padding: 0 var(--moi-spazio-m) var(--moi-spazio-l) calc(var(--moi-spazio-m) + 2.5rem + var(--moi-spazio-s));
+}
+.progetto-comese .comese-apri-corpo p {
+  max-width: 60ch;
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 28px;
+  text-wrap: pretty;
+}
+
+/* Le citazioni brevi ("Né io né il mio vicino…"): grassetto, con una linea
+   a sinistra, così l'occhio le trova scorrendo */
+.progetto-comese .comese-apri-corpo .comese-citazione-breve {
+  padding-left: var(--moi-spazio-m);
+  border-left: 4px solid currentColor;
+  font-weight: 700;
+}
+
+/* Le fonti tra parentesi: più piccole e leggere, si saltano senza perderle */
+.progetto-comese .comese-fonte {
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+/* "Continua": il bottone vuoto, staccato dal testo */
+.progetto-comese .comese-avanti {
+  margin-top: var(--moi-spazio-s);
+}
+html[data-modo="scuro"] .progetto-comese .comese-avanti {
+  border-color: #f9f1f2;
+  background-color: #f9f1f2;
+  color: #561317;
+}
+
+/* Sul telefono il testo parte dal bordo della card: più spazio per le righe */
+@media (max-width: 575px) {
+  .progetto-comese .comese-apri-corpo {
+    padding-left: var(--moi-spazio-m);
+  }
+}
+
+/* Dal tablet il testo cresce a 18/30 */
+@media (min-width: 768px) {
+  .progetto-comese .comese-apri-corpo p {
+    font-size: 18px;
+    line-height: 30px;
+  }
+}
+
+/* Quando la card si apre il testo entra morbido (solo senza movimento ridotto) */
+@media (prefers-reduced-motion: no-preference) {
+  .progetto-comese .comese-apri[open] .comese-apri-corpo {
+    animation: comese-apri 0.3s ease-out;
+  }
+}
+.movimento-fermo .progetto-comese .comese-apri[open] .comese-apri-corpo {
+  animation: none;
+}
+@keyframes comese-apri {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }

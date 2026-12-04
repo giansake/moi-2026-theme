@@ -216,14 +216,100 @@
 
 /* --------------------------------------------------------------------------
    4. "ENTRA NEL SITO"
+   L'invito a entrare: una pillola piccola in basso al centro, lontana dal
+   titolo. Compare piano solo quando la stanza è pronta e il titolo si è
+   formato (2 secondi dopo il caricamento): prima si guarda, poi si entra.
+   Dice che cosa fare (Entra nel sito) e come (scorri o fai clic, sul
+   telefono scorri o tocca), con due pesi diversi. Non copre niente:
+   fondo velato del colore della pagina, niente bordo.
    -------------------------------------------------------------------------- */
 
-/* È nascosto (classe visually-hidden-focusable di Bootstrap) finché non ci
-   arriva il tasto Tab: allora compare in basso, al centro. L'aspetto è
-   quello del bottone pieno (css/componenti.css) */
 .splash-entra {
   position: absolute;
   bottom: calc(var(--moi-spazio-xl) + env(safe-area-inset-bottom, 0px));
   left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  min-height: var(--moi-bersaglio);
+  padding: 0 var(--moi-spazio-l);
+  border: 0;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--moi-sfondo) 72%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--moi-testo);
+  font: var(--moi-tipo-piccolo);
+  white-space: nowrap;
+  cursor: pointer;
   transform: translateX(-50%);
+  animation: splash-entra-compare var(--moi-durata-lunga) var(--moi-curva) 2.5s both;
+}
+
+/* Dopo 2,5 secondi (la stanza si è formata) la pillola sale di 8px e compare */
+@keyframes splash-entra-compare {
+  from { opacity: 0; transform: translate(-50%, var(--moi-spazio-s)); }
+  to { opacity: 1; transform: translateX(-50%); }
+}
+
+/* Con il movimento fermo c'è subito, senza salire */
+.splash-ferma .splash-entra {
+  animation: none;
+}
+
+/* Con il tasto Tab si vede subito, con l'anello della tastiera */
+.splash-entra:focus-visible {
+  animation: none;
+  outline: var(--moi-focus-spessore) solid currentColor;
+  outline-offset: 3px;
+}
+
+/* "Entra nel sito" in grassetto: è l'azione */
+.splash-entra-testo {
+  font-weight: var(--moi-peso-grassetto);
+}
+
+/* "scorri o fai clic" normale: è il modo, staccato dall'azione da un
+   punto mediano. Sul telefono "scorri o tocca" */
+.splash-entra-come::before {
+  content: "·";
+  margin-right: var(--moi-spazio-s);
+}
+.splash-entra-tocco {
+  display: none;
+}
+@media (hover: none) {
+  .splash-entra-mouse {
+    display: none;
+  }
+  .splash-entra-tocco {
+    display: inline;
+  }
+}
+
+/* La freccia in giù scende e risale piano, come un respiro: dice "scorri".
+   Con il movimento fermo resta immobile */
+.splash-entra-freccia {
+  display: inline-block;
+  animation: splash-freccia 1.8s var(--moi-curva) infinite;
+}
+@keyframes splash-freccia {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+.movimento-fermo .splash-entra-freccia {
+  animation: none;
+}
+
+/* Col mouse sopra il testo si sottolinea; premuto diventa giallo, come i
+   bottoni del sito */
+@media (hover: hover) {
+  .splash-entra:hover .splash-entra-testo {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+.splash-entra:active {
+  background-color: var(--moi-premuto);
+  color: var(--moi-bordeaux);
 }

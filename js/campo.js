@@ -59,7 +59,9 @@
     sfarfallio: 0.012,   // quanti moduli sfarfallano in ogni momento: poco più di 1 su 100
     puntino: 0.12,       // lo sfarfallio "spento": il modulo diventa grande così (0.12 della misura massima)
     minimo: 1.5,         // px: sotto questa misura il modulo non si disegna
-    fotogrammi: 30       // al massimo, al secondo
+    fotogrammi: 30,      // al massimo, al secondo
+    ingresso: 1.1,       // secondi: l'ingresso a chiazze, come in Local (i moduli crescono dal nulla)
+    scalino: 0.45        // secondi: quanto ci mette un modulo a crescere, a quattro scalini
   };
 
   // ?sfarfallio=0.05 nell'indirizzo cambia quanti moduli sfarfallano (per le prove)
@@ -355,13 +357,37 @@
         } else if (lampo === 'su') {
           lato = lato * 2;
         }
-        lato = Math.min(lato, massimo);
+        lato = Math.min(lato, massimo) * ingressoDi(campo, cella.x + spostamento, cella.y, i, t);
         if (lato * r.sx < REGOLE.minimo) {
           continue;
         }
         ctx.drawImage(cella.immagine, cella.x - lato / 2, cella.y - lato / 2, lato, lato);
       }
     }
+  }
+
+  /* L'INGRESSO (come in Local): la prima volta che un campo si vede, dopo la
+     splash, i moduli crescono dal nulla a chiazze e a scalini. Poi resta il
+     respiro di sempre, in loop. Restituisce quanto è cresciuto un modulo (0-1). */
+  function ingressoDi(campo, x, y, i, t) {
+    if (campo.ingresso === null) {
+      return 1;
+    }
+    var u = t - campo.ingresso;
+    if (u > REGOLE.ingresso + REGOLE.scalino + 0.2) {
+      campo.ingresso = null;            // finito: da qui in poi solo il loop
+      return 1;
+    }
+    var passo = campo.disegno ? campo.disegno.massimo : 24;
+    var ci = x / passo;
+    var cj = y / passo;
+    var chiazza = (Math.sin(ci * 0.37 + campo.seme) * 0.5 + Math.cos(cj * 0.53 - ci * 0.11) * 0.5) * 0.5 + 0.5;
+    var ritardo = chiazza * REGOLE.ingresso + ((i * 9301 + 49297) % 233) / 2330;
+    var p = (u - ritardo) / REGOLE.scalino;
+    if (p <= 0) {
+      return 0;
+    }
+    return p >= 1 ? 1 : Math.ceil(p * 4) / 4;
   }
 
   // Prepara (o rifà, se il CSS ha scelto un altro SVG) la tela di un campo
@@ -385,6 +411,7 @@
     }).catch(function () {
       // Se l'SVG non arriva resta l'immagine ferma: niente di rotto
       campo.pronto = false;
+      campo.ospite.classList.remove('campo-attesa');
     });
   }
 
@@ -427,8 +454,13 @@
     return pagina.classList.contains('movimento-fermo');
   }
 
+  // Finché c'è la splash (inc/splash.php, js/splash.js) i campi aspettano: l'ingresso si vede dopo
+  function splash() {
+    return pagina.classList.contains('splash-in-arrivo') || pagina.classList.contains('splash-aperta');
+  }
+
   function vivo(campo) {
-    return !fermo() && campo.visibile && !document.hidden && (campo.caselle || campo.pronto);
+    return !fermo() && !splash() && campo.visibile && !document.hidden && (campo.caselle || campo.pronto);
   }
 
   function aggiorna() {
@@ -440,6 +472,10 @@
       if (ora && !campo.acceso) {
         campo.partito = t;          // il movimento rientra piano: niente salti
         campo.acceso = true;
+        if (!campo.entrato) {       // la prima volta: l'ingresso a chiazze
+          campo.entrato = true;
+          campo.ingresso = t;
+        }
       } else if (!ora && campo.acceso) {
         campo.acceso = false;
         if (campo.caselle) {
@@ -479,6 +515,7 @@
         disegnaTela(campo, t);
         // Il primo fotogramma disegnato è uguale all'immagine: adesso la si può nascondere
         campo.ospite.classList.add('campo-vivo');
+        campo.ospite.classList.remove('campo-attesa');
       }
     });
     misure.fotogrammi++;
@@ -522,7 +559,10 @@
         scarto: numero * 4321,   // ogni campo della pagina legge una zona diversa del rumore
         visibile: false,
         acceso: false,
-        partito: 0
+        partito: 0,
+        entrato: false,
+        ingresso: null,
+        seme: (numero * 2.7) % 10
       };
       elemento.campoMoi = campo;
 
@@ -532,6 +572,16 @@
         // La tela va accanto all'immagine ferma (o dentro la fascia)
         campo.immagine = elemento.tagName === 'IMG' ? elemento : elemento.querySelector('img');
         campo.ospite = campo.immagine || elemento;
+        // Finché non entra, l'immagine ferma non si vede: l'ingresso parte dal fondo vuoto.
+        // Se in 6 secondi la tela non è pronta, torna l'immagine
+        if (!fermo()) {
+          campo.ospite.classList.add('campo-attesa');
+          window.setTimeout(function () {
+            if (!campo.pronto) {
+              campo.ospite.classList.remove('campo-attesa');
+            }
+          }, 6000);
+        }
         campo.tela = document.createElement('canvas');
         campo.tela.className = 'campo-tela';
         campo.tela.setAttribute('aria-hidden', 'true');

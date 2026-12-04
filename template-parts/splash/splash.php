@@ -17,7 +17,7 @@
  *   il caricamento    si vede solo se la rete è lenta
  *   la descrizione    per chi usa un lettore di schermo: che cos'è e come si entra
  *   l'annuncio        "Movimento in pausa" e "Movimento ripreso" (aria-live)
- *   "Entra nel sito"  un bottone vero, che si vede solo arrivandoci con il tasto Tab
+ *   "Entra nel sito"  un bottone vero: un invito piccolo in basso, che compare quando la stanza è pronta
  *
  * Per rivedere la splash: aggiungere ?splash=1 all'indirizzo della Home.
  *
@@ -66,7 +66,17 @@ $cartella = get_stylesheet_directory_uri();
 	</p>
 	<p class="visually-hidden splash-annuncio" aria-live="polite"></p>
 
-	<?php // visually-hidden-focusable (Bootstrap): nascosto, finché non riceve il focus dalla tastiera ?>
-	<button class="splash-entra bottone bottone-pieno visually-hidden-focusable" type="button"><?php esc_html_e( 'Entra nel sito', 'moi' ); ?></button>
+	<?php
+	// L'invito a entrare: si vede in basso, piccolo, quando la stanza è pronta (css/splash.css, punto 4).
+	// Il nome del bottone per i lettori di schermo è "Entra nel sito": il "come" è solo per gli occhi
+	?>
+	<button class="splash-entra" type="button">
+		<span class="splash-entra-testo"><?php esc_html_e( 'Entra nel sito', 'moi' ); ?></span>
+		<span class="splash-entra-come" aria-hidden="true">
+			<span class="splash-entra-mouse"><?php esc_html_e( 'scorri o fai clic', 'moi' ); ?></span>
+			<span class="splash-entra-tocco"><?php esc_html_e( 'scorri o tocca', 'moi' ); ?></span>
+		</span>
+		<span class="splash-entra-freccia" aria-hidden="true">↓</span>
+	</button>
 
 </div>

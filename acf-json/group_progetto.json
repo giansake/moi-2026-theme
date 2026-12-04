@@ -453,6 +453,236 @@
             "new_lines": ""
         },
         {
+            "key": "field_moi_progetto_tab_intervista",
+            "label": "Intervista",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moi_progetto_intervista_avviso",
+            "label": "Come funziona",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "La sezione si vede sul sito solo quando c'è il video. La pagina inglese, se non ha un video suo, usa quello della pagina italiana: basta caricarlo una volta. I testi invece vanno scritti in ogni lingua.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_moi_progetto_intervista_video",
+            "label": "Video dell'intervista",
+            "name": "intervista_video",
+            "aria-label": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "file",
+            "instructions": "Un file MP4 (H.264), orizzontale 16:9, 1920 x 1080. Dalla libreria media: niente YouTube o Vimeo.",
+            "return_format": "id",
+            "library": "all",
+            "min_size": "",
+            "max_size": "",
+            "mime_types": "mp4, webm",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_moi_progetto_intervista_poster",
+            "label": "Copertina del video",
+            "name": "intervista_poster",
+            "aria-label": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "image",
+            "instructions": "Il fotogramma che si vede prima di premere play, orizzontale 16:9 (almeno 1600 x 900 px). Senza testo dentro.",
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg, jpeg, png, webp",
+            "allow_in_bindings": 0,
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_moi_progetto_intervista_sottotitoli",
+            "label": "Sottotitoli",
+            "name": "intervista_sottotitoli",
+            "aria-label": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "file",
+            "instructions": "Un file .vtt nella lingua di questa pagina. Servono a chi non sente o guarda senza audio.",
+            "return_format": "id",
+            "library": "all",
+            "min_size": "",
+            "max_size": "",
+            "mime_types": "vtt",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_moi_progetto_intervista_occhiello",
+            "label": "Occhiello della sezione",
+            "name": "intervista_occhiello",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Vuoto: «L'intervista».",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_intervista_titolo",
+            "label": "Titolo della sezione",
+            "name": "intervista_titolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Una frase breve, il cuore dell'intervista. Vuoto: «Perché la fantasia, oggi».",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_intervista_testo",
+            "label": "Frase della sezione",
+            "name": "intervista_testo",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Una o due frasi: di che cosa parla l'intervista.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_moi_progetto_intervista_persona",
+            "label": "Chi parla",
+            "name": "intervista_persona",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Vuoto: Guido Tattoni.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_intervista_ruolo",
+            "label": "Ruolo",
+            "name": "intervista_ruolo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Vuoto: «Rettore di NABA».",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moi_progetto_intervista_trascrizione",
+            "label": "Trascrizione",
+            "name": "intervista_trascrizione",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Il testo completo dell'intervista: si apre con «Leggi la trascrizione». Un paragrafo per ogni a capo.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
             "key": "field_moi_progetto_tab_temi",
             "label": "Dieci temi",
             "name": "",
@@ -615,5 +845,5 @@
     "display_title": "",
     "enable_acf_abilities": false,
     "ai_description": "",
-    "modified": 1796428800
+    "modified": 1796375562
 }

@@ -41,6 +41,9 @@ defined( 'ABSPATH' ) || exit;
 
 		<?php // Parte nascosto (hidden): senza JS non farebbe nulla. Lo mostra js/moi.js, che cambia anche aria-pressed ?>
 		<button class="piede-ferma" type="button" aria-pressed="false" hidden><?php esc_html_e( 'Ferma movimento', 'moi' ); ?></button>
+
+		<?php // Rivedi l'apertura: la Home con ?splash=1 mostra di nuovo la splash (inc/splash.php) ?>
+		<a class="piede-rivedi" href="<?php echo esc_url( add_query_arg( 'splash', '1', function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Rivedi l’apertura', 'moi' ); ?></a>
 	</div>
 
 	<?php // Lingua: gli stessi link della barra in alto. Senza Polylang la colonna non c'è ?>

@@ -52,8 +52,8 @@
    2. APERTURA
    -------------------------------------------------------------------------- */
 
-/* Riempie il 70% dell'altezza dello schermo. In cima ha il filetto del colore
-   del tema (bordeaux se il workshop non ha un tema).
+/* Riempie il 70% dell'altezza dello schermo. Niente filetto in cima: la
+   fascia di moduli parte subito sotto la barra.
    "svh" è l'altezza dello schermo del telefono con le barre del browser
    aperte; la riga con "vh" è per i browser che non lo conoscono */
 .articolo-apertura {
@@ -63,9 +63,8 @@
   gap: var(--moi-spazio-xxl);
   min-height: 70vh;
   min-height: 70svh;
-  /* Niente spazio in alto: la fascia di moduli tocca il filetto, subito sotto la barra */
+  /* Niente spazio in alto: la fascia di moduli parte subito sotto la barra */
   padding: 0 0 var(--moi-apertura-margine);
-  border-top: var(--moi-filetto) solid var(--moi-tema, var(--moi-bordo));
 }
 
 /* La fascia sta in alto, larga quanto la finestra, e i testi (nel
@@ -98,10 +97,18 @@
   }
 }
 
-/* Desktop: la fascia intera */
+/* Desktop: la fascia intera, stretta come in local: fascia e testi nella
+   stessa colonna di 1312px al centro, con 24px di respiro sotto la barra */
 @media (min-width: 1200px) {
   .apertura-fascia {
     --colonne: 54;
+    width: calc(100% - 2 * var(--moi-testata-margine));
+    max-width: 1312px;
+    margin: var(--moi-spazio-l) auto 0;
+  }
+  .articolo-apertura .apertura-dentro {
+    max-width: calc(1312px + 2 * var(--moi-testata-margine));
+    margin-inline: auto;
   }
 }
 
@@ -181,6 +188,18 @@
   .apertura-metadati li + li::before {
     content: none;
   }
+}
+
+/* La firma di chi scrive, come nei giornali: "Testo di" 14/20, nome 16/24
+   grassetto, 16px sotto i metadati. Senza filetto */
+.apertura-autore {
+  margin: var(--moi-spazio-m) 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.apertura-autore-nome {
+  font-size: 16px;
+  font-weight: 700;
 }
 
 

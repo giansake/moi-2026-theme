@@ -276,3 +276,72 @@
    La griglia dei temi è un pezzo comune (la usa anche "Il progetto"):
    il suo CSS è in css/componenti.css, punto 15 "Griglia dei temi".
    -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   TITOLO STAMPATO (come in Local): dopo la splash, sopra ogni riga passa
+   un'onda di simboli dei temi che crescono a scalini e si ritirano, mentre
+   sotto compaiono le lettere. Lo prepara js/custom.js
+   -------------------------------------------------------------------------- */
+
+/* La riga tiene il testo e il campo dei simboli, che copre solo il testo */
+.stampa-riga {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+.home-copertina-titolo .stampa-riga,
+.home-copertina-titolo .stampa-testo {
+  display: block;
+}
+.stampa-attesa .stampa-testo {
+  opacity: 0;
+}
+/* Le lettere si scoprono da sinistra seguendo l'onda (maschera morbida) */
+.stampa-via .stampa-testo {
+  display: block;
+  animation: stampa-lettere var(--durata-testo, 0.9s) ease both;
+  animation-delay: var(--ritardo-testo, 0s);
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+}
+@keyframes stampa-lettere {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+/* Il campo dei simboli: una casella cresce a scalini, resta e si ritira */
+.stampa-campo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  overflow: hidden;
+  pointer-events: none;
+}
+.stampa-campo span {
+  background: center / 100% 100% no-repeat;
+  transform: scale(0);
+}
+.stampa-via .stampa-campo span {
+  animation: stampa-casella 1.1s step-end both;
+  animation-delay: var(--ritardo, 0s);
+}
+@keyframes stampa-casella {
+  0% { transform: scale(0); }
+  8% { transform: scale(0.1); }
+  16% { transform: scale(0.26); }
+  26% { transform: scale(0.55); }
+  36%, 56% { transform: scale(1); }
+  64% { transform: scale(0.55); }
+  72% { transform: scale(0.26); }
+  80% { transform: scale(0.1); }
+  88%, 100% { transform: scale(0); }
+}
+/* Movimento fermo (anche premuto a metà): testo intero, niente onda */
+.movimento-fermo .stampa-attesa .stampa-testo {
+  opacity: 1;
+}
+.movimento-fermo .stampa-campo {
+  display: none;
+}

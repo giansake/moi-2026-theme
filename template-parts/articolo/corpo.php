@@ -4,7 +4,7 @@
  *
  * Il workshop non ha il testo dell'editor: il racconto è il campo
  * "descrizione" del gruppo "Workshop" (un editor WYSIWYG).
- * Sopra il testo c'è quanto ci vuole a leggerlo: "Lettura 6 min · 1300 battute".
+ * Sopra il testo c'è quanto ci vuole a leggerlo: "Lettura 6 min".
  * Se il racconto non è ancora stato scritto, al suo posto c'è una frase.
  *
  * Dall'editor la redazione può usare:
@@ -32,29 +32,21 @@ $descrizione = get_field( 'descrizione' );
 $pezzi       = moi_impaginazione_racconto();
 
 /*
- * TEMPO DI LETTURA: contiamo le parole e le battute (i caratteri)
+ * TEMPO DI LETTURA: contiamo le parole
  * del testo senza i tag HTML. Si leggono circa 200 parole al minuto.
  */
 $testo_pulito = trim( wp_strip_all_tags( (string) $descrizione ) );
 $parole       = count( preg_split( '/\s+/u', $testo_pulito, -1, PREG_SPLIT_NO_EMPTY ) );
 $minuti       = max( 1, (int) round( $parole / 200 ) );
-$battute      = mb_strlen( $testo_pulito );
 ?>
 <?php if ( $testo_pulito ) : ?>
 
-	<?php // Le battute si leggono da tablet in su (d-none d-md-inline): sul telefono c'è poco posto ?>
+	<?php // Solo i minuti di lettura: dicono a chi legge quanto tempo serve. Le battute erano un dato per chi scrive, non per chi legge ?>
 	<p class="articolo-lettura">
 		<?php
 		/* translators: %d: minuti di lettura */
 		printf( esc_html__( 'Lettura %d min', 'moi' ), (int) $minuti );
 		?>
-		<span class="d-none d-md-inline">
-			·
-			<?php
-			/* translators: %d: numero di battute (caratteri) del testo */
-			printf( esc_html__( '%d battute', 'moi' ), (int) $battute );
-			?>
-		</span>
 	</p>
 
 	<?php // I blocchi sono l'HTML dell'editor: wp_kses_post() lascia passare solo i tag di un articolo ?>

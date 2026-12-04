@@ -616,7 +616,47 @@ function moi_racconto_a_blocchi( $html ) {
 		$blocchi[] = $titoletto;
 	}
 
+	// La firma ("A cura di…") non resta in fondo al testo: va nella testata (moi_autore)
+	if ( $blocchi && moi_firma_racconto( end( $blocchi ) ) ) {
+		array_pop( $blocchi );
+	}
+
 	return $blocchi;
+}
+
+
+/**
+ * Se un blocco del racconto è la firma di chi l'ha scritto ("A cura di Greta
+ * Carrera", "Written by…", "Edited by…", "By…"), restituisce il nome.
+ * Altrimenti una stringa vuota.
+ *
+ * @param string $blocco L'HTML di un blocco.
+ * @return string Il nome di chi scrive.
+ */
+function moi_firma_racconto( $blocco ) {
+	$testo = trim( html_entity_decode( wp_strip_all_tags( (string) $blocco ), ENT_QUOTES, 'UTF-8' ) );
+	if ( mb_strlen( $testo ) > 80 ) {
+		return '';
+	}
+	if ( preg_match( '/^(?:a cura di|testo di|scritto da|written by|edited by|text by|by)\s+(.+?)\.?$/iu', $testo, $trovato ) ) {
+		return trim( $trovato[1] );
+	}
+	return '';
+}
+
+
+/**
+ * Il nome di chi ha scritto il racconto del workshop nel Loop: la firma
+ * scritta nell'ultimo paragrafo del campo "descrizione". Vuoto se non c'è.
+ *
+ * @return string
+ */
+function moi_autore() {
+	$html = trim( (string) get_field( 'descrizione' ) );
+	if ( '' === $html || ! preg_match_all( '#<p[^>]*>.*?</p>#is', $html, $paragrafi ) ) {
+		return '';
+	}
+	return moi_firma_racconto( end( $paragrafi[0] ) );
 }
 
 

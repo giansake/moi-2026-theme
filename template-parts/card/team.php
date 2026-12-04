@@ -35,7 +35,7 @@ $file      = '/img/redazione/' . $simbolo . '.svg';
 ?>
 <?php if ( $finestra ) : ?>
 	<?php // aria-haspopup: il lettore di schermo dice che il bottone apre una finestra ?>
-	<button class="card-team card-team-attiva" type="button" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr( $finestra ); ?>" aria-haspopup="dialog">
+	<button class="card-team card-team-attiva" type="button" aria-controls="<?php echo esc_attr( $finestra ); ?>" aria-haspopup="dialog">
 <?php elseif ( $indirizzo ) : ?>
 	<a class="card-team card-team-attiva" href="<?php echo esc_url( $indirizzo ); ?>">
 <?php else : ?>
@@ -51,7 +51,9 @@ $file      = '/img/redazione/' . $simbolo . '.svg';
 
 	<?php // Il modulo: solo decorazione, il nome è scritto accanto ?>
 	<?php if ( $simbolo && file_exists( get_stylesheet_directory() . $file ) ) : ?>
-		<img class="card-team-simbolo" src="<?php echo esc_url( get_stylesheet_directory_uri() . $file ); ?>" alt="" width="112" height="112" loading="lazy" decoding="async">
+		<?php // Il simbolo è fermo; al passaggio del mouse parte l'animazione (il file animato è in --animato, vedi css/redazione.css) ?>
+<?php $simbolo_file = content_url( 'uploads/2026/12/' . ( 'team-video' === $simbolo ? 'team-media' : $simbolo ) ); ?>
+<img class="card-team-simbolo card-team-simbolo-<?php echo esc_attr( $simbolo ); ?>" src="<?php echo esc_url( $simbolo_file . '-quieto.png' ); ?>" style="--animato: url('<?php echo esc_url( $simbolo_file . '.png' ); ?>')" alt="" width="112" height="112" loading="lazy" decoding="async">
 	<?php endif; ?>
 
 <?php if ( $finestra ) : ?>

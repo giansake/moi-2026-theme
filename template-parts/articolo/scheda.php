@@ -41,8 +41,9 @@ $aree      = moi_termini_del_workshop( 'area' );
 			)
 		);
 		?>
-		<?php if ( $copertina && $copertina['caption'] ) : ?>
-			<figcaption><?php echo esc_html( $copertina['caption'] ); ?></figcaption>
+		<?php // La didascalia: quella della foto, altrimenti chi l'ha scattata ?>
+		<?php if ( $copertina ) : ?>
+			<figcaption><?php echo esc_html( $copertina['caption'] ? $copertina['caption'] : __( 'Foto: Team Media MOI 2026', 'moi' ) ); ?></figcaption>
 		<?php endif; ?>
 	</figure>
 
@@ -116,9 +117,15 @@ $aree      = moi_termini_del_workshop( 'area' );
 		</ul>
 	<?php endif; ?>
 
-	<?php if ( get_field( 'crediti' ) ) : ?>
+	<?php // Redazione: i crediti del workshop; se mancano, chi ha scritto il testo (la stessa firma dell'apertura) ?>
+	<?php $autore = get_field( 'crediti' ) ? '' : moi_autore(); ?>
+	<?php if ( get_field( 'crediti' ) || $autore ) : ?>
 		<h2 class="scheda-etichetta"><?php esc_html_e( 'Redazione', 'moi' ); ?></h2>
-		<p class="scheda-riga"><?php the_field( 'crediti' ); ?></p>
+		<?php if ( get_field( 'crediti' ) ) : ?>
+			<p class="scheda-riga"><?php the_field( 'crediti' ); ?></p>
+		<?php else : ?>
+			<p class="scheda-riga"><?php esc_html_e( 'Testo di', 'moi' ); ?> <?php echo esc_html( $autore ); ?></p>
+		<?php endif; ?>
 	<?php endif; ?>
 
 	<a class="link-azione scheda-tutti" href="<?php echo esc_url( get_post_type_archive_link( 'workshop' ) ); ?>"><?php esc_html_e( 'Tutti i racconti', 'moi' ); ?></a>

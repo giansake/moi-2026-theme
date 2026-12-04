@@ -29,6 +29,9 @@ if ( ! $racconti->have_posts() ) {
 	return;
 }
 
+// Le card con e senza foto alternate, non tutte vicine (inc/archivio.php)
+$racconti->posts = moi_alterna_foto( $racconti->posts );
+
 // A che card siamo: serve per nascondere le ultime sugli schermi piccoli
 $posto = 0;
 ?>

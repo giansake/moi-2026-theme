@@ -27,7 +27,9 @@ if ( ! empty( $posti['footer-seguici'] ) ) {
 		<?php if ( '' !== trim( get_the_content() ) ) : ?>
 			<?php the_content(); ?>
 		<?php else : ?>
-			<p><?php esc_html_e( 'Hai notato un errore o vuoi aggiungere un dettaglio a un racconto? Durante la settimana dei workshop puoi segnalarlo alla redazione.', 'moi' ); ?></p>
+			<?php // Pagina senza testo: le due frasi del local, con il link a naba.it ?>
+			<p><?php esc_html_e( 'Hai visto un errore in un racconto o vuoi chiedere una correzione? Parla con la redazione durante la settimana dei workshop, dal 30 novembre al 4 dicembre 2026 a NABA Milano, oppure scrivici sui canali social di MOI 2026.', 'moi' ); ?></p>
+			<p><?php esc_html_e( 'Per informazioni su NABA e sui suoi corsi:', 'moi' ); ?> <a href="https://www.naba.it/">naba.it</a>.</p>
 		<?php endif; ?>
 	</div>
 

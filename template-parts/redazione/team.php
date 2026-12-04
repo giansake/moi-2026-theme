@@ -44,6 +44,18 @@ $nomi_del_campo = function ( $campo ) use ( $pagina_nomi ) {
 	return array_values( array_filter( array_map( 'trim', preg_split( '/\R/', $testo ) ) ) );
 };
 
+// Le persone di ogni team, dal foglio «Nomi e instagram» della redazione:
+// nome e cognome, profilo Instagram (vuoto se la persona non l'ha dato).
+// Valgono finché i campi della pagina sono vuoti
+$persone_team = array(
+	'copy'        => array( array( 'Greta Carrera', '' ), array( 'Elide Alessia Panzeri', '' ), array( 'Aurora Soragna', '' ), array( 'Elena Modelli', '' ), array( 'Asia Scalone', '' ), array( 'Olmo Marini', '' ), array( 'Emma Cometto', '' ), array( 'Michelle Diane Cerin', '' ) ),
+	'social'      => array( array( 'Matilde Tornaboni', '' ), array( 'Martina Oltolini', '' ), array( 'Maria Clara Naranti Alves', '' ), array( 'Alice Andreoli', '' ), array( 'Elena Farina', '' ), array( 'Hiya Bhandari', '' ) ),
+	'video'       => array( array( 'Mirea Turillo', '' ), array( 'Marta Rizzardi', '' ), array( 'Marco Cappai', '' ), array( 'Alessandro Somaini', '' ), array( 'Arianna Pomi', '' ), array( 'Alessia Pilo', 'alessiapiloo' ), array( 'Desirée Petté', 'desireedangelis_' ), array( 'Sarah Maria Spadone', 'sarahspadonee' ) ),
+	'motion'      => array( array( 'Giulia Cozzi', '' ), array( 'Lorenzo Maria Soranno', '' ), array( 'Isabella Pintucci', '' ), array( 'Anna De Noia', '_aikui_' ), array( 'Elena Incasa', '' ), array( 'Elena Pirri', '' ), array( 'Sofia Aleandri', '__.sof.i.a.__' ) ),
+	'web'         => array( array( 'Esmeralda Balliu', '' ), array( 'Alaa Eddine Chkih', '444.wayaladin._' ), array( 'Giada Trezzi', '' ), array( 'Giorgia De Salvo', '' ), array( 'Loveth Redaelli', 'loveth_redaelli' ), array( 'Nicolò Carimati', 'nico.carimati' ) ),
+	'supervisori' => array( array( 'Gabriele Ruscelli', '' ), array( 'Ada Senelli', 'adonabynite' ), array( 'Marco Cassini', 'marco.cassini' ), array( 'Giammarco Gaudenzi', 'hapto_studio' ), array( 'Gabriele Sassone', '' ), array( 'Samantha San Felice', 'astarte448' ) ),
+);
+
 // Le finestre dei team con dei nomi: si stampano dopo l'elenco delle card
 $finestre = array();
 ?>
@@ -63,18 +75,19 @@ $finestre = array();
 				$pagina   = $tradotta ? get_post( $tradotta ) : null;
 			}
 
-			// Con almeno un nome il team ha la sua finestra, e la card la apre
-			$persone     = $nomi_del_campo( 'team_' . $chiave . '_persone' );
-			$supervisori = $nomi_del_campo( 'team_' . $chiave . '_supervisori' );
-			$finestra    = ( $persone || $supervisori ) ? 'team-' . $chiave . '-persone' : '';
+			// Le persone del team: dai campi della pagina, se ci sono, altrimenti
+			// dall'elenco della redazione qui sotto ($persone_team). Supervisione
+			// è un team a sé, quindi i supervisori di un team si aggiungono in coda
+			$persone = array_merge( $nomi_del_campo( 'team_' . $chiave . '_persone' ), $nomi_del_campo( 'team_' . $chiave . '_supervisori' ) );
+			$persone = $persone ? array_map( function ( $nome ) { return array( $nome, '' ); }, $persone ) : $persone_team[ $chiave ];
+			$finestra = $persone ? 'finestra-team-' . $chiave : '';
 			if ( $finestra ) {
 				$finestre[] = array(
-					'id'          => $finestra,
-					'nome'        => $gruppo[0],
-					'testo'       => $gruppo[1],
-					'simbolo'     => 'team-' . $chiave,
-					'persone'     => $persone,
-					'supervisori' => $supervisori,
+					'id'      => $finestra,
+					'nome'    => $gruppo[0],
+					'testo'   => $gruppo[1],
+					'simbolo' => 'team-' . $chiave,
+					'persone' => $persone,
 				);
 			}
 			?>

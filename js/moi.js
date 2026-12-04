@@ -637,6 +637,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function metti(modo) {
       pagina.setAttribute('data-modo', modo);
+      // Il fondo messo nella <head> (inc/impostazioni.php) segue il nuovo modo
+      pagina.style.backgroundColor = modo === 'scuro' ? '#561317' : '#ffffff';
+      pagina.style.colorScheme = modo === 'scuro' ? 'dark' : 'light';
       if (bottone) {
         // aria-pressed="true": il modo scuro è acceso
         bottone.setAttribute('aria-pressed', modo === 'scuro' ? 'true' : 'false');

@@ -12,6 +12,7 @@
  *              fatto di moduli (template-parts/componenti/apertura-pagina.php)
  *   indice     i link alle sezioni della pagina (template-parts/progetto/indice.php)
  *   idee       "Il tema in breve": tre idee in tre card (progetto/idee.php)
+ *   intervista il video con il rettore (qui sotto, nel template; css/progetto.css, punto 6)
  *   testo      "Il testo": la frase scelta, gli autori, un riassunto e il
  *              testo completo, che si apre con "Leggi tutto il testo" (progetto/testo.php)
  *   temi       "Dieci temi": la griglia dei temi della Home (componenti/griglia-temi.php)
@@ -87,9 +88,115 @@ get_header();
 		);
 		?>
 
-		<?php get_template_part( 'template-parts/progetto/indice' ); ?>
 
 		<?php get_template_part( 'template-parts/progetto/idee', null, array( 'idee' => $idee ) ); ?>
+
+		<?php
+		/*
+		 * L'INTERVISTA: il video con il rettore, Guido Tattoni, subito dopo
+		 * "Il tema in breve" e prima de "Il testo". Il percorso di chi arriva:
+		 * capisce in tre idee di che si parla, poi ascolta per due minuti chi
+		 * ha pensato l'edizione, e solo dopo, se vuole, legge il testo lungo. Il video è un file della libreria media, niente
+		 * YouTube o Vimeo. Si sceglie in bacheca, scheda "Intervista" della
+		 * pagina (acf-json/group_progetto.json), con la copertina e i
+		 * sottotitoli (.vtt). La pagina inglese, se non ha un video suo, usa
+		 * quello della pagina italiana.
+		 *
+		 * Senza video la sezione non si vede. Chi può modificare la pagina vede
+		 * invece il riquadro vuoto, per sapere dove arriverà.
+		 *
+		 * CSS: css/progetto.css, punto 6 "Intervista"
+		 */
+		$intervista_da = get_the_ID();
+		$intervista    = get_field( 'intervista_video', $intervista_da );
+		if ( ! $intervista && function_exists( 'pll_get_post' ) ) {
+			$italiana = pll_get_post( get_the_ID(), 'it' );
+			if ( $italiana && (int) $italiana !== get_the_ID() ) {
+				$intervista_da = (int) $italiana;
+				$intervista    = get_field( 'intervista_video', $intervista_da );
+			}
+		}
+		$intervista_url   = $intervista ? wp_get_attachment_url( (int) $intervista ) : '';
+		$intervista_bozza = ! $intervista_url && current_user_can( 'edit_post', get_the_ID() );
+		?>
+
+		<?php if ( $intervista_url || $intervista_bozza ) : ?>
+			<?php
+			$intervista_poster = get_field( 'intervista_poster', $intervista_da );
+			$intervista_vtt    = get_field( 'intervista_sottotitoli', $intervista_da );
+			$intervista_meta   = $intervista ? wp_get_attachment_metadata( (int) $intervista ) : array();
+			$intervista_durata = ! empty( $intervista_meta['length_formatted'] ) ? $intervista_meta['length_formatted'] : '';
+			$intervista_trasc  = get_field( 'intervista_trascrizione' );
+
+			// I testi: quelli della pagina, altrimenti quelli scritti qui
+			$intervista_testi = array(
+				'occhiello' => get_field( 'intervista_occhiello' ) ? get_field( 'intervista_occhiello' ) : __( 'L\'intervista', 'moi' ),
+				'titolo'    => get_field( 'intervista_titolo' ) ? get_field( 'intervista_titolo' ) : __( 'Perché la fantasia, oggi', 'moi' ),
+				'testo'     => get_field( 'intervista_testo' ),
+				'persona'   => get_field( 'intervista_persona' ) ? get_field( 'intervista_persona' ) : 'Guido Tattoni',
+				'ruolo'     => get_field( 'intervista_ruolo' ) ? get_field( 'intervista_ruolo' ) : __( 'Rettore di NABA', 'moi' ),
+			);
+			?>
+			<section class="progetto-sezione progetto-intervista" id="intervista" aria-labelledby="intervista-titolo">
+				<div class="progetto-intervista-griglia">
+
+					<div class="progetto-intestazione progetto-intervista-testi">
+						<p class="progetto-occhiello"><?php echo esc_html( $intervista_testi['occhiello'] ); ?></p>
+						<h2 class="progetto-titolo" id="intervista-titolo"><?php echo esc_html( $intervista_testi['titolo'] ); ?></h2>
+						<?php if ( $intervista_testi['testo'] ) : ?>
+							<p class="progetto-intro"><?php echo esc_html( $intervista_testi['testo'] ); ?></p>
+						<?php endif; ?>
+						<p class="progetto-intervista-chi">
+							<span class="progetto-intervista-nome"><?php echo esc_html( $intervista_testi['persona'] ); ?></span>
+							<span class="progetto-intervista-ruolo"><?php echo esc_html( $intervista_testi['ruolo'] ); ?></span>
+						</p>
+					</div>
+
+					<figure class="progetto-intervista-video">
+						<?php if ( $intervista_url ) : ?>
+							<?php // Parte solo quando lo si avvia: niente audio a sorpresa. preload="metadata" scarica solo durata e primo fotogramma ?>
+							<video class="progetto-intervista-schermo" controls playsinline preload="metadata"
+								<?php if ( $intervista_poster ) : ?>poster="<?php echo esc_url( wp_get_attachment_image_url( (int) $intervista_poster, 'large' ) ); ?>"<?php endif; ?>>
+								<source src="<?php echo esc_url( $intervista_url ); ?>" type="<?php echo esc_attr( get_post_mime_type( (int) $intervista ) ); ?>">
+								<?php if ( $intervista_vtt ) : ?>
+									<track kind="captions" src="<?php echo esc_url( wp_get_attachment_url( (int) $intervista_vtt ) ); ?>" srclang="<?php echo esc_attr( function_exists( 'pll_current_language' ) ? pll_current_language() : 'it' ); ?>" label="<?php esc_attr_e( 'Sottotitoli', 'moi' ); ?>">
+								<?php endif; ?>
+							</video>
+						<?php else : ?>
+							<div class="progetto-intervista-schermo progetto-intervista-vuoto">
+								<p><?php esc_html_e( 'Qui arriverà il video dell\'intervista. Lo vede solo chi modifica la pagina: si carica nella scheda «Intervista».', 'moi' ); ?></p>
+							</div>
+						<?php endif; ?>
+						<?php
+						// Sotto il video: quanto dura e se ha i sottotitoli (chi parla è già accanto)
+						$intervista_nota = array();
+						if ( $intervista_durata ) {
+							/* translators: %s: durata del video, "4:12" */
+							$intervista_nota[] = sprintf( __( 'Durata %s', 'moi' ), $intervista_durata );
+						}
+						if ( $intervista_vtt ) {
+							$intervista_nota[] = __( 'Con sottotitoli', 'moi' );
+						}
+						?>
+						<?php if ( $intervista_nota ) : ?>
+							<figcaption class="progetto-intervista-didascalia"><?php echo esc_html( implode( ' · ', $intervista_nota ) ); ?></figcaption>
+						<?php endif; ?>
+					</figure>
+
+					<?php if ( $intervista_trasc ) : ?>
+						<?php // La trascrizione: per chi non può o non vuole ascoltare. Chiusa, si apre col bottone ?>
+						<details class="progetto-completo progetto-intervista-trascrizione">
+							<summary class="bottone bottone-vuoto">
+								<span class="progetto-completo-apri"><?php esc_html_e( 'Leggi la trascrizione', 'moi' ); ?></span>
+								<span class="progetto-completo-chiudi"><?php esc_html_e( 'Chiudi la trascrizione', 'moi' ); ?></span>
+							</summary>
+							<div class="progetto-completo-testo"><?php echo wp_kses_post( wpautop( $intervista_trasc ) ); ?></div>
+						</details>
+					<?php endif; ?>
+
+				</div>
+			</section>
+		<?php endif; ?>
 
 		<?php
 		get_template_part(

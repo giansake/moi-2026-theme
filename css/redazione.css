@@ -163,110 +163,256 @@ button.card-team {
 /* --------------------------------------------------------------------------
    2b. LA FINESTRA DI UN TEAM (template-parts/redazione/team-persone.php)
    Si apre cliccando una card: chi segue il team e chi ne fa parte.
-   È una "modal" di Bootstrap; il velo dietro è quello di tutto il sito
-   (css/base.css). Angoli dritti come le card, il fondo e i colori della
-   pagina (nel modo scuro bordeaux con i testi chiari).
+   È un <dialog> nativo, animato come nel tema local (12 principi):
+   chi è il team, quante persone, le persone come piccole schede.
    -------------------------------------------------------------------------- */
 
-/* Larga al massimo 640px, con 16px dai bordi dello schermo sul telefono */
-.team-finestra .modal-dialog {
-  --bs-modal-width: var(--moi-colonna-lettura);
-  --bs-modal-margin: var(--moi-spazio-m);
-}
-
-.team-finestra-contenuto {
+.team-finestra {
+  width: calc(100% - 32px);
+  max-width: 640px;
+  max-height: 88vh;
+  padding: 24px;
   border: 0;
-  border-radius: 0;
-  background-color: var(--moi-sfondo);
-  box-shadow: var(--moi-ombra-card);
-  color: var(--moi-titolo);
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 24px 64px rgba(61, 13, 16, 0.35);
+  color: #561317;
+}
+/* La finestra stessa riceve il focus all'apertura (si legge il nome del team): nessun contorno su di lei */
+.team-finestra:focus {
+  outline: none;
+}
+/* Il fondo dietro la finestra: bordeaux profondo al 60%, la pagina resta intuibile sotto */
+.team-finestra::backdrop {
+  background-color: rgba(61, 13, 16, 0.6);
 }
 
-/* La testa: il modulo (48px, poi 64px), il nome e che cosa fa, "Chiudi" in
-   alto a destra. Una linea la separa dai nomi */
+/* 1. Chi è: simbolo 64px, nome del team 26/32 extra grassetto, cosa fa 16/24; «×» a destra */
 .team-finestra-testa {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--moi-spazio-m);
-  padding: var(--moi-spazio-l);
-  border-bottom: var(--moi-bordo-sottile) solid var(--moi-linea);
+  gap: 16px;
+  margin-bottom: 24px;
 }
 .team-finestra-simbolo {
-  flex-shrink: 0;
-  width: var(--moi-spazio-xxl);
-  height: var(--moi-spazio-xxl);
+  width: 64px;
+  height: 64px;
+  border-radius: 4px;
 }
-.team-finestra-testi {
-  flex: 1 1 auto;
+.team-finestra-titolo {
+  margin: 0 0 2px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 32px;
+  color: inherit;
+}
+.team-finestra-descrizione {
+  font-size: 16px;
+  line-height: 24px;
+  opacity: 0.8;
+}
+/* Chiudi: 44 × 44 (si colpisce bene col dito), fondo tenue del bordeaux, niente bordo; × 26px.
+   Mouse sopra: fondo bordeaux pieno e × che gira di un quarto; premuto: giallo */
+.team-finestra-chiudi {
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background-color: rgba(86, 19, 23, 0.08);
+  color: inherit;
+  font-size: 26px;
+  line-height: 1;
+  transition: background-color 0.2s var(--moi-curva), color 0.2s var(--moi-curva);
+}
+.team-finestra-chiudi span {
+  display: block;
+  transition: transform 0.3s var(--moi-curva);
+}
+.team-finestra-chiudi:hover {
+  background-color: #561317;
+  color: #f9f1f2;
+}
+.team-finestra-chiudi:hover span {
+  transform: rotate(90deg);
+}
+.team-finestra-chiudi:active {
+  background-color: var(--moi-giallo);
+  color: #561317;
+}
+
+/* 2. Quante persone: «8 persone», 12/16 grassetto maiuscolo al 70% */
+.team-finestra-occhiello {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* 3. Le persone: griglia, una colonna sul telefono, due dal tablet; 8px tra le schede */
+.team-finestra-persone {
+  display: grid;
+  gap: 8px;
+}
+/* La scheda della persona: fondo tenue del colore del sito, angoli 12px, 12px dentro, alta almeno 64px */
+.team-finestra-persona {
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: #f7f1f3;
+}
+/* L'icona della persona: un modulo dell'identità 44px (fondo e segno da una coppia del sistema),
+   angoli 6px come i simboli dei temi; si riconosce prima del nome */
+.team-finestra-icona {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+.team-finestra-chi {
   min-width: 0;
 }
-
-/* Il nome come il titolo di una sezione (24/32, poi più grande), sotto che
-   cosa fa nel colore del testo secondario */
-.team-finestra-titolo {
-  margin: 0;
-  font: var(--moi-tipo-titolo-sezione);
-  letter-spacing: var(--moi-spaziatura-titoli);
+/* Il nome: 16/22 grassetto, la cosa che si legge per prima */
+.team-finestra-nome {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
 }
-.team-finestra-testo {
-  margin: var(--moi-spazio-xs) 0 0;
-  color: var(--moi-testo-secondario);
-  font: var(--moi-tipo-corpo);
+/* Instagram: @nome 14/20 sottolineato e freccia obliqua a pixel 12px; area cliccabile alta 28px
+   (dentro una scheda alta 64px), il nome lungo va a capo senza uscire */
+.team-finestra-instagram {
+  gap: 6px;
+  min-height: 28px;
+  font-size: 14px;
+  line-height: 20px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
-
-/* "Chiudi" non si stringe e resta allineato alla prima riga del nome */
-.team-finestra-chiudi {
+.team-finestra-instagram svg {
   flex-shrink: 0;
-  margin: calc(-1 * var(--moi-spazio-s)) calc(-1 * var(--moi-spazio-s)) 0 0;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s var(--moi-curva);
+}
+.team-finestra-instagram:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+.team-finestra-instagram:hover svg {
+  transform: translate(2px, -2px);
+}
+.team-finestra :focus-visible {
+  outline: 3px solid #561317;
+  outline-offset: 2px;
 }
 
-/* Il corpo: scorre lui se i nomi sono tanti (modal-dialog-scrollable) */
-.team-finestra-corpo {
-  padding: var(--moi-spazio-l);
-}
-
-/* Un gruppo di nomi: l'etichetta piccola, maiuscola e spaziata, come
-   l'occhiello di una pagina; tra un gruppo e l'altro 24px */
-.team-finestra-gruppo + .team-finestra-gruppo {
-  margin-top: var(--moi-spazio-l);
-}
-.team-finestra-etichetta {
-  margin: 0 0 var(--moi-spazio-s);
-  color: var(--moi-testo-secondario);
-  font: var(--moi-tipo-minimo-forte);
-  letter-spacing: var(--moi-spaziatura-maiuscole);
-  text-transform: uppercase;
-}
-
-/* I nomi: uno per riga, 16/24, senza puntini. La supervisione in grassetto */
-.team-finestra-nomi {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font: var(--moi-tipo-corpo);
-}
-.team-finestra-supervisori {
-  font: var(--moi-tipo-corpo-forte);
-}
-
-/* Da tablet in su: modulo di 64px, più spazio dentro e, con più di cinque
-   nomi, due colonne (un nome non si spezza tra le due) */
+/* Tablet e oltre: 32px dentro, persone su due colonne */
 @media (min-width: 768px) {
-  .team-finestra-testa,
-  .team-finestra-corpo {
-    padding: var(--moi-spazio-xl);
+  .team-finestra {
+    padding: 32px;
   }
-  .team-finestra-simbolo {
-    width: var(--moi-spazio-3xl);
-    height: var(--moi-spazio-3xl);
+  .team-finestra-persone {
+    grid-template-columns: 1fr 1fr;
   }
-  .team-finestra-nomi-tanti {
-    columns: 2;
-    column-gap: var(--moi-spazio-l);
+}
+
+/* IL MOVIMENTO (12 principi, motion design MOI):
+   - Staging: prima sfuma il fondo, poi arriva la finestra, poi il simbolo, poi le persone.
+   - Slow in / slow out e timing: curva MOI; entrata 420ms, uscita più rapida (220ms): chi chiude ha già deciso.
+   - Squash & stretch ed exaggeration (misurati): la finestra sale di 24px, supera (101%) e si assesta.
+   - Anticipation e arcs: il simbolo del team parte piccolo e girato di un quarto all'indietro, poi si assesta,
+     come i moduli delle intestazioni.
+   - Overlapping action e follow-through: le persone arrivano una dopo l'altra (45ms tra una e l'altra),
+     le icone dei moduli crescono a scalini come il poster (55 → 100%) girando di un quarto.
+   - Solid drawing e appeal: si muovono solo forme del sistema, mai decorazioni nuove.
+   Con «Ferma movimento» o «riduci movimento» la finestra compare e basta. */
+@media (prefers-reduced-motion: no-preference) {
+  .team-finestra[open] {
+    animation: team-finestra-entra 0.42s var(--moi-curva) both;
   }
-  .team-finestra-nomi-tanti li {
-    break-inside: avoid;
+  .team-finestra[open]::backdrop {
+    animation: team-finestra-fondo 0.3s ease-out both;
   }
+  .team-finestra[open] .team-finestra-simbolo {
+    animation: team-finestra-simbolo 0.6s var(--moi-curva) 0.12s both;
+  }
+  .team-finestra[open] .team-finestra-persona {
+    animation: team-finestra-persona 0.4s var(--moi-curva) both;
+    animation-delay: calc(0.18s + var(--i, 0) * 45ms);
+  }
+  .team-finestra[open] .team-finestra-icona {
+    animation: team-finestra-icona 0.5s both;
+    animation-delay: calc(0.24s + var(--i, 0) * 45ms);
+  }
+  /* Uscita (classe messa da JS prima di chiudere): scende di 12px e sparisce, il fondo sfuma */
+  .team-finestra.team-finestra-esce {
+    animation: team-finestra-esce 0.22s ease-in both;
+  }
+  .team-finestra.team-finestra-esce::backdrop {
+    animation: team-finestra-fondo 0.22s ease-in reverse both;
+  }
+}
+@keyframes team-finestra-entra {
+  0% { opacity: 0; transform: translateY(24px) scale(0.96); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes team-finestra-esce {
+  to { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+@keyframes team-finestra-fondo {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes team-finestra-simbolo {
+  0% { opacity: 0; transform: scale(0.4) rotate(-90deg); }
+  60% { opacity: 1; transform: scale(1.08) rotate(6deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes team-finestra-persona {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes team-finestra-icona {
+  0% { transform: scale(0) rotate(-90deg); animation-timing-function: step-end; }
+  30% { transform: scale(0.55) rotate(-45deg); animation-timing-function: var(--moi-curva); }
+  75% { transform: scale(1.08) rotate(6deg); animation-timing-function: var(--moi-curva); }
+  100% { transform: none; }
+}
+.movimento-fermo .team-finestra,
+.movimento-fermo .team-finestra::backdrop,
+.movimento-fermo .team-finestra *,
+.movimento-fermo .team-finestra-chiudi:hover span,
+.movimento-fermo .team-finestra-instagram:hover svg {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* TEMA SCURO: niente bianco. Pannello #6b1f24 con filo chiaro, schede un gradino più scure (#561317),
+   testo chiaro (12:1), fondo dietro quasi nero; le icone restano nei colori dell'identità */
+html[data-modo="scuro"] .team-finestra {
+  background-color: #6b1f24;
+  box-shadow: 0 0 0 1px rgba(249, 241, 242, 0.2), 0 24px 64px rgba(0, 0, 0, 0.6);
+  color: #f9f1f2;
+}
+html[data-modo="scuro"] .team-finestra::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+html[data-modo="scuro"] .team-finestra-persona {
+  background-color: #561317;
+}
+html[data-modo="scuro"] .team-finestra-chiudi {
+  background-color: rgba(249, 241, 242, 0.1);
+}
+html[data-modo="scuro"] .team-finestra-chiudi:hover {
+  background-color: #f9f1f2;
+  color: #561317;
+}
+html[data-modo="scuro"] .team-finestra :focus-visible {
+  outline-color: #f9f1f2;
 }
 
 
@@ -377,4 +523,31 @@ button.card-team {
 /* L'icona a sinistra del nome, 8px di spazio */
 .redazione-social-bottone {
   gap: var(--moi-spazio-s);
+}
+
+
+/* REDAZIONE · SIMBOLI ANIMATI DEI TEAM (4 dic 2026)
+   Il simbolo è fermo (team-*-quieto.png). Al passaggio del mouse, o col
+   focus da tastiera, l'immagine diventa l'animazione: content prende il
+   file APNG scritto nella variabile --animato del template. Niente
+   rotazione: si muove già l'animazione, resta solo il leggero ingrandimento.
+   Chi chiede meno movimento (sistema o bottone del sito) lo vede sempre fermo */
+.card-team-attiva:hover .card-team-simbolo,
+.card-team-attiva:focus-visible .card-team-simbolo {
+  transform: scale(var(--moi-simbolo-scala));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-team-attiva:hover .card-team-simbolo,
+  .card-team-attiva:focus-visible .card-team-simbolo {
+    content: var(--animato);
+  }
+}
+.movimento-fermo .card-team-attiva .card-team-simbolo {
+  content: normal;
+}
+
+/* Equilibrio: il simbolo del Copy è una stella su un quadrato ruotato, più
+   piccolo degli altri che riempiono il riquadro; lo ingrandiamo un poco */
+.card-team-simbolo-team-copy {
+  scale: 1.25;
 }

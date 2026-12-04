@@ -660,3 +660,20 @@ html:not(.con-js) .filtro-gruppo-azione,
 html:not(.con-js) .archivio-apri {
   display: none;
 }
+
+/* Desktop: la colonna dei filtri resta sempre larga 456px, anche quando si
+   apre "Docente" con nomi lunghi: min-width 0 impedisce al contenuto di
+   allargarla, i chip vanno a capo e i testi lunghi si spezzano */
+@media (min-width: 1200px) {
+  .archivio-pannello,
+  .archivio-pannello .filtri {
+    width: var(--moi-pannello-larghezza);
+    min-width: 0;
+    max-width: var(--moi-pannello-larghezza);
+  }
+  .archivio-pannello .filtri * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

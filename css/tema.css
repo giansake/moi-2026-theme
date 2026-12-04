@@ -75,23 +75,44 @@
   padding-bottom: var(--moi-sezione-spazio);
 }
 
-/* "TEMA 07 · 4 WORKSHOP": 12/16 grassetto, maiuscolo, lettere spaziate */
+/* Il fondo e i colori dell'apertura, come nelle altre pagine (Il progetto,
+   Redazione): bianco con il testo bordeaux; nel modo scuro bordeaux scuro
+   con il testo rosa chiaro (mai bianco puro) e l'occhiello giallo */
+.tema-apertura {
+  background-color: #fff;
+  color: #561317;
+}
+html[data-modo="scuro"] .tema-apertura {
+  background-color: #3d0d10;
+  color: #f9f1f2;
+}
+html[data-modo="scuro"] .tema-occhiello {
+  color: #fab516;
+}
+
+/* "TEMA 07 · 4 WORKSHOP": 12/16 grassetto, maiuscolo, lettere spaziate.
+   Prima il simbolo del tema (24px): lo stesso segno della card e del campo,
+   così si riconosce il tema anche senza leggere. 16px sotto, prima del titolo */
 .tema-occhiello {
-  margin: 0 0 var(--moi-spazio-l);
+  display: flex;
+  align-items: center;
+  gap: var(--moi-spazio-s);
+  margin: 0 0 var(--moi-spazio-m);
   font: var(--moi-tipo-minimo-forte);
   letter-spacing: var(--moi-spaziatura-maiuscole);
   text-transform: uppercase;
 }
 
-/* Il nome del tema: enorme, maiuscolo, del colore del testo (bordeaux).
-   48px sul telefono, 80px sul tablet, 104px sul desktop. Largo al massimo
-   720px: due parole vanno su due righe, come nel design.
+/* Il nome del tema: maiuscolo, del colore del testo, grande come il titolo
+   delle altre pagine (40/48, poi 48/56 e 56/64): è il titolo della pagina,
+   non un manifesto. A fare da segno forte c'è il campo di moduli accanto.
+   Largo al massimo 720px.
    Una parola lunga va a capo invece di uscire dallo schermo */
 .tema-titolo {
   max-width: var(--moi-titolo-tema-larghezza);
   margin: 0;
   color: inherit;
-  font: var(--moi-tipo-titolo-tema);
+  font: var(--moi-tipo-titolo-pagina);
   letter-spacing: var(--moi-spaziatura-titoli);
   text-transform: uppercase;
   overflow-wrap: break-word;
@@ -101,7 +122,7 @@
 /* Il testo sul tema: 16/24, poi 20/32; righe non più lunghe di 640px */
 .tema-testo {
   max-width: var(--moi-colonna-lettura);
-  margin-top: var(--moi-spazio-xl);
+  margin-top: var(--moi-spazio-m);
   font: var(--moi-tipo-sommario);
 }
 .tema-testo > :last-child {
@@ -223,4 +244,66 @@
 }
 .chip:active .lingua-quadratini-it span {
   background-color: currentColor;
+}
+
+
+/* --------------------------------------------------------------------------
+   CAMPO DEI TEMI (solo nella pagina "Temi"): il campo della Redazione fatto
+   con i 10 simboli dei temi (template-parts/tema/apertura.php). Entrata e
+   giro di un quarto sono quelli della Redazione (css/componenti.css, 17);
+   qui in più il loop: i temi respirano e la polvere si accende e si spegne
+   -------------------------------------------------------------------------- */
+
+/* Stessa misura del campo di caselle di prima: 3:2, a destra del titolo */
+.tema-campo-temi {
+  display: block;
+}
+/* Da desktop più grande delle caselle di prima, come il campo della Redazione */
+@media (min-width: 1200px) {
+  .tema-campo-temi {
+    width: min(52rem, 50vw);
+    max-width: none; /* toglie il limite delle 6 caselle di prima */
+  }
+}
+.tema-campo-temi .campo-moduli {
+  height: auto;
+  aspect-ratio: 7 / 3;
+}
+
+/* I temi respirano: si fanno un po' più piccoli e tornano, ognuno col suo tempo */
+@keyframes campo-tema-respira {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.8); }
+}
+/* La polvere si accende e si spegne, come le luci di un albero */
+@keyframes campo-tema-luce {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+.campo-tema-modulo {
+  animation:
+    campo-modulo-entra var(--moi-durata-lunga) var(--moi-curva) var(--d, 0ms) both,
+    campo-tema-respira var(--respiro, 4s) ease-in-out calc(var(--d, 0ms) + 1.6s + var(--quando, 0s)) infinite;
+}
+.campo-tema-modulo.campo-modulo-gira {
+  animation:
+    campo-modulo-entra var(--moi-durata-lunga) var(--moi-curva) var(--d, 0ms) both,
+    campo-modulo-gira var(--pausa, 6s) var(--moi-curva) 2.4s infinite;
+}
+.campo-tema-luce {
+  animation:
+    campo-modulo-polvere var(--moi-durata-media) var(--moi-curva) var(--d, 0ms) both,
+    campo-tema-luce var(--respiro, 4s) ease-in-out calc(var(--d, 0ms) + 1s + var(--quando, 0s)) infinite;
+}
+
+/* Ferma movimento: tutto al suo posto */
+.movimento-fermo .tema-campo-temi .campo-modulo {
+  animation: none;
+}
+
+/* Telefono e tablet: il campo dei temi sta sopra al titolo */
+@media (max-width: 1199.98px) {
+  .tema-campo {
+    order: -1;
+  }
 }

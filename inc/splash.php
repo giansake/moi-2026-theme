@@ -1,6 +1,6 @@
 <?php
 /**
- * MOI 2026 · La splash: l'apertura animata della Home, alla prima visita.
+ * MOI 2026 · La splash: l'apertura animata della Home, a ogni arrivo e a ogni ricarica.
  *
  * QUESTO FILE LO GESTISCE SOLO CHI INSEGNA.
  *
@@ -14,9 +14,10 @@
  * altri file. Li chiede il pezzetto di JS qui sotto, solo quando la splash
  * si deve vedere davvero:
  *   - siamo nella Home;
- *   - è la prima visita (dopo, il browser ricorda "moi-splash: vista");
+ *   - si arriva da fuori o si ricarica la pagina (non tornando alla Home
+ *     da un'altra pagina del sito);
  *   - oppure l'indirizzo contiene ?splash=1 (per rivederla e per le prove).
- * Nelle altre pagine e dalla seconda visita la splash non costa niente.
+ * Nelle altre pagine, e tornando alla Home dal sito, la splash non costa niente.
  *
  * Il JS sta nella <head>, e non in un file, perché deve partire PRIMA che la
  * pagina compaia: mette su <html> la classe "splash-in-arrivo", che copre la
@@ -40,11 +41,18 @@ function moi_splash_iniziale() {
 	$js = "( function () {
 	var pagina = document.documentElement;
 	var richiesta = /[?&]splash=1(&|$)/.test( window.location.search );
-	var vista = true;
+	// Si vede a ogni caricamento della Home: arrivando da fuori (un link,
+	// l'indirizzo scritto a mano) e a ogni ricarica. Non si vede tornando
+	// alla Home da un'altra pagina del sito (logo, menu, Indietro): chi sta
+	// già navigando non deve rifare l'ingresso
+	var tipo = '';
 	try {
-		vista = window.localStorage.getItem( 'moi-splash' ) === 'vista';
+		var voce = window.performance.getEntriesByType( 'navigation' )[ 0 ];
+		tipo = voce ? voce.type : '';
 	} catch ( errore ) {}
-	if ( vista && ! richiesta ) {
+	var dalSito = document.referrer.indexOf( window.location.origin ) === 0;
+	var mostra = richiesta || tipo === 'reload' || ( tipo !== 'back_forward' && ! dalSito );
+	if ( ! mostra ) {
 		return;
 	}
 

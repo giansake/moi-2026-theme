@@ -39,7 +39,7 @@ $suggeriti = new WP_Query(
 ?>
 <aside class="suggeriti" aria-labelledby="suggeriti-titolo">
 
-	<h2 class="suggeriti-titolo" id="suggeriti-titolo"><?php esc_html_e( 'Suggeriti', 'moi' ); ?></h2>
+	<h2 class="suggeriti-titolo" id="suggeriti-titolo"><?php esc_html_e( 'Continua tra i racconti', 'moi' ); ?></h2>
 
 	<?php
 	// row-cols-1 = una card per riga sul telefono, row-cols-md-2 = due dal

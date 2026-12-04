@@ -3,13 +3,13 @@
  * ARTICOLO · APERTURA: la prima cosa che si vede nella pagina di un workshop.
  *
  * Dall'alto in basso:
- *   il filetto      una riga del colore del tema, subito sotto la barra in alto
  *   la fascia       i moduli del poster, con il simbolo del tema che domina
  *   l'occhiello     il simbolo, il nome del tema (un link alla pagina del
  *                   tema) e il codice: "Storie da inventare · ITA-28"
  *   il titolo       il nome del workshop
  *   il sottotitolo  il campo "sottotitolo", se c'è
  *   i metadati      docenti, area, date
+ *   la firma        "Testo di Greta Carrera", se il racconto è firmato (moi_autore)
  *
  * Tutto dipende dal tema del workshop (tassonomia "tipo"): il suo numero dice
  * quale fascia usare (img/pattern/apertura-04.svg) e quale simbolo.
@@ -106,6 +106,11 @@ foreach ( moi_termini_del_workshop( 'area' ) as $area ) {
 					<li><span class="visually-hidden"><?php esc_html_e( 'Date', 'moi' ); ?>: </span><?php echo esc_html( moi_date() ); ?></li>
 				<?php endif; ?>
 			</ul>
+
+			<?php // La firma di chi scrive, come nei giornali: "Testo di" piccolo, il nome in grassetto ?>
+			<?php if ( moi_autore() ) : ?>
+				<p class="apertura-autore"><?php esc_html_e( 'Testo di', 'moi' ); ?> <span class="apertura-autore-nome"><?php echo esc_html( moi_autore() ); ?></span></p>
+			<?php endif; ?>
 
 		</div>
 

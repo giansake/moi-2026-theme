@@ -24,7 +24,15 @@ if ( $tema ) {
 	$titolo = sprintf( _n( 'L’altro tema', 'Gli altri %d temi', $quanti, 'moi' ), $quanti );
 } else {
 	/* translators: %d: quanti sono i temi */
-	$titolo = sprintf( _n( 'Il tema', 'I %d temi', $quanti, 'moi' ), $quanti );
+	$titolo = ( function_exists( 'moi_lingua_dei_testi' ) && 'en' === moi_lingua_dei_testi() ) ? 'Ten ways of looking' : __( 'Dieci modi di guardare', 'moi' );
+}
+
+// La frase sotto "Gli altri 9 temi": un invito a proseguire, non una
+// definizione. In inglese la sua traduzione, come le frasi delle card
+// (template-parts/card/tema.php)
+$altri_testo = __( 'Ogni simbolo apre un’altra strada nella fantasia. Segui quella che ti incuriosisce di più.', 'moi' );
+if ( function_exists( 'moi_lingua_dei_testi' ) && 'en' === moi_lingua_dei_testi() ) {
+	$altri_testo = 'Each symbol opens another road into fantasy. Follow the one that makes you most curious.';
 }
 
 get_template_part(
@@ -32,7 +40,7 @@ get_template_part(
 	null,
 	array(
 		'titolo'  => $titolo,
-		'testo'   => moi_testo( 'sito', 'temi_altri_testo' ),
+		'testo'   => $altri_testo,
 		'id'      => 'temi',
 		'classe'  => 'tema-altri',
 		'escludi' => $tema ? $tema->slug : '',
