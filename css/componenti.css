@@ -1627,3 +1627,43 @@ html:not(.movimento-fermo) .fascia-moduli.campo-attesa {
 [data-modo="scuro"] .card-racconto .immagine-card:not(:has(img)) {
   background-color: var(--moi-bordeaux-card);
 }
+
+
+/* --------------------------------------------------------------------------
+   19. LE APERTURE DELLE PAGINE ALTE UGUALI, IL CAMPO AI BORDI
+   Il progetto, Redazione e Archivio (4 dicembre). Sul desktop l'apertura è
+   alta uguale su tutte e tre (--moi-apertura-altezza, 480px) e i testi
+   stanno al centro. Il campo di moduli della Redazione arriva ai bordi, in
+   alto, in basso e a destra, senza margini; su telefono e tablet la sua
+   striscia tocca il bordo in alto, sotto la testata. Lo stesso per
+   l'Archivio: css/edizioni.css, in fondo.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199.98px) {
+  .apertura-pagina-lato:has(.campo-moduli) {
+    margin-top: calc(-1 * var(--moi-sezione-spazio));
+  }
+}
+
+@media (min-width: 1200px) {
+  .apertura-pagina {
+    position: relative; /* il campo si appoggia ai bordi dell'apertura */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--moi-apertura-altezza);
+  }
+  /* I testi lasciano libera la colonna del campo */
+  .apertura-pagina-dentro:has(.campo-moduli) {
+    padding-right: calc(var(--moi-apertura-lato) + var(--moi-spazio-xl));
+  }
+  .apertura-pagina-lato:has(.campo-moduli) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: calc(var(--moi-apertura-lato) + var(--moi-margine));
+  }
+  .apertura-pagina-lato .campo-moduli {
+    height: 100%;
+  }
+}

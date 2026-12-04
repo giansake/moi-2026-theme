@@ -1162,3 +1162,41 @@ html[data-modo="scuro"] .archivio-sito:focus-visible {
   border-color: #fab516;
   color: #3d0d10;
 }
+
+
+/* --------------------------------------------------------------------------
+   ARCHIVIO · APERTURA ALTA COME LE ALTRE, IL CAMPO AI BORDI (4 dicembre)
+   Come Il progetto e Redazione (css/componenti.css, punto 19): sul desktop
+   alta --moi-apertura-altezza (480px), testi al centro, colonna del campo
+   larga --moi-apertura-lato (640px). Il campo arriva ai bordi in alto, in
+   basso e a destra; su telefono e tablet la striscia tocca il bordo in alto.
+   Senza l'ombra sotto: l'elenco delle edizioni segue senza stacco.
+   -------------------------------------------------------------------------- */
+.archivio-apertura {
+  box-shadow: none;
+}
+@media (max-width: 767.98px) {
+  .archivio-apertura .pagina-intestazione-illustrazione {
+    margin-top: -48px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .archivio-apertura .pagina-intestazione-illustrazione {
+    margin-top: -64px;
+  }
+}
+@media (min-width: 1200px) {
+  .archivio-apertura {
+    grid-template-columns: minmax(0, 1fr) var(--moi-apertura-lato);
+    min-height: var(--moi-apertura-altezza);
+    padding-block: var(--moi-sezione-spazio);
+  }
+  .archivio-apertura .pagina-intestazione-illustrazione {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: calc(var(--moi-apertura-lato) + 64px);
+    height: auto;
+  }
+}

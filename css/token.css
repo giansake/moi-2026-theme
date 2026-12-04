@@ -370,6 +370,10 @@
   --moi-team-simbolo: 5.5rem;                  /* 88px poi 112px, il modulo nella card di un team */
   --moi-passo-modulo: 6rem;                    /* 96px, il modulo di un passo di "Come lavoriamo" */
   --moi-campo-moduli-altezza: 7.5rem;          /* 120px poi 160px e 320px, il campo di moduli nell'apertura */
+
+  /* Le aperture di Il progetto, Redazione e Archivio, sul desktop */
+  --moi-apertura-altezza: 30rem;               /* 480px, tutte alte uguali */
+  --moi-apertura-lato: 40rem;                  /* 640px, la colonna del disegno a destra */
 }
 
 @media (min-width: 768px) {
