@@ -595,3 +595,114 @@ body:has(.redazione-foto-figura) {
   object-fit: cover;
   background-color: var(--moi-segnaposto);
 }
+
+
+/* --------------------------------------------------------------------------
+   6. I COLORI DELLA VERSIONE DI LOVETH, chiaro e scuro
+   Dal CSS aggiuntivo di Personalizza (workshop.naba.it, 3-4 dicembre 2026),
+   i colori della versione di Loveth in Local, portato nel tema il 4 dicembre.
+   Copia del CSS aggiuntivo: resources/2026/deploy/css-aggiuntivo-prod-2026-12-04.css (Giammarco)
+   -------------------------------------------------------------------------- */
+.redazione .apertura-pagina {
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+  border-bottom: 1px solid var(--moi-grigio-chiaro);
+}
+
+.redazione .apertura-pagina :is(.apertura-pagina-occhiello, .apertura-pagina-titolo, .apertura-pagina-testo) {
+  color: var(--moi-bordeaux);
+}
+
+.redazione .redazione-fascia {
+  background-color: var(--moi-sabbia);
+  color: var(--moi-inchiostro);
+}
+
+.redazione .redazione-fascia :is(.redazione-titolo, .redazione-intro, .redazione-contenuto) {
+  color: var(--moi-inchiostro);
+}
+
+.redazione .card-team {
+  background-color: var(--moi-bianco);
+}
+
+.redazione .card-team-nome {
+  color: var(--moi-bordeaux);
+}
+
+.redazione .card-team-testo {
+  color: var(--moi-inchiostro);
+}
+
+.redazione .redazione-foto {
+  background-color: var(--moi-bianco);
+  color: var(--moi-inchiostro);
+}
+
+.redazione .redazione-metodo {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+
+.redazione .redazione-metodo :is(.redazione-titolo, .redazione-intro, .redazione-passo-titolo, .redazione-passo-testo) {
+  color: var(--moi-bianco);
+}
+
+.redazione .redazione-social {
+  --moi-pieno-sfondo: var(--moi-bordeaux);
+  --moi-pieno-testo: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .redazione .apertura-pagina {
+  background-color: var(--moi-bordeaux-profondo);
+  color: var(--moi-bianco-rosato);
+  border-bottom-color: transparent;
+}
+
+[data-modo="scuro"] .redazione .apertura-pagina :is(.apertura-pagina-titolo, .apertura-pagina-testo) {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .redazione .apertura-pagina-occhiello {
+  color: var(--moi-giallo);
+}
+
+[data-modo="scuro"] .redazione .redazione-fascia {
+  background-color: var(--moi-salmone-scuro);
+  color: var(--moi-bordeaux-profondo);
+}
+
+[data-modo="scuro"] .redazione .redazione-fascia :is(.redazione-titolo, .redazione-intro, .redazione-contenuto) {
+  color: var(--moi-bordeaux-profondo);
+}
+
+[data-modo="scuro"] .redazione .card-team {
+  background-color: var(--moi-bordeaux-card-tema);
+}
+
+[data-modo="scuro"] .redazione :is(.card-team-nome, .card-team-testo) {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .redazione .redazione-foto {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .redazione .redazione-foto .redazione-titolo {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .redazione .redazione-metodo {
+  background-color: var(--moi-bordeaux-profondo);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .redazione .redazione-metodo :is(.redazione-titolo, .redazione-intro, .redazione-passo-titolo, .redazione-passo-testo) {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .redazione .redazione-social {
+  --moi-pieno-sfondo: var(--moi-bordeaux);
+  --moi-pieno-testo: var(--moi-bianco-rosato);
+}

@@ -1594,3 +1594,33 @@ html:not(.movimento-fermo) .fascia-moduli.campo-attesa {
     margin-top: auto;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   18. CARD DEI RACCONTI COME NELLA VERSIONE DI LOVETH (tutto il sito)
+   L'immagine in 4:3. Senza foto: fondo rosa tenue con la fascia di moduli MOI
+   al posto del riquadro grigio (sparisce da solo quando c'è la foto).
+   Dal CSS aggiuntivo di Personalizza (workshop.naba.it, 3-4 dicembre 2026),
+   i colori della versione di Loveth in Local, portato nel tema il 4 dicembre.
+   Copia del CSS aggiuntivo: resources/2026/deploy/css-aggiuntivo-prod-2026-12-04.css (Giammarco)
+   -------------------------------------------------------------------------- */
+.card-racconto .immagine-card {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+.card-racconto .immagine-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CARD SENZA FOTO · fondo rosa chiaro con la fascia di moduli MOI al posto del riquadro grigio. Sparisce da solo quando c'è la foto */
+.card-racconto .immagine-card:not(:has(img)) {
+  background: var(--moi-rosa-tenue) url(../img/pattern/fascia-moduli.svg) left bottom / auto 45% repeat-x;
+}
+
+/* Tema scuro: fondo bordeaux, niente bianco */
+[data-modo="scuro"] .card-racconto .immagine-card:not(:has(img)) {
+  background-color: var(--moi-bordeaux-card);
+}

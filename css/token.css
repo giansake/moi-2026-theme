@@ -498,3 +498,25 @@
     --moi-testata-margine: 3rem;    /* 48px */
   }
 }
+
+
+
+
+/* --------------------------------------------------------------------------
+   I COLORI DELLA VERSIONE DI LOVETH (4 dicembre 2026)
+   Fissi, non cambiano nel modo scuro: servono alle sezioni di Il progetto,
+   Redazione, Temi, filtri, footer, card dei racconti e testata del racconto
+   portate dal CSS aggiuntivo (progetto.css 8, redazione.css 6, piede.css 9,
+   tema.css 4, archivio.css 9, componenti.css 18, articolo.css 7)
+   -------------------------------------------------------------------------- */
+:root {
+  --moi-bianco-rosato: #f9f1f2;       /* il quasi bianco dei testi su bordeaux */
+  --moi-bordeaux-profondo: #3d0d10;   /* aperture e footer nel modo scuro */
+  --moi-bordeaux-notte: #2b0809;      /* la barra NABA nel modo scuro */
+  --moi-bordeaux-card: #681d28;       /* card delle idee e card senza foto, modo scuro */
+  --moi-bordeaux-card-tema: #6b1f24;  /* card dei temi e dei team, modo scuro */
+  --moi-prugna: #712d46;              /* "Il testo" di Il progetto, modo scuro */
+  --moi-rosa-tenue: #f7f1f3;          /* card delle idee, card senza foto */
+  --moi-rosa-confetto: #eca3c8;       /* "Il testo" di Il progetto */
+  --moi-rosa-cipria: #e3cdd0;         /* le righe sotto i filtri, modo scuro */
+}

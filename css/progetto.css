@@ -996,3 +996,160 @@ html[data-modo="scuro"] .progetto .progetto-comese :is(.comese-vai, .comese-sche
 .progetto-sezione .progetto-titolo + .progetto-intro {
   margin-top: var(--moi-spazio-s);
 }
+
+
+/* --------------------------------------------------------------------------
+   8. I COLORI DELLA VERSIONE DI LOVETH, chiaro e scuro
+   Dal CSS aggiuntivo di Personalizza (workshop.naba.it, 3-4 dicembre 2026),
+   i colori della versione di Loveth in Local, portato nel tema il 4 dicembre.
+   Copia del CSS aggiuntivo: resources/2026/deploy/css-aggiuntivo-prod-2026-12-04.css (Giammarco)
+   -------------------------------------------------------------------------- */
+/* Tema chiaro */
+.progetto .apertura-pagina {
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+}
+
+.progetto .apertura-pagina-occhiello,
+.progetto .apertura-pagina-titolo,
+.progetto .apertura-pagina-testo {
+  color: var(--moi-bordeaux);
+}
+
+.progetto .apertura-pagina .pillola {
+  color: var(--moi-bordeaux);
+  border-color: var(--moi-bordeaux);
+  background-color: transparent;
+}
+
+.progetto .progetto-idee {
+  background-color: var(--moi-bianco);
+  color: var(--moi-inchiostro);
+}
+
+.progetto .progetto-idee :is(.progetto-occhiello, .progetto-titolo, .progetto-intro) {
+  color: var(--moi-inchiostro);
+}
+
+.progetto .card-idea {
+  background-color: var(--moi-rosa-tenue);
+  color: var(--moi-bordeaux);
+}
+
+.progetto .card-idea :is(.card-idea-numero, .card-idea-titolo, .card-idea-testo) {
+  color: var(--moi-bordeaux);
+}
+
+.progetto .progetto-testo {
+  background-color: var(--moi-rosa-confetto);
+  color: var(--moi-bordeaux);
+}
+
+.progetto .progetto-testo :is(.progetto-occhiello, .progetto-titolo, .progetto-citazione, .progetto-autori, .progetto-riassunto, .bottone) {
+  color: var(--moi-bordeaux);
+  border-color: var(--moi-bordeaux);
+}
+
+.progetto .progetto-temi {
+  background-color: var(--moi-sabbia);
+  color: var(--moi-inchiostro);
+}
+
+.progetto .progetto-temi :is(.griglia-temi-occhiello, .griglia-temi-titolo, .griglia-temi-intro) {
+  color: var(--moi-inchiostro);
+}
+
+.progetto .progetto-temi .card-tema {
+  background-color: var(--moi-bianco);
+  color: var(--moi-bordeaux);
+}
+
+.progetto .progetto-racconti {
+  background-color: var(--moi-bianco);
+  color: var(--moi-inchiostro);
+}
+
+.progetto .progetto-racconti :is(.progetto-occhiello, .progetto-titolo) {
+  color: var(--moi-inchiostro);
+}
+
+.progetto .progetto-racconti .bottone-pieno {
+  background-color: var(--moi-bordeaux);
+  border-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+
+.progetto .progetto-racconti .bottone-vuoto {
+  background-color: transparent;
+  border-color: var(--moi-bordeaux);
+  color: var(--moi-bordeaux);
+}
+
+/* Tema scuro: niente bianco puro, fondi bordeaux come in Local */
+[data-modo="scuro"] .progetto .apertura-pagina {
+  background-color: var(--moi-bordeaux-profondo);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .progetto :is(.apertura-pagina-titolo, .apertura-pagina-testo) {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .progetto .apertura-pagina-occhiello {
+  color: var(--moi-giallo);
+}
+
+[data-modo="scuro"] .progetto .apertura-pagina .pillola {
+  color: var(--moi-bianco-rosato);
+  border-color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .progetto :is(.progetto-idee, .progetto-racconti) {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .progetto :is(.progetto-idee, .progetto-racconti) :is(.progetto-occhiello, .progetto-titolo, .progetto-intro) {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .progetto .card-idea {
+  background-color: var(--moi-bordeaux-card);
+}
+
+[data-modo="scuro"] .progetto .card-idea :is(.card-idea-numero, .card-idea-titolo, .card-idea-testo) {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .progetto .progetto-testo {
+  background-color: var(--moi-prugna);
+}
+
+[data-modo="scuro"] .progetto .progetto-testo :is(.progetto-occhiello, .progetto-titolo, .progetto-citazione, .progetto-autori, .progetto-riassunto, .bottone) {
+  color: var(--moi-bianco-rosato);
+  border-color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .progetto .progetto-temi {
+  background-color: var(--moi-salmone-scuro);
+}
+
+[data-modo="scuro"] .progetto .progetto-temi :is(.griglia-temi-occhiello, .griglia-temi-titolo, .griglia-temi-intro) {
+  color: var(--moi-bordeaux-profondo);
+}
+
+[data-modo="scuro"] .progetto .progetto-temi .card-tema {
+  background-color: var(--moi-bordeaux-card-tema);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .progetto .progetto-racconti .bottone-pieno {
+  background-color: var(--moi-bianco-rosato);
+  border-color: var(--moi-bianco-rosato);
+  color: var(--moi-bordeaux);
+}
+
+[data-modo="scuro"] .progetto .progetto-racconti .bottone-vuoto {
+  border-color: var(--moi-bianco-rosato);
+  color: var(--moi-bianco-rosato);
+}

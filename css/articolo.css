@@ -881,3 +881,177 @@
 .critto-banda[hidden] {
   display: none;
 }
+
+
+/* --------------------------------------------------------------------------
+   7. TESTATA E SCALA DEI TESTI COME IN LOCAL
+   Dal CSS aggiuntivo di Personalizza (workshop.naba.it, 3-4 dicembre 2026),
+   i colori della versione di Loveth in Local, portato nel tema il 4 dicembre.
+   Copia del CSS aggiuntivo: resources/2026/deploy/css-aggiuntivo-prod-2026-12-04.css (Giammarco)
+   -------------------------------------------------------------------------- */
+.articolo-apertura {
+  background-color: var(--moi-bianco-rosato);
+  padding-bottom: 48px;
+}
+
+[data-modo="scuro"] .articolo-apertura {
+  background-color: var(--moi-bordeaux-profondo);
+}
+
+/* ARTICOLO · LA SCALA DEI TESTI. Ogni gradino ha un compito, dal più grande:
+   titolo (di che si parla) 32 / 44 / 56px, nero 800
+   sottotitolo (in breve) 18 / 20 / 22px
+   attacco (il primo paragrafo, la porta d'ingresso) 19 / 20 / 21px medio 500
+   testo (la lettura) 17 / 18 / 19px, interlinea 1,65
+   metadati e firma (chi, dove, quando) 14 / 15 / 16px
+   etichette (LETTURA 1 MIN) 12px maiuscolo
+   I numeri sono telefono / tablet (768px) / desktop (1200px).
+   I pesi fanno da appigli: il grassetto è per i nomi (docenti, autore,
+   chi scrive), il normale per il resto, il medio solo per l'attacco */
+
+/* Il titolo: nero, righe strette, a capo bilanciato (niente parola sola sotto) */
+.articolo-apertura .apertura-titolo {
+  color: var(--moi-inchiostro);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+[data-modo="scuro"] .articolo-apertura .apertura-titolo {
+  color: var(--moi-bianco-rosato);
+}
+
+/* Il sottotitolo: un gradino sotto il titolo, normale */
+.articolo-apertura .apertura-sottotitolo {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/* Metadati: i docenti in grassetto (sono le persone), area e date normali */
+.articolo-apertura .apertura-metadati {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.articolo-apertura .apertura-metadati li:first-child {
+  font-weight: 700;
+}
+
+/* La firma: "Testo di" normale, il nome in grassetto, stessa misura */
+.articolo-apertura .apertura-autore {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.articolo-apertura .apertura-autore-nome {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+/* ARTICOLO · TESTO: 17/28 sul telefono, paragrafi staccati di 20px, a capo
+   senza parola sola in fondo, sillabazione sul telefono (la colonna è stretta) */
+.articolo-corpo .articolo-testo p {
+  font-size: 17px;
+  line-height: 28px;
+  margin: 0 0 20px;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* L'attacco: il primo paragrafo, appena più grande e di peso medio. È una
+   porta d'ingresso, non un titolo: spesso è lungo, quindi non cresce troppo */
+.articolo-corpo .articolo-testo:first-of-type > p:first-child {
+  font-size: 19px;
+  line-height: 29px;
+  font-weight: 500;
+}
+
+/* Grassetti e link nel testo: il grassetto vero (700), i link sottolineati */
+.articolo-corpo .articolo-testo :is(strong, b) {
+  font-weight: 700;
+}
+
+.articolo-corpo .articolo-testo a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* I titoletti nel testo: grassetto, più aria sopra che sotto */
+.articolo-corpo .articolo-testo :is(h2, h3, h4) {
+  font-size: 20px;
+  line-height: 28px;
+  margin: 40px 0 8px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .articolo-apertura .apertura-titolo {
+    font-size: 44px;
+    line-height: 48px;
+  }
+
+  .articolo-apertura .apertura-sottotitolo {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .articolo-apertura :is(.apertura-metadati, .apertura-autore) {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .articolo-corpo .articolo-testo p {
+    font-size: 18px;
+    line-height: 30px;
+    margin-bottom: 24px;
+    hyphens: manual;
+  }
+
+  .articolo-corpo .articolo-testo:first-of-type > p:first-child {
+    font-size: 20px;
+    line-height: 31px;
+  }
+
+  .articolo-corpo .articolo-testo :is(h2, h3, h4) {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  .articolo-apertura .apertura-titolo {
+    font-size: 56px;
+    line-height: 60px;
+  }
+
+  .articolo-apertura .apertura-sottotitolo {
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .articolo-apertura :is(.apertura-metadati, .apertura-autore) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .articolo-corpo .articolo-testo p {
+    font-size: 19px;
+    line-height: 32px;
+  }
+
+  .articolo-corpo .articolo-testo:first-of-type > p:first-child {
+    font-size: 21px;
+    line-height: 33px;
+  }
+
+  .articolo-corpo .articolo-testo :is(h2, h3, h4) {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}

@@ -677,3 +677,69 @@ html:not(.con-js) .archivio-apri {
     overflow-wrap: anywhere;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   9. I FILTRI CON I COLORI DELLA VERSIONE DI LOVETH, chiaro e scuro
+   Dal CSS aggiuntivo di Personalizza (workshop.naba.it, 3-4 dicembre 2026),
+   i colori della versione di Loveth in Local, portato nel tema il 4 dicembre.
+   Copia del CSS aggiuntivo: resources/2026/deploy/css-aggiuntivo-prod-2026-12-04.css (Giammarco)
+   -------------------------------------------------------------------------- */
+.archivio-pannello {
+  background-color: var(--moi-grigio-chiaro);
+}
+
+[data-modo="scuro"] .archivio-pannello {
+  background-color: var(--moi-bordeaux-profondo);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .filtri :is(.filtri-titolo, .filtri-quanti, .link-azione, .filtri-cerca-etichetta, .filtro-gruppo-titolo, .filtro-gruppo-nome, .filtro-gruppo-azione, .filtro-gruppo-mostra, .filtro-gruppo-chiudi) {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .filtri .filtro-gruppo-sotto {
+  color: var(--moi-rosa-cipria);
+}
+
+[data-modo="scuro"] .filtri .filtro-gruppo {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .filtri .campo-ricerca {
+  background-color: var(--moi-bordeaux);
+  border-color: var(--moi-bianco-rosato);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .filtri .campo-ricerca-testo {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .filtri .campo-ricerca-invia {
+  background-color: var(--moi-bianco-rosato);
+  color: var(--moi-bordeaux);
+}
+
+[data-modo="scuro"] .filtri .btn-check:not(:checked) + .chip {
+  background-color: var(--moi-bordeaux);
+  border-color: var(--moi-bianco-rosato);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .filtri .btn-check:not(:checked) + .chip :is(.chip-nome, .chip-numero) {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .filtri .interruttore {
+  background-color: var(--moi-bordeaux);
+  border-color: var(--moi-bianco-rosato);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .filtri .filtri-azioni .bottone {
+  background-color: var(--moi-bordeaux);
+  border-color: var(--moi-bianco-rosato);
+  color: var(--moi-bianco-rosato);
+}

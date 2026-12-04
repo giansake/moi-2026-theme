@@ -305,3 +305,50 @@
     padding: var(--moi-spazio-m) var(--moi-margine) var(--moi-spazio-xl);
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   9. COME LA VERSIONE DI LOVETH, su tutte le pagine
+   Fascia bordeaux, barra NABA bordeaux profondo; nel modo scuro niente bianco
+   puro e niente ombra. Niente link Privacy, Cookie e Crediti nella barra NABA.
+   Le info vanno su tre righe: nel campo "Testi del sito" le parole di ogni
+   riga sono unite da spazi non separabili, e qui il paragrafo è largo quanto
+   la riga più lunga.
+   Dal CSS aggiuntivo di Personalizza (workshop.naba.it, 3-4 dicembre 2026),
+   i colori della versione di Loveth in Local, portato nel tema il 4 dicembre.
+   Copia del CSS aggiuntivo: resources/2026/deploy/css-aggiuntivo-prod-2026-12-04.css (Giammarco)
+   -------------------------------------------------------------------------- */
+.piede .piede-info {
+  width: min-content;
+  max-width: 100%;
+}
+
+/* Chiaro: fascia bordeaux, barra NABA bordeaux profondo */
+.piede {
+  background-color: var(--moi-bordeaux);
+  color: var(--moi-bianco);
+}
+
+.piede .piede-legale {
+  background-color: var(--moi-bordeaux-profondo);
+}
+
+/* Scuro: niente bianco puro, fascia bordeaux profondo e barra NABA più scura, senza ombra */
+[data-modo="scuro"] .piede {
+  background-color: var(--moi-bordeaux-profondo);
+  color: var(--moi-bianco-rosato);
+  box-shadow: none;
+}
+
+[data-modo="scuro"] .piede .piede-legale {
+  background-color: var(--moi-bordeaux-notte);
+}
+
+[data-modo="scuro"] .piede :is(a, p, h2, button, span) {
+  color: var(--moi-bianco-rosato);
+}
+
+/* FOOTER · niente link Privacy, Cookie e Crediti nella barra NABA */
+.piede .piede-legali {
+  display: none;
+}

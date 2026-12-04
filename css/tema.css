@@ -307,3 +307,40 @@ html[data-modo="scuro"] .tema-occhiello {
     order: -1;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   4. LA PAGINA TEMI NEL MODO SCURO, con i colori della versione di Loveth
+   (come Il progetto e Redazione)
+   Dal CSS aggiuntivo di Personalizza (workshop.naba.it, 3-4 dicembre 2026),
+   i colori della versione di Loveth in Local, portato nel tema il 4 dicembre.
+   Copia del CSS aggiuntivo: resources/2026/deploy/css-aggiuntivo-prod-2026-12-04.css (Giammarco)
+   -------------------------------------------------------------------------- */
+[data-modo="scuro"] .tema-indice .tema-apertura {
+  background-color: var(--moi-bordeaux-profondo);
+}
+
+[data-modo="scuro"] .tema-indice .tema-apertura :is(.tema-titolo, .tema-testo) {
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .tema-indice .tema-occhiello {
+  color: var(--moi-giallo);
+}
+
+[data-modo="scuro"] .tema-indice .griglia-temi {
+  background-color: var(--moi-salmone-scuro);
+}
+
+[data-modo="scuro"] .tema-indice .griglia-temi :is(.griglia-temi-titolo, .griglia-temi-intro) {
+  color: var(--moi-bordeaux-profondo);
+}
+
+[data-modo="scuro"] .tema-indice .card-tema {
+  background-color: var(--moi-bordeaux-card-tema);
+  color: var(--moi-bianco-rosato);
+}
+
+[data-modo="scuro"] .tema-indice .card-tema-nome {
+  color: var(--moi-bianco-rosato);
+}
