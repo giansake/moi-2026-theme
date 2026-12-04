@@ -1116,23 +1116,26 @@ a.card-giorno:active {
   font: var(--moi-tipo-sommario);
 }
 
-/* Le pillole: dati da leggere al volo, non sono link */
+/* I dati (date, luogo, quanti workshop e temi): una riga di testo separata
+   da virgole, come il sottotitolo di un racconto. Fino al 4 dicembre erano
+   pillole con il bordo, ma sembravano bottoni. Restano un elenco (<ul>) per
+   i lettori di schermo; le virgole le mette il CSS */
 .apertura-pagina-pillole {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--moi-spazio-s);
+  column-gap: 0.3em;
   margin: var(--moi-spazio-s) 0 0;
   padding: 0;
   list-style: none;
+  font: var(--moi-tipo-corpo);
 }
 .pillola {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--moi-spazio-s) var(--moi-spazio-m);
-  border: 1.5px solid currentColor;
-  border-radius: var(--moi-raggio-pillola);
-  font: var(--moi-tipo-piccolo-forte);
-  white-space: nowrap;
+  padding: 0;
+  border: 0;
+  white-space: nowrap; /* "30 nov – 4 dic 2026" non si spezza */
+}
+.apertura-pagina-pillole > .pillola:not(:last-child)::after {
+  content: ",";
 }
 
 /* Il disegno a destra: non si stringe, e non va oltre lo schermo */

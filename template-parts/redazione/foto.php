@@ -22,7 +22,8 @@ if ( ! $foto && ! $puo_curare ) {
 ?>
 <section class="redazione-sezione redazione-foto" aria-labelledby="foto-titolo">
 
-	<h2 class="redazione-titolo" id="foto-titolo"><?php echo esc_html( moi_testo( 'redazione', 'foto_titolo' ) ); ?></h2>
+	<?php // Il titolo non si vede (4 dic): la foto viene subito dopo i team. Lo leggono i lettori di schermo ?>
+	<h2 class="redazione-titolo visually-hidden" id="foto-titolo"><?php echo esc_html( moi_testo( 'redazione', 'foto_titolo' ) ); ?></h2>
 
 	<?php if ( $foto ) : ?>
 		<?php

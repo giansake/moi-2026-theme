@@ -420,8 +420,15 @@ html[data-modo="scuro"] .team-finestra :focus-visible {
    3. LA REDAZIONE AL LAVORO: LA FOTO DI GRUPPO
    -------------------------------------------------------------------------- */
 
-.redazione-foto .redazione-titolo {
-  margin-bottom: var(--moi-testo-contenuto);
+/* Con la foto la sezione non ha spazio sopra né sotto (4 dic): la foto
+   tocca la fascia dei team e "Come lavoriamo" comincia subito dopo. Con la
+   didascalia resta un po' di spazio sotto, per lei. Senza foto (il
+   promemoria per chi modifica) la sezione tiene il suo spazio */
+.redazione-foto:has(.redazione-foto-figura) {
+  padding-block: 0;
+}
+.redazione-foto:has(.redazione-foto-didascalia) {
+  padding-bottom: var(--moi-spazio-m);
 }
 
 .redazione-foto-figura {

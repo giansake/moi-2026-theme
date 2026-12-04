@@ -125,10 +125,14 @@
   margin-bottom: 0;
 }
 
+/* Icona e titolo sulla stessa riga; il testo, se c'è, sotto tutti e due */
 .card-idea {
-  display: flex;
-  flex-direction: column;
-  gap: var(--moi-spazio-s);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--moi-spazio-m);
+  row-gap: var(--moi-spazio-s);
+  align-content: start;
   height: 100%;
   padding: var(--moi-spazio-l);
   border-radius: var(--moi-raggio-controllo);
@@ -148,6 +152,7 @@
 }
 
 .card-idea-testo {
+  grid-column: 1 / -1;
   margin: 0;
   font: var(--moi-tipo-corpo);
 }
@@ -723,11 +728,11 @@ html[data-modo="scuro"] .comese-passo {
   order: 2;
 }
 
-/* La card del passo: il box chiaro sul rosa */
+/* La card del passo: il box bianco sul rosa (4 dic: era bianco al 55%, sembrava rosa) */
 .progetto-comese .comese-pannello {
   padding: var(--moi-spazio-l) var(--moi-spazio-m);
   border-radius: var(--moi-raggio-controllo, 8px);
-  background-color: rgb(255 255 255 / 0.55);
+  background-color: var(--moi-bianco);
   color: #561317;
 }
 .progetto-comese .comese-pila:not(.comese-pila-pronta) .comese-pannello + .comese-pannello {
