@@ -23,7 +23,11 @@ $cartella = get_stylesheet_directory_uri() . '/img/redazione/';
 
 	<div class="redazione-intestazione">
 		<h2 class="redazione-titolo" id="metodo-titolo"><?php echo esc_html( moi_testo( 'redazione', 'metodo_titolo' ) ); ?></h2>
-		<p class="redazione-intro"><?php echo esc_html( moi_testo( 'redazione', 'metodo_intro' ) ); ?></p>
+		<?php // La frase è facoltativa: campo vuoto in bacheca, niente paragrafo (inc/testi.php) ?>
+		<?php $metodo_intro = moi_testo( 'redazione', 'metodo_intro' ); ?>
+		<?php if ( $metodo_intro ) : ?>
+			<p class="redazione-intro"><?php echo esc_html( $metodo_intro ); ?></p>
+		<?php endif; ?>
 	</div>
 
 	<ol class="redazione-passi row row-cols-1 row-cols-md-3 list-unstyled">
@@ -31,7 +35,9 @@ $cartella = get_stylesheet_directory_uri() . '/img/redazione/';
 			<li class="col">
 				<img class="redazione-passo-modulo" src="<?php echo esc_url( $cartella . 'passo-' . $file . '.svg' ); ?>" alt="" width="96" height="96" loading="lazy" decoding="async">
 				<h3 class="redazione-passo-titolo"><?php echo esc_html( $passo[0] ); ?></h3>
-				<p class="redazione-passo-testo"><?php echo esc_html( $passo[1] ); ?></p>
+				<?php if ( $passo[1] ) : ?>
+					<p class="redazione-passo-testo"><?php echo esc_html( $passo[1] ); ?></p>
+				<?php endif; ?>
 			</li>
 		<?php endforeach; ?>
 	</ol>

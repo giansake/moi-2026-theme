@@ -1108,6 +1108,22 @@ msgstr[1] "The team · %s people"
 msgid "Oggi"
 msgstr "Today"
 
+#: template-parts/articolo/corpo.php
+msgid "Leggi in crittogramma"
+msgstr "Read as a cryptogram"
+
+#: template-parts/articolo/corpo.php
+msgid "Torna al testo leggibile"
+msgstr "Back to readable text"
+
+#: template-parts/articolo/corpo.php
+msgid "Scorri: si legge la riga segnata a sinistra. Col mouse decifri anche il resto, titolo compreso."
+msgstr "Scroll: the line marked on the left is readable. Use the mouse to decode the rest, title included."
+
+#: template-parts/articolo/corpo.php
+msgid "Scorri: si legge la riga segnata a sinistra. Tocca il titolo per leggerlo."
+msgstr "Scroll: the line marked on the left is readable. Tap the title to read it."
+
 #~ msgid "Workshop"
 #~ msgstr "Workshop"
 

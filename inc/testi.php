@@ -16,6 +16,10 @@
  *     della pagina, così si corregge solo quello che serve. Aggiornando la
  *     pagina il testo resta salvato nel campo.
  * Un campo svuotato torna al testo di partenza: una frase non si toglie da qui.
+ * TRANNE i campi facoltativi (moi_testi_facoltativi(), qui sotto): le frasi
+ * sotto i titoli e nelle card di "Il tema in breve", "I team" e "Come
+ * lavoriamo". Per loro il campo vuoto resta vuoto, sul sito e in bacheca:
+ * si vedono solo il titolo della sezione, il modulo e il titolo delle card.
  *
  * I campi: acf-json/group_progetto.json, group_redazione.json,
  * group_archivio.json e group_testi_sito.json. Il nome di un campo è la
@@ -123,6 +127,36 @@ function moi_testi_di_partenza() {
 }
 
 
+/*
+ * I campi facoltativi: niente testo di partenza. Vuoto in bacheca = niente
+ * sul sito (né la frase, né il suo paragrafo). Deciso il 4 dicembre 2026.
+ */
+function moi_testi_facoltativi() {
+	return array(
+		'progetto'  => array( 'idee_intro', 'idea_1_testo', 'idea_2_testo', 'idea_3_testo' ),
+		'redazione' => array(
+			'team_copy_descrizione',
+			'team_social_descrizione',
+			'team_video_descrizione',
+			'team_motion_descrizione',
+			'team_web_descrizione',
+			'team_supervisori_descrizione',
+			'metodo_intro',
+			'passo_1_testo',
+			'passo_2_testo',
+			'passo_3_testo',
+		),
+	);
+}
+
+// Questo campo è facoltativo?
+function moi_testo_facoltativo( $gruppo, $nome ) {
+	$facoltativi = moi_testi_facoltativi();
+
+	return isset( $facoltativi[ $gruppo ] ) && in_array( $nome, $facoltativi[ $gruppo ], true );
+}
+
+
 /* -------------------------------------------------------------------------
  * 2. Leggere un testo: moi_testo()
  *
@@ -132,7 +166,8 @@ function moi_testi_di_partenza() {
  *                                                  lingua della pagina
  *
  * Restituisce il testo del campo, oppure quello di partenza se il campo è
- * vuoto. Il testo va ancora protetto quando si stampa (esc_html).
+ * vuoto (un campo facoltativo vuoto dà ''). Il testo va ancora protetto
+ * quando si stampa (esc_html).
  * ---------------------------------------------------------------------- */
 
 function moi_testo( $gruppo, $nome, $dove = 0 ) {
@@ -144,6 +179,9 @@ function moi_testo( $gruppo, $nome, $dove = 0 ) {
 		$testi[ $locale ] = moi_testi_di_partenza();
 	}
 	$partenza = isset( $testi[ $locale ][ $gruppo ][ $nome ] ) ? $testi[ $locale ][ $gruppo ][ $nome ] : '';
+	if ( moi_testo_facoltativo( $gruppo, $nome ) ) {
+		$partenza = '';
+	}
 
 	if ( ! function_exists( 'get_field' ) ) {
 		return $partenza;
@@ -229,6 +267,11 @@ function moi_testo_in_bacheca( $valore, $dove, $campo ) {
 
 	$gruppo = $trovato[1];
 	$nome   = $campo['name'];
+
+	// Un campo facoltativo vuoto si apre vuoto
+	if ( moi_testo_facoltativo( $gruppo, $nome ) ) {
+		return $valore;
+	}
 
 	if ( 'sito' === $gruppo ) {
 		if ( ! preg_match( '/^(.+)_(it|en)$/', $nome, $parti ) ) {

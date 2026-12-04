@@ -14,6 +14,7 @@
    3c. Visore: una foto a schermo intero
    4. Scheda: le informazioni sotto il racconto
    5. Suggeriti: la colonna di destra
+   6. Crittogramma: il bottone che cifra il racconto (solo con il campo acceso)
    ========================================================================== */
 
 
@@ -807,4 +808,76 @@
   .scheda-gruppi {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. CRITTOGRAMMA (4 dicembre 2026)
+   Solo nei racconti con il campo "Crittogramma" acceso. Premuto il bottone
+   (main.critto-attivo) ogni lettera del titolo e del racconto è un'altra,
+   sempre la stessa, della stessa larghezza. Si legge solo dove si decifra:
+   la banda al 45% dello schermo, la lente intorno al mouse, il titolo.
+   Le classi (le crea js/articolo.js, punto 3):
+     .critto               un pezzo di testo diviso
+     .critto-segni         le lettere visibili (aria-hidden)
+     .critto-parola        una parola intera; .critto-chiaro = decifrata
+     .critto-glifo         una lettera: la forma vera (invisibile, dà la
+                           larghezza) e quella cifrata sopra, centrata e
+                           stretta o allargata (--k) per occupare lo stesso posto
+     .critto-banda         la lineetta nel margine che segna la banda
+   Decifrare scambia solo la visibilità delle due forme: il testo non si
+   muove mai. La parola decifrata è bianca su fascia bordeaux (--moi-testo /
+   --moi-sfondo: nel modo scuro si invertono da soli).
+   -------------------------------------------------------------------------- */
+.critto-comandi {
+  margin-bottom: var(--moi-spazio-l);
+}
+.critto-bottone[aria-pressed="true"] {
+  border-color: var(--moi-premuto);
+  background-color: var(--moi-premuto);
+  color: var(--moi-su-colore);
+}
+.critto-nota {
+  margin: var(--moi-spazio-s) 0 0;
+  font: var(--moi-tipo-piccolo);
+  color: var(--moi-testo-secondario);
+}
+
+.critto-parola {
+  display: inline-block;
+  white-space: nowrap; /* le righe non si spezzano a metà parola */
+}
+.critto-glifo {
+  position: relative; /* la casella è larga quanto la lettera vera */
+  display: inline-block;
+}
+.critto-forma-cifrata {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(var(--k, 1));
+}
+.critto-forma-vera,
+.critto-chiaro .critto-forma-cifrata {
+  visibility: hidden;
+}
+.critto-chiaro .critto-forma-vera {
+  visibility: visible;
+}
+.critto-parola.critto-chiaro {
+  background-color: var(--moi-testo);
+  box-shadow: 0 0 0 0.2em var(--moi-testo); /* la fascia copre anche gli spazi */
+  color: var(--moi-sfondo);
+}
+
+.critto-banda {
+  position: fixed;
+  z-index: 5;
+  width: 4px;
+  border-radius: 2px;
+  background-color: var(--moi-testo);
+  pointer-events: none;
+}
+.critto-banda[hidden] {
+  display: none;
 }

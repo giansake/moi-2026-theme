@@ -36,5 +36,6 @@
         <custom-field action="translate">date</custom-field>
         <custom-field action="translate">crediti</custom-field>
         <custom-field action="copy">tema</custom-field>
+        <custom-field action="copy">crittogramma</custom-field>
     </custom-fields>
 </wpml-config>

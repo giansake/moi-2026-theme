@@ -262,6 +262,27 @@
             "placeholder": "",
             "new_lines": "br",
             "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_crittogramma",
+            "label": "Crittogramma",
+            "name": "crittogramma",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Acceso: sopra il racconto compare il bottone «Leggi in crittogramma», che cifra il testo (si decifra scorrendo e col mouse). Solo per il workshop sui crittogrammi; per tutti gli altri resta spento.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Mostra il bottone «Leggi in crittogramma»",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
         }
     ],
     "location": [
@@ -285,5 +306,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1796245198
+    "modified": 1796389726
 }

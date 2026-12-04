@@ -28,6 +28,27 @@
             "multiple": 0,
             "bidirectional_target": [],
             "allow_in_bindings": false
+        },
+        {
+            "key": "field_moi_tema_frase",
+            "label": "Frase nella card",
+            "name": "frase_card",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Una riga sotto il nome del tema, nelle card dei temi (pagine Il progetto, Temi e dei singoli temi). Vuota: la card mostra solo il simbolo e il nome. Ogni lingua ha la sua pagina, quindi la sua frase.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -51,5 +72,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1796227200
+    "modified": 1796389910
 }

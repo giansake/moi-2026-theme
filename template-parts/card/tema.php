@@ -22,34 +22,14 @@ defined( 'ABSPATH' ) || exit;
 $slug  = ! empty( $args['slug'] ) ? $args['slug'] : '';
 $temi  = moi_temi();
 
-// Una frase per tema (copy della pagina "Temi"): si vede solo nella griglia
-// della pagina Temi e dei singoli temi (css/componenti.css, punto 7)
-$frasi = array(
-	'mondi-possibili'          => __( 'Per chi ha sempre voluto aprire la porta sbagliata e trovarci dietro un bosco.', 'moi' ),
-	'identita-in-movimento'    => __( 'Prova a essere qualcun altro per un giorno: potresti riconoscerti meglio.', 'moi' ),
-	'la-materia-cambia-forma'  => __( 'Il piacere di sporcarsi le mani e sentire un’idea prendere peso.', 'moi' ),
-	'oltre-limmagine'          => __( 'Avvicinati finché l’immagine si rompe in pixel: lì comincia la sorpresa.', 'moi' ),
-	'storie-da-inventare'      => __( 'Hai una storia in tasca? Qui trova la carta giusta e qualcuno che la legga.', 'moi' ),
-	'corpi-suoni-spazi'        => __( 'Chiudi gli occhi: basta un odore per cambiare la stanza in cui sei.', 'moi' ),
-	'nuove-nature'             => __( 'Il pianeta che vorresti, disegnato a mano, una vignetta alla volta.', 'moi' ),
-	'futuri-artificiali'       => __( 'L’intelligenza artificiale ha bisogno della tua immaginazione, non il contrario.', 'moi' ),
-	'progettare-limpossibile'  => __( 'Quell’idea assurda che tieni da parte? Qui le si chiede di funzionare.', 'moi' ),
-	'cambiare-prospettiva'     => __( 'Fai un passo di lato: lo stesso mondo, visto da dove non guarda nessuno.', 'moi' ),
-);
-// Sul sito inglese le stesse frasi in inglese (non sono ancora nel file delle traduzioni)
-if ( function_exists( 'moi_lingua_dei_testi' ) && 'en' === moi_lingua_dei_testi() ) {
-	$frasi = array(
-		'mondi-possibili'         => 'For anyone who has always wanted to open the wrong door and find a forest behind it.',
-		'identita-in-movimento'   => 'Try being someone else for a day: you might recognise yourself better.',
-		'la-materia-cambia-forma' => 'The pleasure of getting your hands dirty and feeling an idea gain weight.',
-		'oltre-limmagine'         => 'Get close until the image breaks into pixels: that is where the surprise begins.',
-		'storie-da-inventare'     => 'Got a story in your pocket? Here it finds the right paper and someone to read it.',
-		'corpi-suoni-spazi'       => 'Close your eyes: one smell is enough to change the room you are in.',
-		'nuove-nature'            => 'The planet you would like, drawn by hand, one panel at a time.',
-		'futuri-artificiali'      => 'Artificial intelligence needs your imagination, not the other way round.',
-		'progettare-limpossibile' => 'That absurd idea you keep to yourself? Here it is asked to work.',
-		'cambiare-prospettiva'    => 'Take one step to the side: the same world, seen from where nobody looks.',
-	);
+// La frase sotto il nome: il campo "Frase nella card" della pagina del tema,
+// nella lingua della pagina (bacheca: Pagine > il tema, acf-json/group_tema.json).
+// Campo vuoto: niente frase, la card ha solo il simbolo e il nome. Prima le
+// frasi erano scritte qui nel tema e non si potevano togliere (4 dicembre 2026).
+$frase       = '';
+$pagina_tema = function_exists( 'moi_pagina_del_tema' ) ? moi_pagina_del_tema( $slug ) : 0;
+if ( $pagina_tema && function_exists( 'get_field' ) ) {
+	$frase = trim( (string) get_field( 'frase_card', $pagina_tema ) );
 }
 
 // Un tema che negli elenchi non c'è: non si stampa nulla
@@ -70,8 +50,8 @@ if ( ! isset( $temi[ $slug ] ) ) {
 	?>
 	<span class="card-tema-testi">
 		<span class="card-tema-nome"><?php echo esc_html( $temi[ $slug ]['nome'] ); ?></span>
-		<?php if ( ! empty( $frasi[ $slug ] ) ) : ?>
-			<span class="card-tema-frase"><?php echo esc_html( $frasi[ $slug ] ); ?></span>
+		<?php if ( $frase ) : ?>
+			<span class="card-tema-frase"><?php echo esc_html( $frase ); ?></span>
 		<?php endif; ?>
 	</span>
 	<?php // La freccia a quadratini (come in Local): porta a un'altra pagina. Solo decorazione ?>

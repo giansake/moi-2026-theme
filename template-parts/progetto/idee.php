@@ -38,7 +38,11 @@ SVG
 	<div class="progetto-intestazione">
 		<p class="progetto-occhiello"><?php echo esc_html( moi_testo( 'progetto', 'idee_occhiello' ) ); ?></p>
 		<h2 class="progetto-titolo" id="tema-titolo"><?php echo esc_html( moi_testo( 'progetto', 'idee_titolo' ) ); ?></h2>
-		<p class="progetto-intro"><?php echo esc_html( moi_testo( 'progetto', 'idee_intro' ) ); ?></p>
+		<?php // La frase è facoltativa: campo vuoto in bacheca, niente paragrafo (inc/testi.php) ?>
+		<?php $idee_intro = moi_testo( 'progetto', 'idee_intro' ); ?>
+		<?php if ( $idee_intro ) : ?>
+			<p class="progetto-intro"><?php echo esc_html( $idee_intro ); ?></p>
+		<?php endif; ?>
 	</div>
 
 	<ol class="progetto-idee-lista row row-cols-1 row-cols-md-3 list-unstyled">
@@ -51,7 +55,9 @@ SVG
 						<span class="card-idea-numero" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $numero + 1 ) ); ?></span>
 					<?php endif; ?>
 					<h3 class="card-idea-titolo"><?php echo esc_html( $idea['titolo'] ); ?></h3>
-					<p class="card-idea-testo"><?php echo esc_html( $idea['testo'] ); ?></p>
+					<?php if ( $idea['testo'] ) : ?>
+						<p class="card-idea-testo"><?php echo esc_html( $idea['testo'] ); ?></p>
+					<?php endif; ?>
 				</div>
 			</li>
 		<?php endforeach; ?>
