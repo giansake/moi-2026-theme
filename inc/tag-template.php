@@ -456,10 +456,32 @@ function moi_workshop_del_tema( $tema ) {
 /* -------------------------------------------------------------------------
  * 7. Le pagine "Il progetto" e "Archivio"
  *
+ * In più: moi_id_youtube(), l'ID del video dell'intervista.
  * Si riconoscono dal loro template ("MOI Progetto", "MOI Archivio"), non
  * dall'indirizzo: così i link restano giusti anche se in bacheca si cambia
  * il titolo o l'indirizzo della pagina.
  * ---------------------------------------------------------------------- */
+
+/**
+ * L'ID di un video YouTube (11 caratteri) da un link incollato in bacheca:
+ * youtube.com/watch?v=..., youtu.be/..., /embed/, /shorts/, /live/, anche
+ * youtube-nocookie.com, o l'ID da solo. '' se il link non è di YouTube.
+ * Lo usa l'intervista di "Il progetto" (page-templates/template-progetto.php).
+ *
+ *   moi_id_youtube( 'https://youtu.be/M7lc1UVf-VE?si=abc' )   // 'M7lc1UVf-VE'
+ */
+function moi_id_youtube( $link ) {
+	$link = trim( (string) $link );
+
+	if ( preg_match( '~^[A-Za-z0-9_-]{11}$~', $link ) ) {
+		return $link;
+	}
+	if ( preg_match( '~(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#]*&)?v=|embed/|shorts/|live/|v/))([A-Za-z0-9_-]{11})~i', $link, $trovato ) ) {
+		return $trovato[1];
+	}
+
+	return '';
+}
 
 /**
  * L'ID della pagina con un certo template, nella lingua in cui si sta

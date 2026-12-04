@@ -1124,6 +1124,15 @@ msgstr "Scroll: the line marked on the left is readable. Use the mouse to decode
 msgid "Scorri: si legge la riga segnata a sinistra. Tocca il titolo per leggerlo."
 msgstr "Scroll: the line marked on the left is readable. Tap the title to read it."
 
+#. translators: %s: chi parla nel video
+#: page-templates/template-progetto.php
+msgid "Video: l'intervista a %s"
+msgstr "Video: interview with %s"
+
+#: page-templates/template-progetto.php
+msgid "Qui arriverà il video dell'intervista. Lo vede solo chi modifica la pagina: incolla il link YouTube nella scheda «Intervista»."
+msgstr "The interview video will go here. Only editors can see this: paste the YouTube link in the «Intervista» tab."
+
 #~ msgid "Workshop"
 #~ msgstr "Workshop"
 

@@ -395,7 +395,9 @@ html[data-modo="scuro"] .progetto-intervista .progetto-occhiello {
 .progetto-intervista-schermo {
   display: block;
   width: calc(100% + 2 * var(--moi-margine));
+  height: auto;
   margin-inline: calc(-1 * var(--moi-margine));
+  border: 0; /* il lettore di YouTube è un iframe */
   aspect-ratio: 16 / 9;
   background-color: #1c0506;
   object-fit: contain;
