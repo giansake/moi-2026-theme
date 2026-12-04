@@ -3,7 +3,8 @@
  * ARTICOLO · SCHEDA: le altre informazioni del workshop, sotto il racconto.
  *
  * Dall'alto in basso, ognuna solo se c'è:
- *   la copertina       sempre 16:9; se manca resta un riquadro grigio
+ *   la copertina       16:9, solo se c'è (fino al 4 dicembre senza foto
+ *                      restava un riquadro grigio)
  *   il video
  *   i docenti          nome e due righe su di loro
  *   dove e quando      il luogo e le date
@@ -28,7 +29,8 @@ $aree      = moi_termini_del_workshop( 'area' );
 ?>
 <div class="articolo-scheda">
 
-	<?php // Copertina: template-parts/componenti/immagine.php fa il riquadro, grigio se l'immagine manca ?>
+	<?php // Copertina: solo se c'è. Il riquadro lo fa template-parts/componenti/immagine.php ?>
+	<?php if ( $copertina ) : ?>
 	<figure class="articolo-foto">
 		<?php
 		get_template_part(
@@ -42,10 +44,9 @@ $aree      = moi_termini_del_workshop( 'area' );
 		);
 		?>
 		<?php // La didascalia: quella della foto, altrimenti chi l'ha scattata ?>
-		<?php if ( $copertina ) : ?>
-			<figcaption><?php echo esc_html( $copertina['caption'] ? $copertina['caption'] : __( 'Foto: Team Media MOI 2026', 'moi' ) ); ?></figcaption>
-		<?php endif; ?>
+		<figcaption><?php echo esc_html( $copertina['caption'] ? $copertina['caption'] : __( 'Foto: Team Media MOI 2026', 'moi' ) ); ?></figcaption>
 	</figure>
+	<?php endif; ?>
 
 	<?php if ( $video ) : ?>
 		<div class="articolo-video">

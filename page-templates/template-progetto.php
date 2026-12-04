@@ -11,7 +11,8 @@
  *   apertura   occhiello, "FANTASIA", una frase, le pillole con i dati e MOI
  *              fatto di moduli (template-parts/componenti/apertura-pagina.php)
  *   indice     i link alle sezioni della pagina (template-parts/progetto/indice.php)
- *   idee       "Il tema in breve": tre idee in tre card (progetto/idee.php)
+ *   (idee      "Il tema in breve", le tre card: tolta il 4 dicembre 2026. Il pezzo
+ *              è ancora in progetto/idee.php, per rimetterla basta richiamarlo)
  *   intervista il video con il rettore (qui sotto, nel template; css/progetto.css, punto 6)
  *   testo      "Il testo": la frase scelta, gli autori, un riassunto e il
  *              testo completo, che si apre con "Leggi tutto il testo" (progetto/testo.php)
@@ -63,13 +64,6 @@ get_header();
 	/* translators: %d: quanti temi ci sono */
 	$pillole[] = sprintf( _n( '%d tema', '%d temi', count( moi_temi() ), 'moi' ), count( moi_temi() ) );
 
-	$idee = array();
-	foreach ( array( 1, 2, 3 ) as $numero ) {
-		$idee[] = array(
-			'titolo' => moi_testo( 'progetto', 'idea_' . $numero . '_titolo' ),
-			'testo'  => moi_testo( 'progetto', 'idea_' . $numero . '_testo' ),
-		);
-	}
 	?>
 
 	<main class="progetto">
@@ -89,14 +83,13 @@ get_header();
 		?>
 
 
-		<?php get_template_part( 'template-parts/progetto/idee', null, array( 'idee' => $idee ) ); ?>
 
 		<?php
 		/*
 		 * L'INTERVISTA: il video con il rettore, Guido Tattoni, subito dopo
-		 * "Il tema in breve" e prima de "Il testo". Il percorso di chi arriva:
-		 * capisce in tre idee di che si parla, poi ascolta per due minuti chi
-		 * ha pensato l'edizione, e solo dopo, se vuole, legge il testo lungo. Il video è un file della libreria media, niente
+		 * l'apertura e prima de "Il testo". Il percorso di chi arriva: ascolta
+		 * per due minuti chi ha pensato l'edizione, e solo dopo, se vuole,
+		 * legge il testo lungo. Il video è un file della libreria media, niente
 		 * YouTube o Vimeo. Si sceglie in bacheca, scheda "Intervista" della
 		 * pagina (acf-json/group_progetto.json), con la copertina e i
 		 * sottotitoli (.vtt). La pagina inglese, se non ha un video suo, usa
