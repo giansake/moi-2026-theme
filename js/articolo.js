@@ -199,9 +199,10 @@
 
 /* ==========================================================================
    3. IL CRITTOGRAMMA (4 dicembre 2026)
-   Solo nei racconti con il campo "Crittogramma" acceso (il bottone lo stampa
-   template-parts/articolo/corpo.php). Il bottone "Leggi in crittogramma"
-   cifra il titolo e il racconto: ogni lettera diventa sempre la stessa altra
+   Solo nei racconti con il campo "Crittogramma" acceso (la nota che lo
+   segnala la stampa template-parts/articolo/corpo.php). Il racconto si apre
+   già cifrato e resta così: niente bottone per spegnerlo (4 dic). Cifrati,
+   il titolo e il racconto: ogni lettera diventa sempre la stessa altra
    lettera, della stessa larghezza (strette con strette, tonde con tonde),
    così le parole cifrate hanno la sagoma di quelle vere. Si decifra:
      - la BANDA   una fascia ferma al 45% dello schermo, segnata da una
@@ -212,8 +213,8 @@
      - il TITOLO  col mouse sopra; col dito, un tocco lo apre per 3 secondi
    Il testo non si muove mai: ogni lettera tiene le due forme nella stessa
    casella, larga quanto la lettera vera. Chi usa uno screen reader sente
-   il testo vero (visually-hidden); le lettere sono aria-hidden. Premuto di
-   nuovo, il bottone rimette i nodi di testo originali, identici.
+   il testo vero (visually-hidden); le lettere sono aria-hidden. Senza
+   JavaScript il racconto resta normale.
    Prototipo e note: resources/2026/prototipi/crittogramma (Giammarco).
    CSS: css/articolo.css, punto 6
    ========================================================================== */
@@ -221,12 +222,11 @@
 (function () {
   'use strict';
 
-  var bottone = document.querySelector('.critto-bottone');
+  var nota = document.querySelector('.critto-nota');
   var main = document.querySelector('main.articolo');
-  if (!bottone || !main) {
+  if (!nota || !main) {
     return;
   }
-  var nota = document.querySelector('.critto-nota');
   var titolo = main.querySelector('.apertura-titolo');
   var conMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
 
@@ -245,7 +245,6 @@
     return Array.from(parola);
   };
 
-  var sostituiti = []; // [ [ span sostituto, nodo di testo originale ], ... ]
   var glifi = [];
 
   var dividi = function (radice) {
@@ -289,16 +288,7 @@
       });
       involucro.appendChild(segni);
       nodo.parentNode.replaceChild(involucro, nodo);
-      sostituiti.push([involucro, nodo]);
     });
-  };
-
-  var ripristina = function () {
-    sostituiti.forEach(function (coppia) {
-      coppia[0].replaceWith(coppia[1]);
-    });
-    sostituiti = [];
-    glifi = [];
   };
 
   /* ------------------------------------------------------------------------
@@ -450,7 +440,8 @@
   };
 
   /* ------------------------------------------------------------------------
-     IL BOTTONE: accende e spegne. Le scritte arrivano dal PHP (tradotte)
+     SI ACCENDE DA SOLO, quando sono pronti i font del sito (altrimenti le
+     larghezze delle lettere si misurerebbero su quello di riserva)
      ------------------------------------------------------------------------ */
   var accendi = function () {
     main.querySelectorAll('.apertura-titolo, .articolo-testo').forEach(dividi);
@@ -467,45 +458,11 @@
       titolo.addEventListener('pointerleave', titoloEsce);
       titolo.addEventListener('pointerup', titoloTocco);
     }
-    if (nota) {
-      nota.textContent = conMouse.matches ? nota.dataset.mouse : nota.dataset.dito;
-      nota.hidden = false;
-    }
+    nota.textContent = conMouse.matches ? nota.dataset.mouse : nota.dataset.dito;
+    nota.hidden = false;
     aggiorna();
   };
 
-  var spegni = function () {
-    window.removeEventListener('scroll', chiedi);
-    window.removeEventListener('resize', chiedi);
-    main.removeEventListener('pointermove', lenteMuovi);
-    main.removeEventListener('pointerleave', lenteEsce);
-    if (titolo) {
-      titolo.removeEventListener('pointerenter', titoloEntra);
-      titolo.removeEventListener('pointerleave', titoloEsce);
-      titolo.removeEventListener('pointerup', titoloTocco);
-    }
-    clearTimeout(timerTitolo);
-    cancelAnimationFrame(richiesta);
-    richiesta = null;
-    puntatore = null;
-    titoloAperto = false;
-    segnoBanda.hidden = true;
-    main.classList.remove('critto-attivo');
-    ripristina();
-    if (nota) {
-      nota.hidden = true;
-    }
-  };
-
-  var acceso = false;
-  bottone.addEventListener('click', function () {
-    acceso = !acceso;
-    if (acceso) {
-      accendi();
-    } else {
-      spegni();
-    }
-    bottone.setAttribute('aria-pressed', acceso ? 'true' : 'false');
-    bottone.textContent = acceso ? bottone.dataset.acceso : bottone.dataset.spento;
-  });
+  var pronti = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  pronti.then(accendi);
 }());

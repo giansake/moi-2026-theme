@@ -14,7 +14,7 @@
    3c. Visore: una foto a schermo intero
    4. Scheda: le informazioni sotto il racconto
    5. Suggeriti: la colonna di destra
-   6. Crittogramma: il bottone che cifra il racconto (solo con il campo acceso)
+   6. Crittogramma: il racconto cifrato (solo con il campo acceso)
    ========================================================================== */
 
 
@@ -811,8 +811,8 @@
 
 /* --------------------------------------------------------------------------
    6. CRITTOGRAMMA (4 dicembre 2026)
-   Solo nei racconti con il campo "Crittogramma" acceso. Premuto il bottone
-   (main.critto-attivo) ogni lettera del titolo e del racconto è un'altra,
+   Solo nei racconti con il campo "Crittogramma" acceso. Appena la pagina è
+   pronta (main.critto-attivo) ogni lettera del titolo e del racconto è un'altra,
    sempre la stessa, della stessa larghezza. Si legge solo dove si decifra:
    la banda al 45% dello schermo, la lente intorno al mouse, il titolo.
    Le classi (le crea js/articolo.js, punto 3):
@@ -830,13 +830,8 @@
 .critto-comandi {
   margin-bottom: var(--moi-spazio-l);
 }
-.critto-bottone[aria-pressed="true"] {
-  border-color: var(--moi-premuto);
-  background-color: var(--moi-premuto);
-  color: var(--moi-su-colore);
-}
 .critto-nota {
-  margin: var(--moi-spazio-s) 0 0;
+  margin: 0;
   font: var(--moi-tipo-piccolo);
   color: var(--moi-testo-secondario);
 }

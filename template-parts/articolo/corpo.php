@@ -44,14 +44,14 @@ $minuti       = max( 1, (int) round( $parole / 200 ) );
 	<?php
 	/*
 	 * IL CRITTOGRAMMA: solo nei racconti con il campo "Crittogramma" acceso
-	 * (gruppo "Workshop", acf-json/group_workshop.json). Il bottone cifra il
-	 * titolo e il racconto; la nota sotto spiega come si decifra, scritta
-	 * dal JS (mouse o dito). JS: js/articolo.js, punto 3. CSS: css/articolo.css, punto 6
+	 * (gruppo "Workshop", acf-json/group_workshop.json). Il JS cifra subito il
+	 * titolo e il racconto e scrive nella nota come si decifra (mouse o dito).
+	 * Niente bottone (4 dic): resta sempre cifrato. Senza JS il testo resta
+	 * normale e la nota non si vede. JS: js/articolo.js, punto 3. CSS: css/articolo.css, punto 6
 	 */
 	?>
 	<?php if ( function_exists( 'get_field' ) && get_field( 'crittogramma' ) ) : ?>
 		<div class="critto-comandi">
-			<button type="button" class="bottone bottone-vuoto critto-bottone" aria-pressed="false" data-spento="<?php esc_attr_e( 'Leggi in crittogramma', 'moi' ); ?>" data-acceso="<?php esc_attr_e( 'Torna al testo leggibile', 'moi' ); ?>"><?php esc_html_e( 'Leggi in crittogramma', 'moi' ); ?></button>
 			<p class="critto-nota" aria-live="polite" hidden data-mouse="<?php esc_attr_e( 'Scorri: si legge la riga segnata a sinistra. Col mouse decifri anche il resto, titolo compreso.', 'moi' ); ?>" data-dito="<?php esc_attr_e( 'Scorri: si legge la riga segnata a sinistra. Tocca il titolo per leggerlo.', 'moi' ); ?>"></p>
 		</div>
 	<?php endif; ?>
